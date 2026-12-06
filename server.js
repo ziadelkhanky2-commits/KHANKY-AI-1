@@ -6,8 +6,13 @@ app.use(ex.json());
 app.post('/api/chat', async (req, res) => {
   const m = req.body.messages?.at(-1)?.content || "اهلا";
   try {
-    const r = await fetch('https://text.' + 'pollinations.ai/' + encodeURIComponent(m));
-    const t = await r.text();
+    const r = await fetch('https://generative' + 'language.googleapis.com/v1beta/models/gem' + 'ini-2.0-flash:generateContent?key=' + process.env.GEMINI_KEY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: m }] }] })
+    });
+    const j = await r.json();
+    const t = j.candidates?.[0]?.content?.parts?.[0]?.text || "مش عارف أرد دلوقتي";
     res.json({ reply: t, text: t, choices: [{ message: { content: t } }] });
   } catch (e) {
     res.json({ reply: "في مشكلة في الاتصال" });
