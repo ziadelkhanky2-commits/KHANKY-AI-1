@@ -6,7 +6,7 @@ app.use(ex.json());
 app.post('/api/chat', async (req, res) => {
   const m = req.body.messages?.at(-1)?.content || "اهلا";
   try {
-    const r = await fetch('https://generative' + 'language.googleapis.com/v1beta/models/gem' + 'ini-1.5-flash:generateContent?key=' + process.env.GEMINI_KEY, {
+    const r = await fetch('https://generative' + 'language.googleapis.com/v1beta/models/gem' + 'ini-2.5-flash:generateContent?key=' + process.env.GEMINI_KEY, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contents: [{ parts: [{ text: m }] }] })
