@@ -12,7 +12,7 @@ app.post('/api/chat', async (req, res) => {
       body: JSON.stringify({ contents: [{ parts: [{ text: m }] }] })
     });
     const j = await r.json();
-    const t = j.candidates?.[0]?.content?.parts?.[0]?.text || "مش عارف أرد دلوقتي";
+    const t = j.candidates?.[0]?.content?.parts?.[0]?.text || 'ERR:' + JSON.stringify(j).slice(0,200);
     res.json({ reply: t, text: t, choices: [{ message: { content: t } }] });
   } catch (e) {
     res.json({ reply: "في مشكلة في الاتصال" });
