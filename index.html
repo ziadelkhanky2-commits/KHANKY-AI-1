@@ -93,4 +93,5 @@ setTimeout(()=>{
   s.textContent='*{border-color:#333 !important} img{border:none !important; outline:none !important; box-shadow:none !important} .msg .bubble{border:none !important}';
   document.head.appendChild(s);
 },1500);
+  window.prompt=function(){ let i=document.querySelector('textarea')||document.querySelector('input[type=text]')||document.querySelector('[contenteditable]'); let v=i?i.value||i.textContent:''; return v.trim()?v.trim():'ايه اللي في الصورة دي؟'; };
 </script></body></html>
