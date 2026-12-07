@@ -160,4 +160,52 @@ createChat();
   document.head.appendChild(s);
 })();
   </script>
+  <script>
+(function(){
+  const _orig = window.fetch;
+  window.fetch = async function(u, o={}){
+    if(typeof u==='string' && u.includes('/api/chat') && o.body){
+      try{
+        let b = JSON.parse(o.body);
+        let last = b.messages[b.messages.length-1];
+        let text = "";
+        let imgData = "";
+        let c = last.content;
+        if(typeof c==='string') text = c;
+        else if(Array.isArray(c)){
+          for(let p of c){
+            if(p.text) text += p.text + " ";
+            if(p.type==='input_text' && p.text) text += p.text + " ";
+            if(p.file?.data) imgData = p.file.data;
+            if(p.image_url) imgData = p.image_url;
+          }
+        }
+        if(imgData){
+          let prompt = "You are KHANKY AI, created by Ziad Elkhanky. Describe and answer about this image in Egyptian Arabic. User question: " + (text || "ما هذا؟");
+          let res = await _orig('https://text.pollinations.ai/openai', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({
+              model:'openai',
+              messages:[
+                {role:'user', content:[
+                  {type:'text', text: prompt},
+                  {type:'image_url', image_url:{url: imgData}}
+                ]}
+              ]
+            })
+          });
+          let j = await res.json().catch(()=>({}));
+          let ans = j.choices?.[0]?.message?.content || j.reply || "";
+          if(ans){
+            ans = ans.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI');
+            return new Response(JSON.stringify({reply:ans, text:ans}));
+          }
+        }
+      }catch(e){ console.log(e); }
+    }
+    return _orig(u,o);
+  };
+})();
+  </script>
 </body></html>
