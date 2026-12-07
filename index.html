@@ -113,4 +113,26 @@ setTimeout(()=>{
     });
   }
 },1500);
+  setInterval(()=>{
+  document.querySelectorAll('img').forEach(im=>{
+    im.style.setProperty('max-width','180px','important');
+    im.style.setProperty('height','auto','important');
+    im.style.setProperty('border','none','important');
+    im.style.setProperty('outline','none','important');
+    im.style.setProperty('background','transparent','important');
+    let p=im.parentElement;
+    for(let k=0;k<4&&p;k++){ p.style.setProperty('background','#232323','important'); p.style.setProperty('border','none','important'); p=p.parentElement; }
+    let inChat=im.closest('.msg, .message, .chat-msg, #messages, #chat, .messages');
+    if(!inChat){
+      let chat=document.querySelector('#messages, #chat, .messages, main');
+      let wrap=im.closest('div');
+      if(chat && wrap) chat.appendChild(wrap);
+    }
+  });
+  document.querySelectorAll('div').forEach(d=>{
+    let c=getComputedStyle(d).backgroundColor;
+    if(c==='rgb(34, 197, 94)'||c==='rgb(0, 200, 83)'){ d.style.setProperty('background','#232323','important'); d.style.setProperty('border','none','important'); }
+  });
+},500);
+window.prompt=function(){ let i=document.querySelector('textarea')||document.querySelector('input[type=text]'); let v=i?i.value:''; return v.trim()?v.trim():''; };
 </script></body></html>
