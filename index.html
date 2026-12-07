@@ -129,7 +129,7 @@ createChat();
   window.fetch = async function(u, o={}){
     if(typeof u==='string' && u.startsWith('/api/') && o.body){
       try{
-        let r = await _native('https://khanky-ai-1-hju9.vercel.app/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: o.body});
+        let r = await _native('https://khanky-ai-1.vercel.app/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: o.body});
         let j = await r.json();
         return new Response(JSON.stringify({reply: j.reply||j.text||"", text: j.reply||""}));
       }catch(e){ return _native(u,o); }
