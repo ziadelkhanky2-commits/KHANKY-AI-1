@@ -140,17 +140,14 @@ clone.removeAttribute('onchange');
   }
 },true);
   setTimeout(()=>{
-  let sendBtn=document.querySelector('button[type=submit]')||document.querySelector('[aria-label="إرسال"]')||Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('إرسال')||b.textContent.includes('➤'));
+  let sendBtn=document.querySelector('button[type=submit]')||Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('➤'));
   if(sendBtn){
     sendBtn.addEventListener('click',()=>{
-      if(window._pendingImg){
-        let inp=document.querySelector('textarea')||document.querySelector('input[type=text]');
-        let q=inp?inp.value.trim():'';
-        let chat=document.querySelector('.chat')||document.body;
-        let div=document.createElement('div');
-        div.innerHTML='<div style="background:#232323;color:#fff;padding:10px;border-radius:12px;max-width:70%;margin:8px 0"><div>'+q+'</div><img src="'+window._pendingImg+'" style="max-width:180px;border:none;margin-top:6px"></div>';
-        chat.appendChild(div);
-        window._pendingImg=null;
+      if(window._pendingImg && window._pendingFile){
+        let dt=new DataTransfer();
+        dt.items.add(window._pendingFile);
+        let fi=document.querySelector('input[type=file]');
+        if(fi) fi.files=dt.files;
       }
     });
   }
