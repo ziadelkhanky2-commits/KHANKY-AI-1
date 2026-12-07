@@ -1,26 +1,27 @@
 export default async function handler(req, res){
   try{
     const key = process.env.GEMINI_KEY || process.env.GEMINI_API_KEY;
-    if(!key) return res.json({reply:"المفتاح مش محطوط في Vercel"});
-    const { messages } = req.body || {};
-    const last = messages?.[messages.length-1] || {};
+    if(!key) return res.json({reply:"المفتاح مش محطوط"});
+    let { messages, image } = req.body || {};
     let text = "";
-    let imgData = "";
-    let mime = "image/jpeg";
-    let c = last.content;
-    if(typeof c === 'string') text = c;
-    else if(Array.isArray(c)){
-      for(let p of c){
-        if(p.text) text += p.text + " ";
-        if(p.type === 'input_text' && p.text) text += p.text + " ";
-        if(p.file?.data){ imgData = p.file.data; mime = p.file.type || "image/jpeg"; }
-        if(p.image_url) imgData = p.image_url;
+    let last = messages?.[messages.length-1] || {};
+    if(typeof last.content === 'string') text = last.content;
+    else if(Array.isArray(last.content)){
+      for(let p of last.content){
+        if(typeof p === 'string') text += p + " ";
+        else if(p.text) text += p.text + " ";
+        else if(p.file?.data) image = p.file.data;
+        else if(p.image_url) image = p.image_url;
       }
     }
-    let parts = [{text:"You are KHANKY AI, created by Ziad Elkhanky. Always answer in Egyptian Arabic. Look at the image if present and answer: "+(text||"ما هذا؟")}];
-    if(imgData){
-      let base64 = imgData.includes(',') ? imgData.split(',')[1] : imgData;
-      parts.push({inline_data:{mime_type:mime, data:[STRIPPED]
+    // لو الصورة جاية في حقل image لوحده
+    if(!image && req.body?.image) image = req.body.image;
+    let parts = [{text:"You are KHANKY AI, created by Ziad Elkhanky. Always answer in Egyptian Arabic. Answer this: "+(text||"ما هذا؟")}];
+    if(image){
+      let mime = "image/jpeg";
+      let base64 = image;
+      if(image.includes(',')){ base64 = image.split(',')[1]; let m = image.match(/data:[STRIPPED] if(m) mime = m[1]; }
+      parts.push({inlineData:{mimeType:mime, data:[STRIPPED]
     }
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key, {
       method:'POST', headers:{'Content-Type':'application/json'},
@@ -29,7 +30,5 @@ export default async function handler(req, res){
     const j = await r.json();
     const ans = j.candidates?.[0]?.content?.parts?.map(p=>p.text).join("") || "مش عارف أرد";
     return res.json({reply:ans});
-  }catch(e){
-    return res.json({reply:"في مشكلة في الاتصال"});
-  }
+  }catch(e){ return res.json({reply:"في مشكلة في الاتصال"}); }
 }
