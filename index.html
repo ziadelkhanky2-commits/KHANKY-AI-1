@@ -94,4 +94,9 @@ setTimeout(()=>{
   document.head.appendChild(s);
 },1500);
   window.prompt=function(){ let i=document.querySelector('textarea')||document.querySelector('input[type=text]')||document.querySelector('[contenteditable]'); let v=i?i.value||i.textContent:''; return v.trim()?v.trim():'ايه اللي في الصورة دي؟'; };
+  setTimeout(()=>{
+  let s=document.createElement('style');
+  s.textContent='.msg img{max-width:220px !important; height:auto !important; border:none !important; outline:none !important; background:transparent !important; box-shadow:none !important} .msg .bubble{background:#232323 !important; border:none !important} *{border-color:#333 !important}';
+  document.head.appendChild(s);
+},1500);
 </script></body></html>
