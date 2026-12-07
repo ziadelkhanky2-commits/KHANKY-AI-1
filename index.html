@@ -208,4 +208,66 @@ createChat();
   };
 })();
   </script>
+  <script>
+(function(){
+  const _orig = window.fetch;
+  async function compressImage(dataUrl){
+    try{
+      const img = new Image();
+      img.src = dataUrl;
+      await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; });
+      const max = 512;
+      let w = img.width, h = img.height;
+      if(w > max || h > max){
+        const r = Math.min(max/w, max/h);
+        w = Math.round(w*r); h = Math.round(h*r);
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      return c.toDataURL('image/jpeg', 0.7);
+    }catch(e){ return dataUrl; }
+  }
+  window.fetch = async function(u, o={}){
+    if(typeof u==='string' && u.includes('/api/chat') && o.body){
+      try{
+        let b = JSON.parse(o.body);
+        let last = b.messages[b.messages.length-1];
+        let text = "";
+        let imgData = "";
+        let c = last.content;
+        if(typeof c==='string') text = c;
+        else if(Array.isArray(c)){
+          for(let p of c){
+            if(p.text) text += p.text + " ";
+            if(p.file?.data) imgData = p.file.data;
+          }
+        }
+        if(imgData){
+          imgData = await compressImage(imgData);
+          let prompt = "You are KHANKY AI, created by Ziad Elkhanky. Look at this image and answer in Egyptian Arabic. User question: " + (text || "ما هذا؟ هل هذا قط؟");
+          let res = await _orig('https://text.pollinations.ai/openai', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({
+              model:'openai',
+              messages:[{role:'user', content:[
+                {type:'text', text: prompt},
+                {type:'image_url', image_url:{url: imgData}}
+              ]}]
+            })
+          });
+          let j = await res.json().catch(()=>({}));
+          let ans = j.choices?.[0]?.message?.content || "";
+          if(ans){
+            ans = ans.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI');
+            return new Response(JSON.stringify({reply:ans, text:ans}));
+          }
+        }
+      }catch(e){ console.log(e); }
+    }
+    return _orig(u,o);
+  };
+})();
+                </script>
 </body></html>
