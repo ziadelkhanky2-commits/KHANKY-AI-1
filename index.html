@@ -78,4 +78,9 @@ setInterval(()=>{
   });
 },800);
 },1000);
+setTimeout(()=>{
+  let s=document.createElement('style');
+  s.textContent='.msg .bubble img{border:1px solid #333 !important; background:#1a1a1a !important; padding:4px !important} .msg.user .bubble{background:#1a1a1a !important; border:1px solid #22c55e !important}';
+  document.head.appendChild(s);
+},1500);  
 </script></body></html>
