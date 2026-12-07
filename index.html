@@ -100,45 +100,6 @@ setTimeout(()=>{
   document.head.appendChild(s);
 },1500);
   setInterval(()=>{document.querySelectorAll('img').forEach(i=>{i.style.maxWidth='220px';i.style.border='none';i.style.background='transparent'})},500);
-  setInterval(()=>{document.querySelectorAll('img').forEach(i=>{i.style.maxWidth='180px';i.style.border='none';let p=i.parentElement;for(let k=0;k<3&&p;k++){p.style.background='#232323';p.style.border='none';p=p.parentElement}}) },500);
-  window._pendingImg=null;
-setTimeout(()=>{
-  let fileInput=document.querySelector('input[type=file]');
-  if(fileInput){
-    fileInput.addEventListener('change',e=>{
-      e.stopImmediatePropagation();
-      let f=e.target.files[0];
-      if(!f) return;
-      let r=new FileReader();
-      r.onload=()=>{ window._pendingImg=r.result; let inp=document.querySelector('textarea')||document.querySelector('input[type=text]'); if(inp){ inp.placeholder='اكتب سؤالك عن الصورة هنا... ثم دوس إرسال'; inp.focus(); } };
-      r.readAsDataURL(f);
-    },true);
-  }
-},1000);
-  setTimeout(()=>{
-  let old=document.querySelector('input[type=file]');
-  if(!old) return;
-  let clone=old.cloneNode(true);
-    clone.onchange=null;
-clone.removeAttribute('onchange');
-  old.parentNode.replaceChild(clone,old);
-  clone.addEventListener('change',e=>{
-    let f=e.target.files[0]; if(!f) return;
-    let r=new FileReader();
-    r.onload=()=>{ window._pendingImg=r.result; let inp=document.querySelector('textarea')||document.querySelector('input[type=text]'); if(inp){ inp.placeholder='الصورة اترفقت، اكتب سؤالك هنا ثم دوس إرسال'; inp.focus(); } };
-    r.readAsDataURL(f);
-  });
-},1000);
-  document.addEventListener('change',e=>{
-  if(e.target && e.target.type==='file'){
-    e.stopImmediatePropagation();
-    e.preventDefault();
-    let f=e.target.files[0]; if(!f) return;
-    let r=new FileReader();
-    r.onload=()=>{ window._pendingImg=r.result; let inp=document.querySelector('textarea')||document.querySelector('input[type=text]'); if(inp){ inp.placeholder='الصورة اترفقت، اكتب سؤالك هنا ثم دوس إرسال'; inp.focus(); } };
-    r.readAsDataURL(f);
-  }
-},true);
   setTimeout(()=>{
   let sendBtn=document.querySelector('button[type=submit]')||Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('➤'));
   if(sendBtn){
