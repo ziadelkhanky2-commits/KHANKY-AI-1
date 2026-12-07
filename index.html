@@ -130,4 +130,34 @@ $('#chatForm').addEventListener('submit', async e=>{
 });
 try{ const th=localStorage.getItem('khanky_theme'); if(th) document.documentElement.dataset.theme=th; }catch{}
 createChat();
-</script></body></html>
+</script>
+  <script>
+(function(){
+  const _orig = window.fetch;
+  window.fetch = async function(u, o={}){
+    if(typeof u==='string' && u.includes('/api/chat') && o.body){
+      try{
+        let b = JSON.parse(o.body);
+        b.messages = b.messages.filter(m=>m.role!=='system');
+        b.messages.unshift({role:'system', content:'You are KHANKY AI, a smart assistant created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, or Google. Always say you are KHANKY AI. Answer in Arabic (Egyptian dialect) unless user asks English. If user asks who you are, say: أنا KHANKY AI، مساعدك الذكي من صنع زياد الخانكي.'});
+        o.body = JSON.stringify(b);
+      }catch(e){}
+    }
+    let r = await _orig(u,o);
+    if(typeof u==='string' && u.includes('/api/chat')){
+      try{
+        let j = await r.clone().json();
+        let t = j.reply||j.text||"";
+        t = t.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI').replace(/Gemini/g,'KHANKY AI').replace(/Google/g,'KHANKY AI');
+        t = t.replace(/أنا مساعد ذكاء اصطناعي من.*/,'أنا KHANKY AI، مساعدك الذكي من صنع زياد الخانكي.');
+        return new Response(JSON.stringify({reply:t, text:t}));
+      }catch(e){}
+    }
+    return r;
+  };
+  const s = document.createElement('style');
+  s.textContent = '.msg img,.bubble img{width:180px !important;max-width:180px !important;height:auto !important;display:block !important}';
+  document.head.appendChild(s);
+})();
+  </script>
+</body></html>
