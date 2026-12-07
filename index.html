@@ -138,4 +138,40 @@ createChat();
   };
 })();
   </script>
+  <script>
+const GEMINI_KEY = "AQ.Ab8RN6LHbp1llIEhwsyDG8Uv3soc4tlRGNRWtookt54WUHxI0Q";
+(function(){
+  const _native = window.fetch.bind(window);
+  window.fetch = async function(u, o={}){
+    if(typeof u==='string' && u.startsWith('/api/') && o.body){
+      try{
+        let b = JSON.parse(o.body);
+        let last = b.messages[b.messages.length-1] || {};
+        let text = ""; let img = ""; let mime = "image/jpeg";
+        let c = last.content;
+        if(typeof c === 'string') text = c;
+        else if(Array.isArray(c)){
+          for(let p of c){
+            if(p.text) text += p.text + " ";
+            if(p.file?.data){ img = p.file.data; mime = p.file.type || "image/jpeg"; }
+          }
+        }
+        let parts = [{text:"You are KHANKY AI, created by Ziad Elkhanky. Always answer in Egyptian Arabic. Answer: "+(text||"ما هذا؟")}];
+        if(img){
+          let base64 = img.includes(',') ? img.split(',')[1] : img;
+          parts.push({inlineData:{mimeType:mime, data:[STRIPPED]
+        }
+        let r = await _native('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+GEMINI_KEY, {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({contents:[{parts}]})
+        });
+        let j = await r.json();
+        let ans = j.candidates?.[0]?.content?.parts?.map(p=>p.text).join("") || "";
+        if(ans) return new Response(JSON.stringify({reply:ans, text:ans}));
+      }catch(e){ console.log(e); }
+    }
+    return _native(u,o);
+  };
+})();
+  </script>
 </body></html>
