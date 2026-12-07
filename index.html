@@ -119,6 +119,8 @@ setTimeout(()=>{
   let old=document.querySelector('input[type=file]');
   if(!old) return;
   let clone=old.cloneNode(true);
+    clone.onchange=null;
+clone.removeAttribute('onchange');
   old.parentNode.replaceChild(clone,old);
   clone.addEventListener('change',e=>{
     let f=e.target.files[0]; if(!f) return;
