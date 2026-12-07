@@ -129,4 +129,14 @@ clone.removeAttribute('onchange');
     r.readAsDataURL(f);
   });
 },1000);
+  document.addEventListener('change',e=>{
+  if(e.target && e.target.type==='file'){
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    let f=e.target.files[0]; if(!f) return;
+    let r=new FileReader();
+    r.onload=()=>{ window._pendingImg=r.result; let inp=document.querySelector('textarea')||document.querySelector('input[type=text]'); if(inp){ inp.placeholder='الصورة اترفقت، اكتب سؤالك هنا ثم دوس إرسال'; inp.focus(); } };
+    r.readAsDataURL(f);
+  }
+},true);
 </script></body></html>
