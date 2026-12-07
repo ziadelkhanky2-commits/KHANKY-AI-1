@@ -100,4 +100,5 @@ setTimeout(()=>{
   document.head.appendChild(s);
 },1500);
   setInterval(()=>{document.querySelectorAll('img').forEach(i=>{i.style.maxWidth='220px';i.style.border='none';i.style.background='transparent'})},500);
+  setInterval(()=>{document.querySelectorAll('img').forEach(i=>{i.style.maxWidth='180px';i.style.border='none';let p=i.parentElement;for(let k=0;k<3&&p;k++){p.style.background='#232323';p.style.border='none';p=p.parentElement}}) },500);
 </script></body></html>
