@@ -54,4 +54,28 @@ $('#chatForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)re
 try{const apiMessages=c.messages.slice(-24).map((m,i)=>({role:m.role,content:m.content}));if(files.length){const parts=[];if(text)parts.push({type:'input_text',text});for(const f of files){const data=await fileAsDataURL(f);parts.push({type:f.type==='application/pdf'?'input_file':'input_image',file:{name:f.name,data}})}apiMessages[apiMessages.length-1]={role:'user',content:parts}}const res=await fetch('/api/chat',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:apiMessages,webSearch:$('#webSearch').checked})});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Request failed');const answer=data.reply||'';if(!answer)throw new Error('Empty response');pending.innerHTML=formatText(answer);c.messages.push({role:'assistant',content:answer});c.updated=Date.now();persist();const parent=pending.parentElement;const actions=document.createElement('div');actions.className='msg-tools';const copy=document.createElement('button');copy.textContent=lang==='ar'?'نسخ':'Copy';copy.onclick=async()=>{try{await navigator.clipboard.writeText(answer);toast(lang==='ar'?'تم النسخ':'Copied')}catch{toast(lang==='ar'?'تعذر النسخ':'Copy unavailable')}};const speak=document.createElement('button');speak.textContent=lang==='ar'?'استمع':'Read aloud';speak.onclick=()=>{if(!('speechSynthesis'in window)){toast(lang==='ar'?'الصوت غير مدعوم':'Speech is unsupported');return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(answer);utterance.lang=lang==='ar'?'ar-EG':'en-US';speechSynthesis.speak(utterance)};actions.append(copy,speak);parent.append(actions)}catch(err){pending.textContent=err.message|| (lang==='ar'?'تعذر الحصول على رد. تحقق من إعدادات الخادم.':'Could not get a reply. Check server settings.');console.error(err)}finally{busy=false;$('#sendBtn').disabled=false;$('#prompt').focus()}});
 
 try{const theme=localStorage.getItem('khanky_theme');if(theme)document.documentElement.dataset.theme=theme}catch{}checkSession();
+
+setTimeout(()=>{
+let lastImg="";
+document.addEventListener('change',e=>{
+  if(e.target.type==='file'){
+    let f=e.target.files[0];
+    if(f && f.type.startsWith('image/')){
+      let r=new FileReader();
+      r.onload=()=>{ lastImg=r.result; window._lastImg=lastImg; };
+      r.readAsDataURL(f);
+    }
+  }
+});
+setInterval(()=>{
+  document.querySelectorAll('.msg').forEach(m=>{
+    if(m.querySelector('img')) return;
+    if(m.innerHTML.includes('[مرفق:') && lastImg){
+      if(/\.jpg|\.jpeg|\.png|\.webp|\.gif/i.test(m.innerHTML)){
+        m.innerHTML=m.innerHTML.replace(/\[مرفق:[^\]]+\]/,'<br><img src="'+lastImg+'" style="max-width:100%;border-radius:12px;margin-top:8px;display:block">');
+      }
+    }
+  });
+},800);
+},1000);
 </script></body></html>
