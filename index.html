@@ -37,14 +37,6 @@ window.fetch = async (u,o={})=>{
   if(typeof c==='string') text=c;
   else if(Array.isArray(c)){ for(let p of c){ if(p.text) text+=p.text+" "; if(p.type==='input_text'&&p.text) text+=p.text+" "; if(p.file?.data) img=p.file.data; } }
   const sys="You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
-  if(img){
-    img=await compressImage(img);
-    try{
-      let r=await _nativeFetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:sys},{role:'user',content:[{type:'text',text:"User question: "+(text||"ما هذا؟")},{type:'image_url',image_url:{url:img}}]}]})});
-      let j=await r.json(); let ans=j.choices?.[0]?.message?.content||"";
-      if(ans){ ans=ans.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI'); return new Response(JSON.stringify({reply:ans,text:ans})); }
-    }catch(e){}
-  }
   try{
     let r=await _nativeFetch('https://khanky-ai-1-hju9.vercel.app/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:sys},{role:'user',content:text||"أهلا"}]})});
     let j=await r.json(); let t=j.reply||j.text||"مش عارف أرد";
