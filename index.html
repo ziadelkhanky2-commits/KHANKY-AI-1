@@ -128,16 +128,4 @@ $('#chatForm').addEventListener('submit', async e=>{
 });
 createChat();
 </script>
-  <script>
-const GEMINI_KEY = "";
-(function(){
-  const _native = window.fetch.bind(window);
-  window.fetch = async function(u, o={}){
-    if(typeof u==='string' && u.startsWith('/api/')){
-  return _native('https://khanky-ai-1.vercel.app/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: o.body});
-    }
-    return _native(u,o);
-  };
-})();
-  </script>
 </body></html>
