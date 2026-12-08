@@ -32,11 +32,24 @@ window.fetch = async (u,o={})=>{
   if(typeof u!=='string' || !u.startsWith('/api/')) return _nativeFetch(u,o);
   if(u.includes('chats')||u.includes('auth')) return new Response(JSON.stringify({ok:true,authenticated:true,chats:[]}));
   let b={}; try{ b=JSON.parse(o.body||'{}'); }catch(e){}
-  let last=b.messages?.at(-1)||{}; let text=""; let img="";
-  let c=last.content;
-  if(typeof c==='string') text=c;
-  else if(Array.isArray(c)){ for(let p of c){ if(p.text) text+=p.text+" "; if(p.type==='input_text'&&p.text) text+=p.text+" "; if(p.file?.data) img=p.file.data; } }
-  const sys="You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
+  let last=b.messages?.at(-1)||{}; let text=""; let img=""; let mime="image/jpeg";
+let c=last.content;
+function getText(x){
+  if(!x) return "";
+  if(typeof x==='string') return x;
+  if(Array.isArray(x)) return x.map(getText).join(" ");
+  if(typeof x==='object'){
+    if(x.text) return x.text;
+    if(x.content) return getText(x.content);
+    if(x.file?.data){ img=x.file.data; if(x.file.type) mime=x.file.type; return ""; }
+    if(x.image_url?.url){ img=x.image_url.url; return ""; }
+    if(typeof x.image_url==='string'){ img=x.image_url; return ""; }
+    return "";
+  }
+  return "";
+}
+text=getText(c);
+const sys="You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
   try{
     let r=await _nativeFetch('https://khanky-ai-1-hju9.vercel.app/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:sys},{role:'user',content:text||"أهلا"}]})});
     let j=await r.json(); let t=j.reply||j.text||"مش عارف أرد";
