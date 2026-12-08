@@ -4,15 +4,12 @@ export default async function handler(req, res){
   res.setHeader('Access-Control-Allow-Headers','Content-Type');
   if(req.method==='OPTIONS') return res.status(200).end();
   if(req.method!=='POST') return res.status(405).json({reply:'method not allowed'});
-
   try{
     const b = typeof req.body==='string' ? JSON.parse(req.body) : (req.body||{});
     const msgs = b.messages || [];
     let text = "";
     let image = b.image || "";
     let mime = b.mimeType || "image/jpeg";
-
-    // دي بتقرأ الصورة من الكود القديم، من جوه الرسايل
     function scan(x){
       if(!x) return;
       if(typeof x==='string'){
@@ -31,22 +28,17 @@ export default async function handler(req, res){
       }
     }
     for(const m of msgs){ if(m.role==='user') scan(m.content); }
-
     text = (text||"").replace(/\[مرفق:[^\]]+\]/g,"").trim();
     if(!text && image) text = "ما هذا؟ صِف الصورة دي بالتفصيل";
     if(!text) text = "أهلا";
-
     if(image.startsWith('data:')){
       const mm = image.match(/^data:([^;]+);base64,[STRIPPED]);
       if(mm){ mime = mm[1]; image = mm[2]; }
     }
-
     const key = process.env.GEMINI_KEY || process.env.GEMINI_API_KEY;
     if(!key) return res.status(200).json({reply:'المفتاح مش موجود في Vercel'});
-
     const parts = [{text: "You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). If user sends an image, you MUST look at the image and describe it. User says: " + text}];
     if(image) parts.push({inlineData:{mimeType:mime, data:[STRIPPED]
-
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key, {
       method:'POST',
       headers:{'Content-Type':'application/json'},
