@@ -1,130 +1,91 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KHANKY AI — المساعد الذكي</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHANKY AI</title>
 <style>
-:root{color-scheme:dark;--bg:#111522;--panel:#191f30;--ink:#edf0fa;--muted:#a1abc0;--line:#2b3348;--brand:#8586ff;--soft:#292b4b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:285px 1fr}.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}.newchat{border:1px solid #7778ed55;background:var(--soft);color:var(--brand);padding:12px;border-radius:13px;font-weight:750}.history{display:grid;gap:5px;overflow:auto;max-height:48vh}.history-item{display:flex;gap:5px}.history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:right;padding:10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item.active button:first-child{background:var(--soft);color:var(--brand)}.delete-chat{border:0;background:transparent;color:var(--muted)}.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--panel)}.top-actions{display:flex;gap:7px}.ghost{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:9px 11px;color:var(--muted)}.chat-wrap{width:min(930px,100%);margin:0 auto;padding:30px 22px 18px;flex:1;display:flex;flex-direction:column}.welcome{text-align:center;margin:auto auto 28px}.hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900}h1{font-size:32px}.welcome p{color:var(--muted)}.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:25px}.suggest{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--muted)}.messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}.avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}.message-content{max-width:min(760px,calc(100% - 45px))}.bubble{padding:13px 16px;border-radius:16px;background:#232323 !important;border:none !important;color:#fff !important;line-height:1.85}.msg img{width:180px !important;max-width:180px !important;height:auto !important;display:block;margin-top:8px;border-radius:12px}.msg-tools{display:flex;gap:6px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px}.composer-area{position:sticky;bottom:0;padding:12px 22px 18px;background:var(--bg)}.composer{width:min(880px,100%);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:10px;display:flex;gap:9px}.composer textarea{flex:1;border:0;outline:0;padding:12px;background:transparent;color:var(--ink);resize:none;min-height:46px}.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px}.composer-tools{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}.tool-btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 10px;color:var(--muted)}.file-chip{max-width:220px;background:#232323 !important;color:#fff !important;padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}.file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0}.toast.show{opacity:1}
-@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.chat-wrap{padding:24px 14px}.suggestions{grid-template-columns:1fr}}
+body{background:#0f0f0f;color:#fff;font-family:system-ui;padding:12px;margin:0}
+#chat{max-width:600px;margin:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:120px}
+.msg{background:#232323;padding:12px 14px;border-radius:14px;max-width:85%;white-space:pre-wrap}
+.msg.user{align-self:flex-start;background:#232323}
+.msg.ai{align-self:flex-start;background:#232323}
+.msg img{width:180px;border-radius:10px;display:block;margin-top:8px}
+#box{position:fixed;bottom:0;left:0;right:0;background:#0f0f0f;padding:10px;display:flex;gap:8px;align-items:center}
+#q{flex:1;background:#232323;color:#fff;border:0;padding:12px;border-radius:12px}
+button{background:#fff;color:#000;border:0;padding:10px 16px;border-radius:12px;font-weight:700}
+#prev{width:180px;border-radius:10px;display:none;margin:8px auto}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar"><div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div><button class="newchat" id="newChat">＋ محادثة جديدة</button><div class="history" id="history"></div></aside>
-<section class="main"><header class="topbar"><div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div><div class="top-actions"><button class="ghost" id="exportChat">تصدير</button><button class="ghost" id="clearChat">مسح</button></div></header>
-<main class="chat-wrap"><section class="welcome" id="welcome"><div class="hero-mark">K</div><h1>كيف أستطيع مساعدتك؟</h1><p>اسأل عن موضوع، أو ابعت صورة واسأل عنها.</p></section><section class="messages" id="messages"></section></main>
-<div class="composer-area"><div class="composer-tools"><button class="tool-btn" id="attachBtn" type="button">＋ إرفاق صورة</button><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="fileList" style="display:flex;gap:6px;flex-wrap:wrap"></span><button class="tool-btn" id="voiceBtn" type="button">🎙 إملاء صوتي</button></div><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى KHANKY AI..."></textarea><button class="send" id="sendBtn" type="submit">➤</button></form></div></section></div><div class="toast" id="toast"></div>
+<div style="text-align:center;font-weight:800;font-size:20px;padding:10px">KHANKY AI</div>
+<div id="chat"></div>
+<img id="prev">
+<div id="box">
+<input type="file" id="file" accept="image/*" style="display:none">
+<button onclick="document.getElementById('file').click()">📎</button>
+<input id="q" placeholder="اكتب سؤالك...">
+<button onclick="send()">إرسال</button>
+</div>
 <script>
-const _nativeFetch = window.fetch.bind(window);
-async function compressImage(dataUrl){
-  try{
-    const img = new Image(); img.src = dataUrl;
-    await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; });
-    const max=512; let w=img.width,h=img.height;
-    if(w>max||h>max){ const r=Math.min(max/w,max/h); w=Math.round(w*r); h=Math.round(h*r); }
-    const c=document.createElement('canvas'); c.width=w; c.height=h;
-    c.getContext('2d').drawImage(img,0,0,w,h);
-    return c.toDataURL('image/jpeg',0.7);
-  }catch(e){ return dataUrl; }
-}
-window.fetch = async (u,o={})=>{
-  if(typeof u!=='string' || !u.startsWith('/api/')) return _nativeFetch(u,o);
-  if(u.includes('chats')||u.includes('auth')) return new Response(JSON.stringify({ok:true,authenticated:true,chats:[]}));
-  let b={}; try{ b=JSON.parse(o.body||'{}'); }catch(e){}
-  let last=b.messages?.at(-1)||{}; let text=""; let img="";
-  let c=last.content;
-  if(typeof c==='string') text=c;
-  else if(Array.isArray(c)){ for(let p of c){ if(p.text) text+=p.text+" "; if(p.type==='input_text'&&p.text) text+=p.text+" "; if(p.file?.data) img=p.file.data; } }
-  const sys="You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
-  try{
-    let r=await _nativeFetch('https://khanky-ai-1-hju9.vercel.app/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:sys},{role:'user',content:text||"أهلا"}]})});
-    let j=await r.json(); let t=j.reply||j.text||"مش عارف أرد";
-    t=t.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI');
-    return new Response(JSON.stringify({reply:t,text:t}));
-  }catch(e){ return new Response(JSON.stringify({reply:"في مشكلة في الاتصال، جرب تاني بعد 45 ثانية"})); }
-};
-const $=s=>document.querySelector(s);
-let chats=[],activeId=null,busy=false,selectedFiles=[],selectedData=[];
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1900); }
-function createChat(){ const chat={id:uid(),title:'محادثة جديدة',messages:[],updated:Date.now()}; chats.unshift(chat); activeId=chat.id; renderChat(); renderHistory(); }
-function current(){ return chats.find(c=>c.id===activeId); }
-function renderHistory(){ const root=$('#history'); root.innerHTML=''; chats.forEach(c=>{ const w=document.createElement('div'); w.className='history-item'+(c.id===activeId?' active':''); const o=document.createElement('button'); o.textContent=c.title; o.onclick=()=>{ activeId=c.id; renderChat(); renderHistory(); }; const d=document.createElement('button'); d.className='delete-chat'; d.textContent='×'; d.onclick=()=>{ chats=chats.filter(x=>x.id!==c.id); if(!chats.length) createChat(); else activeId=chats[0].id; renderChat(); renderHistory(); }; w.append(o,d); root.append(w); }); }
-function escapeHTML(s){ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function formatText(t){ let s=escapeHTML(t); s=s.replace(/```([\s\S]*?)```/g,(_,c)=>'<pre><code>'+c.trim()+'</code></pre>'); s=s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>'); return s.split(/\n{2,}/).map(p=>p.startsWith('<pre>')?p:'<p>'+p.replace(/\n/g,'<br>')+'</p>').join(''); }
-function addMessage(role,text,imgs=[]){
-  const row=document.createElement('div'); row.className='msg '+role;
-  const av=document.createElement('div'); av.className='avatar'; av.textContent=role==='user'?'أنت':'K';
-  const content=document.createElement('div'); content.className='message-content';
-  const bubble=document.createElement('div'); bubble.className='bubble';
-  if(role==='assistant') bubble.innerHTML=formatText(text); else bubble.textContent=text;
-  imgs.forEach(src=>{ const im=document.createElement('img'); im.src=src; bubble.appendChild(im); });
-  content.append(bubble);
-  if(role==='assistant'){ const a=document.createElement('div'); a.className='msg-tools'; const cp=document.createElement('button'); cp.textContent='نسخ'; cp.onclick=async()=>{ try{ await navigator.clipboard.writeText(text); toast('تم النسخ'); }catch{} }; const sp=document.createElement('button'); sp.textContent='استمع'; sp.onclick=()=>{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='ar-EG'; speechSynthesis.speak(u); }; a.append(cp,sp); content.append(a); }
-  row.append(av,content); $('#messages').append(row); row.scrollIntoView({behavior:'smooth'}); return bubble;
-}
-function renderChat(){ const c=current(); $('#messages').innerHTML=''; $('#welcome').style.display=c?.messages.length?'none':''; (c?.messages||[]).forEach(m=>addMessage(m.role,m.content,m.imgs||[])); }
-$('#newChat').onclick=()=>createChat();
-$('#clearChat').onclick=()=>{ const c=current(); if(!c||busy) return; c.messages=[]; renderChat(); renderHistory(); };
-$('#exportChat').onclick=()=>{ const c=current(); if(!c?.messages.length) return; const body=c.messages.map(m=>(m.role==='user'?'أنت':'KHANKY AI')+':\n'+m.content).join('\n\n'); const blob=new Blob([body],{type:'text/plain'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='khanky-ai-chat.txt'; a.click(); URL.revokeObjectURL(url); };
-$('#attachBtn').onclick=()=>$('#fileInput').click();
-$('#fileInput').addEventListener('change',e=>{
-  const files=[...e.target.files];
-  for(const f of files){
-    if(!f.type.startsWith('image/')){ toast('صور بس'); continue; }
-    selectedFiles.push(f);
-    const reader=new FileReader(); reader.onload=()=>{ selectedData.push(reader.result); renderChips(); }; reader.readAsDataURL(f);
-  }
-  renderChips(); e.target.value='';
-});
-function renderChips(){ const wrap=$('#fileList'); wrap.innerHTML=''; selectedFiles.forEach((f,i)=>{ const chip=document.createElement('span'); chip.className='file-chip'; if(selectedData[i]){ const im=document.createElement('img'); im.src=selectedData[i]; chip.appendChild(im); } const tx=document.createElement('span'); tx.textContent='📎 '+f.name; chip.appendChild(tx); const x=document.createElement('button'); x.textContent='×'; x.style.cssText='background:none;border:0;color:#fff;cursor:pointer'; x.onclick=()=>{ selectedFiles.splice(i,1); selectedData.splice(i,1); renderChips(); }; chip.appendChild(x); wrap.appendChild(chip); }); }
-function fileAsDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }); }
-$('#voiceBtn').onclick=()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ toast('الإملاء غير مدعوم'); return; } const rec=new SR(); rec.lang='ar-EG'; rec.onresult=e=>{ $('#prompt').value=($('#prompt').value+' '+e.results[0][0].transcript).trim(); }; rec.start(); };
-$('#chatForm').addEventListener('submit', async e=>{
-  e.preventDefault(); if(busy) return;
-  const text=$('#prompt').value.trim();
-  if(!text && !selectedFiles.length) return;
-  let c=current(); if(!c){ createChat(); c=current(); }
-  $('#welcome').style.display='none'; $('#prompt').value='';
-  const files=selectedFiles.splice(0); const datas=selectedData.splice(0); renderChips();
-  const storedText=[text, ...files.map(f=>'[مرفق: '+f.name+']')].filter(Boolean).join('\n');
-  const imgDatas=datas.filter(d=>d.startsWith('data:image'));
-  c.messages.push({role:'user',content:storedText,imgs:imgDatas});
-  if(c.messages.length===1) c.title=(text||'محادثة').slice(0,36);
-  addMessage('user', text||('📎 '+files.map(f=>f.name).join('، ')), imgDatas); renderHistory();
-  busy=true; $('#sendBtn').disabled=true;
-  const pending=addMessage('assistant','يفكر KHANKY AI…',[]);
-  try{
-    const apiMessages=c.messages.slice(-10).map(m=>({role:m.role,content:m.content}));
-    if(files.length){
-      const parts=[]; if(text) parts.push({type:'input_text',text});
-      for(const f of files){ const data=await fileAsDataURL(f); parts.push({type:'input_image',file:{name:f.name,data,type:f.type}}); }
-      apiMessages[apiMessages.length-1]={role:'user',content:parts};
-    }
-    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:apiMessages})});
-    const data=await res.json(); const answer=data.reply||'';
-    if(!answer) throw new Error('Empty');
-    pending.innerHTML=formatText(answer); c.messages.push({role:'assistant',content:answer});
-    const parent=pending.parentElement; const actions=document.createElement('div'); actions.className='msg-tools';
-    const cp=document.createElement('button'); cp.textContent='نسخ'; cp.onclick=async()=>{ await navigator.clipboard.writeText(answer); toast('تم النسخ'); };
-    const sp=document.createElement('button'); sp.textContent='استمع'; sp.onclick=()=>{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(answer); u.lang='ar-EG'; speechSynthesis.speak(u); };
-    actions.append(cp,sp); parent.append(actions);
-  }catch(err){ pending.textContent='تعذر الحصول على رد.'; }
-  finally{ busy=false; $('#sendBtn').disabled=false; $('#prompt').focus(); }
-});
-createChat();
-</script>
-  <script>
-const GEMINI_KEY = "";
-(function(){
-  const _native = window.fetch.bind(window);
-  window.fetch = async function(u, o={}){
-    if(typeof u==='string' && u.startsWith('/api/')){
-  return _native('https://khanky-ai-1.vercel.app/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: o.body});
-    }
-    return _native(u,o);
+let imgData = "";
+let imgMime = "image/jpeg";
+document.getElementById('file').addEventListener('change', e=>{
+  let f = e.target.files[0];
+  if(!f) return;
+  let r = new FileReader();
+  r.onload = ()=>{
+    imgData = r.result;
+    imgMime = f.type || "image/jpeg";
+    let p = document.getElementById('prev');
+    p.src = imgData;
+    p.style.display = 'block';
   };
-})();
-  </script>
-</body></html>
+  r.readAsDataURL(f);
+});
+function add(text, isUser, img){
+  let d = document.createElement('div');
+  d.className = 'msg ' + (isUser ? 'user' : 'ai');
+  d.textContent = text;
+  if(img){
+    let im = document.createElement('img');
+    im.src = img;
+    d.appendChild(im);
+  }
+  document.getElementById('chat').appendChild(d);
+  window.scrollTo(0, document.body.scrollHeight);
+}
+async function send(){
+  let q = document.getElementById('q').value.trim();
+  let myImg = imgData;
+  let myMime = imgMime;
+  if(!q && !myImg) return;
+  add(q || "ما هذا؟", true, myImg || null);
+  document.getElementById('q').value = "";
+  document.getElementById('prev').style.display = 'none';
+  imgData = "";
+  add("... جاري التفكير", false);
+  try{
+    let parts = [{text: "You are KHANKY AI, created by Ziad Elkhanky. Always answer in Egyptian Arabic. Look at the image if there is one. Answer: " + (q || "ما هذا؟")}];
+    if(myImg){
+      let base64 = myImg.includes(',') ? myImg.split(',')[1] : myImg;
+      parts.push({inlineData: {mimeType: myMime, data: base64}});
+    }
+    // بنبعت لـ Vercel، والمفتاح مخفي هناك، مش في الكود
+    let r = await fetch('https://khanky-ai-1-hju9.vercel.app/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({messages: [{role: 'user', content: q || "ما هذا؟"}], image: myImg, parts: parts})
+    });
+    let j = await r.json();
+    let ans = j.reply || j.text || "مش عارف أرد";
+    document.querySelectorAll('.msg.ai').forEach(el=>{ if(el.textContent.includes('جاري التفكير')) el.remove(); });
+    add(ans, false);
+  }catch(e){
+    document.querySelectorAll('.msg.ai').forEach(el=>{ if(el.textContent.includes('جاري التفكير')) el.remove(); });
+    add("في مشكلة في الاتصال، جرب تاني", false);
+  }
+}
+</script>
+</body>
+</html>
