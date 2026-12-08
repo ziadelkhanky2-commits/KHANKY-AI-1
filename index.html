@@ -12,9 +12,9 @@
 <body>
 <div class="app">
 <aside class="sidebar"><div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div><button class="newchat" id="newChat">＋ محادثة جديدة</button><div class="history" id="history"></div></aside>
-<section class="main"><header class="topbar"><div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div><div class="top-actions"><button class="ghost" id="exportChat">تصدير</button><button class="ghost" id="clearChat">مسح</button></div></header>
+<section class="main"><header class="topbar"><div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div></header>
 <main class="chat-wrap"><section class="welcome" id="welcome"><div class="hero-mark">K</div><h1>كيف أستطيع مساعدتك؟</h1><p>اسأل عن موضوع، أو ابعت صورة واسأل عنها.</p></section><section class="messages" id="messages"></section></main>
-<div class="composer-area"><div class="composer-tools"><button class="tool-btn" id="attachBtn" type="button">＋ إرفاق صورة</button><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="fileList" style="display:flex;gap:6px;flex-wrap:wrap"></span><button class="tool-btn" id="voiceBtn" type="button">🎙 إملاء صوتي</button></div><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى KHANKY AI..."></textarea><button class="send" id="sendBtn" type="submit">➤</button></form></div></section></div><div class="toast" id="toast"></div>
+<div class="composer-area"><div class="composer-tools"><label class="tool-btn" for="fileInput" style="cursor:pointer">＋ إرفاق صورة</label><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none"><span id="fileList" style="display:flex;gap:6px;flex-wrap:wrap"></span><button class="tool-btn" id="voiceBtn" type="button">🎙 إملاء صوتي</button></div><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى KHANKY AI..."></textarea><button class="send" id="sendBtn" type="submit">➤</button></form></div></section></div><div class="toast" id="toast"></div>
 <script>
 const _nativeFetch = window.fetch.bind(window);
 async function compressImage(dataUrl){
@@ -44,14 +44,28 @@ function getText(x){
     if(x.file?.data){ img=x.file.data; if(x.file.type) mime=x.file.type; return ""; }
     if(x.image_url?.url){ img=x.image_url.url; return ""; }
     if(typeof x.image_url==='string'){ img=x.image_url; return ""; }
+    if(x.inlineData?.data){ img="data:"+(x.inlineData.mimeType||"image/jpeg")+";base64,"+x.inlineData.data; mime=x.inlineData.mimeType||mime; return ""; }
+    if(x.data && typeof x.data==='string' && x.data.startsWith('data:')){ img=x.data; return ""; }
     return "";
   }
   return "";
 }
 text=getText(c);
+if(!img && typeof b.image==='string' && b.image) img=b.image;
+if(img && img.startsWith('data:')){
+  const m = img.match(/^data:([^;]+);base64,[STRIPPED]);
+  if(m) mime=m[1];
+}
 const sys="You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
+  let userText = (text||"").trim();
+  userText = userText.replace(/\[مرفق:[^\]]+\]/g,"").trim();
+  if(!userText && img) userText = "ما هذا؟ صِف الصورة دي بالتفصيل";
+  if(!userText) userText = "أهلا";
+  if(img){ try{ img = await compressImage(img); }catch(e){} }
+  let payload = {messages:[{role:'system',content:sys},{role:'user',content:userText}]};
+  if(img){ payload.image = img; payload.mimeType = mime; }
   try{
-    let r=await _nativeFetch('https://khanky-ai-1-hju9.vercel.app/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:sys},{role:'user',content:text||"أهلا"}]})});
+    let r=await _nativeFetch('https://khanky-ai-1-hju9.vercel.app/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     let j=await r.json(); let t=j.reply||j.text||"مش عارف أرد";
     t=t.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI');
     return new Response(JSON.stringify({reply:t,text:t}));
@@ -79,9 +93,6 @@ function addMessage(role,text,imgs=[]){
 }
 function renderChat(){ const c=current(); $('#messages').innerHTML=''; $('#welcome').style.display=c?.messages.length?'none':''; (c?.messages||[]).forEach(m=>addMessage(m.role,m.content,m.imgs||[])); }
 $('#newChat').onclick=()=>createChat();
-$('#clearChat').onclick=()=>{ const c=current(); if(!c||busy) return; c.messages=[]; renderChat(); renderHistory(); };
-$('#exportChat').onclick=()=>{ const c=current(); if(!c?.messages.length) return; const body=c.messages.map(m=>(m.role==='user'?'أنت':'KHANKY AI')+':\n'+m.content).join('\n\n'); const blob=new Blob([body],{type:'text/plain'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='khanky-ai-chat.txt'; a.click(); URL.revokeObjectURL(url); };
-$('#attachBtn').onclick=()=>$('#fileInput').click();
 $('#fileInput').addEventListener('change',e=>{
   const files=[...e.target.files];
   for(const f of files){
@@ -119,10 +130,6 @@ $('#chatForm').addEventListener('submit', async e=>{
     const data=await res.json(); const answer=data.reply||'';
     if(!answer) throw new Error('Empty');
     pending.innerHTML=formatText(answer); c.messages.push({role:'assistant',content:answer});
-    const parent=pending.parentElement; const actions=document.createElement('div'); actions.className='msg-tools';
-    const cp=document.createElement('button'); cp.textContent='نسخ'; cp.onclick=async()=>{ await navigator.clipboard.writeText(answer); toast('تم النسخ'); };
-    const sp=document.createElement('button'); sp.textContent='استمع'; sp.onclick=()=>{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(answer); u.lang='ar-EG'; speechSynthesis.speak(u); };
-    actions.append(cp,sp); parent.append(actions);
   }catch(err){ pending.textContent='تعذر الحصول على رد.'; }
   finally{ busy=false; $('#sendBtn').disabled=false; $('#prompt').focus(); }
 });
