@@ -19,15 +19,29 @@
 const _nativeFetch = window.fetch.bind(window);
 async function compressImage(dataUrl){
   try{
-    const img = new Image(); img.src = dataUrl;
-    await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; });
-    const max=512; let w=img.width,h=img.height;
-    if(w>max||h>max){ const r=Math.min(max/w,max/h); w=Math.round(w*r); h=Math.round(h*r); }
-    const c=document.createElement('canvas'); c.width=w; c.height=h;
-    c.getContext('2d').drawImage(img,0,0,w,h);
-    return c.toDataURL('image/jpeg',0.7);
-  }catch(e){ return dataUrl; }
+    const img = new Image();
+    const loaded = new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; });
+    img.src = dataUrl;
+    await loaded;
+    const max = 768;
+    let w = img.naturalWidth || img.width || 512;
+    let h = img.naturalHeight || img.height || 512;
+    if(w > max || h > max){
+      const r = Math.min(max / w, max / h);
+      w = Math.round(w * r);
+      h = Math.round(h * r);
+    }
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    return c.toDataURL('image/jpeg', 0.75);
+  }catch(e){
+    return dataUrl;
+  }
 }
+
 window.fetch = async (u,o={})=>{
   if(typeof u!=='string' || !u.startsWith('/api/')) return _nativeFetch(u,o);
   if(u.includes('chats')||u.includes('auth')) return new Response(JSON.stringify({ok:true,authenticated:true,chats:[]}));
@@ -61,7 +75,10 @@ window.fetch = async (u,o={})=>{
   userText = userText.replace(/\[مرفق:[^\]]+\]/g,"").trim();
   if(!userText && img) userText = "ما هذا؟ صِف الصورة دي بالتفصيل";
   if(!userText) userText = "أهلا";
-  if(img){ try{ img = await compressImage(img); mime = "image/jpeg"; }catch(e){} }
+  if(img){
+    img = await compressImage(img);
+    mime = "image/jpeg";
+  }
   let payload = {messages:[{role:'system',content:sys},{role:'user',content:userText}]};
   if(img){ payload.image = img; payload.mimeType = mime; }
   try{
@@ -71,6 +88,7 @@ window.fetch = async (u,o={})=>{
     return new Response(JSON.stringify({reply:t,text:t}));
   }catch(e){ return new Response(JSON.stringify({reply:"في مشكلة في الاتصال، جرب تاني بعد 45 ثانية"})); }
 };
+
 const $=s=>document.querySelector(s);
 let chats=[],activeId=null,busy=false,selectedFiles=[],selectedData=[];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -107,15 +125,18 @@ $('#fileInput').addEventListener('change',async e=>{
 });
 function renderChips(){ const wrap=$('#fileList'); wrap.innerHTML=''; selectedFiles.forEach((f,i)=>{ const chip=document.createElement('span'); chip.className='file-chip'; if(selectedData[i]){ const im=document.createElement('img'); im.src=selectedData[i]; chip.appendChild(im); } const tx=document.createElement('span'); tx.textContent='📎 '+f.name; chip.appendChild(tx); const x=document.createElement('button'); x.textContent='×'; x.style.cssText='background:none;border:0;color:#fff;cursor:pointer'; x.onclick=()=>{ selectedFiles.splice(i,1); selectedData.splice(i,1); renderChips(); }; chip.appendChild(x); wrap.appendChild(chip); }); }
 $('#voiceBtn').onclick=()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ toast('الإملاء غير مدعوم'); return; } const rec=new SR(); rec.lang='ar-EG'; rec.onresult=e=>{ $('#prompt').value=($('#prompt').value+' '+e.results[0][0].transcript).trim(); }; rec.start(); };
+
 $('#chatForm').addEventListener('submit', async e=>{
   e.preventDefault(); if(busy) return;
   const text=$('#prompt').value.trim();
   if(!text && !selectedFiles.length) return;
   let c=current(); if(!c){ createChat(); c=current(); }
   $('#welcome').style.display='none'; $('#prompt').value='';
-  const files=selectedFiles.splice(0); const datas=selectedData.splice(0); renderChips();
+  const files=selectedFiles.splice(0);
+  const datas=selectedData.splice(0);
+  renderChips();
   const storedText=[text, ...files.map(f=>'[مرفق: '+f.name+']')].filter(Boolean).join('\n');
-  const imgDatas=datas.filter(d=>d.startsWith('data:image'));
+  const imgDatas=datas.filter(d=>typeof d==='string' && d.startsWith('data:image'));
   c.messages.push({role:'user',content:storedText,imgs:imgDatas});
   if(c.messages.length===1) c.title=(text||'محادثة').slice(0,36);
   addMessage('user', text||('📎 '+files.map(f=>f.name).join('، ')), imgDatas); renderHistory();
@@ -123,9 +144,13 @@ $('#chatForm').addEventListener('submit', async e=>{
   const pending=addMessage('assistant','يفكر KHANKY AI…',[]);
   try{
     const apiMessages=c.messages.slice(-10).map(m=>({role:m.role,content:m.content}));
-    if(files.length){
-      const parts=[]; if(text) parts.push({type:'input_text',text});
-      for(const f of files){ const data=await fileAsDataURL(f); parts.push({type:'input_image',file:{name:f.name,data,type:f.type}}); }
+    if(imgDatas.length){
+      const parts=[];
+      if(text) parts.push({type:'input_text',text});
+      for(let i=0;i<imgDatas.length;i++){
+        const f = files[i] || {};
+        parts.push({type:'input_image',file:{name:f.name||('image-'+(i+1)+'.jpg'),data:imgDatas[i],type:f.type||'image/jpeg'}});
+      }
       apiMessages[apiMessages.length-1]={role:'user',content:parts};
     }
     const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:apiMessages})});
