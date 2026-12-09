@@ -438,9 +438,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // إذا كان ملف HTML على دومين مختلف عن الـ backend، غيّر الرابط مثلاً إلى:
-    // const API_ENDPOINT = 'https://your-app.vercel.app/api/chat';
-    const API_ENDPOINT = '/api/chat';
+    const API_ENDPOINT = 'https://khanky-ai-1-hju9.vercel.app/api/chat';
     const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
     const MAX_IMAGES = 12;
 
@@ -600,6 +598,42 @@
       });
     }
 
+    async function optimizeImage(dataUrl, mimeType) {
+      if (mimeType === 'image/gif') return { dataUrl, mimeType };
+      try {
+        const img = new Image();
+        img.src = dataUrl;
+        await new Promise((res, rej) => {
+          img.onload = res;
+          img.onerror = rej;
+        });
+
+        const maxSide = 1024;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSide || h > maxSide) {
+          const ratio = Math.min(maxSide / w, maxSide / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const outMime = mimeType === 'image/png' ? 'image/png' : 'image/jpeg';
+        const quality = outMime === 'image/jpeg' ? 0.82 : undefined;
+        return {
+          dataUrl: canvas.toDataURL(outMime, quality),
+          mimeType: outMime
+        };
+      } catch {
+        return { dataUrl, mimeType };
+      }
+    }
+
     function renderChips() {
       const wrap = $('#fileList');
       wrap.innerHTML = '';
@@ -645,9 +679,10 @@
           toast(`الحد الأقصى ${MAX_IMAGES} صور`);
           break;
         }
-        const dataUrl = await fileAsDataURL(f);
-        selectedFiles.push(f);
-        selectedData.push(dataUrl);
+        const rawUrl = await fileAsDataURL(f);
+        const opt = await optimizeImage(rawUrl, f.type);
+        selectedFiles.push({ name: f.name, type: opt.mimeType });
+        selectedData.push(opt.dataUrl);
       }
       renderChips();
       e.target.value = '';
@@ -703,11 +738,10 @@
       renderChips();
 
       const imgDatas = datas.filter((d) => typeof d === 'string' && d.startsWith('data:image/'));
+      const promptForModel = text || 'صِف الصورة المرفقة بالتفصيل وأجب عن أي شيء ظاهر فيها.';
       const displayText = text || ('📎 ' + files.map((f) => f.name).join('، '));
 
-      // بناء مصفوفة parts المتوافقة مع getParts() في الـ API
-      const parts = [];
-      if (text) parts.push({ type: 'text', text });
+      const parts = [{ type: 'text', text: promptForModel }];
       files.forEach((f, idx) => {
         if (imgDatas[idx]) {
           parts.push({
@@ -718,7 +752,7 @@
         }
       });
 
-      const apiContent = parts.length === 1 && parts[0].type === 'text' ? text : parts;
+      const apiContent = parts.length === 1 ? promptForModel : parts;
 
       c.messages.push({
         role: 'user',
@@ -739,7 +773,6 @@
       const pending = addMessage('assistant', 'يفكر KHANKY AI…', []);
 
       try {
-        // إرسال آخر 10 رسائل فقط بصيغة { role, content } التي يقرأها الـ API
         const payloadMessages = c.messages.slice(-10).map((m) => ({
           role: m.role,
           content: m.content
@@ -751,7 +784,14 @@
           body: JSON.stringify({ messages: payloadMessages })
         });
 
-        const data = await res.json();
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error('الخادم أرجع رداً غير صالح (ليست JSON).');
+        }
+
         const answer = data.reply || data.text || '';
         if (!res.ok || !answer) {
           throw new Error(answer || 'تعذر الحصول على رد.');
