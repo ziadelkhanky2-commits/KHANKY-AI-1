@@ -16,398 +16,79 @@
       --soft: #292b4b;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, "Segoe UI", Tahoma, Arial, sans-serif; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; color: inherit; }
 
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: Inter, "Segoe UI", Tahoma, Arial, sans-serif;
-    }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 285px 1fr; }
+    .sidebar { background: var(--panel); border-left: 1px solid var(--line); padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; font-size: 19px; }
+    .mark { width: 39px; height: 39px; border-radius: 13px; background: linear-gradient(140deg, #5053d8, #9b9cff); display: grid; place-items: center; color: #fff; font-weight: 900; }
+    .newchat { border: 1px solid #7778ed55; background: var(--soft); color: var(--brand); padding: 12px; border-radius: 13px; font-weight: 750; }
+    .history { display: grid; gap: 5px; overflow: auto; max-height: 55vh; }
+    .history-item { display: flex; gap: 5px; }
+    .history-item button:first-child { flex: 1; border: 0; background: transparent; color: var(--muted); text-align: right; padding: 10px; border-radius: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-item.active button:first-child { background: var(--soft); color: var(--brand); }
+    .delete-chat { border: 0; background: transparent; color: var(--muted); padding: 0 8px; border-radius: 8px; }
+    .delete-chat:hover { background: #2b3348; color: #fff; }
 
-    button,
-    textarea {
-      font: inherit;
-    }
+    .main { min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+    .topbar { height: 70px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: var(--panel); }
+    .chat-wrap { width: min(930px, 100%); margin: 0 auto; padding: 30px 22px 18px; flex: 1; display: flex; flex-direction: column; }
+    .welcome { text-align: center; margin: auto auto 28px; }
+    .hero-mark { margin: 0 auto 18px; width: 66px; height: 66px; border-radius: 22px; background: linear-gradient(140deg, #5053d8, #9b9cff); display: grid; place-items: center; color: #fff; font-size: 28px; font-weight: 900; }
+    h1 { font-size: 32px; margin: 0 0 8px; }
+    .welcome p { color: var(--muted); margin: 0; }
 
-    button {
-      cursor: pointer;
-      color: inherit;
-    }
+    .messages { display: grid; gap: 19px; }
+    .msg { display: flex; gap: 11px; }
+    .msg.user { flex-direction: row-reverse; }
+    .avatar { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 11px; background: var(--soft); color: var(--brand); display: grid; place-items: center; font-weight: 850; }
+    .message-content { max-width: min(760px, calc(100% - 45px)); }
+    .bubble { padding: 13px 16px; border-radius: 16px; background: #232323; color: #fff; line-height: 1.85; word-break: break-word; }
+    .bubble p { margin: 0 0 10px; }
+    .bubble p:last-child { margin-bottom: 0; }
+    .bubble pre { background: #121622; padding: 12px; border-radius: 10px; overflow-x: auto; margin: 8px 0; direction: ltr; text-align: left; }
+    .msg img { width: 180px; max-width: 180px; height: auto; display: block; margin-top: 8px; border-radius: 12px; }
+    .msg-tools { display: flex; gap: 8px; margin-top: 5px; }
+    .msg-tools button { border: 0; background: transparent; color: var(--muted); font-size: 11px; padding: 2px 4px; }
+    .msg-tools button:hover { color: var(--ink); }
 
-    .app {
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 285px 1fr;
-    }
+    .composer-area { position: sticky; bottom: 0; padding: 12px 22px 18px; background: var(--bg); }
+    .composer-tools { width: min(880px, 100%); margin: 0 auto 7px; display: flex; gap: 9px; flex-wrap: wrap; color: var(--muted); font-size: 12px; align-items: center; }
+    .tool-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 10px; color: var(--muted); }
+    .tool-btn:hover { color: var(--ink); border-color: var(--brand); }
+    .file-chip { max-width: 220px; background: #232323; color: #fff; padding: 5px 8px; border-radius: 8px; display: flex; gap: 6px; align-items: center; }
+    .file-chip img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; margin: 0; }
+    .file-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .sidebar {
-      background: var(--panel);
-      border-left: 1px solid var(--line);
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .composer { width: min(880px, 100%); margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 19px; padding: 10px; display: flex; gap: 9px; align-items: flex-end; }
+    .composer textarea { flex: 1; border: 0; outline: 0; padding: 10px 12px; background: transparent; color: var(--ink); resize: none; min-height: 46px; max-height: 160px; line-height: 1.5; }
+    .send { width: 45px; height: 45px; flex: 0 0 45px; border: 0; border-radius: 14px; background: var(--brand); color: #fff; font-size: 19px; }
+    .send:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 850;
-      font-size: 19px;
-    }
-
-    .mark {
-      width: 39px;
-      height: 39px;
-      border-radius: 13px;
-      background: linear-gradient(140deg, #5053d8, #9b9cff);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 900;
-    }
-
-    .newchat {
-      border: 1px solid #7778ed55;
-      background: var(--soft);
-      color: var(--brand);
-      padding: 12px;
-      border-radius: 13px;
-      font-weight: 750;
-    }
-
-    .history {
-      display: grid;
-      gap: 5px;
-      overflow: auto;
-      max-height: 55vh;
-    }
-
-    .history-item {
-      display: flex;
-      gap: 5px;
-    }
-
-    .history-item button:first-child {
-      flex: 1;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      text-align: right;
-      padding: 10px;
-      border-radius: 10px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .history-item.active button:first-child {
-      background: var(--soft);
-      color: var(--brand);
-    }
-
-    .delete-chat {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 0 8px;
-      border-radius: 8px;
-    }
-
-    .delete-chat:hover {
-      background: #2b3348;
-      color: #fff;
-    }
-
-    .main {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .topbar {
-      height: 70px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      background: var(--panel);
-    }
-
-    .chat-wrap {
-      width: min(930px, 100%);
-      margin: 0 auto;
-      padding: 30px 22px 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .welcome {
-      text-align: center;
-      margin: auto auto 28px;
-    }
-
-    .hero-mark {
-      margin: 0 auto 18px;
-      width: 66px;
-      height: 66px;
-      border-radius: 22px;
-      background: linear-gradient(140deg, #5053d8, #9b9cff);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 28px;
-      font-weight: 900;
-    }
-
-    h1 {
-      font-size: 32px;
-      margin: 0 0 8px;
-    }
-
-    .welcome p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .messages {
-      display: grid;
-      gap: 19px;
-    }
-
-    .msg {
-      display: flex;
-      gap: 11px;
-    }
-
-    .msg.user {
-      flex-direction: row-reverse;
-    }
-
-    .avatar {
-      width: 32px;
-      height: 32px;
-      flex: 0 0 32px;
-      border-radius: 11px;
-      background: var(--soft);
-      color: var(--brand);
-      display: grid;
-      place-items: center;
-      font-weight: 850;
-    }
-
-    .message-content {
-      max-width: min(760px, calc(100% - 45px));
-    }
-
-    .bubble {
-      padding: 13px 16px;
-      border-radius: 16px;
-      background: #232323;
-      color: #fff;
-      line-height: 1.85;
-      word-break: break-word;
-    }
-
-    .bubble p {
-      margin: 0 0 10px;
-    }
-
-    .bubble p:last-child {
-      margin-bottom: 0;
-    }
-
-    .bubble pre {
-      background: #121622;
-      padding: 12px;
-      border-radius: 10px;
-      overflow-x: auto;
-      margin: 8px 0;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .msg img {
-      width: 180px;
-      max-width: 180px;
-      height: auto;
-      display: block;
-      margin-top: 8px;
-      border-radius: 12px;
-    }
-
-    .msg-tools {
-      display: flex;
-      gap: 8px;
-      margin-top: 5px;
-    }
-
-    .msg-tools button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      padding: 2px 4px;
-    }
-
-    .msg-tools button:hover {
-      color: var(--ink);
-    }
-
-    .composer-area {
-      position: sticky;
-      bottom: 0;
-      padding: 12px 22px 18px;
-      background: var(--bg);
-    }
-
-    .composer-tools {
-      width: min(880px, 100%);
-      margin: 0 auto 7px;
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 12px;
-      align-items: center;
-    }
-
-    .tool-btn {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 10px;
-      padding: 7px 10px;
-      color: var(--muted);
-    }
-
-    .tool-btn:hover {
-      color: var(--ink);
-      border-color: var(--brand);
-    }
-
-    .file-chip {
-      max-width: 220px;
-      background: #232323;
-      color: #fff;
-      padding: 5px 8px;
-      border-radius: 8px;
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .file-chip img {
-      width: 44px;
-      height: 44px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin: 0;
-    }
-
-    .file-chip span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .composer {
-      width: min(880px, 100%);
-      margin: 0 auto;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 19px;
-      padding: 10px;
-      display: flex;
-      gap: 9px;
-      align-items: flex-end;
-    }
-
-    .composer textarea {
-      flex: 1;
-      border: 0;
-      outline: 0;
-      padding: 10px 12px;
-      background: transparent;
-      color: var(--ink);
-      resize: none;
-      min-height: 46px;
-      max-height: 160px;
-      line-height: 1.5;
-    }
-
-    .send {
-      width: 45px;
-      height: 45px;
-      flex: 0 0 45px;
-      border: 0;
-      border-radius: 14px;
-      background: var(--brand);
-      color: #fff;
-      font-size: 19px;
-    }
-
-    .send:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 95px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #20263a;
-      color: #fff;
-      padding: 10px 15px;
-      border-radius: 10px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
+    .toast { position: fixed; bottom: 95px; left: 50%; transform: translateX(-50%); background: #20263a; color: #fff; padding: 10px 15px; border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .toast.show { opacity: 1; }
 
     @media (max-width: 760px) {
-      .app {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        display: none;
-      }
-
-      .chat-wrap {
-        padding: 24px 14px;
-      }
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .chat-wrap { padding: 24px 14px; }
     }
   </style>
 </head>
 <body>
   <div class="app">
     <aside class="sidebar">
-      <div class="brand">
-        <div class="mark">K</div>
-        <span>KHANKY AI</span>
-      </div>
+      <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
       <button class="newchat" id="newChat" type="button">＋ محادثة جديدة</button>
       <div class="history" id="history"></div>
     </aside>
 
     <section class="main">
       <header class="topbar">
-        <div class="brand">
-          <div class="mark">K</div>
-          <span>KHANKY AI</span>
-        </div>
+        <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
       </header>
 
       <main class="chat-wrap">
@@ -438,7 +119,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const API_ENDPOINT = 'https://khanky-ai-1-hju9.vercel.app/api/chat';
+    const KHANKY_API_URL = 'https://khanky-ai-1-hju9.vercel.app/api/chat';
     const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
     const MAX_IMAGES = 12;
 
@@ -506,11 +187,7 @@
 
     function escapeHTML(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[c]));
     }
 
@@ -556,10 +233,7 @@
         cp.type = 'button';
         cp.textContent = 'نسخ';
         cp.onclick = async () => {
-          try {
-            await navigator.clipboard.writeText(bubble.innerText);
-            toast('تم النسخ');
-          } catch {}
+          try { await navigator.clipboard.writeText(bubble.innerText); toast('تم النسخ'); } catch {}
         };
 
         const sp = document.createElement('button');
@@ -586,7 +260,7 @@
       const c = current();
       $('#messages').innerHTML = '';
       $('#welcome').style.display = c?.messages.length ? 'none' : '';
-      (c?.messages || []).forEach((m) => addMessage(m.role, m.displayText ?? m.content, m.imgs || []));
+      (c?.messages || []).forEach((m) => addMessage(m.role, m.displayText ?? '', m.imgs || []));
     }
 
     function fileAsDataURL(file) {
@@ -603,14 +277,10 @@
       try {
         const img = new Image();
         img.src = dataUrl;
-        await new Promise((res, rej) => {
-          img.onload = res;
-          img.onerror = rej;
-        });
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
 
-        const maxSide = 1024;
-        let w = img.width;
-        let h = img.height;
+        const maxSide = 768;
+        let w = img.width, h = img.height;
         if (w > maxSide || h > maxSide) {
           const ratio = Math.min(maxSide / w, maxSide / h);
           w = Math.round(w * ratio);
@@ -620,14 +290,11 @@
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
 
-        const outMime = mimeType === 'image/png' ? 'image/png' : 'image/jpeg';
-        const quality = outMime === 'image/jpeg' ? 0.82 : undefined;
         return {
-          dataUrl: canvas.toDataURL(outMime, quality),
-          mimeType: outMime
+          dataUrl: canvas.toDataURL('image/jpeg', 0.75),
+          mimeType: 'image/jpeg'
         };
       } catch {
         return { dataUrl, mimeType };
@@ -690,10 +357,7 @@
 
     $('#voiceBtn').onclick = () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        toast('الإملاء غير مدعوم في هذا المتصفح');
-        return;
-      }
+      if (!SR) { toast('الإملاء غير مدعوم في هذا المتصفح'); return; }
       const rec = new SR();
       rec.lang = 'ar-EG';
       rec.onresult = (e) => {
@@ -724,10 +388,7 @@
       if (!text && !selectedFiles.length) return;
 
       let c = current();
-      if (!c) {
-        createChat();
-        c = current();
-      }
+      if (!c) { createChat(); c = current(); }
 
       $('#welcome').style.display = 'none';
       $('#prompt').value = '';
@@ -738,25 +399,21 @@
       renderChips();
 
       const imgDatas = datas.filter((d) => typeof d === 'string' && d.startsWith('data:image/'));
-      const promptForModel = text || 'صِف الصورة المرفقة بالتفصيل وأجب عن أي شيء ظاهر فيها.';
+      const promptForModel = text || 'ما هذا؟ صِف الصورة المرفقة بدقة.';
       const displayText = text || ('📎 ' + files.map((f) => f.name).join('، '));
 
       const parts = [{ type: 'text', text: promptForModel }];
-      files.forEach((f, idx) => {
-        if (imgDatas[idx]) {
-          parts.push({
-            type: 'image',
-            data: imgDatas[idx],
-            mimeType: f.type
-          });
-        }
+      imgDatas.forEach((dataUrl, idx) => {
+        parts.push({
+          type: 'image',
+          data: dataUrl,
+          mimeType: files[idx]?.type || 'image/jpeg'
+        });
       });
-
-      const apiContent = parts.length === 1 ? promptForModel : parts;
 
       c.messages.push({
         role: 'user',
-        content: apiContent,
+        content: parts,
         displayText,
         imgs: imgDatas
       });
@@ -773,15 +430,18 @@
       const pending = addMessage('assistant', 'يفكر KHANKY AI…', []);
 
       try {
-        const payloadMessages = c.messages.slice(-10).map((m) => ({
+        const payloadMessages = c.messages.slice(-8).map((m) => ({
           role: m.role,
           content: m.content
         }));
 
-        const res = await fetch(API_ENDPOINT, {
+        const res = await fetch(KHANKY_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: payloadMessages })
+          body: JSON.stringify({
+            messages: payloadMessages,
+            images: imgDatas
+          })
         });
 
         const rawText = await res.text();
@@ -789,7 +449,7 @@
         try {
           data = JSON.parse(rawText);
         } catch {
-          throw new Error('الخادم أرجع رداً غير صالح (ليست JSON).');
+          throw new Error('الخادم أرجع رداً غير صالح.');
         }
 
         const answer = data.reply || data.text || '';
@@ -798,7 +458,7 @@
         }
 
         pending.innerHTML = formatText(answer);
-        c.messages.push({ role: 'assistant', content: answer });
+        c.messages.push({ role: 'assistant', content: answer, displayText: answer });
       } catch (err) {
         pending.textContent = err.message || 'تعذر الحصول على رد.';
       } finally {
