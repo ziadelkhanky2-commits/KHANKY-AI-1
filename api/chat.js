@@ -1,265 +1,55 @@
-export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-  if (req.method === 'OPTIONS') return res.status(200).end();
-  if (req.method !== 'POST') {
-    return res.status(405).json({ reply: 'Method not allowed' });
-  }
-
-  try {
-    const body = typeof req.body === 'string'
-      ? JSON.parse(req.body)
-      : (req.body || {});
-
+export default async function handler(req, res){
+  res.setHeader('Access-Control-Allow-Origin','*');
+  res.setHeader('Access-Control-Allow-Methods','POST,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers','Content-Type');
+  if(req.method==='OPTIONS') return res.status(200).end();
+  if(req.method!=='POST') return res.status(405).json({reply:'method not allowed'});
+  try{
+    const b = typeof req.body==='string' ? JSON.parse(req.body) : (req.body||{});
+    const msgs = b.messages || [];
+    let text = "";
+    let image = b.image || "";
+    let mime = b.mimeType || "image/jpeg";
+    function scan(x){
+      if(!x) return;
+      if(typeof x==='string'){
+        if(x.startsWith('data:image')) image = x;
+        else if(x) text = x;
+        return;
+      }
+      if(Array.isArray(x)){ x.forEach(scan); return; }
+      if(typeof x==='object'){
+        if(x.text) text = x.text;
+        if(x.file?.data){ image = x.file.data; if(x.file.type) mime = x.file.type; }
+        if(x.image_url?.url) image = x.image_url.url;
+        if(typeof x.image_url==='string') image = x.image_url;
+        if(x.inlineData?.data){ image = "data:"+(x.inlineData.mimeType||"image/jpeg")+";base64,"+x.inlineData.data; mime = x.inlineData.mimeType||mime; }
+        if(x.content) scan(x.content);
+      }
+    }
+    for(const m of msgs){ if(m.role==='user') scan(m.content); }
+    text = (text||"").replace(/\[مرفق:[^\]]+\]/g,"").trim();
+    if(!text && image) text = "ما هذا؟ صِف الصورة دي بالتفصيل";
+    if(!text) text = "أهلا";
+    if(image.startsWith('data:')){
+      const mm = image.match(/^data:([^;]+);base64,(.*)$/);
+      if(mm){ mime = mm[1]; image = mm[2]; }
+    }
     const key = process.env.GEMINI_KEY || process.env.GEMINI_API_KEY;
-
-    if (!key) {
-      return res.status(500).json({
-        reply: 'مفتاح Gemini غير موجود في Vercel'
-      });
-    }
-
-    const model = process.env.GEMINI_MODEL || 'gemini-3-flash-preview';
-
-    const systemPrompt = `
-You are KHANKY AI, created by Ziad Elkhanky.
-Always identify yourself as KHANKY AI.
-Answer in Egyptian Arabic unless requested otherwise.
-Analyze attached images and answer questions about them.
-`;
-
-    const allowedTypes = [
-      'image/jpeg',
-      'image/png',
-      'image/webp',
-      'image/gif'
-    ];
-
-    function parseImage(value) {
-      if (!value) return null;
-
-      let data = '';
-      let mimeType = 'image/jpeg';
-
-      if (typeof value === 'string') {
-        data = value;
-      } else if (value.type === 'image' && value.data) {
-        data = value.data;
-        mimeType = value.mimeType || mimeType;
-      } else if (value.file?.data) {
-        data = value.file.data;
-        mimeType = value.file.type || mimeType;
-      } else if (value.inlineData?.data) {
-        data = value.inlineData.data;
-        mimeType = value.inlineData.mimeType || mimeType;
-      } else if (value.data) {
-        data = value.data;
-        mimeType = value.mimeType || mimeType;
-      } else {
-        return null;
-      }
-
-      const match = data.match(
-        /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/
-      );
-
-      if (match) {
-        mimeType = match[1];
-        data = match[2];
-      }
-
-      if (!allowedTypes.includes(mimeType)) {
-        throw new Error('صيغة الصورة غير مدعومة');
-      }
-
-      data = data.replace(/\s/g, '');
-
-      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(data)) {
-        throw new Error('بيانات الصورة غير صالحة');
-      }
-
-      return {
-        inlineData: {
-          mimeType,
-          data
-        }
-      };
-    }
-
-    function getParts(content) {
-      const parts = [];
-
-      function scan(item) {
-        if (!item) return;
-
-        if (typeof item === 'string') {
-          const clean = item.replace(
-            /\[مرفق:[^\]]+\]/g,
-            ''
-          ).trim();
-
-          if (clean) parts.push({ text: clean });
-          return;
-        }
-
-        if (Array.isArray(item)) {
-          item.forEach(scan);
-          return;
-        }
-
-        if (typeof item !== 'object') return;
-
-        if (
-          item.type === 'image' ||
-          item.file ||
-          item.inlineData ||
-          item.image_url
-        ) {
-          const image = parseImage(item);
-          if (image) parts.push(image);
-          return;
-        }
-
-        if (item.type === 'text' || item.type === 'input_text') {
-          if (item.text) {
-            parts.push({ text: String(item.text) });
-          }
-          return;
-        }
-
-        if (item.text) {
-          parts.push({ text: String(item.text) });
-        }
-
-        if (item.content) scan(item.content);
-      }
-
-      scan(content);
-      return parts;
-    }
-
-    const contents = [];
-
-    for (const message of body.messages || []) {
-      if (!['user', 'assistant', 'model'].includes(message.role)) {
-        continue;
-      }
-
-      const parts = getParts(message.content);
-      if (!parts.length) continue;
-
-      const role = message.role === 'assistant'
-        ? 'model'
-        : message.role;
-
-      const previous = contents[contents.length - 1];
-
-      if (previous && previous.role === role) {
-        previous.parts.push(...parts);
-      } else {
-        contents.push({ role, parts });
-      }
-    }
-
-    const rootImages = [
-      ...(Array.isArray(body.images) ? body.images : []),
-      ...(body.image ? [body.image] : [])
-    ];
-
-    if (rootImages.length) {
-      const extra = rootImages.map(parseImage).filter(Boolean);
-
-      if (!contents.length) {
-        contents.push({ role: 'user', parts: [] });
-      }
-
-      const last = contents[contents.length - 1];
-
-      if (last.role === 'user') {
-        last.parts.push(...extra);
-      } else {
-        contents.push({ role: 'user', parts: extra });
-      }
-    }
-
-    if (!contents.length) {
-      contents.push({
-        role: 'user',
-        parts: [{ text: 'أهلاً' }]
-      });
-    }
-
-    const totalImages = contents.reduce(
-      (sum, turn) =>
-        sum + turn.parts.filter(p => p.inlineData).length,
-      0
-    );
-
-    if (totalImages > 12) {
-      return res.status(400).json({
-        reply: 'عدد الصور أكبر من المسموح'
-      });
-    }
-
-    if (contents[contents.length - 1].role !== 'user') {
-      return res.status(400).json({
-        reply: 'يجب أن تنتهي المحادثة برسالة مستخدم'
-      });
-    }
-
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': key
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: systemPrompt }]
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 2048
-          }
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok || result.error) {
-      console.error('Gemini error:', result.error);
-
-      return res.status(response.status || 500).json({
-        reply: result.error?.message || 'حدث خطأ في Gemini'
-      });
-    }
-
-    const answer = (
-      result.candidates?.[0]?.content?.parts || []
-    ).map(p => p.text || '').join('').trim();
-
-    if (!answer) {
-      return res.status(502).json({
-        reply: 'لم يصل رد من النموذج'
-      });
-    }
-
-    return res.status(200).json({
-      reply: answer,
-      text: answer
+    if(!key) return res.status(200).json({reply:'المفتاح مش موجود في Vercel'});
+    const parts = [{text: "You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). If user sends an image, you MUST look at the image and describe it. User says: " + text}];
+    if(image) parts.push({inlineData:{mimeType:mime, data:[STRIPPED]
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({contents:[{parts}]})
     });
-
-  } catch (error) {
-    console.error(error);
-
-    return res.status(400).json({
-      reply: 'خطأ: ' + error.message
-    });
+    const j = await r.json();
+    let out = j?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("") || "";
+    if(!out) out = "مش عارف أرد، جرب تاني";
+    out = out.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI').replace(/Gemini/g,'KHANKY AI').replace(/Google/g,'KHANKY AI');
+    return res.status(200).json({reply:out, text:out});
+  }catch(e){
+    return res.status(200).json({reply:'في مشكلة في الاتصال، جرب تاني بعد 45 ثانية'});
   }
-  }
+}
