@@ -4,7 +4,6 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
   if (req.method === "OPTIONS") return res.status(200).end();
-
   if (req.method !== "POST") {
     return res.status(405).json({ reply: "Method not allowed" });
   }
@@ -22,24 +21,21 @@ export default async function handler(req, res) {
       : (req.body || {});
 
     const incoming = Array.isArray(body.messages) ? body.messages : [];
-
     const systemMessage = incoming.find(m => m && m.role === "system");
     const systemText = systemMessage
       ? extractText(systemMessage.content)
       : "أنت KHANKY AI. أجب بالعربية المصرية. حلل الصور المرفقة فعليا وأجب عن الأسئلة المتعلقة بها. لا تخمن هوية الأشخاص.";
 
     const contents = [];
+    let totalImagesFound = 0;
 
     for (const message of incoming) {
       if (!message || message.role === "system") continue;
-
       const role = message.role === "assistant" ? "model" : "user";
       const parts = [];
 
       const textVal = extractText(message.content).trim();
-      if (textVal) {
-        parts.push({ text: textVal });
-      }
+      if (textVal) parts.push({ text: textVal });
 
       const imgs = [];
       if (Array.isArray(message.images)) imgs.push(...message.images);
@@ -50,15 +46,13 @@ export default async function handler(req, res) {
         const parsed = parseImage(im, body.mimeType);
         if (parsed) {
           parts.push({ inlineData: parsed });
+          totalImagesFound++;
         }
       }
 
-      if (parts.length) {
-        contents.push({ role, parts });
-      }
+      if (parts.length) contents.push({ role, parts });
     }
 
-    // لو فيه صورة مبعوتة في body.image أو body.images ومش متضافة لآخر رسالة user
     const extraList = [];
     if (body.image) extraList.push(body.image);
     if (Array.isArray(body.images)) extraList.push(...body.images);
@@ -76,6 +70,7 @@ export default async function handler(req, res) {
         }
         for (const p of parsedList) {
           lastUser.parts.push({ inlineData: p });
+          totalImagesFound++;
         }
       }
     }
@@ -96,19 +91,13 @@ export default async function handler(req, res) {
         "x-goog-api-key": apiKey
       },
       body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: systemText }]
-        },
+        systemInstruction: { parts: [{ text: systemText }] },
         contents,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 2048
-        }
+        generationConfig: { temperature: 0.7, maxOutputTokens: 2048 }
       })
     });
 
     const result = await geminiResponse.json();
-
     if (!geminiResponse.ok) {
       const detail = result?.error?.message || "تعذر الاتصال بنموذج Gemini.";
       return res.status(geminiResponse.status).json({
@@ -116,22 +105,19 @@ export default async function handler(req, res) {
       });
     }
 
-    const reply = (result.candidates?.[0]?.content?.parts || [])
+    const modelReply = (result.candidates?.[0]?.content?.parts || [])
       .map(part => part.text || "")
       .join("")
       .trim();
 
-    if (!reply) {
-      return res.status(502).json({
-        reply: "وصل رد فارغ من Gemini. حاول مرة أخرى."
-      });
-    }
+    const debugPrefix = `[صور وصلت للسيرفر: ${totalImagesFound}]\n`;
+    const reply = debugPrefix + (modelReply || "وصل رد فارغ من Gemini.");
 
     return res.status(200).json({ reply, text: reply });
   } catch (error) {
     console.error("KHANKY AI chat error:", error);
     return res.status(500).json({
-      reply: "حدث خطأ داخل الخادم. راجع Runtime Logs في Vercel."
+      reply: "حدث خطأ داخل الخادم: " + (error?.message || "راجع Runtime Logs")
     });
   }
 }
@@ -139,9 +125,7 @@ export default async function handler(req, res) {
 function extractText(value) {
   if (!value) return "";
   if (typeof value === "string") return value;
-  if (Array.isArray(value)) {
-    return value.map(extractText).filter(Boolean).join("\n");
-  }
+  if (Array.isArray(value)) return value.map(extractText).filter(Boolean).join("\n");
   if (typeof value === "object") {
     if (typeof value.text === "string") return value.text;
     if (value.content) return extractText(value.content);
@@ -151,13 +135,11 @@ function extractText(value) {
 
 function parseImage(value, fallbackMime) {
   if (!value) return null;
-
   if (typeof value === "object") {
     const candidate = value.data || value.url || value.src || "";
     const mime = value.mimeType || value.type || fallbackMime;
     return parseImage(candidate, mime);
   }
-
   if (typeof value !== "string") return null;
 
   let mimeType = (fallbackMime || "image/jpeg").toLowerCase();
@@ -170,12 +152,10 @@ function parseImage(value, fallbackMime) {
   }
 
   if (mimeType === "image/jpg") mimeType = "image/jpeg";
-  if (!/^image\/(jpeg|png|webp|gif)$/.test(mimeType)) {
-    mimeType = "image/jpeg";
-  }
+  if (!/^image\/(jpeg|png|webp|gif)$/.test(mimeType)) mimeType = "image/jpeg";
 
   data = data.replace(/\s+/g, "");
-  if (!data || data.length < 50) return null;
+  if (!data || data.length < 20) return null;
 
   return { mimeType, data };
 }
