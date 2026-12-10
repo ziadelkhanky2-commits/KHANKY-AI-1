@@ -49,9 +49,7 @@ export default async function handler(req, res) {
         if (message.content.trim()) {
           parts.push({ text: message.content });
         }
-      }
-
-      else if (Array.isArray(message.content)) {
+      } else if (Array.isArray(message.content)) {
         for (const item of message.content) {
           if (!item) continue;
 
@@ -61,7 +59,6 @@ export default async function handler(req, res) {
           }
 
           const textValue = item.text || item.content;
-
           if (typeof textValue === "string" && textValue.trim()) {
             parts.push({ text: textValue });
           }
@@ -76,19 +73,15 @@ export default async function handler(req, res) {
           if (imageCandidate) {
             const parsed = parseImage(
               imageCandidate,
-              item.file?.type || item.mimeType
+              item.file?.type || item.mimeType || item.inlineData?.mimeType
             );
-
             if (parsed) {
               parts.push({ inlineData: parsed });
             }
           }
         }
-      }
-
-      else if (message.content && typeof message.content === "object") {
+      } else if (message.content && typeof message.content === "object") {
         const parsedText = extractText(message.content);
-
         if (parsedText) parts.push({ text: parsedText });
 
         const imageCandidate =
@@ -101,13 +94,16 @@ export default async function handler(req, res) {
           const parsed = parseImage(
             imageCandidate,
             message.content.file?.type ||
-            message.content.inlineData?.mimeType
+            message.content.inlineData?.mimeType ||
+            message.content.mimeType
           );
-
-          if (parsed) parts.push({ inlineData: parsed });
+          if (parsed) {
+            parts.push({ inlineData: parsed });
+          }
         }
       }
 
+      // دعم مصفوفة الصور المباشرة داخل الرسالة (مهم جدًا لتعدد الصور وسجل المحادثة)
       const messageImages = Array.isArray(message.images)
         ? message.images
         : [];
@@ -115,15 +111,16 @@ export default async function handler(req, res) {
       for (const image of messageImages) {
         const candidate = typeof image === "string"
           ? image
-          : image?.data;
+          : (image?.data || image?.url || "");
 
         if (candidate) {
           const parsed = parseImage(
             candidate,
-            image?.mimeType || image?.type
+            image?.mimeType || image?.type || body.mimeType
           );
-
-          if (parsed) parts.push({ inlineData: parsed });
+          if (parsed) {
+            parts.push({ inlineData: parsed });
+          }
         }
       }
 
@@ -132,9 +129,32 @@ export default async function handler(req, res) {
       }
     }
 
+    // دعم مصفوفة صور على مستوى الطلب بالكامل إذا أُرسلت
+    if (Array.isArray(body.images) && body.images.length) {
+      const targetUser = [...contents].reverse().find(x => x.role === "user");
+      const targetParts = targetUser ? targetUser.parts : [];
+
+      for (const imgItem of body.images) {
+        const candidate = typeof imgItem === "string"
+          ? imgItem
+          : (imgItem?.data || imgItem?.url || "");
+        const parsed = parseImage(
+          candidate,
+          imgItem?.mimeType || imgItem?.type || body.mimeType
+        );
+        if (parsed) {
+          targetParts.push({ inlineData: parsed });
+        }
+      }
+
+      if (!targetUser && targetParts.length) {
+        contents.push({ role: "user", parts: targetParts });
+      }
+    }
+
+    // دعم صورة مفردة في body.image للتوافق الخلفي
     if (body.image) {
       const parsed = parseImage(body.image, body.mimeType);
-
       if (parsed) {
         const lastUser = [...contents]
           .reverse()
@@ -236,9 +256,9 @@ function extractText(value) {
 function parseImage(value, fallbackMime) {
   if (!value) return null;
 
-  if (typeof value === "object" && value.data) {
+  if (typeof value === "object" && (value.data || value.url)) {
     return parseImage(
-      value.data,
+      value.data || value.url,
       value.mimeType || value.type || fallbackMime
     );
   }
@@ -246,31 +266,31 @@ function parseImage(value, fallbackMime) {
   if (typeof value !== "string") return null;
 
   let mimeType = fallbackMime || "image/jpeg";
-  let data = value;
+  let data = value.trim();
 
-  const match = value.match(
-    /^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/
+  const match = data.match(
+    /^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/i
   );
 
   if (match) {
-    mimeType = match[1];
+    mimeType = match[1].toLowerCase();
     data = match[2];
-  } else {
-    data = value.replace(/\s/g, "");
   }
 
-  if (!/^image\/(jpeg|jpg|png|webp|gif)$/.test(mimeType)) {
+  if (mimeType === "image/jpg") {
     mimeType = "image/jpeg";
   }
 
-  data = data.replace(/\s/g, "");
+  if (!/^image\/(jpeg|png|webp|gif)$/.test(mimeType)) {
+    return null;
+  }
+
+  data = data.replace(/\s+/g, "");
 
   if (!data || data.length < 100) return null;
 
   return {
-    mimeType: mimeType === "image/jpg"
-      ? "image/jpeg"
-      : mimeType,
+    mimeType,
     data
   };
 }
