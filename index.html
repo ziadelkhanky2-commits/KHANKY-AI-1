@@ -28,49 +28,57 @@ async function compressImage(dataUrl){
     return c.toDataURL('image/jpeg',0.7);
   }catch(e){ return dataUrl; }
 }
-window.fetch = async (u,o={})=>{
-  if(typeof u!=='string' || !u.startsWith('/api/')) return _nativeFetch(u,o);
-  if(u.includes('chats')||u.includes('auth')) return new Response(JSON.stringify({ok:true,authenticated:true,chats:[]}));
-  let b={}; try{ b=JSON.parse(o.body||'{}'); }catch(e){}
-  let last=b.messages?.at(-1)||{}; let text=""; let img=""; let mime="image/jpeg";
-  let c=last.content;
-  function getText(x){
-    if(!x) return "";
-    if(typeof x==='string') return x;
-    if(Array.isArray(x)) return x.map(getText).join(" ");
-    if(typeof x==='object'){
-      if(x.text) return x.text;
-      if(x.content) return getText(x.content);
-      if(x.file?.data){ img=x.file.data; if(x.file.type) mime=x.file.type; return ""; }
-      if(x.image_url?.url){ img=x.image_url.url; return ""; }
-      if(typeof x.image_url==='string'){ img=x.image_url; return ""; }
-      if(x.inlineData?.data){ img="data:"+(x.inlineData.mimeType||"image/jpeg")+";base64,"+x.inlineData.data; mime=x.inlineData.mimeType||mime; return ""; }
-      if(x.data && typeof x.data==='string' && x.data.startsWith('data:')){ img=x.data; return ""; }
-      return "";
-    }
-    return "";
+
+window.fetch = async (u, o = {}) => {
+  if (typeof u !== "string" || !u.startsWith("/api/")) {
+    return _nativeFetch(u, o);
   }
-  text=getText(c);
-  if(!img && typeof b.image==='string' && b.image) img=b.image;
-  if(img && img.startsWith('data:')){
-    const m = img.match(/^data:([^;]+);base64,/);
-    if(m) mime=m[1];
+
+  if (!u.includes("/api/chat")) {
+    return _nativeFetch(u, o);
   }
-  const sys="You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
-  let userText = (text||"").trim();
-  userText = userText.replace(/\[مرفق:[^\]]+\]/g,"").trim();
-  if(!userText && img) userText = "ما هذا؟ صِف الصورة دي بالتفصيل";
-  if(!userText) userText = "أهلا";
-  if(img){ try{ img = await compressImage(img); mime = "image/jpeg"; }catch(e){} }
-  let payload = {messages:[{role:'system',content:sys},{role:'user',content:userText}]};
-  if(img){ payload.image = img; payload.mimeType = mime; }
-  try{
-    let r=await _nativeFetch('https://khanky-ai-1-hju9.vercel.app/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-    let j=await r.json(); let t=j.reply||j.text||"مش عارف أرد";
-    t=t.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI');
-    return new Response(JSON.stringify({reply:t,text:t}));
-  }catch(e){ return new Response(JSON.stringify({reply:"في مشكلة في الاتصال، جرب تاني بعد 45 ثانية"})); }
+
+  let body = {};
+  try {
+    body = JSON.parse(o.body || "{}");
+  } catch (error) {
+    return new Response(
+      JSON.stringify({ reply: "تعذر قراءة بيانات الرسالة." }),
+      { status: 400, headers: { "Content-Type": "application/json" } }
+    );
+  }
+
+  const systemText =
+    "You are KHANKY AI, created by Ziad Elkhanky. " +
+    "Answer in Egyptian Arabic unless the user requests another language. " +
+    "When an image is attached, inspect the actual image and answer the user's question about it. " +
+    "Do not claim that no image was attached when image data is present. " +
+    "Do not guess the identity of a person in an image.";
+
+  const messages = Array.isArray(body.messages) ? body.messages : [];
+
+  try {
+    return await _nativeFetch(
+      "https://khanky-ai-1-hju9.vercel.app/api/chat",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [
+            { role: "system", content: systemText },
+            ...messages
+          ]
+        })
+      }
+    );
+  } catch (error) {
+    return new Response(
+      JSON.stringify({ reply: "مشكلة في الاتصال بالخادم. جرّب مرة أخرى." }),
+      { status: 502, headers: { "Content-Type": "application/json" } }
+    );
+  }
 };
+
 const $=s=>document.querySelector(s);
 let chats=[],activeId=null,busy=false,selectedFiles=[],selectedData=[];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
