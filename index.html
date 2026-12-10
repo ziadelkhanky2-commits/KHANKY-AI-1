@@ -112,7 +112,7 @@ $('#fileInput').addEventListener('change',async e=>{
   e.target.value='';
   if(selectedFiles.length){
     if(!$('#prompt').value.trim()) $('#prompt').value = 'ما هذا؟';
-    $('#chatForm').dispatchEvent(new Event('submit'));
+    $('#chatForm').requestSubmit();
   }
 });
 function renderChips(){ const wrap=$('#fileList'); wrap.innerHTML=''; selectedFiles.forEach((f,i)=>{ const chip=document.createElement('span'); chip.className='file-chip'; if(selectedData[i]){ const im=document.createElement('img'); im.src=selectedData[i]; chip.appendChild(im); } const tx=document.createElement('span'); tx.textContent='📎 '+f.name; chip.appendChild(tx); const x=document.createElement('button'); x.textContent='×'; x.style.cssText='background:none;border:0;color:#fff;cursor:pointer'; x.onclick=()=>{ selectedFiles.splice(i,1); selectedData.splice(i,1); renderChips(); }; chip.appendChild(x); wrap.appendChild(chip); }); }
