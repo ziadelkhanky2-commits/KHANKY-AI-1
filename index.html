@@ -14,7 +14,7 @@
 <aside class="sidebar"><div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div><button class="newchat" id="newChat">＋ محادثة جديدة</button><div class="history" id="history"></div></aside>
 <section class="main"><header class="topbar"><div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div></header>
 <main class="chat-wrap"><section class="welcome" id="welcome"><div class="hero-mark">K</div><h1>كيف أستطيع مساعدتك؟</h1><p>اسأل عن موضوع، أو ابعت صورة واسأل عنها.</p></section><section class="messages" id="messages"></section></main>
-<div class="composer-area"><div class="composer-tools"><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="background:#191f30;border:1px solid #2b3348;border-radius:10px;padding:7px 10px;color:#a1abc0;max-width:220px"><span id="fileList" style="display:flex;gap:6px;flex-wrap:wrap"></span><button class="tool-btn" id="voiceBtn" type="button">🎙 إملاء صوتي</button></div><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى KHANKY AI..."></textarea><button class="send" id="sendBtn" type="submit">➤</button></form></div></section></div><div class="toast" id="toast"></div>
+<div class="composer-area"><div class="composer-tools"><label class="tool-btn" for="fileInput" style="cursor:pointer">＋ إرفاق صورة</label><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none"><span id="fileList" style="display:flex;gap:6px;flex-wrap:wrap"></span><button class="tool-btn" id="voiceBtn" type="button">🎙 إملاء صوتي</button></div><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى KHANKY AI..."></textarea><button class="send" id="sendBtn" type="submit">➤</button></form></div></section></div><div class="toast" id="toast"></div>
 <script>
 const _nativeFetch = window.fetch.bind(window);
 async function compressImage(dataUrl){
@@ -53,27 +53,21 @@ window.fetch = async (u,o={})=>{
   text=getText(c);
   if(!img && typeof b.image==='string' && b.image) img=b.image;
   if(img && img.startsWith('data:')){
-    const m = img.match(/^data:([^;]+);base64,[STRIPPED]);
+    const m = img.match(/^data:([^;]+);base64,/);
     if(m) mime=m[1];
   }
-  const sys="You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, Chinese, Korean, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
+  const sys="You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
   let userText = (text||"").trim();
   userText = userText.replace(/\[مرفق:[^\]]+\]/g,"").trim();
   if(!userText && img) userText = "ما هذا؟ صِف الصورة دي بالتفصيل";
   if(!userText) userText = "أهلا";
-  let imgBase64 = "";
-  if(img){
-    try{ img = await compressImage(img); mime = "image/jpeg"; }catch(e){}
-    if(img.startsWith('data:')){ const mm = img.match(/^data:([^;]+);base64,(.*)$/); if(mm){ mime = mm[1]; imgBase64 = mm[2]; } }
-    else imgBase64 = img;
-  }
-  let userContent = [{text: userText}];
-  if(imgBase64) userContent.push({inlineData:{mimeType:mime, data:[STRIPPED]
-  let payload = {messages:[{role:'system',content:sys},{role:'user',content:userContent}], image: img||"", mimeType: mime};
+  if(img){ try{ img = await compressImage(img); mime = "image/jpeg"; }catch(e){} }
+  let payload = {messages:[{role:'system',content:sys},{role:'user',content:userText}]};
+  if(img){ payload.image = img; payload.mimeType = mime; }
   try{
     let r=await _nativeFetch('https://khanky-ai-1-hju9.vercel.app/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     let j=await r.json(); let t=j.reply||j.text||"مش عارف أرد";
-    t=t.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI').replace(/Gemini/g,'KHANKY AI').replace(/Google/g,'KHANKY AI');
+    t=t.replace(/ChatGPT/g,'KHANKY AI').replace(/OpenAI/g,'KHANKY AI');
     return new Response(JSON.stringify({reply:t,text:t}));
   }catch(e){ return new Response(JSON.stringify({reply:"في مشكلة في الاتصال، جرب تاني بعد 45 ثانية"})); }
 };
@@ -110,10 +104,6 @@ $('#fileInput').addEventListener('change',async e=>{
   }
   renderChips();
   e.target.value='';
-  if(selectedFiles.length){
-    if(!$('#prompt').value.trim()) $('#prompt').value = 'ما هذا؟';
-    $('#chatForm').requestSubmit();
-  }
 });
 function renderChips(){ const wrap=$('#fileList'); wrap.innerHTML=''; selectedFiles.forEach((f,i)=>{ const chip=document.createElement('span'); chip.className='file-chip'; if(selectedData[i]){ const im=document.createElement('img'); im.src=selectedData[i]; chip.appendChild(im); } const tx=document.createElement('span'); tx.textContent='📎 '+f.name; chip.appendChild(tx); const x=document.createElement('button'); x.textContent='×'; x.style.cssText='background:none;border:0;color:#fff;cursor:pointer'; x.onclick=()=>{ selectedFiles.splice(i,1); selectedData.splice(i,1); renderChips(); }; chip.appendChild(x); wrap.appendChild(chip); }); }
 $('#voiceBtn').onclick=()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ toast('الإملاء غير مدعوم'); return; } const rec=new SR(); rec.lang='ar-EG'; rec.onresult=e=>{ $('#prompt').value=($('#prompt').value+' '+e.results[0][0].transcript).trim(); }; rec.start(); };
