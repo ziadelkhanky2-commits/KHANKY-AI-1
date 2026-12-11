@@ -39,8 +39,8 @@ export default async function handler(req, res) {
 
       const imgs = [];
       if (Array.isArray(message.images)) imgs.push(...message.images);
-      if (Array.isArray(message.imgs)) imgs.push(...message.imgs);
-      if (message.image) imgs.push(message.image);
+      else if (Array.isArray(message.imgs)) imgs.push(...message.imgs);
+      else if (message.image) imgs.push(message.image);
 
       for (const im of imgs) {
         const parsed = parseImage(im, body.mimeType);
@@ -53,11 +53,12 @@ export default async function handler(req, res) {
       if (parts.length) contents.push({ role, parts });
     }
 
-    const extraList = [];
-    if (body.image) extraList.push(body.image);
-    if (Array.isArray(body.images)) extraList.push(...body.images);
+    // لو مفيش صور جوه messages، شوف body.image أو body.images مرة واحدة بس
+    if (totalImagesFound === 0) {
+      const extraList = [];
+      if (body.image) extraList.push(body.image);
+      if (Array.isArray(body.images)) extraList.push(...body.images);
 
-    if (extraList.length) {
       const parsedList = extraList
         .map(x => parseImage(x, body.mimeType))
         .filter(Boolean);
@@ -93,7 +94,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: systemText }] },
         contents,
-        generationConfig: { temperature: 0.7, maxOutputTokens: 2048 }
+        generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
       })
     });
 
@@ -101,7 +102,7 @@ export default async function handler(req, res) {
     if (!geminiResponse.ok) {
       const detail = result?.error?.message || "تعذر الاتصال بنموذج Gemini.";
       return res.status(geminiResponse.status).json({
-        reply: "خطأ من Gemini: " + detail
+        reply: `خطأ من Gemini (${geminiResponse.status}): ${detail}`
       });
     }
 
