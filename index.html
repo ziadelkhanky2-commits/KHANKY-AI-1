@@ -5,8 +5,8 @@
 <title>KHANKY AI — المساعد الذكي</title>
 <style>
 :root{color-scheme:dark;--bg:#111522;--panel:#191f30;--ink:#edf0fa;--muted:#a1abc0;--line:#2b3348;--brand:#8586ff;--soft:#292b4b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:285px 1fr}.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:14px;z-index:30}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}.newchat{border:1px solid #7778ed55;background:var(--soft);color:var(--brand);padding:12px;border-radius:13px;font-weight:750}.history{display:grid;gap:5px;overflow:auto;max-height:52vh}.history-item{display:flex;gap:5px}.history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:right;padding:10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item.active button:first-child{background:var(--soft);color:var(--brand)}.delete-chat{border:0;background:transparent;color:var(--muted);padding:0 6px;border-radius:8px}.delete-chat:hover{color:#ff7b8a;background:#ffffff0d}.clear-all{margin-top:auto;border:1px solid #ff7b8a44;background:#2a1922;color:#ff9aa6;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700}.clear-all:hover{background:#3a1e2c}.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--panel)}.menu-btn{display:none;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:11px;padding:8px 12px;font-size:13px;font-weight:700}.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}.top-actions{display:flex;gap:7px}.ghost{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:9px 11px;color:var(--muted)}.chat-wrap{width:min(930px,100%);margin:0 auto;padding:30px 22px 18px;flex:1;display:flex;flex-direction:column}.welcome{text-align:center;margin:auto auto 28px}.hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900}h1{font-size:32px}.welcome p{color:var(--muted)}.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:25px}.suggest{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--muted)}.messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}.avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}.message-content{max-width:min(760px,calc(100% - 45px))}.bubble{padding:13px 16px;border-radius:16px;background:#232323 !important;border:none !important;color:#fff !important;line-height:1.85}.msg img{width:180px !important;max-width:180px !important;height:auto !important;display:block;margin-top:8px;border-radius:12px}.msg-tools{display:flex;gap:6px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px}.composer-area{position:sticky;bottom:0;padding:12px 22px 18px;background:var(--bg)}.composer{width:min(880px,100%);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:10px;display:flex;gap:9px}.composer textarea{flex:1;border:0;outline:0;padding:12px;background:transparent;color:var(--ink);resize:none;min-height:46px}.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px}.composer-tools{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}.tool-btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 10px;color:var(--muted)}.file-chip{max-width:220px;background:#232323 !important;color:#fff !important;padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}.file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:50;transition:opacity .2s}.toast.show{opacity:1}
-@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;top:0;right:0;bottom:0;width:min(285px,82vw);transform:translateX(100%);transition:transform .22s ease}.sidebar.open{transform:translateX(0)}.menu-btn{display:inline-flex;align-items:center;gap:6px}.chat-wrap{padding:24px 14px}.suggestions{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:285px 1fr}.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:14px;z-index:30}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}.newchat{border:1px solid #7778ed55;background:var(--soft);color:var(--brand);padding:12px;border-radius:13px;font-weight:750}.history{display:grid;gap:5px;overflow:auto;max-height:52vh}.history-item{display:flex;gap:5px}.history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:right;padding:10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item.active button:first-child{background:var(--soft);color:var(--brand)}.delete-chat{border:0;background:transparent;color:var(--muted);padding:0 6px;border-radius:8px}.delete-chat:hover{color:#ff7b8a;background:#ffffff0d}.clear-all{margin-top:auto;border:1px solid #ff7b8a44;background:#2a1922;color:#ff9aa6;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700}.clear-all:hover{background:#3a1e2c}.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--panel)}.menu-btn{display:none;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:11px;padding:8px 12px;font-size:13px;font-weight:700}.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}.chat-wrap{width:min(930px,100%);margin:0 auto;padding:30px 22px 18px;flex:1;display:flex;flex-direction:column}.welcome{text-align:center;margin:auto auto 28px}.hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900}h1{font-size:32px}.welcome p{color:var(--muted)}.messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}.avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}.message-content{max-width:min(760px,calc(100% - 45px))}.bubble{padding:13px 16px;border-radius:16px;background:#232323 !important;border:none !important;color:#fff !important;line-height:1.85}.msg img{width:180px !important;max-width:180px !important;height:auto !important;display:block;margin-top:8px;border-radius:12px}.msg-tools{display:flex;gap:6px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px}.composer-area{position:sticky;bottom:0;padding:12px 22px 18px;background:var(--bg)}.composer{width:min(880px,100%);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:10px;display:flex;gap:9px}.composer textarea{flex:1;border:0;outline:0;padding:12px;background:transparent;color:var(--ink);resize:none;min-height:46px}.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px}.composer-tools{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}.tool-btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 10px;color:var(--muted)}.file-chip{max-width:220px;background:#232323 !important;color:#fff !important;padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}.file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:50;transition:opacity .2s}.toast.show{opacity:1}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;top:0;right:0;bottom:0;width:min(285px,82vw);transform:translateX(100%);transition:transform .22s ease}.sidebar.open{transform:translateX(0)}.menu-btn{display:inline-flex;align-items:center;gap:6px}.chat-wrap{padding:24px 14px}}
 </style>
 </head>
 <body>
@@ -45,7 +45,6 @@
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
-const _nativeFetch = window.fetch.bind(window);
 let latestCompressedImage = "";
 
 async function compressImage(dataUrl) {
@@ -105,103 +104,6 @@ async function makeThumbnail(dataUrl) {
     return "";
   }
 }
-
-function getTextFromContent(x) {
-  if (!x) return "";
-  if (typeof x === "string") return x;
-  if (Array.isArray(x)) return x.map(getTextFromContent).filter(Boolean).join(" ");
-  if (typeof x === "object") {
-    if (typeof x.text === "string") return x.text;
-    if (x.content) return getTextFromContent(x.content);
-  }
-  return "";
-}
-
-function collectImagesFromObj(obj) {
-  const found = [];
-  if (!obj) return found;
-  if (typeof obj === "string" && obj.startsWith("data:image")) found.push(obj);
-  if (Array.isArray(obj)) {
-    for (const item of obj) found.push(...collectImagesFromObj(item));
-  } else if (typeof obj === "object") {
-    if (typeof obj.image === "string" && obj.image.startsWith("data:image")) found.push(obj.image);
-    if (Array.isArray(obj.images)) found.push(...collectImagesFromObj(obj.images));
-    if (Array.isArray(obj.imgs)) found.push(...collectImagesFromObj(obj.imgs));
-    if (obj.file?.data) found.push(obj.file.data);
-    if (obj.image_url?.url) found.push(obj.image_url.url);
-    if (typeof obj.image_url === "string") found.push(obj.image_url);
-    if (obj.inlineData?.data) {
-      found.push("data:" + (obj.inlineData.mimeType || "image/jpeg") + ";base64," + obj.inlineData.data);
-    }
-    if (Array.isArray(obj.content)) found.push(...collectImagesFromObj(obj.content));
-  }
-  return [...new Set(found.filter(Boolean))];
-}
-
-window.fetch = async (u, o = {}) => {
-  if (typeof u !== "string" || !u.startsWith("/api/")) return _nativeFetch(u, o);
-  if (u.includes("chats") || u.includes("auth")) {
-    return new Response(JSON.stringify({ ok: true, authenticated: true, chats: [] }));
-  }
-
-  let b = {};
-  try {
-    b = JSON.parse(o.body || "{}");
-  } catch (e) {}
-
-  const sys = "You are KHANKY AI, created by Ziad Elkhanky. Never say you are ChatGPT, OpenAI, Gemini, Google. Always say you are KHANKY AI. Always answer in Arabic (Egyptian dialect). Never answer in Persian, Farsi, or any other language unless user explicitly asks. If user sends an image, you MUST look at the image and describe it and answer about it. Never say 'send the image' when an image was sent.";
-
-  const rawMessages = Array.isArray(b.messages) ? b.messages : [];
-  const lastMsg = rawMessages.at(-1) || {};
-  let userText = getTextFromContent(lastMsg.content || b.message || b.prompt || "")
-    .replace(/\[مرفق:[^\]]+\]/g, "")
-    .trim();
-
-  let imgs = [
-    ...collectImagesFromObj(lastMsg),
-    ...collectImagesFromObj(b)
-  ];
-  if (!imgs.length && latestCompressedImage) {
-    imgs = [latestCompressedImage];
-  }
-  imgs = [...new Set(imgs)];
-
-  if (!userText && imgs.length) {
-    userText = "ما هذا؟ صِف الصورة دي بالتفصيل";
-  }
-  if (!userText) userText = "أهلا";
-
-  const compressedImgs = [];
-  for (const src of imgs) {
-    const comp = await compressImage(src);
-    if (comp) compressedImgs.push(comp);
-  }
-
-  const payload = {
-    messages: [
-      { role: "system", content: sys },
-      { role: "user", content: userText, images: compressedImgs }
-    ],
-    image: compressedImgs[0] || "",
-    images: compressedImgs,
-    mimeType: "image/jpeg"
-  };
-
-  try {
-    const r = await _nativeFetch(API_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    const j = await r.json();
-    let t = j.reply || j.text || j?.choices?.[0]?.message?.content || "مش عارف أرد";
-    t = t.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
-    latestCompressedImage = "";
-    return new Response(JSON.stringify({ reply: t, text: t }));
-  } catch (e) {
-    return new Response(JSON.stringify({ reply: "في مشكلة في الاتصال، جرب تاني بعد شوية" }));
-  }
-};
 
 const $ = s => document.querySelector(s);
 let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData = [];
@@ -406,39 +308,54 @@ $("#chatForm").addEventListener("submit", async e => {
   const storedText = [text, ...files.map(f => "[مرفق: " + f.name + "]")].filter(Boolean).join("\n");
   const imgDatas = datas.filter(d => typeof d === "string" && d.startsWith("data:image"));
   if (!imgDatas.length && latestCompressedImage) imgDatas.push(latestCompressedImage);
+  latestCompressedImage = "";
+
+  const compressedImgs = [];
+  for (const src of imgDatas) {
+    const comp = await compressImage(src);
+    if (comp) compressedImgs.push(comp);
+  }
 
   const thumbImgs = [];
-  for (const src of imgDatas) {
+  for (const src of compressedImgs) {
     const th = await makeThumbnail(src);
     if (th) thumbImgs.push(th);
   }
 
-  c.messages.push({ role: "user", content: storedText, imgs: imgDatas, thumbImgs });
+  c.messages.push({ role: "user", content: storedText, imgs: compressedImgs, thumbImgs });
   c.updated = Date.now();
   if (c.messages.length === 1) c.title = (text || "محادثة").slice(0, 36);
   saveToStorage();
-  addMessage("user", text || ("📎 " + files.map(f => f.name).join("، ")), imgDatas);
+  addMessage("user", text || ("📎 " + files.map(f => f.name).join("، ")), compressedImgs);
   renderHistory();
 
   busy = true; $("#sendBtn").disabled = true;
   const pending = addMessage("assistant", "يفكر KHANKY AI…", []);
 
   try {
-    const apiMessages = c.messages.slice(-10).map(m => ({
-      role: m.role,
-      content: m.content,
-      images: Array.isArray(m.imgs) ? m.imgs : []
-    }));
+    const sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
+    const promptToSend = text || (compressedImgs.length ? "ما هذا؟ صِف الصورة دي بالتفصيل" : "أهلا");
 
-    const res = await fetch("/api/chat", {
+    const payload = {
+      messages: [
+        { role: "system", content: sys },
+        { role: "user", content: promptToSend, images: compressedImgs }
+      ],
+      image: compressedImgs[0] || "",
+      images: compressedImgs,
+      mimeType: "image/jpeg"
+    };
+
+    const res = await fetch(API_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: apiMessages, images: imgDatas, image: imgDatas[0] || "" })
+      body: JSON.stringify(payload)
     });
 
     const data = await res.json();
-    const answer = data.reply || "";
+    let answer = data.reply || data.text || "";
     if (!answer) throw new Error("Empty");
+    answer = answer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
 
     pending.innerHTML = formatText(answer);
     c.messages.push({ role: "assistant", content: answer, imgs: [], thumbImgs: [] });
