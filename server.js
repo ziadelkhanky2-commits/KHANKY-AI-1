@@ -115,7 +115,7 @@ app.post('/api/chat', async (req, res) => {
       .replace(/ChatGPT/gi, "KHANKY AI")
       .replace(/OpenAI/gi, "KHANKY AI")
       .replace(/Gemini/gi, "KHANKY AI")
-      .replace(/Llama/gi, "KHANKY AI");
+      .replace(/\bLlama\b/gi, "KHANKY AI");
 
     res.json({ reply: t, text: t, choices: [{ message: { content: t } }] });
   } catch (err) {
@@ -129,4 +129,3 @@ app.post('/api/chat', async (req, res) => {
 app.get('/', (req, res) => res.send('KHANKY AI Server is running'));
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log('Server on ' + PORT));
-
