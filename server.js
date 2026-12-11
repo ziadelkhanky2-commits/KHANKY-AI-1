@@ -119,6 +119,7 @@ app.post('/api/chat', async (req, res) => {
 
     res.json({ reply: t, text: t, choices: [{ message: { content: t } }] });
   } catch (err) {
+    console.error (error):
     res.status(500).json({
       reply: "في مشكلة في السيرفر، جرب تاني بعد شوية.",
       text: "في مشكلة في السيرفر، جرب تاني بعد شوية."
