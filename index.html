@@ -16,6 +16,7 @@
 <main class="chat-wrap"><section class="welcome" id="welcome"><div class="hero-mark">K</div><h1>كيف أستطيع مساعدتك؟</h1><p>اسأل عن موضوع، أو ابعت صورة واسأل عنها.</p></section><section class="messages" id="messages"></section></main>
 <div class="composer-area"><div class="composer-tools"><label class="tool-btn" for="fileInput" style="cursor:pointer">＋ إرفاق صورة</label><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple style="display:none"><span id="fileList" style="display:flex;gap:6px;flex-wrap:wrap"></span><button class="tool-btn" id="voiceBtn" type="button">🎙 إملاء صوتي</button></div><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى KHANKY AI..."></textarea><button class="send" id="sendBtn" type="submit">➤</button></form></div></section></div><div class="toast" id="toast"></div>
 <script>
+const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const _nativeFetch = window.fetch.bind(window);
 let latestCompressedImage = "";
 
@@ -131,13 +132,13 @@ window.fetch = async (u, o = {}) => {
   };
 
   try {
-    const r = await _nativeFetch("https://khanky-ai-1-hju9.vercel.app/api/chat", {
+    const r = await _nativeFetch(API_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
     const j = await r.json();
-    let t = j.reply || j.text || "مش عارف أرد";
+    let t = j.reply || j.text || j?.choices?.[0]?.message?.content || "مش عارف أرد";
     t = t.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
     latestCompressedImage = "";
     return new Response(JSON.stringify({ reply: t, text: t }));
