@@ -5,9 +5,9 @@
 <title>KHANKY AI — المساعد الذكي</title>
 <style>
 :root{color-scheme:dark;--bg:#111522;--panel:#191f30;--ink:#edf0fa;--muted:#a1abc0;--line:#2b3348;--brand:#8586ff;--soft:#292b4b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,textarea,input{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,textarea,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
-/* القائمة الجانبية بأسلوب الدرج المنظم مع هوية KHANKY AI */
+/* القائمة الجانبية */
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:14px;z-index:30}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
@@ -35,15 +35,31 @@
 .side-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fab-new-chat{border:0;background:var(--brand);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:750;display:inline-flex;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(133,134,255,.28)}
 .fab-new-chat:hover{filter:brightness(1.06)}
-.settings-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;display:grid;place-items:center}
-.settings-btn:hover{background:#343761}
+.settings-btn{width:42px;height:42px;border-radius:14px;border:1px solid #7778ed44;background:var(--soft);color:var(--brand);display:grid;place-items:center;transition:all .2s ease}
+.settings-btn:hover{background:#343761;transform:translateY(-1px)}
+.settings-btn svg{transition:transform .35s ease}
+.settings-btn:hover svg{transform:rotate(65deg)}
 
-.settings-popover{display:none;position:fixed;bottom:76px;right:16px;width:240px;background:#141929;border:1px solid var(--line);border-radius:15px;padding:8px;box-shadow:0 14px 32px rgba(0,0,0,.6);z-index:45;flex-direction:column;gap:4px}
-.settings-popover.open{display:flex}
-.pop-btn{border:0;background:transparent;color:var(--ink);padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;text-align:right;width:100%}
-.pop-btn:hover{background:var(--soft)}
-.pop-btn.danger{color:#ff9aa6}
-.pop-btn.danger:hover{background:#3a1e2c}
+/* صفحة الإعدادات */
+.settings-view{display:none;flex-direction:column;flex:1;background:var(--bg)}
+.settings-view.open{display:flex}
+.settings-topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--panel)}
+.settings-title{font-size:18px;font-weight:800}
+.back-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;display:grid;place-items:center}
+.back-btn:hover{background:#343761}
+.settings-body{width:min(760px,100%);margin:0 auto;padding:24px 18px 40px;display:grid;gap:22px}
+.settings-group-title{font-size:13px;font-weight:750;color:var(--muted);margin-bottom:8px;padding:0 4px}
+.settings-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid #2b334866;background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:right;transition:background .15s ease}
+.settings-row:last-child{border-bottom:0}
+button.settings-row:hover{background:#ffffff07}
+.settings-row-info{display:flex;align-items:center;gap:12px}
+.settings-row-ico{font-size:18px;width:24px;text-align:center}
+.settings-row-label{font-size:14.5px;font-weight:700;color:var(--ink)}
+.settings-row-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.settings-row-action{color:var(--muted);font-size:14px;font-weight:700}
+.settings-select{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:13px;outline:0}
+.danger-text{color:#ff9aa6}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 .topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--panel);position:sticky;top:0;z-index:20}
@@ -127,18 +143,25 @@ h1{font-size:32px}.welcome p{color:var(--muted)}
   </div>
   <div class="history" id="history"></div>
 
-  <div class="settings-popover" id="settingsPopover">
-    <button class="pop-btn" id="popNewChat" type="button">✎ محادثة جديدة</button>
-    <button class="pop-btn danger" id="clearAllChats" type="button">🗑 مسح كل المحادثات</button>
-  </div>
-
   <div class="side-footer">
     <button class="fab-new-chat" id="newChat" type="button">✎ محادثة</button>
-    <button class="settings-btn" id="settingsBtn" type="button" title="الإعدادات" aria-label="الإعدادات">⚙</button>
+    <button class="settings-btn" id="settingsBtn" type="button" title="الإعدادات" aria-label="الإعدادات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="21" x2="4" y2="14"></line>
+        <line x1="4" y1="10" x2="4" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12" y2="3"></line>
+        <line x1="20" y1="21" x2="20" y2="16"></line>
+        <line x1="20" y1="12" x2="20" y2="3"></line>
+        <line x1="1" y1="14" x2="7" y2="14"></line>
+        <line x1="9" y1="8" x2="15" y2="8"></line>
+        <line x1="17" y1="16" x2="23" y2="16"></line>
+      </svg>
+    </button>
   </div>
 </aside>
 
-<section class="main">
+<section class="main" id="chatMain">
   <header class="topbar">
     <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
     <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة">
@@ -170,12 +193,67 @@ h1{font-size:32px}.welcome p{color:var(--muted)}
     </form>
   </div>
 </section>
+
+<section class="settings-view" id="settingsView">
+  <header class="settings-topbar">
+    <div class="settings-title">الإعدادات</div>
+    <button class="back-btn" id="backFromSettings" type="button" title="رجوع">→</button>
+  </header>
+  <div class="settings-body">
+    <div>
+      <div class="settings-group-title">المساعد والصوت</div>
+      <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-ico">🎙</span>
+            <div>
+              <div class="settings-row-label">لغة الصوت والإملاء</div>
+              <div class="settings-row-sub">تحديد لغة التعرف على الصوت والقراءة</div>
+            </div>
+          </div>
+          <select class="settings-select" id="voiceLangSelect">
+            <option value="ar-EG">العربية (مصر)</option>
+            <option value="ar-SA">العربية (السعودية)</option>
+            <option value="en-US">English</option>
+          </select>
+        </div>
+        <button class="settings-row" id="settingsNewChat" type="button">
+          <div class="settings-row-info">
+            <span class="settings-row-ico">✎</span>
+            <div>
+              <div class="settings-row-label">محادثة جديدة</div>
+              <div class="settings-row-sub">بدء جلسة محادثة جديدة الآن</div>
+            </div>
+          </div>
+          <span class="settings-row-action">‹</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="settings-group-title">إدارة المحادثات</div>
+      <div class="settings-card">
+        <button class="settings-row" id="clearAllChats" type="button">
+          <div class="settings-row-info">
+            <span class="settings-row-ico">🗑</span>
+            <div>
+              <div class="settings-row-label danger-text">مسح كل المحادثات</div>
+              <div class="settings-row-sub">حذف جميع المحادثات المحفوظة من المتصفح</div>
+            </div>
+          </div>
+          <span class="settings-row-action danger-text">‹</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
 </div><div class="toast" id="toast"></div>
 <script>
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
 let latestCompressedImage = "";
+let currentVoiceLang = "ar-EG";
 
 async function compressImage(dataUrl) {
   try {
@@ -240,43 +318,56 @@ let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
+function openSettingsView() {
+  setDrawerOpen(false);
+  $("#chatMain").style.display = "none";
+  $("#settingsView").classList.add("open");
+}
+
+function closeSettingsView() {
+  $("#settingsView").classList.remove("open");
+  $("#chatMain").style.display = "";
+}
+
 function setDrawerOpen(open) {
   $("#sidebar").classList.toggle("open", open);
   $("#drawerBackdrop").classList.toggle("open", open);
-  if (!open) $("#settingsPopover").classList.remove("open");
 }
 
-$("#twoLineBtn").onclick = () => setDrawerOpen(!$("#sidebar").classList.contains("open"));
+$("#twoLineBtn").onclick = () => {
+  closeSettingsView();
+  setDrawerOpen(!$("#sidebar").classList.contains("open"));
+};
 $("#closeSideBtn").onclick = () => setDrawerOpen(false);
 $("#drawerBackdrop").onclick = () => setDrawerOpen(false);
 
-$("#settingsBtn").onclick = e => {
-  e.stopPropagation();
-  $("#settingsPopover").classList.toggle("open");
+$("#settingsBtn").onclick = () => openSettingsView();
+$("#backFromSettings").onclick = () => closeSettingsView();
+
+$("#voiceLangSelect").onchange = e => {
+  currentVoiceLang = e.target.value;
+  toast("تم تحديث لغة الصوت");
 };
 
-document.addEventListener("click", e => {
-  if (!$("#settingsPopover").contains(e.target) && e.target !== $("#settingsBtn")) {
-    $("#settingsPopover").classList.remove("open");
-  }
-});
-
-$("#popNewChat").onclick = () => {
-  $("#settingsPopover").classList.remove("open");
+$("#settingsNewChat").onclick = () => {
+  closeSettingsView();
   createChat();
 };
 
 $("#navLibrary").onclick = () => {
+  closeSettingsView();
   $("#chatSearch").focus();
   toast("اكتب كلمة للبحث في محادثاتك");
 };
 
 $("#navPhotos").onclick = () => {
+  closeSettingsView();
   setDrawerOpen(false);
   $("#fileInput").click();
 };
 
 $("#navIdeas").onclick = () => {
+  closeSettingsView();
   setDrawerOpen(false);
   $("#prompt").value = "اعطني أفكار سريعة ومفيدة أقدر أسألك عنها";
   $("#prompt").focus();
@@ -349,6 +440,7 @@ function clearAllChats() {
   localStorage.removeItem(STORAGE_CHATS_KEY);
   localStorage.removeItem(STORAGE_ACTIVE_KEY);
   createChat();
+  closeSettingsView();
   toast("تم مسح كل المحادثات");
 }
 
@@ -368,6 +460,7 @@ function renderHistory() {
     o.onclick = () => {
       activeId = c.id;
       saveToStorage();
+      closeSettingsView();
       renderChat();
       renderHistory();
       setDrawerOpen(false);
@@ -405,7 +498,7 @@ function addMessage(role, text, imgs = []) {
   if (role === "assistant") {
     const a = document.createElement("div"); a.className = "msg-tools";
     const cp = document.createElement("button"); cp.textContent = "نسخ"; cp.onclick = async () => { try { await navigator.clipboard.writeText(text); toast("تم النسخ"); } catch {} };
-    const sp = document.createElement("button"); sp.textContent = "استمع"; sp.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "ar-EG"; speechSynthesis.speak(u); };
+    const sp = document.createElement("button"); sp.textContent = "استمع"; sp.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = currentVoiceLang; speechSynthesis.speak(u); };
     a.append(cp, sp); content.append(a);
   }
   row.append(av, content); $("#messages").append(row); row.scrollIntoView({ behavior: "smooth" }); return bubble;
@@ -460,7 +553,7 @@ $("#voiceBtn").onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { toast("الإملاء غير مدعوم"); return; }
   const rec = new SR();
-  rec.lang = "ar-EG";
+  rec.lang = currentVoiceLang;
   $("#voiceBtn").classList.add("listening");
   rec.onresult = e => { $("#prompt").value = ($("#prompt").value + " " + e.results[0][0].transcript).trim(); };
   rec.onend = () => $("#voiceBtn").classList.remove("listening");
