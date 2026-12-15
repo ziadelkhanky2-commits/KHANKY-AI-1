@@ -32,10 +32,29 @@ body{
   background-color:var(--bg);
   background-image:var(--bg-grad);
   background-attachment:fixed;
+  background-size:160% 160%;
+  background-position:50% 100%;
   color:var(--ink);
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
   transition:background-color .35s ease, background-image .35s ease, color .25s ease;
+  animation:ambientGlowShift 12s ease-in-out infinite alternate;
 }
+
+@keyframes ambientGlowShift{
+  0%{
+    background-position:35% 100%;
+    background-size:150% 150%;
+  }
+  50%{
+    background-position:50% 92%;
+    background-size:185% 175%;
+  }
+  100%{
+    background-position:65% 100%;
+    background-size:155% 155%;
+  }
+}
+
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
@@ -440,12 +459,12 @@ const COLOR_THEMES = {
     name: "الأسود",
     dot: "#000000",
     darkBg: "#000000",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(35, 35, 35, 0.45) 0%, rgba(12, 12, 12, 0.18) 45%, rgba(0, 0, 0, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 128% 76% at 50% 105%, rgba(105, 105, 105, 0.34) 0%, rgba(42, 42, 42, 0.18) 44%, rgba(0, 0, 0, 0) 78%)",
     darkPanel: "#0c0c0c",
     darkSoft: "#1d1d1d",
     brand: "#e5e7eb",
     lightBg: "#f3f4f6",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(17, 24, 39, 0.16) 0%, rgba(55, 65, 81, 0.07) 50%, rgba(243, 244, 246, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 125% 74% at 50% 105%, rgba(31, 41, 55, 0.2) 0%, rgba(75, 85, 99, 0.09) 48%, rgba(243, 244, 246, 0) 80%)",
     lightPanel: "#ffffff"
   },
   crimson_red: {
