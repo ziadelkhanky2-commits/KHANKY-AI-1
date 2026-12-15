@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>KHANKY AI</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -13,71 +13,76 @@
             font-family: 'Cairo', sans-serif;
         }
 
-        body {
+        html, body {
             background: radial-gradient(circle at 50% 85%, #191d3a 0%, #0d0f1e 50%, #090a14 100%);
             color: #f8fafc;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
+            height: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
         }
 
-        /* الشريط العلوي */
+        /* الشريط العلوي الثابت */
         header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 20px;
+            padding: 0 20px;
+            background: rgba(9, 10, 20, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 50;
         }
 
         .chats-btn {
             background-color: #191c32;
             border: 1px solid #2b3054;
             color: #e2e8f0;
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 12px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .brand-group {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .brand-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             letter-spacing: 0.5px;
             color: #ffffff;
         }
 
         .brand-badge {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 10px;
             background: linear-gradient(135deg, #6366f1, #8b5cf6);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 18px;
+            font-size: 17px;
             color: #ffffff;
         }
 
         /* المحتوى الأوسط */
         main {
-            flex: 1;
-            overflow-y: auto;
-            padding: 20px;
+            padding: 84px 16px 110px;
             max-width: 720px;
             width: 100%;
+            min-height: 100dvh;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -89,31 +94,31 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
         .welcome-logo {
-            width: 74px;
-            height: 74px;
-            border-radius: 20px;
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
             background: linear-gradient(135deg, #6366f1, #8b5cf6);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 34px;
+            font-size: 32px;
             font-weight: 700;
             box-shadow: 0 12px 30px rgba(99, 102, 241, 0.35);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .welcome-title {
-            font-size: 28px;
+            font-size: 25px;
             font-weight: 700;
             color: #ffffff;
         }
 
         .welcome-sub {
-            font-size: 15px;
+            font-size: 14px;
             color: #94a3b8;
         }
 
@@ -141,9 +146,18 @@
             margin-bottom: 8px;
         }
 
-        /* شريط الإدخال وقائمة + */
+        /* شريط التحدث الثابت في الأسفل */
         .bottom-area {
-            padding: 12px 16px 24px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 16px 18px;
+            background: linear-gradient(to top, #090a14 75%, transparent);
+            z-index: 100;
+        }
+
+        .bottom-inner {
             max-width: 720px;
             width: 100%;
             margin: 0 auto;
@@ -153,16 +167,16 @@
         .plus-menu {
             display: none;
             position: absolute;
-            bottom: 88px;
-            right: 22px;
+            bottom: 68px;
+            left: 6px;
             background-color: #171a2e;
             border: 1px solid #2d3359;
             border-radius: 16px;
             padding: 8px;
             flex-direction: column;
             gap: 4px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-            z-index: 20;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+            z-index: 110;
             min-width: 185px;
         }
 
@@ -183,7 +197,6 @@
             align-items: center;
             gap: 10px;
             text-align: right;
-            transition: background-color 0.2s;
         }
 
         .plus-menu-item:hover {
@@ -194,11 +207,11 @@
             background-color: #15182b;
             border: 1px solid #282e52;
             border-radius: 22px;
-            padding: 8px 10px 8px 14px;
+            padding: 8px 10px;
             display: flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
         }
 
         .send-btn {
@@ -231,13 +244,13 @@
         }
 
         .plus-btn {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 12px;
             border: 1px solid #2d3359;
             background-color: #1d213b;
             color: #e2e8f0;
-            font-size: 22px;
+            font-size: 24px;
             line-height: 1;
             display: flex;
             align-items: center;
@@ -245,10 +258,6 @@
             cursor: pointer;
             flex-shrink: 0;
             transition: background-color 0.2s, transform 0.2s;
-        }
-
-        .plus-btn:hover {
-            background-color: #282e52;
         }
 
         .plus-btn.active {
@@ -261,8 +270,8 @@
             margin-bottom: 8px;
             padding: 8px 14px;
             border-radius: 12px;
-            background-color: rgba(99, 102, 241, 0.16);
-            border: 1px solid rgba(99, 102, 241, 0.45);
+            background-color: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.5);
             color: #c7d2fe;
             font-size: 13px;
             align-items: center;
@@ -287,11 +296,11 @@
 <body>
 
     <header>
-        <button class="chats-btn" onclick="resetChat()">☰ المحادثات</button>
         <div class="brand-group">
-            <span class="brand-title">KHANKY AI</span>
             <div class="brand-badge">K</div>
+            <span class="brand-title">KHANKY AI</span>
         </div>
+        <button class="chats-btn" onclick="resetChat()">☰ المحادثات</button>
     </header>
 
     <main id="main-area">
@@ -304,39 +313,38 @@
     </main>
 
     <div class="bottom-area">
-        <!-- مؤشر حالة الإملاء الصوتي -->
-        <div class="voice-indicator" id="voice-indicator">
-            <span>🎤 جاري الاستماع للإملاء الصوتي...</span>
-            <button class="stop-btn" onclick="stopVoice()">إيقاف</button>
-        </div>
+        <div class="bottom-inner">
+            <div class="voice-indicator" id="voice-indicator">
+                <span>🎤 جاري الاستماع للإملاء الصوتي...</span>
+                <button class="stop-btn" onclick="stopVoice()">إيقاف</button>
+            </div>
 
-        <!-- القائمة المنبثقة داخل علامة + -->
-        <div class="plus-menu" id="plus-menu">
-            <button class="plus-menu-item" type="button" onclick="triggerImageUpload()">
-                <span>🖼️</span>
-                <span>إرفاق صورة</span>
-            </button>
-            <button class="plus-menu-item" type="button" onclick="triggerVoiceInput()">
-                <span>🎙️</span>
-                <span>إملاء صوتي</span>
-            </button>
-        </div>
+            <!-- القائمة المنبثقة داخل علامة + -->
+            <div class="plus-menu" id="plus-menu">
+                <button class="plus-menu-item" type="button" onclick="triggerImageUpload()">
+                    <span>🖼️</span>
+                    <span>إرفاق صورة</span>
+                </button>
+                <button class="plus-menu-item" type="button" onclick="triggerVoiceInput()">
+                    <span>🎙️</span>
+                    <span>إملاء صوتي</span>
+                </button>
+            </div>
 
-        <!-- إدخال ملف الصورة المخفي -->
-        <input type="file" id="image-input" accept="image/*" style="display: none;" onchange="handleImageSelected(event)">
+            <input type="file" id="image-input" accept="image/*" style="display: none;" onchange="handleImageSelected(event)">
 
-        <!-- شريط الإدخال -->
-        <div class="input-wrapper">
-            <button class="send-btn" type="button" title="إرسال" onclick="sendMessage()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-            </button>
+            <div class="input-wrapper">
+                <button class="send-btn" type="button" title="إرسال" onclick="sendMessage()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
 
-            <input type="text" id="msg-input" placeholder="...KHANKY AI اكتب رسالتك إلى" autocomplete="off">
+                <input type="text" id="msg-input" placeholder="اكتب رسالتك إلى KHANKY AI..." autocomplete="off">
 
-            <button class="plus-btn" id="plus-btn" type="button" title="خيارات إضافية" onclick="togglePlusMenu(event)">+</button>
+                <button class="plus-btn" id="plus-btn" type="button" title="خيارات إضافية" onclick="togglePlusMenu(event)">+</button>
+            </div>
         </div>
     </div>
 
@@ -384,77 +392,4 @@
                 const caption = document.createElement('div');
                 caption.textContent = msgInput.value.trim() || 'تم إرفاق صورة';
                 item.appendChild(img);
-                item.appendChild(caption);
-                messagesList.appendChild(item);
-                msgInput.value = '';
-                imageInput.value = '';
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function triggerVoiceInput() {
-            plusMenu.classList.remove('open');
-            plusBtn.classList.remove('active');
-
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            voiceIndicator.classList.add('active');
-
-            if (!SpeechRecognition) {
-                msgInput.focus();
-                return;
-            }
-
-            recognition = new SpeechRecognition();
-            recognition.lang = 'ar-EG';
-            recognition.interimResults = true;
-
-            recognition.onresult = function (event) {
-                let transcript = '';
-                for (let i = 0; i < event.results.length; i++) {
-                    transcript += event.results[i][0].transcript;
-                }
-                msgInput.value = transcript;
-            };
-
-            recognition.onend = function () {
-                voiceIndicator.classList.remove('active');
-            };
-
-            recognition.onerror = function () {
-                voiceIndicator.classList.remove('active');
-            };
-
-            recognition.start();
-        }
-
-        function stopVoice() {
-            if (recognition) {
-                recognition.stop();
-            }
-            voiceIndicator.classList.remove('active');
-        }
-
-        function sendMessage() {
-            const text = msgInput.value.trim();
-            if (!text) return;
-            welcomeBox.style.display = 'none';
-            const item = document.createElement('div');
-            item.className = 'msg';
-            item.textContent = text;
-            messagesList.appendChild(item);
-            msgInput.value = '';
-        }
-
-        msgInput.addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
-        });
-
-        function resetChat() {
-            messagesList.innerHTML = '';
-            welcomeBox.style.display = 'flex';
-        }
-    </script>
-</body>
-</html>
+                item.appendChild
