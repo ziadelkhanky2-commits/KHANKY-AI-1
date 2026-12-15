@@ -181,34 +181,29 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .voice-btn-modern.listening{background:#461e2b;border-color:#ff7b8a;color:#ff9aa6;animation:pulseMic 1.2s infinite}
 @keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(255,123,138,.45)}50%{box-shadow:0 0 0 8px rgba(255,123,138,0)}}
 
-/* الشكل الجديد لزرار الإرسال */
+/* زرار الإرسال بنفس تصميم الصورة */
 .send{
   width:46px;
   height:46px;
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:16px;
-  background:linear-gradient(135deg, var(--brand), #6366f1);
+  border:0;
+  border-radius:14px;
+  background:var(--brand);
   color:#fff;
   flex-shrink:0;
   display:grid;
   place-items:center;
-  box-shadow:0 8px 20px rgba(99,102,241,.35);
-  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  transition:transform .15s ease, filter .15s ease;
 }
 .send:hover{
-  transform:translateY(-1.5px) scale(1.03);
-  box-shadow:0 10px 24px rgba(99,102,241,.48);
   filter:brightness(1.06);
+  transform:translateY(-1px);
 }
 .send:active{
-  transform:translateY(1px) scale(0.96);
+  transform:scale(0.96);
 }
 .send svg{
-  transform:rotate(180deg);
-  transition:transform .2s ease;
-}
-.send:hover svg{
-  transform:rotate(180deg) translateX(2px);
+  width:21px;
+  height:21px;
 }
 
 .composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
@@ -227,7 +222,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
   .composer-area{padding:10px 12px 16px}
   .composer{padding:8px 10px;gap:6px}
   .composer textarea{font-size:14px;padding:11px 6px}
-  .plus-attach,.voice-btn-modern,.send{width:41px;height:41px;border-radius:13px}
+  .plus-attach,.voice-btn-modern,.send{width:42px;height:42px;border-radius:13px}
 }
 </style>
 </head>
@@ -327,9 +322,9 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
           </svg>
         </button>
         <button class="send" id="sendBtn" type="submit" title="إرسال" aria-label="إرسال">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="22" y1="2" x2="11" y2="13"></line>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
           </svg>
         </button>
       </div>
