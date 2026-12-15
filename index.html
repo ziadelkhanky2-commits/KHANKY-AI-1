@@ -8,6 +8,8 @@
   color-scheme:dark;
   --bg:#06070c;
   --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%);
+  --glow-1:#2554ff;
+  --glow-2:#4f46e5;
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -35,10 +37,42 @@ body{
   color:var(--ink);
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
   transition:background-color .35s ease, background-image .35s ease, color .25s ease;
+  overflow-x:hidden;
 }
+
+/* حركة اللون في الخلفية */
+.glow-layer{
+  position:fixed;
+  left:-10%;
+  right:-10%;
+  bottom:-75px;
+  height:310px;
+  pointer-events:none;
+  z-index:0;
+  background:radial-gradient(60% 85% at 28% 75%, var(--glow-1) 0%, transparent 72%),
+             radial-gradient(55% 80% at 72% 80%, var(--glow-2) 0%, transparent 72%);
+  opacity:.65;
+  filter:blur(34px);
+  animation:moveColorGlow 5.5s ease-in-out infinite alternate;
+}
+@keyframes moveColorGlow{
+  0%{
+    transform:translate3d(-14%, 12px, 0) scale(0.95);
+    opacity:.52;
+  }
+  50%{
+    transform:translate3d(4%, -16px, 0) scale(1.08);
+    opacity:.78;
+  }
+  100%{
+    transform:translate3d(15%, 8px, 0) scale(1.02);
+    opacity:.62;
+  }
+}
+
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
-.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
+.app{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
@@ -167,8 +201,8 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
-  .sidebar.open{transform:translateX(0)}
+  .sidebar{display:none;position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);z-index:1000;box-shadow:-12px 0 32px rgba(0,0,0,.55)}
+  .sidebar.mobile-open{display:flex !important}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
   .quick-cards{grid-template-columns:1fr}
@@ -180,12 +214,13 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 </style>
 </head>
 <body>
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<div class="glow-layer" aria-hidden="true"></div>
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMobileDrawer()"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="side-head">
     <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
-    <button class="close-side-btn" id="closeSideBtn" type="button" title="إغلاق">×</button>
+    <button class="close-side-btn" id="closeSideBtn" type="button" title="إغلاق" onclick="closeMobileDrawer()">×</button>
   </div>
 
   <div class="search-box">
@@ -241,7 +276,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 <section class="main" id="chatMain">
   <header class="topbar">
     <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
-    <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة">
+    <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة" onclick="toggleMobileDrawer()">
       <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
       <span>المحادثات</span>
     </button>
@@ -350,6 +385,28 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 </section>
 </div><div class="toast" id="toast"></div>
 <script>
+function openMobileDrawer(){
+  const sb=document.getElementById("sidebar");
+  const bd=document.getElementById("drawerBackdrop");
+  if(sb)sb.classList.add("mobile-open","open");
+  if(bd)bd.classList.add("open");
+}
+function closeMobileDrawer(){
+  const sb=document.getElementById("sidebar");
+  const bd=document.getElementById("drawerBackdrop");
+  if(sb)sb.classList.remove("mobile-open","open");
+  if(bd)bd.classList.remove("open");
+}
+function toggleMobileDrawer(){
+  const sv=document.getElementById("settingsView");
+  const cm=document.getElementById("chatMain");
+  if(sv)sv.classList.remove("open");
+  if(cm)cm.style.display="";
+  const sb=document.getElementById("sidebar");
+  if(sb && sb.classList.contains("mobile-open"))closeMobileDrawer();
+  else openMobileDrawer();
+}
+
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
@@ -367,6 +424,10 @@ const COLOR_THEMES = {
   gemini_blue: {
     name: "النيلي الليلي",
     dot: "#2554ff",
+    glow1: "#2554ff",
+    glow2: "#4f46e5",
+    lightGlow1: "#2554ff",
+    lightGlow2: "#818cf8",
     darkBg: "#06070c",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%)",
     darkPanel: "#141928",
@@ -379,6 +440,10 @@ const COLOR_THEMES = {
   midnight_violet: {
     name: "البنفسجي الفخم",
     dot: "#8b5cf6",
+    glow1: "#8b5cf6",
+    glow2: "#c026d3",
+    lightGlow1: "#8b5cf6",
+    lightGlow2: "#c084fc",
     darkBg: "#08070e",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(109, 40, 217, 0.44) 0%, rgba(59, 7, 100, 0.18) 45%, rgba(8, 7, 14, 0) 78%)",
     darkPanel: "#181529",
@@ -391,6 +456,10 @@ const COLOR_THEMES = {
   emerald_night: {
     name: "الزمردي الليلي",
     dot: "#10b981",
+    glow1: "#10b981",
+    glow2: "#0d9488",
+    lightGlow1: "#10b981",
+    lightGlow2: "#34d399",
     darkBg: "#060b09",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 78, 59, 0.15) 45%, rgba(6, 11, 9, 0) 78%)",
     darkPanel: "#12211c",
@@ -403,6 +472,10 @@ const COLOR_THEMES = {
   rose_dusk: {
     name: "الوردي الغسقي",
     dot: "#ec4899",
+    glow1: "#ec4899",
+    glow2: "#db2777",
+    lightGlow1: "#ec4899",
+    lightGlow2: "#f472b6",
     darkBg: "#0c070a",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(219, 39, 119, 0.36) 0%, rgba(131, 24, 67, 0.15) 45%, rgba(12, 7, 10, 0) 78%)",
     darkPanel: "#21141c",
@@ -415,6 +488,10 @@ const COLOR_THEMES = {
   amber_glow: {
     name: "الكهرماني الدافئ",
     dot: "#f59e0b",
+    glow1: "#f59e0b",
+    glow2: "#d97706",
+    lightGlow1: "#f59e0b",
+    lightGlow2: "#fbbf24",
     darkBg: "#0b0906",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(217, 119, 6, 0.35) 0%, rgba(120, 53, 15, 0.15) 45%, rgba(11, 9, 6, 0) 78%)",
     darkPanel: "#1f1b13",
@@ -427,6 +504,10 @@ const COLOR_THEMES = {
   classic_slate: {
     name: "الداكن الكلاسيكي",
     dot: "#64748b",
+    glow1: "#64748b",
+    glow2: "#334155",
+    lightGlow1: "#64748b",
+    lightGlow2: "#94a3b8",
     darkBg: "#111522",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(71, 85, 105, 0.24) 0%, rgba(25, 31, 48, 0.1) 50%, rgba(17, 21, 34, 0) 80%)",
     darkPanel: "#191f30",
@@ -462,18 +543,24 @@ function applyAppearance(modeKey, themeKey, showMsg = false) {
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
     style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.48) 0%, rgba(88, 28, 135, 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--glow-1", "#8b5cf6");
+    style.setProperty("--glow-2", "#d946ef");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", "#b388ff");
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
     style.setProperty("--bg-grad", th.lightGrad);
+    style.setProperty("--glow-1", th.lightGlow1);
+    style.setProperty("--glow-2", th.lightGlow2);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
   } else {
     style.setProperty("--bg", th.darkBg);
     style.setProperty("--bg-grad", th.darkGrad);
+    style.setProperty("--glow-1", th.glow1);
+    style.setProperty("--glow-2", th.glow2);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
@@ -597,7 +684,7 @@ function closeFeaturePanel() {
 function usePromptTemplate(text) {
   closeSettingsView();
   closeFeaturePanel();
-  setDrawerOpen(false);
+  closeMobileDrawer();
   $("#prompt").value = text;
   $("#prompt").focus();
   toast("تم وضع الطلب في شريط الكتابة");
@@ -605,7 +692,7 @@ function usePromptTemplate(text) {
 
 function openFeaturePanel(type) {
   closeSettingsView();
-  setDrawerOpen(false);
+  closeMobileDrawer();
   const panel = $("#featurePanel");
   const title = $("#featureTitle");
   const body = $("#featureBody");
@@ -623,7 +710,7 @@ function openFeaturePanel(type) {
         <button class="quick-card" id="libSearchJump" type="button"><strong>بحث سريع</strong><span>ابحث في محادثاتك الآن</span></button>
       </div>`;
     $("#libSearchJump").onclick = () => {
-      setDrawerOpen(true);
+      openMobileDrawer();
       setTimeout(() => $("#chatSearch").focus(), 200);
     };
   } else if (type === "photos") {
@@ -721,7 +808,7 @@ function openFeaturePanel(type) {
 $("#closeFeaturePanel").onclick = () => closeFeaturePanel();
 
 function openSettingsView() {
-  setDrawerOpen(false);
+  closeMobileDrawer();
   closeFeaturePanel();
   $("#chatMain").style.display = "none";
   $("#settingsView").classList.add("open");
@@ -732,17 +819,9 @@ function closeSettingsView() {
   $("#chatMain").style.display = "";
 }
 
-function setDrawerOpen(open) {
-  $("#sidebar").classList.toggle("open", open);
-  $("#drawerBackdrop").classList.toggle("open", open);
-}
-
-$("#twoLineBtn").onclick = () => {
-  closeSettingsView();
-  setDrawerOpen(!$("#sidebar").classList.contains("open"));
-};
-$("#closeSideBtn").onclick = () => setDrawerOpen(false);
-$("#drawerBackdrop").onclick = () => setDrawerOpen(false);
+$("#twoLineBtn").onclick = () => toggleMobileDrawer();
+$("#closeSideBtn").onclick = () => closeMobileDrawer();
+$("#drawerBackdrop").onclick = () => closeMobileDrawer();
 
 $("#settingsBtn").onclick = () => openSettingsView();
 $("#backFromSettings").onclick = () => closeSettingsView();
@@ -821,7 +900,7 @@ function createChat() {
   saveToStorage();
   renderChat();
   renderHistory();
-  setDrawerOpen(false);
+  closeMobileDrawer();
 }
 
 function clearAllChats() {
@@ -856,7 +935,7 @@ function renderHistory() {
       closeFeaturePanel();
       renderChat();
       renderHistory();
-      setDrawerOpen(false);
+      closeMobileDrawer();
     };
     const d = document.createElement("button");
     d.className = "delete-chat";
