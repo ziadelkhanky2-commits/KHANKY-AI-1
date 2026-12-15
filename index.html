@@ -7,8 +7,8 @@
 :root{
   color-scheme:dark;
   --bg:#06070c;
-  --glow-1:rgba(37, 84, 255, 0.62);
-  --glow-2:rgba(15, 25, 78, 0.28);
+  --glow-1:rgba(37, 84, 255, 0.72);
+  --glow-2:rgba(88, 101, 242, 0.36);
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -50,55 +50,55 @@ body{
   content:"";
   position:absolute;
   border-radius:50%;
-  filter:blur(58px);
+  filter:blur(52px);
   will-change:transform, opacity;
   transition:background .45s ease;
 }
 .ambient-glow::before{
-  width:135vw;
-  height:58vh;
-  left:-18vw;
-  bottom:-24vh;
-  background:radial-gradient(ellipse at center, var(--glow-1) 0%, var(--glow-2) 55%, transparent 80%);
-  animation:auroraWaveMain 8s ease-in-out infinite alternate;
+  width:140vw;
+  height:60vh;
+  left:-20vw;
+  bottom:-22vh;
+  background:radial-gradient(ellipse at center, var(--glow-1) 0%, var(--glow-2) 52%, transparent 78%);
+  animation:auroraWaveMain 7s ease-in-out infinite alternate;
 }
 .ambient-glow::after{
-  width:95vw;
-  height:46vh;
-  right:-12vw;
-  bottom:-18vh;
-  background:radial-gradient(ellipse at center, var(--glow-1) 0%, transparent 75%);
-  opacity:.82;
-  animation:auroraWaveSub 11s ease-in-out infinite alternate;
+  width:105vw;
+  height:50vh;
+  right:-15vw;
+  bottom:-16vh;
+  background:radial-gradient(ellipse at center, var(--glow-1) 0%, transparent 74%);
+  opacity:.85;
+  animation:auroraWaveSub 9.5s ease-in-out infinite alternate;
 }
 
 @keyframes auroraWaveMain{
   0%{
-    transform:translate3d(-9%, 3%, 0) scale(0.95);
-    opacity:.76;
+    transform:translate3d(-12%, 4%, 0) scale(0.94);
+    opacity:.75;
   }
   50%{
-    transform:translate3d(5%, -6%, 0) scale(1.08);
+    transform:translate3d(6%, -8%, 0) scale(1.1);
     opacity:1;
   }
   100%{
-    transform:translate3d(10%, 1%, 0) scale(0.97);
+    transform:translate3d(14%, 2%, 0) scale(0.96);
     opacity:.85;
   }
 }
 
 @keyframes auroraWaveSub{
   0%{
-    transform:translate3d(9%, 1%, 0) scale(1.05);
-    opacity:.62;
+    transform:translate3d(12%, 2%, 0) scale(1.06);
+    opacity:.65;
   }
   50%{
-    transform:translate3d(-7%, -7%, 0) scale(0.94);
-    opacity:.95;
+    transform:translate3d(-9%, -9%, 0) scale(0.92);
+    opacity:.98;
   }
   100%{
-    transform:translate3d(-11%, 2%, 0) scale(1.06);
-    opacity:.7;
+    transform:translate3d(-14%, 3%, 0) scale(1.08);
+    opacity:.72;
   }
 }
 
@@ -107,7 +107,7 @@ button{cursor:pointer;color:inherit}
 .app{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
-.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:60;overflow-y:auto}
+.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:9999;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
 .mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}
@@ -195,13 +195,14 @@ button.settings-row:hover{background:#ffffff07}
 .danger-text{color:#ff9aa6}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
-.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:color-mix(in srgb, var(--panel) 88%, transparent);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:color-mix(in srgb, var(--panel) 92%, transparent);position:sticky;top:0;z-index:20}
 .two-line-btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .18s ease}
 .two-line-btn:hover{background:#333761}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
-.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:50}.drawer-backdrop.open{display:block}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(7,10,18,0.68);z-index:9998;pointer-events:auto}
+.drawer-backdrop.open{display:block}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 28px}
 .hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900;box-shadow:0 12px 30px rgba(80,83,216,.28)}
@@ -214,7 +215,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .msg-tools{display:flex;gap:6px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px}
 
 .composer-area{position:sticky;bottom:0;padding:12px 22px 18px;background:transparent}
-.composer{width:min(880px,100%);margin:0 auto;background:color-mix(in srgb, var(--panel) 84%, #0a0c14);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.composer{width:min(880px,100%);margin:0 auto;background:color-mix(in srgb, var(--panel) 86%, #0a0c14);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .plus-attach{width:42px;height:42px;border-radius:13px;border:0;background:transparent;color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center;flex-shrink:0}
 .plus-attach:hover{background:var(--soft)}
 .composer textarea{flex:1;min-width:0;border:0;outline:0;padding:11px 8px;background:transparent;color:var(--ink);resize:none;height:44px;min-height:44px;max-height:140px;line-height:22px;font-size:15px;overflow-y:auto;white-space:nowrap;text-overflow:ellipsis}
@@ -231,12 +232,12 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:220px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:70;transition:opacity .2s}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:10000;transition:opacity .2s}
 .toast.show{opacity:1}
 
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
+  .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease;box-shadow:-12px 0 32px rgba(0,0,0,.5)}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
@@ -252,12 +253,13 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 </head>
 <body>
 <div class="ambient-glow" aria-hidden="true"></div>
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="setDrawerOpen(false)"></div>
+
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="side-head">
     <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
-    <button class="close-side-btn" id="closeSideBtn" type="button" title="إغلاق">×</button>
+    <button class="close-side-btn" id="closeSideBtn" type="button" title="إغلاق" onclick="setDrawerOpen(false)">×</button>
   </div>
 
   <div class="search-box">
@@ -313,7 +315,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 <section class="main" id="chatMain">
   <header class="topbar">
     <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
-    <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة">
+    <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة" onclick="toggleDrawerMenu()">
       <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
       <span>المحادثات</span>
     </button>
@@ -445,10 +447,10 @@ const COLOR_THEMES = {
     name: "النيلي الليلي",
     dot: "#2554ff",
     darkBg: "#06070c",
-    glow1: "rgba(37, 84, 255, 0.62)",
-    glow2: "rgba(15, 25, 78, 0.28)",
-    lightGlow1: "rgba(37, 84, 255, 0.30)",
-    lightGlow2: "rgba(133, 134, 255, 0.15)",
+    glow1: "rgba(37, 84, 255, 0.72)",
+    glow2: "rgba(88, 101, 242, 0.36)",
+    lightGlow1: "rgba(37, 84, 255, 0.34)",
+    lightGlow2: "rgba(133, 134, 255, 0.18)",
     darkPanel: "#141928",
     darkSoft: "#292b4b",
     brand: "#8586ff",
@@ -459,10 +461,10 @@ const COLOR_THEMES = {
     name: "البنفسجي الفخم",
     dot: "#8b5cf6",
     darkBg: "#08070e",
-    glow1: "rgba(139, 92, 246, 0.60)",
-    glow2: "rgba(59, 7, 100, 0.28)",
-    lightGlow1: "rgba(139, 92, 246, 0.30)",
-    lightGlow2: "rgba(167, 139, 250, 0.15)",
+    glow1: "rgba(139, 92, 246, 0.68)",
+    glow2: "rgba(109, 40, 217, 0.34)",
+    lightGlow1: "rgba(139, 92, 246, 0.32)",
+    lightGlow2: "rgba(167, 139, 250, 0.16)",
     darkPanel: "#181529",
     darkSoft: "#2e2449",
     brand: "#a78bfa",
@@ -473,10 +475,10 @@ const COLOR_THEMES = {
     name: "الأحمر القرمزي",
     dot: "#ef4444",
     darkBg: "#0d0607",
-    glow1: "rgba(239, 68, 68, 0.58)",
-    glow2: "rgba(127, 29, 29, 0.26)",
-    lightGlow1: "rgba(239, 68, 68, 0.28)",
-    lightGlow2: "rgba(248, 113, 113, 0.14)",
+    glow1: "rgba(239, 68, 68, 0.66)",
+    glow2: "rgba(185, 28, 28, 0.32)",
+    lightGlow1: "rgba(239, 68, 68, 0.30)",
+    lightGlow2: "rgba(248, 113, 113, 0.15)",
     darkPanel: "#211215",
     darkSoft: "#3f1f25",
     brand: "#f87171",
@@ -487,10 +489,10 @@ const COLOR_THEMES = {
     name: "الأسود الفحمي",
     dot: "#18181b",
     darkBg: "#030304",
-    glow1: "rgba(82, 82, 91, 0.48)",
-    glow2: "rgba(24, 24, 27, 0.24)",
-    lightGlow1: "rgba(39, 39, 42, 0.22)",
-    lightGlow2: "rgba(82, 82, 91, 0.12)",
+    glow1: "rgba(95, 95, 108, 0.56)",
+    glow2: "rgba(39, 39, 42, 0.28)",
+    lightGlow1: "rgba(39, 39, 42, 0.24)",
+    lightGlow2: "rgba(82, 82, 91, 0.14)",
     darkPanel: "#0d0e11",
     darkSoft: "#22242a",
     brand: "#d4d4d8",
@@ -501,10 +503,10 @@ const COLOR_THEMES = {
     name: "الزمردي الليلي",
     dot: "#10b981",
     darkBg: "#060b09",
-    glow1: "rgba(16, 185, 129, 0.52)",
-    glow2: "rgba(6, 78, 59, 0.24)",
-    lightGlow1: "rgba(16, 185, 129, 0.28)",
-    lightGlow2: "rgba(52, 211, 153, 0.14)",
+    glow1: "rgba(16, 185, 129, 0.62)",
+    glow2: "rgba(5, 150, 105, 0.30)",
+    lightGlow1: "rgba(16, 185, 129, 0.30)",
+    lightGlow2: "rgba(52, 211, 153, 0.15)",
     darkPanel: "#12211c",
     darkSoft: "#1d3830",
     brand: "#34d399",
@@ -515,10 +517,10 @@ const COLOR_THEMES = {
     name: "الوردي الغسقي",
     dot: "#ec4899",
     darkBg: "#0c070a",
-    glow1: "rgba(236, 72, 153, 0.54)",
-    glow2: "rgba(131, 24, 67, 0.24)",
-    lightGlow1: "rgba(236, 72, 153, 0.28)",
-    lightGlow2: "rgba(244, 114, 182, 0.14)",
+    glow1: "rgba(236, 72, 153, 0.64)",
+    glow2: "rgba(190, 24, 93, 0.30)",
+    lightGlow1: "rgba(236, 72, 153, 0.30)",
+    lightGlow2: "rgba(244, 114, 182, 0.15)",
     darkPanel: "#21141c",
     darkSoft: "#3c2130",
     brand: "#f472b6",
@@ -529,10 +531,10 @@ const COLOR_THEMES = {
     name: "الكهرماني الدافئ",
     dot: "#f59e0b",
     darkBg: "#0b0906",
-    glow1: "rgba(245, 158, 11, 0.52)",
-    glow2: "rgba(120, 53, 15, 0.24)",
-    lightGlow1: "rgba(245, 158, 11, 0.28)",
-    lightGlow2: "rgba(251, 191, 36, 0.14)",
+    glow1: "rgba(245, 158, 11, 0.62)",
+    glow2: "rgba(180, 83, 9, 0.30)",
+    lightGlow1: "rgba(245, 158, 11, 0.30)",
+    lightGlow2: "rgba(251, 191, 36, 0.15)",
     darkPanel: "#1f1b13",
     darkSoft: "#3a2e1c",
     brand: "#fbbf24",
@@ -540,6 +542,22 @@ const COLOR_THEMES = {
     lightPanel: "#ffffff"
   }
 };
+
+function setDrawerOpen(open) {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("drawerBackdrop");
+  if (sb) sb.classList.toggle("open", Boolean(open));
+  if (bd) bd.classList.toggle("open", Boolean(open));
+}
+
+function toggleDrawerMenu() {
+  const sv = document.getElementById("settingsView");
+  const cm = document.getElementById("chatMain");
+  if (sv) sv.classList.remove("open");
+  if (cm) cm.style.display = "";
+  const sb = document.getElementById("sidebar");
+  setDrawerOpen(!(sb && sb.classList.contains("open")));
+}
 
 let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
 if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
@@ -564,8 +582,8 @@ function applyAppearance(modeKey, themeKey, showMsg = false) {
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
-    style.setProperty("--glow-1", "rgba(139, 92, 246, 0.62)");
-    style.setProperty("--glow-2", "rgba(88, 28, 135, 0.28)");
+    style.setProperty("--glow-1", "rgba(139, 92, 246, 0.70)");
+    style.setProperty("--glow-2", "rgba(109, 40, 217, 0.34)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", "#b388ff");
@@ -837,18 +855,6 @@ function closeSettingsView() {
   $("#settingsView").classList.remove("open");
   $("#chatMain").style.display = "";
 }
-
-function setDrawerOpen(open) {
-  $("#sidebar").classList.toggle("open", open);
-  $("#drawerBackdrop").classList.toggle("open", open);
-}
-
-$("#twoLineBtn").onclick = () => {
-  closeSettingsView();
-  setDrawerOpen(!$("#sidebar").classList.contains("open"));
-};
-$("#closeSideBtn").onclick = () => setDrawerOpen(false);
-$("#drawerBackdrop").onclick = () => setDrawerOpen(false);
 
 $("#settingsBtn").onclick = () => openSettingsView();
 $("#backFromSettings").onclick = () => closeSettingsView();
