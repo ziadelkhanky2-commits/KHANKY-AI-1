@@ -39,12 +39,10 @@ body{
   transition:background-color .35s ease, background-image .35s ease, color .25s ease;
   overflow-x:hidden;
 }
-
-/* حركة اللون في الخلفية */
 .glow-layer{
   position:fixed;
-  left:-10%;
-  right:-10%;
+  left:-12%;
+  right:-12%;
   bottom:-75px;
   height:310px;
   pointer-events:none;
@@ -56,20 +54,10 @@ body{
   animation:moveColorGlow 5.5s ease-in-out infinite alternate;
 }
 @keyframes moveColorGlow{
-  0%{
-    transform:translate3d(-14%, 12px, 0) scale(0.95);
-    opacity:.52;
-  }
-  50%{
-    transform:translate3d(4%, -16px, 0) scale(1.08);
-    opacity:.78;
-  }
-  100%{
-    transform:translate3d(15%, 8px, 0) scale(1.02);
-    opacity:.62;
-  }
+  0%{transform:translate3d(-14%, 12px, 0) scale(0.95);opacity:.52}
+  50%{transform:translate3d(4%, -16px, 0) scale(1.08);opacity:.78}
+  100%{transform:translate3d(15%, 8px, 0) scale(1.02);opacity:.62}
 }
-
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .app{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:300px 1fr}
@@ -201,8 +189,8 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  .sidebar{display:none;position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);z-index:1000;box-shadow:-12px 0 32px rgba(0,0,0,.55)}
-  .sidebar.mobile-open{display:flex !important}
+  .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
+  .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
   .quick-cards{grid-template-columns:1fr}
@@ -215,12 +203,12 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 </head>
 <body>
 <div class="glow-layer" aria-hidden="true"></div>
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMobileDrawer()"></div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="side-head">
     <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
-    <button class="close-side-btn" id="closeSideBtn" type="button" title="إغلاق" onclick="closeMobileDrawer()">×</button>
+    <button class="close-side-btn" id="closeSideBtn" type="button" title="إغلاق">×</button>
   </div>
 
   <div class="search-box">
@@ -276,7 +264,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 <section class="main" id="chatMain">
   <header class="topbar">
     <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
-    <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة" onclick="toggleMobileDrawer()">
+    <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة">
       <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
       <span>المحادثات</span>
     </button>
@@ -385,28 +373,6 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 </section>
 </div><div class="toast" id="toast"></div>
 <script>
-function openMobileDrawer(){
-  const sb=document.getElementById("sidebar");
-  const bd=document.getElementById("drawerBackdrop");
-  if(sb)sb.classList.add("mobile-open","open");
-  if(bd)bd.classList.add("open");
-}
-function closeMobileDrawer(){
-  const sb=document.getElementById("sidebar");
-  const bd=document.getElementById("drawerBackdrop");
-  if(sb)sb.classList.remove("mobile-open","open");
-  if(bd)bd.classList.remove("open");
-}
-function toggleMobileDrawer(){
-  const sv=document.getElementById("settingsView");
-  const cm=document.getElementById("chatMain");
-  if(sv)sv.classList.remove("open");
-  if(cm)cm.style.display="";
-  const sb=document.getElementById("sidebar");
-  if(sb && sb.classList.contains("mobile-open"))closeMobileDrawer();
-  else openMobileDrawer();
-}
-
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
@@ -684,7 +650,7 @@ function closeFeaturePanel() {
 function usePromptTemplate(text) {
   closeSettingsView();
   closeFeaturePanel();
-  closeMobileDrawer();
+  setDrawerOpen(false);
   $("#prompt").value = text;
   $("#prompt").focus();
   toast("تم وضع الطلب في شريط الكتابة");
@@ -692,7 +658,7 @@ function usePromptTemplate(text) {
 
 function openFeaturePanel(type) {
   closeSettingsView();
-  closeMobileDrawer();
+  setDrawerOpen(false);
   const panel = $("#featurePanel");
   const title = $("#featureTitle");
   const body = $("#featureBody");
@@ -710,7 +676,7 @@ function openFeaturePanel(type) {
         <button class="quick-card" id="libSearchJump" type="button"><strong>بحث سريع</strong><span>ابحث في محادثاتك الآن</span></button>
       </div>`;
     $("#libSearchJump").onclick = () => {
-      openMobileDrawer();
+      setDrawerOpen(true);
       setTimeout(() => $("#chatSearch").focus(), 200);
     };
   } else if (type === "photos") {
@@ -808,7 +774,7 @@ function openFeaturePanel(type) {
 $("#closeFeaturePanel").onclick = () => closeFeaturePanel();
 
 function openSettingsView() {
-  closeMobileDrawer();
+  setDrawerOpen(false);
   closeFeaturePanel();
   $("#chatMain").style.display = "none";
   $("#settingsView").classList.add("open");
@@ -819,9 +785,17 @@ function closeSettingsView() {
   $("#chatMain").style.display = "";
 }
 
-$("#twoLineBtn").onclick = () => toggleMobileDrawer();
-$("#closeSideBtn").onclick = () => closeMobileDrawer();
-$("#drawerBackdrop").onclick = () => closeMobileDrawer();
+function setDrawerOpen(open) {
+  $("#sidebar").classList.toggle("open", open);
+  $("#drawerBackdrop").classList.toggle("open", open);
+}
+
+$("#twoLineBtn").onclick = () => {
+  closeSettingsView();
+  setDrawerOpen(!$("#sidebar").classList.contains("open"));
+};
+$("#closeSideBtn").onclick = () => setDrawerOpen(false);
+$("#drawerBackdrop").onclick = () => setDrawerOpen(false);
 
 $("#settingsBtn").onclick = () => openSettingsView();
 $("#backFromSettings").onclick = () => closeSettingsView();
@@ -900,7 +874,7 @@ function createChat() {
   saveToStorage();
   renderChat();
   renderHistory();
-  closeMobileDrawer();
+  setDrawerOpen(false);
 }
 
 function clearAllChats() {
@@ -935,7 +909,7 @@ function renderHistory() {
       closeFeaturePanel();
       renderChat();
       renderHistory();
-      closeMobileDrawer();
+      setDrawerOpen(false);
     };
     const d = document.createElement("button");
     d.className = "delete-chat";
