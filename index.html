@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,textarea,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
-.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:14px;z-index:30}
+.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
 .mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}
@@ -19,15 +19,17 @@
 .search-box input:focus{border-color:var(--brand)}
 .search-ico{position:absolute;right:11px;color:var(--muted);font-size:14px;pointer-events:none}
 
-.nav-group{display:grid;gap:4px}
-.nav-item{border:0;background:transparent;color:var(--ink);padding:10px 12px;border-radius:11px;font-size:14px;font-weight:650;display:flex;align-items:center;justify-content:space-between;text-align:right;width:100%;transition:background .15s ease}
-.nav-item:hover{background:var(--soft);color:var(--brand)}
+.nav-group{display:grid;gap:3px}
+.nav-item{border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:11px;font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:space-between;text-align:right;width:100%;transition:background .15s ease}
+.nav-item:hover,.nav-item.active-nav{background:var(--soft);color:var(--brand)}
 .nav-item-main{display:flex;align-items:center;gap:10px}
+.nav-ico{width:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
+.nav-item:hover .nav-ico,.nav-item.active-nav .nav-ico{color:var(--brand)}
 
 .section-label{font-size:12px;font-weight:750;color:var(--muted);padding:4px 6px 0;display:flex;align-items:center;justify-content:space-between}
-.history{display:grid;gap:5px;overflow:auto;max-height:34vh;padding-left:2px}
+.history{display:grid;gap:5px;overflow:auto;max-height:26vh;padding-left:2px}
 .history-item{display:flex;gap:5px}
-.history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:right;padding:9px 10px;border-radius:10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:right;padding:8px 10px;border-radius:10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .history-item.active button:first-child{background:var(--soft);color:var(--brand);font-weight:700}
 .delete-chat{border:0;background:transparent;color:var(--muted);padding:0 7px;border-radius:8px}
 .delete-chat:hover{color:#ff7b8a;background:#ffffff0d}
@@ -39,6 +41,24 @@
 .settings-btn:hover{background:#343761;transform:translateY(-1px)}
 .settings-btn svg{transition:transform .35s ease}
 .settings-btn:hover svg{transform:rotate(65deg)}
+
+/* لوحات المميزات الفرعية (المكتبة، الصور، الطلبات المُجدوَلة، الطلاب، تخصيص) */
+.feature-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;gap:14px;flex-direction:column}
+.feature-panel.open{display:flex}
+.feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #2b334866;padding-bottom:10px}
+.feature-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.feature-close{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:4px 10px;font-size:12.5px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.photo-grid img{width:100%;height:110px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.quick-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.quick-card{border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:12px;text-align:right;display:grid;gap:4px;transition:border-color .15s ease}
+.quick-card:hover{border-color:var(--brand)}
+.quick-card strong{font-size:13.5px;color:var(--ink)}
+.quick-card span{font-size:12px;color:var(--muted)}
+.custom-row{display:grid;gap:8px}
+.custom-row label{font-size:13px;color:var(--muted);font-weight:700}
+.custom-row input,.custom-row textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:13.5px;outline:0}
+.save-pref-btn{justify-self:start;border:0;background:var(--brand);color:#fff;padding:9px 16px;border-radius:11px;font-size:13px;font-weight:750}
 
 /* صفحة الإعدادات */
 .settings-view{display:none;flex-direction:column;flex:1;background:var(--bg)}
@@ -69,7 +89,7 @@ button.settings-row:hover{background:#ffffff07}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
-.chat-wrap{width:min(930px,100%);margin:0 auto;padding:28px 22px 18px;flex:1;display:flex;flex-direction:column}
+.chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 28px}
 .hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900}
 h1{font-size:32px}.welcome p{color:var(--muted)}
@@ -103,7 +123,7 @@ h1{font-size:32px}.welcome p{color:var(--muted)}
   .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
-  .chat-wrap{padding:22px 14px}
+  .chat-wrap{padding:20px 14px}
   .composer-area{padding:10px 12px 16px}
   .composer{padding:8px 10px;gap:6px}
   .composer textarea{font-size:14px;padding:11px 6px}
@@ -127,13 +147,19 @@ h1{font-size:32px}.welcome p{color:var(--muted)}
 
   <div class="nav-group">
     <button class="nav-item" id="navLibrary" type="button">
-      <span class="nav-item-main"><span>❖</span><span>المكتبة</span></span>
+      <span class="nav-item-main"><span class="nav-ico">❖</span><span>المكتبة</span></span>
     </button>
     <button class="nav-item" id="navPhotos" type="button">
-      <span class="nav-item-main"><span>🖼️</span><span>الصور</span></span>
+      <span class="nav-item-main"><span class="nav-ico">🖼</span><span>الصور</span></span>
     </button>
-    <button class="nav-item" id="navIdeas" type="button">
-      <span class="nav-item-main"><span>✨</span><span>أفكار سريعة</span></span>
+    <button class="nav-item" id="navScheduled" type="button">
+      <span class="nav-item-main"><span class="nav-ico">🕒</span><span>الطلبات المُجدوَلة</span></span>
+    </button>
+    <button class="nav-item" id="navStudents" type="button">
+      <span class="nav-item-main"><span class="nav-ico">🎓</span><span>الطلاب</span></span>
+    </button>
+    <button class="nav-item" id="navCustomize" type="button">
+      <span class="nav-item-main"><span class="nav-ico">◎</span><span>تخصيص</span></span>
     </button>
   </div>
 
@@ -170,6 +196,14 @@ h1{font-size:32px}.welcome p{color:var(--muted)}
     </button>
   </header>
   <main class="chat-wrap">
+    <section class="feature-panel" id="featurePanel">
+      <div class="feature-head">
+        <div class="feature-title" id="featureTitle">❖ المكتبة</div>
+        <button class="feature-close" id="closeFeaturePanel" type="button">إغلاق</button>
+      </div>
+      <div id="featureBody"></div>
+    </section>
+
     <section class="welcome" id="welcome"><div class="hero-mark">K</div><h1>كيف أستطيع مساعدتك؟</h1><p>اسأل عن موضوع، أو ابعت صورة واسأل عنها.</p></section>
     <section class="messages" id="messages"></section>
   </main>
@@ -252,8 +286,20 @@ h1{font-size:32px}.welcome p{color:var(--muted)}
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
+const STORAGE_CUSTOM_KEY = "khanky_ai_custom_v1";
 let latestCompressedImage = "";
 let currentVoiceLang = "ar-EG";
+let customPrefs = { persona: "", extraPrompt: "" };
+
+try {
+  const savedPref = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "{}");
+  if (savedPref && typeof savedPref === "object") {
+    customPrefs = {
+      persona: savedPref.persona || "",
+      extraPrompt: savedPref.extraPrompt || ""
+    };
+  }
+} catch (e) {}
 
 async function compressImage(dataUrl) {
   try {
@@ -318,8 +364,110 @@ let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
+function setActiveNav(id) {
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active-nav"));
+  if (id && $(id)) $(id).classList.add("active-nav");
+}
+
+function closeFeaturePanel() {
+  $("#featurePanel").classList.remove("open");
+  setActiveNav(null);
+}
+
+function usePromptTemplate(text) {
+  closeSettingsView();
+  closeFeaturePanel();
+  setDrawerOpen(false);
+  $("#prompt").value = text;
+  $("#prompt").focus();
+  toast("تم وضع الطلب في شريط الكتابة");
+}
+
+function openFeaturePanel(type) {
+  closeSettingsView();
+  setDrawerOpen(false);
+  const panel = $("#featurePanel");
+  const title = $("#featureTitle");
+  const body = $("#featureBody");
+  panel.classList.add("open");
+
+  if (type === "library") {
+    setActiveNav("#navLibrary");
+    title.textContent = "❖ المكتبة";
+    const totalMsgs = chats.reduce((acc, c) => acc + (c.messages?.length || 0), 0);
+    body.innerHTML = `
+      <div class="quick-cards">
+        <div class="quick-card"><strong>عدد المحادثات</strong><span>${chats.length} محادثة محفوظة</span></div>
+        <div class="quick-card"><strong>إجمالي الرسائل</strong><span>${totalMsgs} رسالة في السجل</span></div>
+        <button class="quick-card" id="libSearchJump" type="button"><strong>بحث في المكتبة</strong><span>انتقل للبحث السريع عن محادثة</span></button>
+      </div>`;
+    $("#libSearchJump").onclick = () => {
+      setDrawerOpen(true);
+      setTimeout(() => $("#chatSearch").focus(), 200);
+    };
+  } else if (type === "photos") {
+    setActiveNav("#navPhotos");
+    title.textContent = "🖼 الصور";
+    const imgs = [];
+    chats.forEach(c => (c.messages || []).forEach(m => (m.imgs || []).forEach(src => imgs.push(src))));
+    if (!imgs.length) {
+      body.innerHTML = `<p style="color:var(--muted);margin:0">لا توجد صور مرفقة في المحادثات بعد. يمكنك إرفاق صورة من زر <strong>＋</strong> في الأسفل.</p>`;
+    } else {
+      body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 18).map(src => `<img src="${src}" alt="مرفق">`).join("")}</div>`;
+    }
+  } else if (type === "scheduled") {
+    setActiveNav("#navScheduled");
+    title.textContent = "🕒 الطلبات المُجدوَلة";
+    const tasks = [
+      { t: "ملخص يومي سريع", d: "لخّص أهم النقاط في موضوع معين بوضوح", p: "لخّص لي هذا الموضوع في نقاط واضحة ومختصرة: " },
+      { t: "مراجعة وتحسين نص", d: "صحّح الأخطاء اللغوية وحسّن الأسلوب", p: "راجع النص التالي وحسّن صياغته: " },
+      { t: "خطة عمل منظمة", d: "قسّم هدفاً إلى خطوات عملية يومية", p: "اعمل لي خطة خطوة بخطوة لتحقيق: " }
+    ];
+    body.innerHTML = `<div class="quick-cards">${tasks.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
+    body.querySelectorAll(".quick-card").forEach(btn => {
+      btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || "");
+    });
+  } else if (type === "students") {
+    setActiveNav("#navStudents");
+    title.textContent = "🎓 الطلاب";
+    const studyTools = [
+      { t: "شرح مبسّط لدرس", d: "اشرح فكرة دراسية بأمثلة سهلة", p: "اشرح لي هذا الدرس ببساطة مع أمثلة: " },
+      { t: "اختبار تدريبي", d: "أنشئ أسئلة مراجعة مع الحلول", p: "اعمل لي اختبار أسئلة تدريبية في مادة: " },
+      { t: "حل وشرح مسألة", d: "وضّح خطوات الحل خطوة بخطوة", p: "اشرح لي طريقة حل هذه المسألة خطوة بخطوة: " }
+    ];
+    body.innerHTML = `<div class="quick-cards">${studyTools.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
+    body.querySelectorAll(".quick-card").forEach(btn => {
+      btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || "");
+    });
+  } else if (type === "customize") {
+    setActiveNav("#navCustomize");
+    title.textContent = "◎ تخصيص";
+    body.innerHTML = `
+      <div class="custom-row">
+        <label for="prefPersona">أسلوب الرد المفضّل</label>
+        <input id="prefPersona" type="text" placeholder="مثال: مختصر ومباشر، أو ودود ومفصّل" value="${escapeHTML(customPrefs.persona)}">
+      </div>
+      <div class="custom-row">
+        <label for="prefExtra">تعليمات إضافية لـ KHANKY AI</label>
+        <textarea id="prefExtra" rows="2" placeholder="مثال: استخدم أمثلة عملية عند الشرح">${escapeHTML(customPrefs.extraPrompt)}</textarea>
+      </div>
+      <button class="save-pref-btn" id="saveCustomBtn" type="button">حفظ التخصيص</button>`;
+    $("#saveCustomBtn").onclick = () => {
+      customPrefs = {
+        persona: ($("#prefPersona")?.value || "").trim(),
+        extraPrompt: ($("#prefExtra")?.value || "").trim()
+      };
+      try { localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customPrefs)); } catch (e) {}
+      toast("تم حفظ إعدادات التخصيص");
+    };
+  }
+}
+
+$("#closeFeaturePanel").onclick = () => closeFeaturePanel();
+
 function openSettingsView() {
   setDrawerOpen(false);
+  closeFeaturePanel();
   $("#chatMain").style.display = "none";
   $("#settingsView").classList.add("open");
 }
@@ -354,25 +502,11 @@ $("#settingsNewChat").onclick = () => {
   createChat();
 };
 
-$("#navLibrary").onclick = () => {
-  closeSettingsView();
-  $("#chatSearch").focus();
-  toast("اكتب كلمة للبحث في محادثاتك");
-};
-
-$("#navPhotos").onclick = () => {
-  closeSettingsView();
-  setDrawerOpen(false);
-  $("#fileInput").click();
-};
-
-$("#navIdeas").onclick = () => {
-  closeSettingsView();
-  setDrawerOpen(false);
-  $("#prompt").value = "اعطني أفكار سريعة ومفيدة أقدر أسألك عنها";
-  $("#prompt").focus();
-  toast("تم تجهيز اقتراح سريع");
-};
+$("#navLibrary").onclick = () => openFeaturePanel("library");
+$("#navPhotos").onclick = () => openFeaturePanel("photos");
+$("#navScheduled").onclick = () => openFeaturePanel("scheduled");
+$("#navStudents").onclick = () => openFeaturePanel("students");
+$("#navCustomize").onclick = () => openFeaturePanel("customize");
 
 $("#chatSearch").addEventListener("input", () => renderHistory());
 
@@ -565,6 +699,7 @@ $("#chatForm").addEventListener("submit", async e => {
   e.preventDefault(); if (busy) return;
   const text = $("#prompt").value.trim();
   if (!text && !selectedFiles.length && !latestCompressedImage) return;
+  closeFeaturePanel();
   let c = current(); if (!c) { createChat(); c = current(); }
   $("#welcome").style.display = "none"; $("#prompt").value = "";
 
@@ -600,7 +735,9 @@ $("#chatForm").addEventListener("submit", async e => {
   const pending = addMessage("assistant", "يفكر KHANKY AI…", []);
 
   try {
-    const sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
+    let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
+    if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
+    if (customPrefs.extraPrompt) sys += ` تعليمات إضافية: ${customPrefs.extraPrompt}.`;
     const promptToSend = text || (compressedImgs.length ? "ما هذا؟ صِف الصورة دي بالتفصيل" : "أهلا");
 
     const payload = {
