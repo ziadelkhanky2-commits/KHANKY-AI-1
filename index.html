@@ -7,7 +7,8 @@
 :root{
   color-scheme:dark;
   --bg:#06070c;
-  --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%);
+  --glow-1:rgba(26, 58, 168, 0.52);
+  --glow-2:rgba(15, 25, 78, 0.24);
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -30,15 +31,80 @@ html.light-mode{
 body{
   margin:0;
   background-color:var(--bg);
-  background-image:var(--bg-grad);
-  background-attachment:fixed;
   color:var(--ink);
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
-  transition:background-color .35s ease, background-image .35s ease, color .25s ease;
+  transition:background-color .35s ease, color .25s ease;
+  overflow-x:hidden;
 }
+
+/* طبقة الإضاءة اللونية المتحركة في الخلفية */
+.ambient-glow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.ambient-glow::before,
+.ambient-glow::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  filter:blur(65px);
+  will-change:transform, opacity;
+  transition:background .5s ease;
+}
+.ambient-glow::before{
+  width:130vw;
+  height:56vh;
+  left:-15vw;
+  bottom:-26vh;
+  background:radial-gradient(ellipse at center, var(--glow-1) 0%, var(--glow-2) 52%, transparent 78%);
+  animation:auroraWaveMain 9s ease-in-out infinite alternate;
+}
+.ambient-glow::after{
+  width:85vw;
+  height:42vh;
+  right:-10vw;
+  bottom:-20vh;
+  background:radial-gradient(ellipse at center, var(--glow-1) 0%, transparent 72%);
+  opacity:.75;
+  animation:auroraWaveSub 12s ease-in-out infinite alternate;
+}
+
+@keyframes auroraWaveMain{
+  0%{
+    transform:translate3d(-7%, 2%, 0) scale(0.96);
+    opacity:.78;
+  }
+  50%{
+    transform:translate3d(4%, -5%, 0) scale(1.06);
+    opacity:1;
+  }
+  100%{
+    transform:translate3d(9%, 1%, 0) scale(0.98);
+    opacity:.84;
+  }
+}
+
+@keyframes auroraWaveSub{
+  0%{
+    transform:translate3d(8%, 0%, 0) scale(1.04);
+    opacity:.6;
+  }
+  50%{
+    transform:translate3d(-6%, -6%, 0) scale(0.94);
+    opacity:.92;
+  }
+  100%{
+    transform:translate3d(-10%, 2%, 0) scale(1.05);
+    opacity:.68;
+  }
+}
+
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
-.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
+.app{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
@@ -104,7 +170,7 @@ button{cursor:pointer;color:inherit}
 .theme-swatch{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 75%, transparent);border-radius:12px;padding:9px 10px;display:flex;align-items:center;gap:9px;text-align:right;transition:all .18s ease}
 .theme-swatch:hover{border-color:var(--brand);transform:translateY(-1px)}
 .theme-swatch.active{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);background:var(--soft)}
-.swatch-dot{width:22px;height:22px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,.22)}
+.swatch-dot{width:22px;height:22px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,.25)}
 .theme-swatch span{font-size:12px;font-weight:700;color:var(--ink)}
 
 /* صفحة الإعدادات */
@@ -158,7 +224,10 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .voice-btn-modern:hover{background:#343761;transform:translateY(-1px)}
 .voice-btn-modern.listening{background:#461e2b;border-color:#ff7b8a;color:#ff9aa6;animation:pulseMic 1.2s infinite}
 @keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(255,123,138,.45)}50%{box-shadow:0 0 0 8px rgba(255,123,138,0)}}
-.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px;flex-shrink:0;display:grid;place-items:center}
+.send{width:46px;height:46px;border:0;border-radius:15px;background:var(--brand);color:#ffffff;flex-shrink:0;display:grid;place-items:center;transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;box-shadow:0 6px 18px rgba(133,134,255,.28)}
+.send:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.send:active:not(:disabled){transform:scale(0.96)}
+.send svg{width:21px;height:21px;display:block;transform:translateX(-1px)}
 .composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:220px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
@@ -175,11 +244,14 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
   .composer-area{padding:10px 12px 16px}
   .composer{padding:8px 10px;gap:6px}
   .composer textarea{font-size:14px;padding:11px 6px}
-  .plus-attach,.voice-btn-modern,.send{width:40px;height:40px;border-radius:12px}
+  .plus-attach,.voice-btn-modern{width:40px;height:40px;border-radius:12px}
+  .send{width:42px;height:42px;border-radius:13px}
+  .send svg{width:19px;height:19px}
 }
 </style>
 </head>
 <body>
+<div class="ambient-glow" aria-hidden="true"></div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
@@ -273,7 +345,12 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
             <line x1="8" y1="22" x2="16" y2="22"></line>
           </svg>
         </button>
-        <button class="send" id="sendBtn" type="submit" title="إرسال">➤</button>
+        <button class="send" id="sendBtn" type="submit" title="إرسال" aria-label="إرسال">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.5 12L4.2 4.3c-.6-.27-1.22.3-.98.92l3.18 6.75-3.18 6.75c-.24.62.38 1.19.98.92L21.5 12z"></path>
+            <path d="M6.4 12H13.5"></path>
+          </svg>
+        </button>
       </div>
     </form>
   </div>
@@ -368,72 +445,98 @@ const COLOR_THEMES = {
     name: "النيلي الليلي",
     dot: "#2554ff",
     darkBg: "#06070c",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%)",
+    glow1: "rgba(37, 84, 255, 0.56)",
+    glow2: "rgba(15, 25, 78, 0.25)",
+    lightGlow1: "rgba(37, 84, 255, 0.28)",
+    lightGlow2: "rgba(133, 134, 255, 0.14)",
     darkPanel: "#141928",
     darkSoft: "#292b4b",
     brand: "#8586ff",
     lightBg: "#f2f5fc",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(59, 108, 255, 0.18) 0%, rgba(133, 134, 255, 0.08) 50%, rgba(242, 245, 252, 0) 80%)",
     lightPanel: "#ffffff"
   },
   midnight_violet: {
     name: "البنفسجي الفخم",
     dot: "#8b5cf6",
     darkBg: "#08070e",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(109, 40, 217, 0.44) 0%, rgba(59, 7, 100, 0.18) 45%, rgba(8, 7, 14, 0) 78%)",
+    glow1: "rgba(139, 92, 246, 0.54)",
+    glow2: "rgba(59, 7, 100, 0.25)",
+    lightGlow1: "rgba(139, 92, 246, 0.28)",
+    lightGlow2: "rgba(167, 139, 250, 0.14)",
     darkPanel: "#181529",
     darkSoft: "#2e2449",
     brand: "#a78bfa",
     lightBg: "#f6f3ff",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.2) 0%, rgba(167, 139, 250, 0.08) 50%, rgba(246, 243, 255, 0) 80%)",
+    lightPanel: "#ffffff"
+  },
+  crimson_red: {
+    name: "الأحمر القرمزي",
+    dot: "#ef4444",
+    darkBg: "#0d0607",
+    glow1: "rgba(239, 68, 68, 0.52)",
+    glow2: "rgba(127, 29, 29, 0.24)",
+    lightGlow1: "rgba(239, 68, 68, 0.26)",
+    lightGlow2: "rgba(248, 113, 113, 0.12)",
+    darkPanel: "#211215",
+    darkSoft: "#3f1f25",
+    brand: "#f87171",
+    lightBg: "#fef2f2",
+    lightPanel: "#ffffff"
+  },
+  obsidian_black: {
+    name: "الأسود الفحمي",
+    dot: "#18181b",
+    darkBg: "#030304",
+    glow1: "rgba(63, 63, 70, 0.42)",
+    glow2: "rgba(24, 24, 27, 0.22)",
+    lightGlow1: "rgba(39, 39, 42, 0.20)",
+    lightGlow2: "rgba(82, 82, 91, 0.10)",
+    darkPanel: "#0d0e11",
+    darkSoft: "#22242a",
+    brand: "#d4d4d8",
+    lightBg: "#f4f4f5",
     lightPanel: "#ffffff"
   },
   emerald_night: {
     name: "الزمردي الليلي",
     dot: "#10b981",
     darkBg: "#060b09",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 78, 59, 0.15) 45%, rgba(6, 11, 9, 0) 78%)",
+    glow1: "rgba(16, 185, 129, 0.46)",
+    glow2: "rgba(6, 78, 59, 0.22)",
+    lightGlow1: "rgba(16, 185, 129, 0.26)",
+    lightGlow2: "rgba(52, 211, 153, 0.12)",
     darkPanel: "#12211c",
     darkSoft: "#1d3830",
     brand: "#34d399",
     lightBg: "#f1faf6",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.08) 50%, rgba(241, 250, 246, 0) 80%)",
     lightPanel: "#ffffff"
   },
   rose_dusk: {
     name: "الوردي الغسقي",
     dot: "#ec4899",
     darkBg: "#0c070a",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(219, 39, 119, 0.36) 0%, rgba(131, 24, 67, 0.15) 45%, rgba(12, 7, 10, 0) 78%)",
+    glow1: "rgba(236, 72, 153, 0.48)",
+    glow2: "rgba(131, 24, 67, 0.22)",
+    lightGlow1: "rgba(236, 72, 153, 0.26)",
+    lightGlow2: "rgba(244, 114, 182, 0.12)",
     darkPanel: "#21141c",
     darkSoft: "#3c2130",
     brand: "#f472b6",
     lightBg: "#fdf2f8",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(236, 72, 153, 0.18) 0%, rgba(244, 114, 182, 0.08) 50%, rgba(253, 242, 248, 0) 80%)",
     lightPanel: "#ffffff"
   },
   amber_glow: {
     name: "الكهرماني الدافئ",
     dot: "#f59e0b",
     darkBg: "#0b0906",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(217, 119, 6, 0.35) 0%, rgba(120, 53, 15, 0.15) 45%, rgba(11, 9, 6, 0) 78%)",
+    glow1: "rgba(245, 158, 11, 0.46)",
+    glow2: "rgba(120, 53, 15, 0.22)",
+    lightGlow1: "rgba(245, 158, 11, 0.26)",
+    lightGlow2: "rgba(251, 191, 36, 0.12)",
     darkPanel: "#1f1b13",
     darkSoft: "#3a2e1c",
     brand: "#fbbf24",
     lightBg: "#fffbeb",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(245, 158, 11, 0.18) 0%, rgba(251, 191, 36, 0.08) 50%, rgba(255, 251, 235, 0) 80%)",
-    lightPanel: "#ffffff"
-  },
-  classic_slate: {
-    name: "الداكن الكلاسيكي",
-    dot: "#64748b",
-    darkBg: "#111522",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(71, 85, 105, 0.24) 0%, rgba(25, 31, 48, 0.1) 50%, rgba(17, 21, 34, 0) 80%)",
-    darkPanel: "#191f30",
-    darkSoft: "#292b4b",
-    brand: "#8586ff",
-    lightBg: "#f5f7fb",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(100, 116, 139, 0.15) 0%, rgba(148, 163, 184, 0.07) 50%, rgba(245, 247, 251, 0) 80%)",
     lightPanel: "#ffffff"
   }
 };
@@ -461,19 +564,22 @@ function applyAppearance(modeKey, themeKey, showMsg = false) {
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
-    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.48) 0%, rgba(88, 28, 135, 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--glow-1", "rgba(139, 92, 246, 0.58)");
+    style.setProperty("--glow-2", "rgba(88, 28, 135, 0.26)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", "#b388ff");
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
-    style.setProperty("--bg-grad", th.lightGrad);
+    style.setProperty("--glow-1", th.lightGlow1);
+    style.setProperty("--glow-2", th.lightGlow2);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
   } else {
     style.setProperty("--bg", th.darkBg);
-    style.setProperty("--bg-grad", th.darkGrad);
+    style.setProperty("--glow-1", th.glow1);
+    style.setProperty("--glow-2", th.glow2);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
@@ -692,7 +798,7 @@ function openFeaturePanel(type) {
         <button class="mode-pill ${currentModeKey === "day" ? "active" : ""}" data-mode="day" type="button">☀️ النهار</button>
         <button class="mode-pill ${currentModeKey === "purple" ? "active" : ""}" data-mode="purple" type="button">💜 البنفسجي</button>
       </div>
-      <div class="feature-sub-label">التدرجات والألوان</div>
+      <div class="feature-sub-label">التدرجات والألوان المتحركة</div>
       <div class="theme-swatches">
         ${Object.entries(COLOR_THEMES).map(([k, v]) => `
           <button class="theme-swatch ${k === currentThemeKey ? "active" : ""}" data-theme="${k}" type="button">
