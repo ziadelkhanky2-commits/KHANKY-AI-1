@@ -36,24 +36,37 @@ body{
   color:var(--ink);
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
   transition:background-color .35s ease, background-image .35s ease, color .25s ease;
+  position:relative;
+  overflow-x:hidden;
+  isolation:isolate;
+}
+
+/* طبقة خلفية مستقلة لتحريك الألوان دون التأثير على الإيموجي أو العناصر */
+body.color-motion-active::before{
+  content:"";
+  position:fixed;
+  inset:-18%;
+  background-image:var(--bg-grad);
+  background-size:160% 160%;
+  background-position:50% 95%;
+  opacity:0.9;
+  z-index:-1;
+  pointer-events:none;
   animation:ambientGlowShift 7s ease-in-out infinite alternate;
 }
 
 @keyframes ambientGlowShift{
   0%{
-    background-position:25% 98%;
-    background-size:145% 145%;
-    filter:hue-rotate(0deg) saturate(1.1);
+    transform:translate3d(-3%, 2%, 0) scale(1);
+    opacity:0.78;
   }
   50%{
-    background-position:50% 88%;
-    background-size:165% 160%;
-    filter:hue-rotate(24deg) saturate(1.35);
+    transform:translate3d(0%, -3%, 0) scale(1.08);
+    opacity:1;
   }
   100%{
-    background-position:75% 98%;
-    background-size:150% 148%;
-    filter:hue-rotate(-20deg) saturate(1.2);
+    transform:translate3d(3%, 2%, 0) scale(1.03);
+    opacity:0.84;
   }
 }
 
@@ -97,7 +110,7 @@ button{cursor:pointer;color:inherit}
 .settings-btn:hover svg{transform:rotate(65deg)}
 
 /* لوحات المميزات الفرعية وميزة الألوان والأوضاع */
-.feature-panel{display:none;background:color-mix(in srgb, var(--panel) 88%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;gap:12px;flex-direction:column}
+.feature-panel{display:none;background:color-mix(in srgb, var(--panel) 92%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;gap:12px;flex-direction:column}
 .feature-panel.open{display:flex}
 .feature-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .feature-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px;color:var(--ink)}
@@ -116,13 +129,42 @@ button{cursor:pointer;color:inherit}
 .custom-row input,.custom-row textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12.5px;outline:0}
 .save-pref-btn{justify-self:start;border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:750}
 
+.motion-toggle-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:12px;
+  padding:10px 12px;
+}
+.motion-toggle-title{font-size:13px;font-weight:800;color:var(--ink)}
+.motion-toggle-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.motion-switch-btn{
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:12px;
+  font-weight:800;
+  flex-shrink:0;
+  transition:all .18s ease;
+}
+.motion-switch-btn.on{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:#fff;
+}
+
 .mode-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mode-pill{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 75%, transparent);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:750;color:var(--ink);transition:all .18s ease}
+.mode-pill{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:750;color:var(--ink);transition:all .18s ease}
 .mode-pill:hover{border-color:var(--brand)}
 .mode-pill.active{border-color:var(--brand);background:var(--soft);color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
 
 .theme-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}
-.theme-swatch{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 75%, transparent);border-radius:12px;padding:9px 10px;display:flex;align-items:center;gap:9px;text-align:right;transition:all .18s ease}
+.theme-swatch{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 10px;display:flex;align-items:center;gap:9px;text-align:right;transition:all .18s ease}
 .theme-swatch:hover{border-color:var(--brand);transform:translateY(-1px)}
 .theme-swatch.active{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);background:var(--soft)}
 .swatch-dot{width:22px;height:22px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,.22)}
@@ -137,7 +179,7 @@ button{cursor:pointer;color:inherit}
 .back-btn:hover{background:#343761}
 .settings-body{width:min(760px,100%);margin:0 auto;padding:24px 18px 40px;display:grid;gap:22px}
 .settings-group-title{font-size:13px;font-weight:750;color:var(--muted);margin-bottom:8px;padding:0 4px}
-.settings-card{background:color-mix(in srgb, var(--panel) 90%, transparent);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.settings-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:right;transition:background .15s ease}
 .settings-row:last-child{border-bottom:0}
 button.settings-row:hover{background:#ffffff07}
@@ -150,7 +192,22 @@ button.settings-row:hover{background:#ffffff07}
 .danger-text{color:#ff9aa6}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
-.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:color-mix(in srgb, var(--panel) 88%, transparent);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+
+/* الشريط العلوي ثابت اللون مع الثيم المختار */
+.topbar{
+  height:68px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  background-color:var(--panel) !important;
+  background-image:none !important;
+  position:sticky;
+  top:0;
+  z-index:20;
+  isolation:isolate;
+}
 .two-line-btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .18s ease}
 .two-line-btn:hover{background:#333761}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
@@ -168,8 +225,30 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .msg img{width:180px !important;max-width:180px !important;height:auto !important;display:block;margin-top:8px;border-radius:12px}
 .msg-tools{display:flex;gap:6px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px}
 
-.composer-area{position:sticky;bottom:0;padding:12px 22px 18px;background:transparent}
-.composer{width:min(880px,100%);margin:0 auto;background:color-mix(in srgb, var(--panel) 84%, #0a0c14);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+/* الشريط السفلي ثابت اللون مع الثيم المختار */
+.composer-area{
+  position:sticky;
+  bottom:0;
+  padding:12px 22px 18px;
+  background-color:var(--bg) !important;
+  background-image:none !important;
+  border-top:1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  z-index:20;
+  isolation:isolate;
+}
+.composer{
+  width:min(880px,100%);
+  margin:0 auto;
+  background-color:var(--panel) !important;
+  background-image:none !important;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 10px 28px rgba(0,0,0,.22);
+}
 .plus-attach{width:42px;height:42px;border-radius:13px;border:0;background:transparent;color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center;flex-shrink:0}
 .plus-attach:hover{background:var(--soft)}
 .composer textarea{flex:1;min-width:0;border:0;outline:0;padding:11px 8px;background:transparent;color:var(--ink);resize:none;height:44px;min-height:44px;max-height:140px;line-height:22px;font-size:15px;overflow-y:auto;white-space:nowrap;text-overflow:ellipsis}
@@ -319,6 +398,16 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
           </div>
           <span class="settings-row-action">‹</span>
         </button>
+        <button class="settings-row" id="settingsToggleMotion" type="button">
+          <div class="settings-row-info">
+            <span class="settings-row-ico">✨</span>
+            <div>
+              <div class="settings-row-label">ميزة تحريك الألوان</div>
+              <div class="settings-row-sub" id="settingsMotionSub">متوقفة</div>
+            </div>
+          </div>
+          <span class="settings-row-action" id="settingsMotionStatus">إيقاف</span>
+        </button>
       </div>
     </div>
 
@@ -377,6 +466,7 @@ const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
 const STORAGE_CUSTOM_KEY = "khanky_ai_custom_v1";
 const STORAGE_THEME_KEY = "khanky_ai_theme_v1";
 const STORAGE_MODE_KEY = "khanky_ai_mode_v1";
+const STORAGE_MOTION_KEY = "khanky_ai_motion_v1";
 
 const DISPLAY_MODES = {
   night: { name: "الليلي", light: false },
@@ -489,6 +579,34 @@ if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
 let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
 if (!COLOR_THEMES[currentThemeKey]) currentThemeKey = "gemini_blue";
 
+let colorMotionEnabled = localStorage.getItem(STORAGE_MOTION_KEY) === "true";
+
+function syncMotionUI() {
+  document.body.classList.toggle("color-motion-active", colorMotionEnabled);
+  const panelBtn = document.querySelector("#motionSwitchBtn");
+  if (panelBtn) {
+    panelBtn.classList.toggle("on", colorMotionEnabled);
+    panelBtn.textContent = colorMotionEnabled ? "مفعّلة" : "متوقفة";
+  }
+  if (document.querySelector("#settingsMotionSub")) {
+    document.querySelector("#settingsMotionSub").textContent = colorMotionEnabled ? "مفعّلة (تحريك الألوان شغال)" : "متوقفة (الألوان ثابتة)";
+  }
+  if (document.querySelector("#settingsMotionStatus")) {
+    document.querySelector("#settingsMotionStatus").textContent = colorMotionEnabled ? "تشغيل" : "إيقاف";
+  }
+}
+
+function setColorMotion(enabled, showMsg = false) {
+  colorMotionEnabled = Boolean(enabled);
+  try {
+    localStorage.setItem(STORAGE_MOTION_KEY, String(colorMotionEnabled));
+  } catch (e) {}
+  syncMotionUI();
+  if (showMsg) {
+    toast(colorMotionEnabled ? "تم تفعيل ميزة تحريك الألوان" : "تم إيقاف ميزة تحريك الألوان");
+  }
+}
+
 function applyAppearance(modeKey, themeKey, showMsg = false) {
   currentModeKey = modeKey in DISPLAY_MODES ? modeKey : "night";
   currentThemeKey = themeKey in COLOR_THEMES ? themeKey : "gemini_blue";
@@ -543,6 +661,7 @@ function applyAppearance(modeKey, themeKey, showMsg = false) {
 }
 
 applyAppearance(currentModeKey, currentThemeKey, false);
+syncMotionUI();
 
 let latestCompressedImage = "";
 let currentVoiceLang = "ar-EG";
@@ -731,6 +850,15 @@ function openFeaturePanel(type) {
     setActiveNav("#navColors");
     title.textContent = "🎨 الأوضاع والألوان";
     body.innerHTML = `
+      <div class="motion-toggle-box">
+        <div>
+          <div class="motion-toggle-title">ميزة تحريك الألوان</div>
+          <div class="motion-toggle-sub">تحريك وهج الخلفية فقط دون تغيير لون الإيموجي أو الشريطين</div>
+        </div>
+        <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">
+          ${colorMotionEnabled ? "مفعّلة" : "متوقفة"}
+        </button>
+      </div>
       <div class="feature-sub-label">الأوضاع</div>
       <div class="mode-pills">
         <button class="mode-pill ${currentModeKey === "night" ? "active" : ""}" data-mode="night" type="button">🌙 الليلي</button>
@@ -746,6 +874,7 @@ function openFeaturePanel(type) {
           </button>
         `).join("")}
       </div>`;
+    $("#motionSwitchBtn").onclick = () => setColorMotion(!colorMotionEnabled, true);
     body.querySelectorAll(".mode-pill").forEach(btn => {
       btn.onclick = () => {
         const pickedMode = btn.getAttribute("data-mode");
@@ -792,6 +921,7 @@ $("#drawerBackdrop").onclick = () => setDrawerOpen(false);
 $("#settingsBtn").onclick = () => openSettingsView();
 $("#backFromSettings").onclick = () => closeSettingsView();
 $("#settingsOpenColors").onclick = () => openFeaturePanel("colors");
+$("#settingsToggleMotion").onclick = () => setColorMotion(!colorMotionEnabled, true);
 
 $("#voiceLangSelect").onchange = e => {
   currentVoiceLang = e.target.value;
