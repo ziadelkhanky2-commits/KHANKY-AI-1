@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KHANKY AI — المساعد الذكي</title>
+<title>KHANKY AI</title>
 <style>
 :root{color-scheme:dark;--bg:#111522;--panel:#191f30;--ink:#edf0fa;--muted:#a1abc0;--line:#2b3348;--brand:#8586ff;--soft:#292b4b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,textarea,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
@@ -42,23 +42,24 @@
 .settings-btn svg{transition:transform .35s ease}
 .settings-btn:hover svg{transform:rotate(65deg)}
 
-/* لوحات المميزات الفرعية (المكتبة، الصور، الطلبات المُجدوَلة، الطلاب، تخصيص) */
-.feature-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;gap:14px;flex-direction:column}
+/* لوحات المميزات الفرعية */
+.feature-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;gap:10px;flex-direction:column}
 .feature-panel.open{display:flex}
-.feature-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #2b334866;padding-bottom:10px}
-.feature-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
-.feature-close{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:4px 10px;font-size:12.5px}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.photo-grid img{width:100%;height:110px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-.quick-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.quick-card{border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:12px;text-align:right;display:grid;gap:4px;transition:border-color .15s ease}
-.quick-card:hover{border-color:var(--brand)}
-.quick-card strong{font-size:13.5px;color:var(--ink)}
-.quick-card span{font-size:12px;color:var(--muted)}
-.custom-row{display:grid;gap:8px}
-.custom-row label{font-size:13px;color:var(--muted);font-weight:700}
-.custom-row input,.custom-row textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:13.5px;outline:0}
-.save-pref-btn{justify-self:start;border:0;background:var(--brand);color:#fff;padding:9px 16px;border-radius:11px;font-size:13px;font-weight:750}
+.feature-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #2b334866}
+.feature-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.feature-close{border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:8px;padding:3px 9px;font-size:11.5px;font-weight:700}
+.feature-close:hover{color:var(--ink)}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.photo-grid img{width:100%;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.quick-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quick-card{border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:9px 10px;text-align:right;display:grid;gap:3px;transition:all .15s ease;min-width:0}
+.quick-card:hover{border-color:var(--brand);background:#151a2b}
+.quick-card strong{font-size:12.5px;color:var(--ink);line-height:1.35}
+.quick-card span{font-size:11px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.custom-row{display:grid;gap:6px}
+.custom-row label{font-size:12px;color:var(--muted);font-weight:700}
+.custom-row input,.custom-row textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12.5px;outline:0}
+.save-pref-btn{justify-self:start;border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:750}
 
 /* صفحة الإعدادات */
 .settings-view{display:none;flex-direction:column;flex:1;background:var(--bg)}
@@ -92,7 +93,7 @@ button.settings-row:hover{background:#ffffff07}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 28px}
 .hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900}
-h1{font-size:32px}.welcome p{color:var(--muted)}
+h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}
 .avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}
 .message-content{max-width:min(760px,calc(100% - 45px))}
@@ -124,6 +125,7 @@ h1{font-size:32px}.welcome p{color:var(--muted)}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
+  .quick-cards{grid-template-columns:1fr}
   .composer-area{padding:10px 12px 16px}
   .composer{padding:8px 10px;gap:6px}
   .composer textarea{font-size:14px;padding:11px 6px}
@@ -364,6 +366,13 @@ let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
+function syncWelcomeVisibility() {
+  const c = current();
+  const hasMsgs = Boolean(c?.messages?.length);
+  const featureOpen = $("#featurePanel").classList.contains("open");
+  $("#welcome").style.display = (hasMsgs || featureOpen) ? "none" : "";
+}
+
 function setActiveNav(id) {
   document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active-nav"));
   if (id && $(id)) $(id).classList.add("active-nav");
@@ -372,6 +381,7 @@ function setActiveNav(id) {
 function closeFeaturePanel() {
   $("#featurePanel").classList.remove("open");
   setActiveNav(null);
+  syncWelcomeVisibility();
 }
 
 function usePromptTemplate(text) {
@@ -390,6 +400,7 @@ function openFeaturePanel(type) {
   const title = $("#featureTitle");
   const body = $("#featureBody");
   panel.classList.add("open");
+  syncWelcomeVisibility();
 
   if (type === "library") {
     setActiveNav("#navLibrary");
@@ -397,9 +408,9 @@ function openFeaturePanel(type) {
     const totalMsgs = chats.reduce((acc, c) => acc + (c.messages?.length || 0), 0);
     body.innerHTML = `
       <div class="quick-cards">
-        <div class="quick-card"><strong>عدد المحادثات</strong><span>${chats.length} محادثة محفوظة</span></div>
-        <div class="quick-card"><strong>إجمالي الرسائل</strong><span>${totalMsgs} رسالة في السجل</span></div>
-        <button class="quick-card" id="libSearchJump" type="button"><strong>بحث في المكتبة</strong><span>انتقل للبحث السريع عن محادثة</span></button>
+        <div class="quick-card"><strong>المحادثات</strong><span>${chats.length} محادثة محفوظة</span></div>
+        <div class="quick-card"><strong>الرسائل</strong><span>${totalMsgs} رسالة في السجل</span></div>
+        <button class="quick-card" id="libSearchJump" type="button"><strong>بحث سريع</strong><span>ابحث في محادثاتك الآن</span></button>
       </div>`;
     $("#libSearchJump").onclick = () => {
       setDrawerOpen(true);
@@ -411,17 +422,17 @@ function openFeaturePanel(type) {
     const imgs = [];
     chats.forEach(c => (c.messages || []).forEach(m => (m.imgs || []).forEach(src => imgs.push(src))));
     if (!imgs.length) {
-      body.innerHTML = `<p style="color:var(--muted);margin:0">لا توجد صور مرفقة في المحادثات بعد. يمكنك إرفاق صورة من زر <strong>＋</strong> في الأسفل.</p>`;
+      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور مرفقة بعد. يمكنك إرفاق صورة من زر <strong>＋</strong>.</p>`;
     } else {
-      body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 18).map(src => `<img src="${src}" alt="مرفق">`).join("")}</div>`;
+      body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 12).map(src => `<img src="${src}" alt="مرفق">`).join("")}</div>`;
     }
   } else if (type === "scheduled") {
     setActiveNav("#navScheduled");
     title.textContent = "🕒 الطلبات المُجدوَلة";
     const tasks = [
-      { t: "ملخص يومي سريع", d: "لخّص أهم النقاط في موضوع معين بوضوح", p: "لخّص لي هذا الموضوع في نقاط واضحة ومختصرة: " },
-      { t: "مراجعة وتحسين نص", d: "صحّح الأخطاء اللغوية وحسّن الأسلوب", p: "راجع النص التالي وحسّن صياغته: " },
-      { t: "خطة عمل منظمة", d: "قسّم هدفاً إلى خطوات عملية يومية", p: "اعمل لي خطة خطوة بخطوة لتحقيق: " }
+      { t: "ملخص سريع", d: "لخّص أهم النقاط بوضوح", p: "لخّص لي هذا الموضوع في نقاط واضحة ومختصرة: " },
+      { t: "تحسين نص", d: "صحّح الأخطاء وحسّن الأسلوب", p: "راجع النص التالي وحسّن صياغته: " },
+      { t: "خطة عمل", d: "قسّم هدفاً لخطوات عملية", p: "اعمل لي خطة خطوة بخطوة لتحقيق: " }
     ];
     body.innerHTML = `<div class="quick-cards">${tasks.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
     body.querySelectorAll(".quick-card").forEach(btn => {
@@ -431,9 +442,9 @@ function openFeaturePanel(type) {
     setActiveNav("#navStudents");
     title.textContent = "🎓 الطلاب";
     const studyTools = [
-      { t: "شرح مبسّط لدرس", d: "اشرح فكرة دراسية بأمثلة سهلة", p: "اشرح لي هذا الدرس ببساطة مع أمثلة: " },
-      { t: "اختبار تدريبي", d: "أنشئ أسئلة مراجعة مع الحلول", p: "اعمل لي اختبار أسئلة تدريبية في مادة: " },
-      { t: "حل وشرح مسألة", d: "وضّح خطوات الحل خطوة بخطوة", p: "اشرح لي طريقة حل هذه المسألة خطوة بخطوة: " }
+      { t: "شرح درس", d: "اشرح فكرة دراسية ببساطة", p: "اشرح لي هذا الدرس ببساطة مع أمثلة: " },
+      { t: "اختبار تدريبي", d: "أسئلة مراجعة مع الحلول", p: "اعمل لي اختبار أسئلة تدريبية في مادة: " },
+      { t: "حل مسألة", d: "خطوات الحل بالتفصيل", p: "اشرح لي طريقة حل هذه المسألة خطوة بخطوة: " }
     ];
     body.innerHTML = `<div class="quick-cards">${studyTools.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
     body.querySelectorAll(".quick-card").forEach(btn => {
@@ -458,6 +469,7 @@ function openFeaturePanel(type) {
         extraPrompt: ($("#prefExtra")?.value || "").trim()
       };
       try { localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customPrefs)); } catch (e) {}
+      closeFeaturePanel();
       toast("تم حفظ إعدادات التخصيص");
     };
   }
@@ -557,6 +569,7 @@ function loadFromStorage() {
 }
 
 function createChat() {
+  closeFeaturePanel();
   const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now() };
   chats.unshift(chat);
   activeId = chat.id;
@@ -595,6 +608,7 @@ function renderHistory() {
       activeId = c.id;
       saveToStorage();
       closeSettingsView();
+      closeFeaturePanel();
       renderChat();
       renderHistory();
       setDrawerOpen(false);
@@ -641,7 +655,7 @@ function addMessage(role, text, imgs = []) {
 function renderChat() {
   const c = current();
   $("#messages").innerHTML = "";
-  $("#welcome").style.display = c?.messages.length ? "none" : "";
+  syncWelcomeVisibility();
   (c?.messages || []).forEach(m => addMessage(m.role, m.content, m.imgs || []));
 }
 
