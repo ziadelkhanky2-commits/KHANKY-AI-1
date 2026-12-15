@@ -8,11 +8,14 @@
   color-scheme:dark;
   --bg:#06070c;
   --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%);
+  --glow-1:#2554ff;
+  --glow-2:#4f46e5;
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
   --line:#2b3348;
   --brand:#8586ff;
+  --brand-ink:#ffffff;
   --soft:#292b4b;
   --bubble-bg:#232323;
   --bubble-ink:#ffffff;
@@ -35,13 +38,33 @@ body{
   color:var(--ink);
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
   transition:background-color .35s ease, background-image .35s ease, color .25s ease;
+  overflow-x:hidden;
+}
+.glow-layer{
+  position:fixed;
+  left:-18%;
+  right:-18%;
+  bottom:-80px;
+  height:360px;
+  pointer-events:none;
+  z-index:0;
+  background:radial-gradient(62% 88% at 24% 76%, var(--glow-1) 0%, transparent 72%),
+             radial-gradient(58% 85% at 76% 78%, var(--glow-2) 0%, transparent 72%);
+  opacity:.72;
+  filter:blur(36px);
+  animation:moveColorGlow 4.2s ease-in-out infinite alternate;
+}
+@keyframes moveColorGlow{
+  0%{transform:translate3d(-22%, 16px, 0) scale(0.92);opacity:.48}
+  50%{transform:translate3d(2%, -26px, 0) scale(1.14);opacity:.88}
+  100%{transform:translate3d(22%, 12px, 0) scale(1.04);opacity:.66}
 }
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
-.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
+.app{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
-.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
+.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:1000;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
 .mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}
@@ -68,7 +91,7 @@ button{cursor:pointer;color:inherit}
 .delete-chat:hover{color:#ff7b8a;background:#ffffff0d}
 
 .side-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.fab-new-chat{border:0;background:var(--brand);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:750;display:inline-flex;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(133,134,255,.28)}
+.fab-new-chat{border:0;background:var(--brand);color:var(--brand-ink);padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:750;display:inline-flex;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(133,134,255,.28)}
 .fab-new-chat:hover{filter:brightness(1.06)}
 .settings-btn{width:42px;height:42px;border-radius:14px;border:1px solid #7778ed44;background:var(--soft);color:var(--brand);display:grid;place-items:center;transition:all .2s ease}
 .settings-btn:hover{background:#343761;transform:translateY(-1px)}
@@ -93,7 +116,7 @@ button{cursor:pointer;color:inherit}
 .custom-row{display:grid;gap:6px}
 .custom-row label{font-size:12px;color:var(--muted);font-weight:700}
 .custom-row input,.custom-row textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12.5px;outline:0}
-.save-pref-btn{justify-self:start;border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:750}
+.save-pref-btn{justify-self:start;border:0;background:var(--brand);color:var(--brand-ink);padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:750}
 
 .mode-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mode-pill{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 75%, transparent);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:750;color:var(--ink);transition:all .18s ease}
@@ -135,7 +158,7 @@ button.settings-row:hover{background:#ffffff07}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
-.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12b8;z-index:900}.drawer-backdrop.open{display:block}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 28px}
 .hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900;box-shadow:0 12px 30px rgba(80,83,216,.28)}
@@ -158,7 +181,32 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .voice-btn-modern:hover{background:#343761;transform:translateY(-1px)}
 .voice-btn-modern.listening{background:#461e2b;border-color:#ff7b8a;color:#ff9aa6;animation:pulseMic 1.2s infinite}
 @keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(255,123,138,.45)}50%{box-shadow:0 0 0 8px rgba(255,123,138,0)}}
-.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px;flex-shrink:0;display:grid;place-items:center}
+
+/* زرار الإرسال بنفس تصميم الصورة */
+.send{
+  width:46px;
+  height:46px;
+  border:0;
+  border-radius:14px;
+  background:var(--brand);
+  color:var(--brand-ink);
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  transition:transform .15s ease, filter .15s ease;
+}
+.send:hover{
+  filter:brightness(1.06);
+  transform:translateY(-1px);
+}
+.send:active{
+  transform:scale(0.96);
+}
+.send svg{
+  width:21px;
+  height:21px;
+}
+
 .composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:220px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
@@ -167,19 +215,20 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
-  .sidebar.open{transform:translateX(0)}
+  .sidebar{display:none;position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);z-index:1000;box-shadow:-12px 0 32px rgba(0,0,0,.55)}
+  .sidebar.open{display:flex !important}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
   .quick-cards{grid-template-columns:1fr}
   .composer-area{padding:10px 12px 16px}
   .composer{padding:8px 10px;gap:6px}
   .composer textarea{font-size:14px;padding:11px 6px}
-  .plus-attach,.voice-btn-modern,.send{width:40px;height:40px;border-radius:12px}
+  .plus-attach,.voice-btn-modern,.send{width:42px;height:42px;border-radius:13px}
 }
 </style>
 </head>
 <body>
+<div class="glow-layer" aria-hidden="true"></div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
@@ -273,7 +322,12 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
             <line x1="8" y1="22" x2="16" y2="22"></line>
           </svg>
         </button>
-        <button class="send" id="sendBtn" type="submit" title="إرسال">➤</button>
+        <button class="send" id="sendBtn" type="submit" title="إرسال" aria-label="إرسال">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+        </button>
       </div>
     </form>
   </div>
@@ -367,11 +421,16 @@ const COLOR_THEMES = {
   gemini_blue: {
     name: "النيلي الليلي",
     dot: "#2554ff",
+    glow1: "#2554ff",
+    glow2: "#4f46e5",
+    lightGlow1: "#2554ff",
+    lightGlow2: "#818cf8",
     darkBg: "#06070c",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%)",
     darkPanel: "#141928",
     darkSoft: "#292b4b",
     brand: "#8586ff",
+    brandInk: "#ffffff",
     lightBg: "#f2f5fc",
     lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(59, 108, 255, 0.18) 0%, rgba(133, 134, 255, 0.08) 50%, rgba(242, 245, 252, 0) 80%)",
     lightPanel: "#ffffff"
@@ -379,11 +438,16 @@ const COLOR_THEMES = {
   midnight_violet: {
     name: "البنفسجي الفخم",
     dot: "#8b5cf6",
+    glow1: "#8b5cf6",
+    glow2: "#c026d3",
+    lightGlow1: "#8b5cf6",
+    lightGlow2: "#c084fc",
     darkBg: "#08070e",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(109, 40, 217, 0.44) 0%, rgba(59, 7, 100, 0.18) 45%, rgba(8, 7, 14, 0) 78%)",
     darkPanel: "#181529",
     darkSoft: "#2e2449",
     brand: "#a78bfa",
+    brandInk: "#ffffff",
     lightBg: "#f6f3ff",
     lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.2) 0%, rgba(167, 139, 250, 0.08) 50%, rgba(246, 243, 255, 0) 80%)",
     lightPanel: "#ffffff"
@@ -391,11 +455,16 @@ const COLOR_THEMES = {
   emerald_night: {
     name: "الزمردي الليلي",
     dot: "#10b981",
+    glow1: "#10b981",
+    glow2: "#0d9488",
+    lightGlow1: "#10b981",
+    lightGlow2: "#34d399",
     darkBg: "#060b09",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 78, 59, 0.15) 45%, rgba(6, 11, 9, 0) 78%)",
     darkPanel: "#12211c",
     darkSoft: "#1d3830",
     brand: "#34d399",
+    brandInk: "#062016",
     lightBg: "#f1faf6",
     lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.08) 50%, rgba(241, 250, 246, 0) 80%)",
     lightPanel: "#ffffff"
@@ -403,11 +472,16 @@ const COLOR_THEMES = {
   rose_dusk: {
     name: "الوردي الغسقي",
     dot: "#ec4899",
+    glow1: "#ec4899",
+    glow2: "#db2777",
+    lightGlow1: "#ec4899",
+    lightGlow2: "#f472b6",
     darkBg: "#0c070a",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(219, 39, 119, 0.36) 0%, rgba(131, 24, 67, 0.15) 45%, rgba(12, 7, 10, 0) 78%)",
     darkPanel: "#21141c",
     darkSoft: "#3c2130",
     brand: "#f472b6",
+    brandInk: "#ffffff",
     lightBg: "#fdf2f8",
     lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(236, 72, 153, 0.18) 0%, rgba(244, 114, 182, 0.08) 50%, rgba(253, 242, 248, 0) 80%)",
     lightPanel: "#ffffff"
@@ -415,11 +489,16 @@ const COLOR_THEMES = {
   amber_glow: {
     name: "الكهرماني الدافئ",
     dot: "#f59e0b",
+    glow1: "#f59e0b",
+    glow2: "#d97706",
+    lightGlow1: "#f59e0b",
+    lightGlow2: "#fbbf24",
     darkBg: "#0b0906",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(217, 119, 6, 0.35) 0%, rgba(120, 53, 15, 0.15) 45%, rgba(11, 9, 6, 0) 78%)",
     darkPanel: "#1f1b13",
     darkSoft: "#3a2e1c",
     brand: "#fbbf24",
+    brandInk: "#1f1404",
     lightBg: "#fffbeb",
     lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(245, 158, 11, 0.18) 0%, rgba(251, 191, 36, 0.08) 50%, rgba(255, 251, 235, 0) 80%)",
     lightPanel: "#ffffff"
@@ -427,35 +506,50 @@ const COLOR_THEMES = {
   classic_slate: {
     name: "الداكن الكلاسيكي",
     dot: "#64748b",
+    glow1: "#64748b",
+    glow2: "#334155",
+    lightGlow1: "#64748b",
+    lightGlow2: "#94a3b8",
     darkBg: "#111522",
     darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(71, 85, 105, 0.24) 0%, rgba(25, 31, 48, 0.1) 50%, rgba(17, 21, 34, 0) 80%)",
     darkPanel: "#191f30",
     darkSoft: "#292b4b",
     brand: "#8586ff",
+    brandInk: "#ffffff",
     lightBg: "#f5f7fb",
     lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(100, 116, 139, 0.15) 0%, rgba(148, 163, 184, 0.07) 50%, rgba(245, 247, 251, 0) 80%)",
     lightPanel: "#ffffff"
   },
   obsidian_black: {
     name: "الأسود",
-    dot: "#000000",
+    dot: "#1f2937",
+    glow1: "#475569",
+    glow2: "#94a3b8",
+    lightGlow1: "#334155",
+    lightGlow2: "#64748b",
     darkBg: "#000000",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(35, 35, 35, 0.45) 0%, rgba(12, 12, 12, 0.18) 45%, rgba(0, 0, 0, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 120% 68% at 50% 110%, rgba(100, 116, 139, 0.42) 0%, rgba(30, 41, 59, 0.22) 48%, rgba(0, 0, 0, 0) 80%)",
     darkPanel: "#0c0c0c",
     darkSoft: "#1d1d1d",
     brand: "#e5e7eb",
+    brandInk: "#090a0f",
     lightBg: "#f3f4f6",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(17, 24, 39, 0.16) 0%, rgba(55, 65, 81, 0.07) 50%, rgba(243, 244, 246, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(51, 65, 85, 0.22) 0%, rgba(100, 116, 139, 0.1) 50%, rgba(243, 244, 246, 0) 80%)",
     lightPanel: "#ffffff"
   },
   crimson_red: {
     name: "الأحمر",
     dot: "#ef4444",
+    glow1: "#ef4444",
+    glow2: "#dc2626",
+    lightGlow1: "#ef4444",
+    lightGlow2: "#f87171",
     darkBg: "#0d0506",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(220, 38, 38, 0.42) 0%, rgba(127, 29, 29, 0.18) 45%, rgba(13, 5, 6, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(220, 38, 38, 0.44) 0%, rgba(127, 29, 29, 0.18) 45%, rgba(13, 5, 6, 0) 78%)",
     darkPanel: "#1d1012",
     darkSoft: "#381b20",
     brand: "#f87171",
+    brandInk: "#ffffff",
     lightBg: "#fef2f2",
     lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(239, 68, 68, 0.2) 0%, rgba(248, 113, 113, 0.08) 50%, rgba(254, 242, 242, 0) 80%)",
     lightPanel: "#ffffff"
@@ -486,21 +580,30 @@ function applyAppearance(modeKey, themeKey, showMsg = false) {
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
     style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.48) 0%, rgba(88, 28, 135, 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--glow-1", "#8b5cf6");
+    style.setProperty("--glow-2", "#d946ef");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", "#b388ff");
+    style.setProperty("--brand-ink", "#ffffff");
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
     style.setProperty("--bg-grad", th.lightGrad);
+    style.setProperty("--glow-1", th.lightGlow1 || th.glow1);
+    style.setProperty("--glow-2", th.lightGlow2 || th.glow2);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
+    style.setProperty("--brand-ink", th.brandInk || "#ffffff");
   } else {
     style.setProperty("--bg", th.darkBg);
     style.setProperty("--bg-grad", th.darkGrad);
+    style.setProperty("--glow-1", th.glow1);
+    style.setProperty("--glow-2", th.glow2);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
+    style.setProperty("--brand-ink", th.brandInk || "#ffffff");
   }
 
   try {
