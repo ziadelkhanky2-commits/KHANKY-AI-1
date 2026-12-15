@@ -8,7 +8,7 @@
   color-scheme:dark;
   --bg:#06070c;
   --glow-1:#2554ff;
-  --glow-2:#7c3aed;
+  --glow-2:#4f46e5;
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -40,30 +40,30 @@ body{
 /* حركة اللون في أسفل الشاشة */
 .glow-layer{
   position:fixed;
-  left:0;
-  right:0;
-  bottom:-90px;
-  height:260px;
+  left:-10%;
+  right:-10%;
+  bottom:-70px;
+  height:300px;
   pointer-events:none;
   z-index:0;
-  background:radial-gradient(65% 80% at 25% 75%, var(--glow-1) 0%, transparent 72%),
-             radial-gradient(60% 75% at 75% 80%, var(--glow-2) 0%, transparent 72%);
-  opacity:.55;
-  filter:blur(36px);
-  animation:moveColorGlow 6s ease-in-out infinite alternate;
+  background:radial-gradient(60% 85% at 28% 75%, var(--glow-1) 0%, transparent 72%),
+             radial-gradient(55% 80% at 72% 80%, var(--glow-2) 0%, transparent 72%);
+  opacity:.65;
+  filter:blur(34px);
+  animation:moveColorGlow 5.5s ease-in-out infinite alternate;
 }
 @keyframes moveColorGlow{
   0%{
-    transform:translateX(-12%) translateY(10px) scale(0.96);
-    opacity:.45;
+    transform:translate3d(-14%, 12px, 0) scale(0.95);
+    opacity:.52;
   }
   50%{
-    transform:translateX(6%) translateY(-14px) scale(1.06);
-    opacity:.72;
+    transform:translate3d(4%, -16px, 0) scale(1.08);
+    opacity:.78;
   }
   100%{
-    transform:translateX(14%) translateY(6px) scale(1.0);
-    opacity:.55;
+    transform:translate3d(15%, 8px, 0) scale(1.02);
+    opacity:.62;
   }
 }
 
@@ -202,7 +202,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
     z-index:1000;
     box-shadow:-12px 0 32px rgba(0,0,0,.55);
   }
-  .sidebar.mobile-open{display:flex}
+  .sidebar.mobile-open{display:flex !important}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
   .quick-cards{grid-template-columns:1fr}
