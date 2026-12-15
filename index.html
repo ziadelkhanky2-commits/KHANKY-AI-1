@@ -7,8 +7,8 @@
 :root{
   color-scheme:dark;
   --bg:#06070c;
-  --glow-1:rgba(26, 58, 168, 0.52);
-  --glow-2:rgba(15, 25, 78, 0.24);
+  --glow-1:rgba(37, 84, 255, 0.62);
+  --glow-2:rgba(15, 25, 78, 0.28);
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -50,55 +50,55 @@ body{
   content:"";
   position:absolute;
   border-radius:50%;
-  filter:blur(65px);
+  filter:blur(58px);
   will-change:transform, opacity;
-  transition:background .5s ease;
+  transition:background .45s ease;
 }
 .ambient-glow::before{
-  width:130vw;
-  height:56vh;
-  left:-15vw;
-  bottom:-26vh;
-  background:radial-gradient(ellipse at center, var(--glow-1) 0%, var(--glow-2) 52%, transparent 78%);
-  animation:auroraWaveMain 9s ease-in-out infinite alternate;
+  width:135vw;
+  height:58vh;
+  left:-18vw;
+  bottom:-24vh;
+  background:radial-gradient(ellipse at center, var(--glow-1) 0%, var(--glow-2) 55%, transparent 80%);
+  animation:auroraWaveMain 8s ease-in-out infinite alternate;
 }
 .ambient-glow::after{
-  width:85vw;
-  height:42vh;
-  right:-10vw;
-  bottom:-20vh;
-  background:radial-gradient(ellipse at center, var(--glow-1) 0%, transparent 72%);
-  opacity:.75;
-  animation:auroraWaveSub 12s ease-in-out infinite alternate;
+  width:95vw;
+  height:46vh;
+  right:-12vw;
+  bottom:-18vh;
+  background:radial-gradient(ellipse at center, var(--glow-1) 0%, transparent 75%);
+  opacity:.82;
+  animation:auroraWaveSub 11s ease-in-out infinite alternate;
 }
 
 @keyframes auroraWaveMain{
   0%{
-    transform:translate3d(-7%, 2%, 0) scale(0.96);
-    opacity:.78;
+    transform:translate3d(-9%, 3%, 0) scale(0.95);
+    opacity:.76;
   }
   50%{
-    transform:translate3d(4%, -5%, 0) scale(1.06);
+    transform:translate3d(5%, -6%, 0) scale(1.08);
     opacity:1;
   }
   100%{
-    transform:translate3d(9%, 1%, 0) scale(0.98);
-    opacity:.84;
+    transform:translate3d(10%, 1%, 0) scale(0.97);
+    opacity:.85;
   }
 }
 
 @keyframes auroraWaveSub{
   0%{
-    transform:translate3d(8%, 0%, 0) scale(1.04);
-    opacity:.6;
+    transform:translate3d(9%, 1%, 0) scale(1.05);
+    opacity:.62;
   }
   50%{
-    transform:translate3d(-6%, -6%, 0) scale(0.94);
-    opacity:.92;
+    transform:translate3d(-7%, -7%, 0) scale(0.94);
+    opacity:.95;
   }
   100%{
-    transform:translate3d(-10%, 2%, 0) scale(1.05);
-    opacity:.68;
+    transform:translate3d(-11%, 2%, 0) scale(1.06);
+    opacity:.7;
   }
 }
 
@@ -107,7 +107,7 @@ button{cursor:pointer;color:inherit}
 .app{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
-.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
+.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:60;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
 .mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}
@@ -201,7 +201,7 @@ button.settings-row:hover{background:#ffffff07}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
-.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:50}.drawer-backdrop.open{display:block}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 28px}
 .hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900;box-shadow:0 12px 30px rgba(80,83,216,.28)}
@@ -231,7 +231,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:220px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:50;transition:opacity .2s}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:70;transition:opacity .2s}
 .toast.show{opacity:1}
 
 @media(max-width:760px){
@@ -445,10 +445,10 @@ const COLOR_THEMES = {
     name: "النيلي الليلي",
     dot: "#2554ff",
     darkBg: "#06070c",
-    glow1: "rgba(37, 84, 255, 0.56)",
-    glow2: "rgba(15, 25, 78, 0.25)",
-    lightGlow1: "rgba(37, 84, 255, 0.28)",
-    lightGlow2: "rgba(133, 134, 255, 0.14)",
+    glow1: "rgba(37, 84, 255, 0.62)",
+    glow2: "rgba(15, 25, 78, 0.28)",
+    lightGlow1: "rgba(37, 84, 255, 0.30)",
+    lightGlow2: "rgba(133, 134, 255, 0.15)",
     darkPanel: "#141928",
     darkSoft: "#292b4b",
     brand: "#8586ff",
@@ -459,10 +459,10 @@ const COLOR_THEMES = {
     name: "البنفسجي الفخم",
     dot: "#8b5cf6",
     darkBg: "#08070e",
-    glow1: "rgba(139, 92, 246, 0.54)",
-    glow2: "rgba(59, 7, 100, 0.25)",
-    lightGlow1: "rgba(139, 92, 246, 0.28)",
-    lightGlow2: "rgba(167, 139, 250, 0.14)",
+    glow1: "rgba(139, 92, 246, 0.60)",
+    glow2: "rgba(59, 7, 100, 0.28)",
+    lightGlow1: "rgba(139, 92, 246, 0.30)",
+    lightGlow2: "rgba(167, 139, 250, 0.15)",
     darkPanel: "#181529",
     darkSoft: "#2e2449",
     brand: "#a78bfa",
@@ -473,10 +473,10 @@ const COLOR_THEMES = {
     name: "الأحمر القرمزي",
     dot: "#ef4444",
     darkBg: "#0d0607",
-    glow1: "rgba(239, 68, 68, 0.52)",
-    glow2: "rgba(127, 29, 29, 0.24)",
-    lightGlow1: "rgba(239, 68, 68, 0.26)",
-    lightGlow2: "rgba(248, 113, 113, 0.12)",
+    glow1: "rgba(239, 68, 68, 0.58)",
+    glow2: "rgba(127, 29, 29, 0.26)",
+    lightGlow1: "rgba(239, 68, 68, 0.28)",
+    lightGlow2: "rgba(248, 113, 113, 0.14)",
     darkPanel: "#211215",
     darkSoft: "#3f1f25",
     brand: "#f87171",
@@ -487,10 +487,10 @@ const COLOR_THEMES = {
     name: "الأسود الفحمي",
     dot: "#18181b",
     darkBg: "#030304",
-    glow1: "rgba(63, 63, 70, 0.42)",
-    glow2: "rgba(24, 24, 27, 0.22)",
-    lightGlow1: "rgba(39, 39, 42, 0.20)",
-    lightGlow2: "rgba(82, 82, 91, 0.10)",
+    glow1: "rgba(82, 82, 91, 0.48)",
+    glow2: "rgba(24, 24, 27, 0.24)",
+    lightGlow1: "rgba(39, 39, 42, 0.22)",
+    lightGlow2: "rgba(82, 82, 91, 0.12)",
     darkPanel: "#0d0e11",
     darkSoft: "#22242a",
     brand: "#d4d4d8",
@@ -501,10 +501,10 @@ const COLOR_THEMES = {
     name: "الزمردي الليلي",
     dot: "#10b981",
     darkBg: "#060b09",
-    glow1: "rgba(16, 185, 129, 0.46)",
-    glow2: "rgba(6, 78, 59, 0.22)",
-    lightGlow1: "rgba(16, 185, 129, 0.26)",
-    lightGlow2: "rgba(52, 211, 153, 0.12)",
+    glow1: "rgba(16, 185, 129, 0.52)",
+    glow2: "rgba(6, 78, 59, 0.24)",
+    lightGlow1: "rgba(16, 185, 129, 0.28)",
+    lightGlow2: "rgba(52, 211, 153, 0.14)",
     darkPanel: "#12211c",
     darkSoft: "#1d3830",
     brand: "#34d399",
@@ -515,10 +515,10 @@ const COLOR_THEMES = {
     name: "الوردي الغسقي",
     dot: "#ec4899",
     darkBg: "#0c070a",
-    glow1: "rgba(236, 72, 153, 0.48)",
-    glow2: "rgba(131, 24, 67, 0.22)",
-    lightGlow1: "rgba(236, 72, 153, 0.26)",
-    lightGlow2: "rgba(244, 114, 182, 0.12)",
+    glow1: "rgba(236, 72, 153, 0.54)",
+    glow2: "rgba(131, 24, 67, 0.24)",
+    lightGlow1: "rgba(236, 72, 153, 0.28)",
+    lightGlow2: "rgba(244, 114, 182, 0.14)",
     darkPanel: "#21141c",
     darkSoft: "#3c2130",
     brand: "#f472b6",
@@ -529,10 +529,10 @@ const COLOR_THEMES = {
     name: "الكهرماني الدافئ",
     dot: "#f59e0b",
     darkBg: "#0b0906",
-    glow1: "rgba(245, 158, 11, 0.46)",
-    glow2: "rgba(120, 53, 15, 0.22)",
-    lightGlow1: "rgba(245, 158, 11, 0.26)",
-    lightGlow2: "rgba(251, 191, 36, 0.12)",
+    glow1: "rgba(245, 158, 11, 0.52)",
+    glow2: "rgba(120, 53, 15, 0.24)",
+    lightGlow1: "rgba(245, 158, 11, 0.28)",
+    lightGlow2: "rgba(251, 191, 36, 0.14)",
     darkPanel: "#1f1b13",
     darkSoft: "#3a2e1c",
     brand: "#fbbf24",
@@ -564,8 +564,8 @@ function applyAppearance(modeKey, themeKey, showMsg = false) {
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
-    style.setProperty("--glow-1", "rgba(139, 92, 246, 0.58)");
-    style.setProperty("--glow-2", "rgba(88, 28, 135, 0.26)");
+    style.setProperty("--glow-1", "rgba(139, 92, 246, 0.62)");
+    style.setProperty("--glow-2", "rgba(88, 28, 135, 0.28)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", "#b388ff");
