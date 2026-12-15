@@ -63,7 +63,7 @@ button{cursor:pointer;color:inherit}
 .app{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
-.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
+.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:1000;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
 .mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}
@@ -157,7 +157,7 @@ button.settings-row:hover{background:#ffffff07}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
-.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12b8;z-index:900}.drawer-backdrop.open{display:block}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 28px}
 .hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900;box-shadow:0 12px 30px rgba(80,83,216,.28)}
@@ -180,7 +180,37 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .voice-btn-modern:hover{background:#343761;transform:translateY(-1px)}
 .voice-btn-modern.listening{background:#461e2b;border-color:#ff7b8a;color:#ff9aa6;animation:pulseMic 1.2s infinite}
 @keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(255,123,138,.45)}50%{box-shadow:0 0 0 8px rgba(255,123,138,0)}}
-.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px;flex-shrink:0;display:grid;place-items:center}
+
+/* الشكل الجديد لزرار الإرسال */
+.send{
+  width:46px;
+  height:46px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:16px;
+  background:linear-gradient(135deg, var(--brand), #6366f1);
+  color:#fff;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  box-shadow:0 8px 20px rgba(99,102,241,.35);
+  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.send:hover{
+  transform:translateY(-1.5px) scale(1.03);
+  box-shadow:0 10px 24px rgba(99,102,241,.48);
+  filter:brightness(1.06);
+}
+.send:active{
+  transform:translateY(1px) scale(0.96);
+}
+.send svg{
+  transform:rotate(180deg);
+  transition:transform .2s ease;
+}
+.send:hover svg{
+  transform:rotate(180deg) translateX(2px);
+}
+
 .composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:220px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
@@ -189,15 +219,15 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
-  .sidebar.open{transform:translateX(0)}
+  .sidebar{display:none;position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);z-index:1000;box-shadow:-12px 0 32px rgba(0,0,0,.55)}
+  .sidebar.open{display:flex !important}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
   .quick-cards{grid-template-columns:1fr}
   .composer-area{padding:10px 12px 16px}
   .composer{padding:8px 10px;gap:6px}
   .composer textarea{font-size:14px;padding:11px 6px}
-  .plus-attach,.voice-btn-modern,.send{width:40px;height:40px;border-radius:12px}
+  .plus-attach,.voice-btn-modern,.send{width:41px;height:41px;border-radius:13px}
 }
 </style>
 </head>
@@ -296,7 +326,12 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
             <line x1="8" y1="22" x2="16" y2="22"></line>
           </svg>
         </button>
-        <button class="send" id="sendBtn" type="submit" title="إرسال">➤</button>
+        <button class="send" id="sendBtn" type="submit" title="إرسال" aria-label="إرسال">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
       </div>
     </form>
   </div>
