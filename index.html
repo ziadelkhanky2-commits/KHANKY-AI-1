@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>واجهة تفاعلية حديثة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>واجهة محادثة داكنة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -14,14 +14,13 @@
         }
 
         body {
-            background: radial-gradient(circle at 50% 85%, #16224a 0%, #090b14 45%, #000000 100%);
+            background: radial-gradient(circle at 50% 95%, #111d42 0%, #070a14 45%, #050507 100%);
             color: #ffffff;
-            min-height: 100vh;
+            height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            overflow-x: hidden;
-            position: relative;
+            overflow: hidden;
         }
 
         /* الشريط العلوي */
@@ -29,229 +28,195 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 24px;
-            z-index: 10;
+            padding: 18px 20px;
         }
 
-        .menu-icon {
-            font-size: 24px;
-            cursor: pointer;
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
             color: #e2e8f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
         }
 
-        .brand-selector {
-            font-size: 18px;
+        .brand-name {
+            font-size: 19px;
             font-weight: 600;
             color: #e2e8f0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
+            letter-spacing: 0.3px;
         }
 
-        .header-actions {
+        .header-left {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
+        }
+
+        .top-icon {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .top-icon:hover {
+            color: #ffffff;
         }
 
         .avatar {
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            background-color: #1e293b;
+            border: 1px solid #334155;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
             font-size: 14px;
-        }
-
-        /* منطقة الملصقات العائمة */
-        .stickers-area {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            height: 300px;
-            margin: 0 auto;
-        }
-
-        .sticker {
-            position: absolute;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            transition: transform 0.3s ease;
-            animation: float 4s ease-in-out infinite;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             font-weight: bold;
-            user-select: none;
-        }
-
-        .sticker:hover {
-            transform: scale(1.08) !important;
-            z-index: 5;
-        }
-
-        /* أمثلة للملصقات (يمكنك استبدالها بصورك الخاصة <img>) */
-        .s1 {
-            top: 20px; left: 32%;
-            width: 110px; height: 140px;
-            background: linear-gradient(135deg, #1d4ed8, #10b981);
-            border: 2px solid #60a5fa;
-            transform: rotate(-4deg);
-            font-size: 14px;
-            text-align: center;
-        }
-
-        .s2 {
-            top: 135px; right: 22%;
-            background: #000;
-            border: 1.5px solid #a855f7;
-            padding: 8px 18px;
-            border-radius: 4px;
-            font-family: monospace;
-            font-size: 26px;
-            transform: rotate(6deg);
-            animation-delay: 0.5s;
-        }
-
-        .s3 {
-            top: 70px; left: 8%;
-            width: 90px; height: 120px;
-            background: linear-gradient(to bottom, #f59e0b, #78350f);
-            transform: rotate(-10deg);
-            animation-delay: 1s;
-        }
-
-        .s4 {
-            top: 50px; right: 10%;
-            width: 95px; height: 110px;
-            background: #334155;
-            transform: rotate(12deg);
-            animation-delay: 1.5s;
-        }
-
-        .s5 {
-            bottom: 10px; right: 18%;
-            font-size: 55px;
-            background: transparent;
-            box-shadow: none;
-            animation-delay: 0.8s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
-            50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); }
-        }
-
-        /* النصوص الرئيسية والأزرار */
-        .hero-content {
-            text-align: center;
-            padding: 0 20px;
-            z-index: 2;
-        }
-
-        .hero-title {
-            font-size: 28px;
-            font-weight: 700;
-            color: #ff7b72; /* لون مرجاني مائل للأحمر الفاتح */
-            margin-bottom: 10px;
-        }
-
-        .hero-subtitle {
-            font-size: 15px;
-            color: #cbd5e1;
-            line-height: 1.6;
-            max-width: 340px;
-            margin: 0 auto 22px;
-        }
-
-        .explore-btn {
-            background-color: #252830;
-            color: #e2e8f0;
-            border: 1px solid #383c47;
-            padding: 10px 32px;
-            border-radius: 999px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .explore-btn:hover {
-            background-color: #323642;
-        }
-
-        /* أزرار التبديل (دردشة / مهمة) */
-        .mode-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin-top: 28px;
-            margin-bottom: 16px;
-        }
-
-        .tab {
-            padding: 8px 24px;
-            border-radius: 999px;
-            font-size: 15px;
             color: #94a3b8;
             cursor: pointer;
-            transition: all 0.2s;
         }
 
-        .tab.active {
-            background-color: #282c37;
-            color: #ffffff;
-            font-weight: 600;
+        /* مساحة المحادثة الفارغة بالمنتصف */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .user-msg {
+            background-color: #252834;
+            color: #f8fafc;
+            align-self: flex-start;
+            border-bottom-right-radius: 4px;
         }
 
         /* شريط الإدخال السفلي */
-        .bottom-bar-wrapper {
-            padding: 0 16px 24px;
+        .bottom-container {
+            padding: 12px 16px 24px;
             width: 100%;
-            max-width: 650px;
+            max-width: 720px;
             margin: 0 auto;
-            z-index: 10;
         }
 
-        .input-pill {
-            background-color: #1e2028;
-            border: 1px solid #2e323e;
+        .input-box {
+            background-color: #1b1d24;
             border-radius: 999px;
             display: flex;
             align-items: center;
-            padding: 10px 18px;
-            gap: 12px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            padding: 12px 20px;
+            gap: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+            transition: background-color 0.2s;
         }
 
-        .icon-btn {
+        .input-box:focus-within {
+            background-color: #22252e;
+        }
+
+        .input-action-btn {
             background: none;
             border: none;
             color: #cbd5e1;
-            font-size: 22px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 4px;
+            transition: color 0.2s, transform 0.1s;
         }
 
-        .input-pill input {
+        .input-action-btn:hover {
+            color: #ffffff;
+        }
+
+        .input-box input {
             flex: 1;
             background: transparent;
             border: none;
             outline: none;
-            color: #ffffff;
+            color: #f1f5f9;
             font-size: 16px;
             text-align: right;
         }
 
-        .input-pill input::placeholder {
+        .input-box input::placeholder {
             color: #94a3b8;
+        }
+
+        /* شريط التحدث الصوتي */
+        .voice-bar {
+            display: none;
+            background-color: #1e2436;
+            border: 1px solid #3b82f6;
+            border-radius: 999px;
+            padding: 12px 20px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 25px rgba(59, 130, 246, 0.25);
+        }
+
+        .voice-bar.active {
+            display: flex;
+        }
+
+        .voice-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #93c5fd;
+            font-size: 15px;
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+
+        .stop-voice-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -259,51 +224,101 @@
 
     <!-- الشريط العلوي -->
     <header>
-        <div class="menu-icon">☰</div>
-        <div class="brand-selector">اسم موقعك ▾</div>
-        <div class="header-actions">
-            <div class="avatar">م</div>
+        <div class="header-right">
+            <button class="menu-btn" title="القائمة">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="9" x2="20" y2="9"></line>
+                    <line x1="4" y1="15" x2="20" y2="15"></line>
+                </svg>
+            </button>
+            <div class="brand-name">اسم موقعك</div>
+        </div>
+
+        <div class="header-left">
+            <button class="top-icon" title="حفظ">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+                    <path d="M12 8v8m0 0l-3-3m3 3l3-3"></path>
+                </svg>
+            </button>
+            <button class="top-icon" title="محادثة جديدة" onclick="clearChat()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+            </button>
+            <div class="avatar" title="حسابي">م</div>
         </div>
     </header>
 
-    <!-- منطقة الملصقات العائمة (استبدل المحتوى بصورك) -->
-    <div class="stickers-area">
-        <div class="sticker s1" style="--rot: -4deg;">بطاقة 1</div>
-        <div class="sticker s2" style="--rot: 6deg;">text</div>
-        <div class="sticker s3" style="--rot: -10deg;">صورة 2</div>
-        <div class="sticker s4" style="--rot: 12deg;">صورة 3</div>
-        <div class="sticker s5" style="--rot: 0deg;">🍌</div>
-    </div>
+    <!-- مساحة عرض الرسائل -->
+    <main id="chat-area"></main>
 
-    <!-- المحتوى النصي المركزي -->
-    <div class="hero-content">
-        <h1 class="hero-title">حان وقت التحديث الجديد</h1>
-        <p class="hero-subtitle">
-            تجدّدت الواجهة والأدوات والنموذج.<br>
-            وبقيت لمستك! أطلق العنان لإبداعاتك.
-        </p>
-        <button class="explore-btn" onclick="alert('مرحباً بك!')">استكشاف</button>
+    <!-- منطقة الإدخال السفلية -->
+    <div class="bottom-container">
+        <!-- شريط الكتابة الافتراضي -->
+        <div class="input-box" id="text-bar">
+            <button class="input-action-btn" title="إضافة مرفق">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
 
-        <!-- أزرار التبديل -->
-        <div class="mode-tabs">
-            <div class="tab active" onclick="switchTab(this)">دردشة</div>
-            <div class="tab" onclick="switchTab(this)">مهمة</div>
+            <input type="text" id="user-input" placeholder="اسأل موقعك..." autocomplete="off">
+
+            <button class="input-action-btn" title="تحدث" onclick="toggleVoice(true)">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+            </button>
         </div>
-    </div>
 
-    <!-- شريط الإدخال السفلي -->
-    <div class="bottom-bar-wrapper">
-        <div class="input-pill">
-            <button class="icon-btn" title="إضافة مرفق">+</button>
-            <input type="text" placeholder="اكتب رسالتك هنا...">
-            <button class="icon-btn" title="تسجيل صوتي">🎤</button>
+        <!-- شريط التحدث الصوتي (يظهر عند الضغط على الميكروفون) -->
+        <div class="voice-bar" id="voice-bar">
+            <div class="voice-status">
+                <span class="pulse-dot"></span>
+                <span>جاري الاستماع إليك...</span>
+            </div>
+            <button class="stop-voice-btn" onclick="toggleVoice(false)">إيقاف</button>
         </div>
     </div>
 
     <script>
-        function switchTab(selectedTab) {
-            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-            selectedTab.classList.add('active');
+        const inputField = document.getElementById('user-input');
+        const chatArea = document.getElementById('chat-area');
+        const textBar = document.getElementById('text-bar');
+        const voiceBar = document.getElementById('voice-bar');
+
+        // إرسال الرسالة عند الضغط على Enter
+        inputField.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && inputField.value.trim() !== '') {
+                const msg = document.createElement('div');
+                msg.className = 'message user-msg';
+                msg.textContent = inputField.value;
+                chatArea.appendChild(msg);
+                inputField.value = '';
+                chatArea.scrollTop = chatArea.scrollHeight;
+            }
+        });
+
+        // التبديل بين شريط الكتابة وشريط التحدث الصوتي
+        function toggleVoice(isListening) {
+            if (isListening) {
+                textBar.style.display = 'none';
+                voiceBar.classList.add('active');
+            } else {
+                voiceBar.classList.remove('active');
+                textBar.style.display = 'flex';
+            }
+        }
+
+        // مسح المحادثة عند الضغط على أيقونة محادثة جديدة
+        function clearChat() {
+            chatArea.innerHTML = '';
         }
     </script>
 
