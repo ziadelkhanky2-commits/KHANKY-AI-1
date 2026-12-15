@@ -470,6 +470,7 @@ const STORAGE_CUSTOM_KEY = "khanky_ai_custom_v1";
 const STORAGE_THEME_KEY = "khanky_ai_theme_v1";
 const STORAGE_MODE_KEY = "khanky_ai_mode_v1";
 const STORAGE_MOTION_KEY = "khanky_ai_motion_v1";
+const STORAGE_PANEL_KEY = "khanky_ai_open_panel_v1";
 
 const DISPLAY_MODES = {
   night: { name: "الليلي", light: false },
@@ -575,6 +576,13 @@ const COLOR_THEMES = {
     lightPanel: "#ffffff"
   }
 };
+
+function persistOpenPanel(type) {
+  try {
+    if (type) localStorage.setItem(STORAGE_PANEL_KEY, type);
+    else localStorage.removeItem(STORAGE_PANEL_KEY);
+  } catch (e) {}
+}
 
 let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
 if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
@@ -759,6 +767,7 @@ function setActiveNav(id) {
 function closeFeaturePanel() {
   $("#featurePanel").classList.remove("open");
   setActiveNav(null);
+  persistOpenPanel(null);
   syncWelcomeVisibility();
 }
 
@@ -778,6 +787,7 @@ function openFeaturePanel(type) {
   const title = $("#featureTitle");
   const body = $("#featureBody");
   panel.classList.add("open");
+  persistOpenPanel(type);
   syncWelcomeVisibility();
 
   if (type === "library") {
@@ -1215,6 +1225,11 @@ if (!loadFromStorage()) {
 } else {
   renderHistory();
   renderChat();
+}
+
+const savedPanel = localStorage.getItem(STORAGE_PANEL_KEY);
+if (savedPanel) {
+  openFeaturePanel(savedPanel);
 }
 </script>
 </body></html>
