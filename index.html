@@ -32,26 +32,61 @@ body{
   background-color:var(--bg);
   background-image:var(--bg-grad);
   background-attachment:fixed;
-  background-size:160% 160%;
+  background-size:210% 210%;
   background-position:50% 100%;
   color:var(--ink);
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
   transition:background-color .35s ease, background-image .35s ease, color .25s ease;
-  animation:ambientGlowShift 12s ease-in-out infinite alternate;
+  animation:ambientColorMotion 8s ease-in-out infinite alternate;
+  position:relative;
+  overflow-x:hidden;
 }
 
-@keyframes ambientGlowShift{
+body::before{
+  content:"";
+  position:fixed;
+  inset:-20%;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(circle 420px at 22% 88%, rgba(133, 134, 255, 0.16), transparent 70%),
+    radial-gradient(circle 460px at 78% 92%, rgba(99, 102, 241, 0.14), transparent 72%);
+  filter:blur(28px);
+  animation:auraDrift 10s ease-in-out infinite alternate;
+}
+
+.app, .toast{
+  position:relative;
+  z-index:1;
+}
+
+@keyframes ambientColorMotion{
   0%{
-    background-position:35% 100%;
-    background-size:150% 150%;
+    background-position:15% 105%;
+    background-size:190% 190%;
+    filter:hue-rotate(0deg) saturate(1.05);
   }
   50%{
-    background-position:50% 92%;
-    background-size:185% 175%;
+    background-position:50% 82%;
+    background-size:240% 220%;
+    filter:hue-rotate(18deg) saturate(1.25);
   }
   100%{
-    background-position:65% 100%;
-    background-size:155% 155%;
+    background-position:85% 105%;
+    background-size:200% 195%;
+    filter:hue-rotate(-14deg) saturate(1.15);
+  }
+}
+
+@keyframes auraDrift{
+  0%{
+    transform:translate3d(-4%, 2%, 0) scale(0.98);
+  }
+  50%{
+    transform:translate3d(2%, -3%, 0) scale(1.06);
+  }
+  100%{
+    transform:translate3d(5%, 1%, 0) scale(1);
   }
 }
 
@@ -459,7 +494,7 @@ const COLOR_THEMES = {
     name: "الأسود",
     dot: "#000000",
     darkBg: "#000000",
-    darkGrad: "radial-gradient(ellipse 128% 76% at 50% 105%, rgba(105, 105, 105, 0.34) 0%, rgba(42, 42, 42, 0.18) 44%, rgba(0, 0, 0, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 135% 82% at 50% 105%, rgba(125, 125, 125, 0.38) 0%, rgba(48, 48, 48, 0.2) 45%, rgba(0, 0, 0, 0) 80%)",
     darkPanel: "#0c0c0c",
     darkSoft: "#1d1d1d",
     brand: "#e5e7eb",
