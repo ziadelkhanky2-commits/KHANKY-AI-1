@@ -7,7 +7,7 @@
 :root{
   color-scheme:dark;
   --bg:#06070c;
-  --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%);
+  --bg-grad:radial-gradient(ellipse 120% 70% at 50% 105%, rgba(26, 58, 168, 0.48) 0%, rgba(15, 25, 78, 0.18) 48%, rgba(6, 7, 12, 0) 80%);
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -37,42 +37,48 @@ body{
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
   transition:background-color .35s ease, background-image .35s ease, color .25s ease;
   position:relative;
+  min-height:100vh;
   overflow-x:hidden;
-  isolation:isolate;
 }
 
-/* طبقة خلفية مستقلة لتحريك الألوان دون التأثير على الإيموجي أو العناصر */
-body.color-motion-active::before{
-  content:"";
+/* طبقة خلفية متحركة فوق لون الخلفية الأساسي وتحت المحتوى والإيموجي */
+.motion-bg-layer{
+  display:none;
   position:fixed;
-  inset:-18%;
-  background-image:var(--bg-grad);
-  background-size:160% 160%;
-  background-position:50% 95%;
-  opacity:0.9;
-  z-index:-1;
+  inset:0;
   pointer-events:none;
-  animation:ambientGlowShift 7s ease-in-out infinite alternate;
+  z-index:0;
+  background-image:var(--bg-grad);
+  background-size:150% 150%;
+  background-position:50% 95%;
+  opacity:0.85;
+}
+body.color-motion-active .motion-bg-layer{
+  display:block;
+  animation:ambientGlowShift 6.5s ease-in-out infinite alternate;
 }
 
 @keyframes ambientGlowShift{
   0%{
-    transform:translate3d(-3%, 2%, 0) scale(1);
-    opacity:0.78;
+    background-position:20% 98%;
+    background-size:145% 145%;
+    opacity:0.75;
   }
   50%{
-    transform:translate3d(0%, -3%, 0) scale(1.08);
+    background-position:50% 84%;
+    background-size:175% 165%;
     opacity:1;
   }
   100%{
-    transform:translate3d(3%, 2%, 0) scale(1.03);
-    opacity:0.84;
+    background-position:80% 98%;
+    background-size:150% 148%;
+    opacity:0.82;
   }
 }
 
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
-.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
+.app{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
@@ -206,7 +212,6 @@ button.settings-row:hover{background:#ffffff07}
   position:sticky;
   top:0;
   z-index:20;
-  isolation:isolate;
 }
 .two-line-btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .18s ease}
 .two-line-btn:hover{background:#333761}
@@ -225,16 +230,13 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .msg img{width:180px !important;max-width:180px !important;height:auto !important;display:block;margin-top:8px;border-radius:12px}
 .msg-tools{display:flex;gap:6px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px}
 
-/* الشريط السفلي ثابت اللون مع الثيم المختار */
+/* منطقة الإدخال السفلي بدون شريط أسود وصندوق الإدخال ثابت اللون مع الثيم */
 .composer-area{
   position:sticky;
   bottom:0;
   padding:12px 22px 18px;
-  background-color:var(--bg) !important;
-  background-image:none !important;
-  border-top:1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  background:transparent !important;
   z-index:20;
-  isolation:isolate;
 }
 .composer{
   width:min(880px,100%);
@@ -280,6 +282,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 </style>
 </head>
 <body>
+<div class="motion-bg-layer" id="motionBgLayer" aria-hidden="true"></div>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
@@ -403,7 +406,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
             <span class="settings-row-ico">✨</span>
             <div>
               <div class="settings-row-label">ميزة تحريك الألوان</div>
-              <div class="settings-row-sub" id="settingsMotionSub">متوقفة</div>
+              <div class="settings-row-sub" id="settingsMotionSub">مفعّلة</div>
             </div>
           </div>
           <span class="settings-row-action" id="settingsMotionStatus">إيقاف</span>
@@ -479,96 +482,96 @@ const COLOR_THEMES = {
     name: "النيلي الليلي",
     dot: "#2554ff",
     darkBg: "#06070c",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(37, 84, 255, 0.45) 0%, rgba(15, 25, 78, 0.18) 48%, rgba(6, 7, 12, 0) 80%)",
     darkPanel: "#141928",
     darkSoft: "#292b4b",
     brand: "#8586ff",
     lightBg: "#f2f5fc",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(59, 108, 255, 0.18) 0%, rgba(133, 134, 255, 0.08) 50%, rgba(242, 245, 252, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(59, 108, 255, 0.2) 0%, rgba(133, 134, 255, 0.09) 50%, rgba(242, 245, 252, 0) 80%)",
     lightPanel: "#ffffff"
   },
   midnight_violet: {
     name: "البنفسجي الفخم",
     dot: "#8b5cf6",
     darkBg: "#08070e",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(109, 40, 217, 0.44) 0%, rgba(59, 7, 100, 0.18) 45%, rgba(8, 7, 14, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(139, 92, 246, 0.45) 0%, rgba(59, 7, 100, 0.18) 48%, rgba(8, 7, 14, 0) 80%)",
     darkPanel: "#181529",
     darkSoft: "#2e2449",
     brand: "#a78bfa",
     lightBg: "#f6f3ff",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.2) 0%, rgba(167, 139, 250, 0.08) 50%, rgba(246, 243, 255, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(139, 92, 246, 0.22) 0%, rgba(167, 139, 250, 0.09) 50%, rgba(246, 243, 255, 0) 80%)",
     lightPanel: "#ffffff"
   },
   emerald_night: {
     name: "الزمردي الليلي",
     dot: "#10b981",
     darkBg: "#060b09",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 78, 59, 0.15) 45%, rgba(6, 11, 9, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(16, 185, 129, 0.38) 0%, rgba(6, 78, 59, 0.16) 48%, rgba(6, 11, 9, 0) 80%)",
     darkPanel: "#12211c",
     darkSoft: "#1d3830",
     brand: "#34d399",
     lightBg: "#f1faf6",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.08) 50%, rgba(241, 250, 246, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(16, 185, 129, 0.2) 0%, rgba(52, 211, 153, 0.09) 50%, rgba(241, 250, 246, 0) 80%)",
     lightPanel: "#ffffff"
   },
   rose_dusk: {
     name: "الوردي الغسقي",
     dot: "#ec4899",
     darkBg: "#0c070a",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(219, 39, 119, 0.36) 0%, rgba(131, 24, 67, 0.15) 45%, rgba(12, 7, 10, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(236, 72, 153, 0.4) 0%, rgba(131, 24, 67, 0.16) 48%, rgba(12, 7, 10, 0) 80%)",
     darkPanel: "#21141c",
     darkSoft: "#3c2130",
     brand: "#f472b6",
     lightBg: "#fdf2f8",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(236, 72, 153, 0.18) 0%, rgba(244, 114, 182, 0.08) 50%, rgba(253, 242, 248, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(236, 72, 153, 0.2) 0%, rgba(244, 114, 182, 0.09) 50%, rgba(253, 242, 248, 0) 80%)",
     lightPanel: "#ffffff"
   },
   amber_glow: {
     name: "الكهرماني الدافئ",
     dot: "#f59e0b",
     darkBg: "#0b0906",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(217, 119, 6, 0.35) 0%, rgba(120, 53, 15, 0.15) 45%, rgba(11, 9, 6, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(245, 158, 11, 0.38) 0%, rgba(120, 53, 15, 0.16) 48%, rgba(11, 9, 6, 0) 80%)",
     darkPanel: "#1f1b13",
     darkSoft: "#3a2e1c",
     brand: "#fbbf24",
     lightBg: "#fffbeb",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(245, 158, 11, 0.18) 0%, rgba(251, 191, 36, 0.08) 50%, rgba(255, 251, 235, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.09) 50%, rgba(255, 251, 235, 0) 80%)",
     lightPanel: "#ffffff"
   },
   classic_slate: {
     name: "الداكن الكلاسيكي",
     dot: "#64748b",
     darkBg: "#111522",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(71, 85, 105, 0.24) 0%, rgba(25, 31, 48, 0.1) 50%, rgba(17, 21, 34, 0) 80%)",
+    darkGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(100, 116, 139, 0.28) 0%, rgba(25, 31, 48, 0.12) 50%, rgba(17, 21, 34, 0) 80%)",
     darkPanel: "#191f30",
     darkSoft: "#292b4b",
     brand: "#8586ff",
     lightBg: "#f5f7fb",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(100, 116, 139, 0.15) 0%, rgba(148, 163, 184, 0.07) 50%, rgba(245, 247, 251, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(100, 116, 139, 0.16) 0%, rgba(148, 163, 184, 0.08) 50%, rgba(245, 247, 251, 0) 80%)",
     lightPanel: "#ffffff"
   },
   obsidian_black: {
     name: "الأسود",
     dot: "#000000",
     darkBg: "#000000",
-    darkGrad: "radial-gradient(ellipse 128% 76% at 50% 105%, rgba(105, 105, 105, 0.34) 0%, rgba(42, 42, 42, 0.18) 44%, rgba(0, 0, 0, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 128% 76% at 50% 105%, rgba(120, 120, 120, 0.35) 0%, rgba(42, 42, 42, 0.18) 44%, rgba(0, 0, 0, 0) 78%)",
     darkPanel: "#0c0c0c",
     darkSoft: "#1d1d1d",
     brand: "#e5e7eb",
     lightBg: "#f3f4f6",
-    lightGrad: "radial-gradient(ellipse 125% 74% at 50% 105%, rgba(31, 41, 55, 0.2) 0%, rgba(75, 85, 99, 0.09) 48%, rgba(243, 244, 246, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 125% 74% at 50% 105%, rgba(31, 41, 55, 0.22) 0%, rgba(75, 85, 99, 0.09) 48%, rgba(243, 244, 246, 0) 80%)",
     lightPanel: "#ffffff"
   },
   crimson_red: {
     name: "الأحمر",
     dot: "#ef4444",
     darkBg: "#0d0506",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(220, 38, 38, 0.42) 0%, rgba(127, 29, 29, 0.18) 45%, rgba(13, 5, 6, 0) 78%)",
+    darkGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(239, 68, 68, 0.44) 0%, rgba(127, 29, 29, 0.18) 48%, rgba(13, 5, 6, 0) 80%)",
     darkPanel: "#1d1012",
     darkSoft: "#381b20",
     brand: "#f87171",
     lightBg: "#fef2f2",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(239, 68, 68, 0.2) 0%, rgba(248, 113, 113, 0.08) 50%, rgba(254, 242, 242, 0) 80%)",
+    lightGrad: "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(239, 68, 68, 0.22) 0%, rgba(248, 113, 113, 0.09) 50%, rgba(254, 242, 242, 0) 80%)",
     lightPanel: "#ffffff"
   }
 };
@@ -579,7 +582,8 @@ if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
 let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
 if (!COLOR_THEMES[currentThemeKey]) currentThemeKey = "gemini_blue";
 
-let colorMotionEnabled = localStorage.getItem(STORAGE_MOTION_KEY) === "true";
+const savedMotion = localStorage.getItem(STORAGE_MOTION_KEY);
+let colorMotionEnabled = savedMotion === null ? true : savedMotion === "true";
 
 function syncMotionUI() {
   document.body.classList.toggle("color-motion-active", colorMotionEnabled);
@@ -592,7 +596,7 @@ function syncMotionUI() {
     document.querySelector("#settingsMotionSub").textContent = colorMotionEnabled ? "مفعّلة (تحريك الألوان شغال)" : "متوقفة (الألوان ثابتة)";
   }
   if (document.querySelector("#settingsMotionStatus")) {
-    document.querySelector("#settingsMotionStatus").textContent = colorMotionEnabled ? "تشغيل" : "إيقاف";
+    document.querySelector("#settingsMotionStatus").textContent = colorMotionEnabled ? "إيقاف" : "تشغيل";
   }
 }
 
@@ -624,7 +628,7 @@ function applyAppearance(modeKey, themeKey, showMsg = false) {
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
-    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.48) 0%, rgba(88, 28, 135, 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--bg-grad", "radial-gradient(ellipse 120% 70% at 50% 105%, rgba(139, 92, 246, 0.48) 0%, rgba(88, 28, 135, 0.2) 48%, rgba(9, 7, 18, 0) 80%)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", "#b388ff");
