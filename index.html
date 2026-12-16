@@ -78,20 +78,11 @@ body.color-motion-active{
   }
 }
 
-/* نبضة متناسقة للشعار العلوي مع لون النمط الحالي عند تفعيل ميزة تحريك الألوان */
-@keyframes topLogoSyncPulse{
-  0%{
-    transform:scale(1);
-    box-shadow:0 0 0 rgba(var(--glow-rgb), 0);
-  }
-  100%{
-    transform:scale(1.06);
-    box-shadow:0 0 16px rgba(var(--glow-rgb), 0.55);
-  }
-}
-
+/* تغيير لون الشعار العلوي فقط عندما تكون ميزة تحريك الألوان مفعلة */
 body.color-motion-active .topbar .mark{
-  animation:topLogoSyncPulse 1.9s ease-in-out infinite alternate;
+  background:linear-gradient(140deg, rgba(var(--glow-rgb), 0.95), var(--brand));
+  box-shadow:0 0 16px rgba(var(--glow-rgb), 0.52);
+  transform:scale(1.04);
 }
 
 button,textarea,input,select{font:inherit}
@@ -102,17 +93,7 @@ button{cursor:pointer;color:inherit}
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
-.mark{
-  width:39px;
-  height:39px;
-  border-radius:13px;
-  background:linear-gradient(140deg, rgba(var(--glow-rgb), 0.92), var(--brand));
-  display:grid;
-  place-items:center;
-  color:#ffffff;
-  font-weight:900;
-  transition:background .35s ease, box-shadow .35s ease, transform .25s ease;
-}
+.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900;transition:background .4s ease, box-shadow .4s ease, transform .25s ease}
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
 
 .search-box{position:relative;display:flex;align-items:center}
