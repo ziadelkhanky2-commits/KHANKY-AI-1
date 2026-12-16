@@ -7,7 +7,9 @@
 :root{
   color-scheme:dark;
   --bg:#06070c;
-  --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%);
+  --glow-color:rgba(26, 58, 168, 0.44);
+  --glow-mid:rgba(15, 25, 78, 0.16);
+  --bg-grad:radial-gradient(ellipse 95% 38% at 50% 106%, var(--glow-color) 0%, var(--glow-mid) 52%, rgba(6, 7, 12, 0) 78%);
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -31,55 +33,67 @@ body{
   margin:0;
   background-color:var(--bg);
   background-image:var(--bg-grad);
-  background-size:155% 155%;
-  background-position:50% 96%;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  background-position:0 0;
   color:var(--ink);
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
   transition:background-color .4s ease, background-image .4s ease, color .25s ease;
   position:relative;
   overflow-x:hidden;
-  animation:softModeGlide 14s ease-in-out infinite alternate;
 }
 
-/* حركة ناعمة داخل النمط الحالي فقط بدون تغيير ألوان الشعار أو القفز بين الأنماط */
-@keyframes softModeGlide{
+/* طبقة التوهج السفلي المتحرك فقط في أسفل الصفحة */
+body::after{
+  content:"";
+  position:fixed;
+  left:-15%;
+  right:-15%;
+  bottom:-18px;
+  height:34vh;
+  pointer-events:none;
+  z-index:0;
+  background:radial-gradient(ellipse 68% 75% at 50% 100%, var(--glow-color) 0%, var(--glow-mid) 48%, transparent 78%);
+  animation:bottomGlowMove 9s ease-in-out infinite alternate;
+}
+
+body.color-motion-active::after{
+  animation:bottomGlowMoveActive 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes bottomGlowMove{
   0%{
-    background-position:35% 97%;
-    background-size:150% 150%;
+    transform:translateX(-7%) translateY(0px) scale(1);
+    opacity:.85;
   }
   50%{
-    background-position:50% 90%;
-    background-size:164% 158%;
+    transform:translateX(0%) translateY(-6px) scale(1.05);
+    opacity:1;
   }
   100%{
-    background-position:65% 97%;
-    background-size:152% 152%;
+    transform:translateX(7%) translateY(0px) scale(1);
+    opacity:.88;
   }
 }
 
-/* حركة أوسع داخل نفس النمط عند تفعيل الميزة */
-body.color-motion-active{
-  animation:activeModeGlide 9s ease-in-out infinite alternate;
-}
-
-@keyframes activeModeGlide{
+@keyframes bottomGlowMoveActive{
   0%{
-    background-position:20% 98%;
-    background-size:155% 155%;
+    transform:translateX(-11%) translateY(0px) scale(1.03);
+    opacity:.9;
   }
   50%{
-    background-position:50% 85%;
-    background-size:178% 168%;
+    transform:translateX(0%) translateY(-10px) scale(1.1);
+    opacity:1;
   }
   100%{
-    background-position:80% 98%;
-    background-size:158% 156%;
+    transform:translateX(11%) translateY(0px) scale(1.03);
+    opacity:.92;
   }
 }
 
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
-.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
+.app{min-height:100vh;display:grid;grid-template-columns:300px 1fr;position:relative;z-index:1}
 
 /* القائمة الجانبية */
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
@@ -486,105 +500,114 @@ const COLOR_THEMES = {
     name: "النيلي الليلي",
     dot: "#2554ff",
     darkBg: "#06070c",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%)",
+    darkGlow: "rgba(26, 58, 168, 0.46)",
+    darkGlowMid: "rgba(15, 25, 78, 0.18)",
     darkPanel: "#141928",
     darkSoft: "#292b4b",
     brand: "#8586ff",
     lightBg: "#f2f5fc",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(59, 108, 255, 0.18) 0%, rgba(133, 134, 255, 0.08) 50%, rgba(242, 245, 252, 0) 80%)",
+    lightGlow: "rgba(59, 108, 255, 0.22)",
+    lightGlowMid: "rgba(133, 134, 255, 0.09)",
     lightPanel: "#ffffff"
   },
   midnight_violet: {
     name: "البنفسجي الفخم",
     dot: "#8b5cf6",
     darkBg: "#08070e",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(109, 40, 217, 0.44) 0%, rgba(59, 7, 100, 0.18) 45%, rgba(8, 7, 14, 0) 78%)",
+    darkGlow: "rgba(109, 40, 217, 0.46)",
+    darkGlowMid: "rgba(59, 7, 100, 0.18)",
     darkPanel: "#181529",
     darkSoft: "#2e2449",
     brand: "#a78bfa",
     lightBg: "#f6f3ff",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.2) 0%, rgba(167, 139, 250, 0.08) 50%, rgba(246, 243, 255, 0) 80%)",
+    lightGlow: "rgba(139, 92, 246, 0.22)",
+    lightGlowMid: "rgba(167, 139, 250, 0.09)",
     lightPanel: "#ffffff"
   },
   emerald_night: {
     name: "الزمردي الليلي",
     dot: "#10b981",
     darkBg: "#060b09",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 78, 59, 0.15) 45%, rgba(6, 11, 9, 0) 78%)",
+    darkGlow: "rgba(16, 185, 129, 0.36)",
+    darkGlowMid: "rgba(6, 78, 59, 0.16)",
     darkPanel: "#12211c",
     darkSoft: "#1d3830",
     brand: "#34d399",
     lightBg: "#f1faf6",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.08) 50%, rgba(241, 250, 246, 0) 80%)",
+    lightGlow: "rgba(16, 185, 129, 0.2)",
+    lightGlowMid: "rgba(52, 211, 153, 0.09)",
     lightPanel: "#ffffff"
   },
   rose_dusk: {
     name: "الوردي الغسقي",
     dot: "#ec4899",
     darkBg: "#0c070a",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(219, 39, 119, 0.36) 0%, rgba(131, 24, 67, 0.15) 45%, rgba(12, 7, 10, 0) 78%)",
+    darkGlow: "rgba(219, 39, 119, 0.38)",
+    darkGlowMid: "rgba(131, 24, 67, 0.16)",
     darkPanel: "#21141c",
     darkSoft: "#3c2130",
     brand: "#f472b6",
     lightBg: "#fdf2f8",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(236, 72, 153, 0.18) 0%, rgba(244, 114, 182, 0.08) 50%, rgba(253, 242, 248, 0) 80%)",
+    lightGlow: "rgba(236, 72, 153, 0.2)",
+    lightGlowMid: "rgba(244, 114, 182, 0.09)",
     lightPanel: "#ffffff"
   },
   amber_glow: {
     name: "الكهرماني الدافئ",
     dot: "#f59e0b",
     darkBg: "#0b0906",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(217, 119, 6, 0.35) 0%, rgba(120, 53, 15, 0.15) 45%, rgba(11, 9, 6, 0) 78%)",
+    darkGlow: "rgba(217, 119, 6, 0.36)",
+    darkGlowMid: "rgba(120, 53, 15, 0.16)",
     darkPanel: "#1f1b13",
     darkSoft: "#3a2e1c",
     brand: "#fbbf24",
     lightBg: "#fffbeb",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(245, 158, 11, 0.18) 0%, rgba(251, 191, 36, 0.08) 50%, rgba(255, 251, 235, 0) 80%)",
+    lightGlow: "rgba(245, 158, 11, 0.2)",
+    lightGlowMid: "rgba(251, 191, 36, 0.09)",
     lightPanel: "#ffffff"
   },
   classic_slate: {
     name: "الداكن الكلاسيكي",
     dot: "#64748b",
     darkBg: "#111522",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(71, 85, 105, 0.24) 0%, rgba(25, 31, 48, 0.1) 50%, rgba(17, 21, 34, 0) 80%)",
+    darkGlow: "rgba(71, 85, 105, 0.28)",
+    darkGlowMid: "rgba(25, 31, 48, 0.12)",
     darkPanel: "#191f30",
     darkSoft: "#292b4b",
     brand: "#8586ff",
     lightBg: "#f5f7fb",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(100, 116, 139, 0.15) 0%, rgba(148, 163, 184, 0.07) 50%, rgba(245, 247, 251, 0) 80%)",
+    lightGlow: "rgba(100, 116, 139, 0.18)",
+    lightGlowMid: "rgba(148, 163, 184, 0.08)",
     lightPanel: "#ffffff"
   },
   obsidian_black: {
     name: "الأسود",
     dot: "#000000",
     darkBg: "#000000",
-    darkGrad: "radial-gradient(ellipse 128% 76% at 50% 105%, rgba(105, 105, 105, 0.34) 0%, rgba(42, 42, 42, 0.18) 44%, rgba(0, 0, 0, 0) 78%)",
+    darkGlow: "rgba(105, 105, 105, 0.36)",
+    darkGlowMid: "rgba(42, 42, 42, 0.18)",
     darkPanel: "#0c0c0c",
     darkSoft: "#1d1d1d",
     brand: "#e5e7eb",
     lightBg: "#f3f4f6",
-    lightGrad: "radial-gradient(ellipse 125% 74% at 50% 105%, rgba(31, 41, 55, 0.2) 0%, rgba(75, 85, 99, 0.09) 48%, rgba(243, 244, 246, 0) 80%)",
+    lightGlow: "rgba(31, 41, 55, 0.2)",
+    lightGlowMid: "rgba(75, 85, 99, 0.09)",
     lightPanel: "#ffffff"
   },
   crimson_red: {
     name: "الأحمر",
     dot: "#ef4444",
     darkBg: "#0d0506",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(220, 38, 38, 0.42) 0%, rgba(127, 29, 29, 0.18) 45%, rgba(13, 5, 6, 0) 78%)",
+    darkGlow: "rgba(220, 38, 38, 0.44)",
+    darkGlowMid: "rgba(127, 29, 29, 0.18)",
     darkPanel: "#1d1012",
     darkSoft: "#381b20",
     brand: "#f87171",
     lightBg: "#fef2f2",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(239, 68, 68, 0.2) 0%, rgba(248, 113, 113, 0.08) 50%, rgba(254, 242, 242, 0) 80%)",
+    lightGlow: "rgba(239, 68, 68, 0.22)",
+    lightGlowMid: "rgba(248, 113, 113, 0.09)",
     lightPanel: "#ffffff"
   }
-};
-
-/* التدرجات داخل كل نمط فقط دون الخروج إلى نمط آخر */
-const MODE_SHADES = {
-  night: ["gemini_blue", "emerald_night", "rose_dusk", "amber_glow", "crimson_red", "classic_slate"],
-  day: ["gemini_blue", "emerald_night", "rose_dusk", "amber_glow", "midnight_violet"],
-  purple: ["midnight_violet", "rose_dusk", "gemini_blue"]
 };
 
 let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
@@ -594,26 +617,6 @@ let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
 if (!COLOR_THEMES[currentThemeKey]) currentThemeKey = "gemini_blue";
 
 let colorMotionEnabled = localStorage.getItem(STORAGE_MOTION_KEY) === "true";
-let shadeCycleTimer = null;
-let shadeCycleIdx = 0;
-
-function stopShadeCycle() {
-  if (shadeCycleTimer) {
-    clearInterval(shadeCycleTimer);
-    shadeCycleTimer = null;
-  }
-}
-
-function startShadeCycle() {
-  stopShadeCycle();
-  const list = MODE_SHADES[currentModeKey] || MODE_SHADES.night;
-  shadeCycleIdx = Math.max(0, list.indexOf(currentThemeKey));
-  shadeCycleTimer = setInterval(() => {
-    const activeList = MODE_SHADES[currentModeKey] || MODE_SHADES.night;
-    shadeCycleIdx = (shadeCycleIdx + 1) % activeList.length;
-    applyAppearance(currentModeKey, activeList[shadeCycleIdx], false, true);
-  }, 3800);
-}
 
 function syncMotionUI() {
   document.body.classList.toggle("color-motion-active", colorMotionEnabled);
@@ -624,16 +627,11 @@ function syncMotionUI() {
   }
   if (document.querySelector("#settingsMotionSub")) {
     document.querySelector("#settingsMotionSub").textContent = colorMotionEnabled
-      ? "مفعّلة (تحريك هادئ داخل النمط الحالي)"
-      : "متوقفة (حركة خفيفة مستمرة داخل النمط الحالي)";
+      ? "مفعّلة (حركة أوضح للون السفلي)"
+      : "متوقفة (حركة خفيفة مستمرة للون السفلي)";
   }
   if (document.querySelector("#settingsMotionStatus")) {
     document.querySelector("#settingsMotionStatus").textContent = colorMotionEnabled ? "تشغيل" : "إيقاف";
-  }
-  if (colorMotionEnabled) {
-    startShadeCycle();
-  } else {
-    stopShadeCycle();
   }
 }
 
@@ -644,13 +642,11 @@ function setColorMotion(enabled, showMsg = false) {
   } catch (e) {}
   syncMotionUI();
   if (showMsg) {
-    toast(colorMotionEnabled
-      ? "تم تشغيل تحريك الألوان داخل النمط الحالي فقط"
-      : "تم إيقاف تحريك الألوان المتنقل مع بقاء النمط ثابتاً");
+    toast(colorMotionEnabled ? "تم تفعيل حركة اللون السفلي" : "تم إيقاف الحركة القوية مع بقاء حركة خفيفة");
   }
 }
 
-function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) {
+function applyAppearance(modeKey, themeKey, showMsg = false) {
   currentModeKey = modeKey in DISPLAY_MODES ? modeKey : "night";
   currentThemeKey = themeKey in COLOR_THEMES ? themeKey : "gemini_blue";
 
@@ -667,30 +663,31 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
-    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.48) 0%, rgba(88, 28, 135, 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--glow-color", "rgba(139, 92, 246, 0.5)");
+    style.setProperty("--glow-mid", "rgba(88, 28, 135, 0.2)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", "#b388ff");
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
-    style.setProperty("--bg-grad", th.lightGrad);
+    style.setProperty("--glow-color", th.lightGlow);
+    style.setProperty("--glow-mid", th.lightGlowMid);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
   } else {
     style.setProperty("--bg", th.darkBg);
-    style.setProperty("--bg-grad", th.darkGrad);
+    style.setProperty("--glow-color", th.darkGlow);
+    style.setProperty("--glow-mid", th.darkGlowMid);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
   }
 
-  if (!fromCycle) {
-    try {
-      localStorage.setItem(STORAGE_MODE_KEY, currentModeKey);
-      localStorage.setItem(STORAGE_THEME_KEY, currentThemeKey);
-    } catch (e) {}
-  }
+  try {
+    localStorage.setItem(STORAGE_MODE_KEY, currentModeKey);
+    localStorage.setItem(STORAGE_THEME_KEY, currentThemeKey);
+  } catch (e) {}
 
   if (document.querySelector("#currentThemeSub")) {
     document.querySelector("#currentThemeSub").textContent = `الوضع ${mode.name} • ${th.name}`;
@@ -898,7 +895,7 @@ function openFeaturePanel(type) {
       <div class="motion-toggle-box">
         <div>
           <div class="motion-toggle-title">ميزة تحريك الألوان</div>
-          <div class="motion-toggle-sub">تحريك هادئ داخل النمط الذي تختاره فقط دون تغيير نمط آخر</div>
+          <div class="motion-toggle-sub">اللون السفلي فقط يتحرك داخل النمط الذي تختاره</div>
         </div>
         <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">
           ${colorMotionEnabled ? "مفعّلة" : "متوقفة"}
@@ -925,7 +922,6 @@ function openFeaturePanel(type) {
         const pickedMode = btn.getAttribute("data-mode");
         const nextTheme = pickedMode === "purple" ? "midnight_violet" : currentThemeKey;
         applyAppearance(pickedMode, nextTheme, true);
-        if (colorMotionEnabled) startShadeCycle();
       };
     });
     body.querySelectorAll(".theme-swatch").forEach(btn => {
@@ -933,7 +929,6 @@ function openFeaturePanel(type) {
         const pickedTheme = btn.getAttribute("data-theme");
         const nextMode = currentModeKey === "purple" && pickedTheme !== "midnight_violet" ? "night" : currentModeKey;
         applyAppearance(nextMode, pickedTheme, true);
-        if (colorMotionEnabled) startShadeCycle();
       };
     });
   }
