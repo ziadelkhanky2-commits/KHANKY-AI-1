@@ -77,6 +77,34 @@ body.color-motion-active{
   }
 }
 
+/* تغيير ألوان الشعار العلوي (حرف K) عند تفعيل ميزة تحريك الألوان */
+@keyframes topLogoColorShift{
+  0%{
+    background:linear-gradient(140deg,#5053d8,#9b9cff);
+    box-shadow:0 0 14px rgba(133,134,255,.45);
+  }
+  25%{
+    background:linear-gradient(140deg,#059669,#34d399);
+    box-shadow:0 0 14px rgba(52,211,153,.45);
+  }
+  50%{
+    background:linear-gradient(140deg,#db2777,#f472b6);
+    box-shadow:0 0 14px rgba(244,114,182,.45);
+  }
+  75%{
+    background:linear-gradient(140deg,#d97706,#fbbf24);
+    box-shadow:0 0 14px rgba(251,191,36,.45);
+  }
+  100%{
+    background:linear-gradient(140deg,#7c3aed,#c084fc);
+    box-shadow:0 0 14px rgba(192,132,252,.45);
+  }
+}
+
+body.color-motion-active .topbar .mark{
+  animation:topLogoColorShift 4.5s ease-in-out infinite alternate;
+}
+
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
@@ -222,9 +250,6 @@ button.settings-row:hover{background:#ffffff07}
 
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
-.welcome{text-align:center;margin:auto auto 28px}
-.hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900;box-shadow:0 12px 30px rgba(80,83,216,.28)}
-h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}
 .avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}
 .message-content{max-width:min(760px,calc(100% - 45px))}
@@ -362,7 +387,6 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
       <div id="featureBody"></div>
     </section>
 
-    <section class="welcome" id="welcome"><div class="hero-mark">K</div><h1>كيف أستطيع مساعدتك؟</h1><p>اسأل عن موضوع، أو ابعت صورة واسأل عنها.</p></section>
     <section class="messages" id="messages"></section>
   </main>
   <div class="composer-area">
@@ -785,13 +809,6 @@ let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
-function syncWelcomeVisibility() {
-  const c = current();
-  const hasMsgs = Boolean(c?.messages?.length);
-  const featureOpen = $("#featurePanel").classList.contains("open");
-  $("#welcome").style.display = (hasMsgs || featureOpen) ? "none" : "";
-}
-
 function setActiveNav(id) {
   document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active-nav"));
   if (id && $(id)) $(id).classList.add("active-nav");
@@ -800,7 +817,6 @@ function setActiveNav(id) {
 function closeFeaturePanel() {
   $("#featurePanel").classList.remove("open");
   setActiveNav(null);
-  syncWelcomeVisibility();
 }
 
 function usePromptTemplate(text) {
@@ -819,7 +835,6 @@ function openFeaturePanel(type) {
   const title = $("#featureTitle");
   const body = $("#featureBody");
   panel.classList.add("open");
-  syncWelcomeVisibility();
 
   if (type === "library") {
     setActiveNav("#navLibrary");
@@ -1122,7 +1137,6 @@ function addMessage(role, text, imgs = []) {
 function renderChat() {
   const c = current();
   $("#messages").innerHTML = "";
-  syncWelcomeVisibility();
   (c?.messages || []).forEach(m => addMessage(m.role, m.content, m.imgs || []));
 }
 
@@ -1182,7 +1196,7 @@ $("#chatForm").addEventListener("submit", async e => {
   if (!text && !selectedFiles.length && !latestCompressedImage) return;
   closeFeaturePanel();
   let c = current(); if (!c) { createChat(); c = current(); }
-  $("#welcome").style.display = "none"; $("#prompt").value = "";
+  $("#prompt").value = "";
 
   const files = selectedFiles.splice(0);
   const datas = selectedData.splice(0);
@@ -1261,3 +1275,4 @@ if (!loadFromStorage()) {
 }
 </script>
 </body></html>
+
