@@ -139,6 +139,24 @@ button{cursor:pointer;color:inherit}
 .quick-card:hover{border-color:var(--brand)}
 .quick-card strong{font-size:12.5px;color:var(--ink);line-height:1.35}
 .quick-card span{font-size:11px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* عناصر لوحة الطلاب والمناهج الدولية */
+.curr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.curr-field{display:grid;gap:5px}
+.curr-field label{font-size:11.5px;font-weight:700;color:var(--muted)}
+.curr-field select,.curr-field input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12.5px;outline:0}
+.curr-field select:focus,.curr-field input:focus{border-color:var(--brand)}
+.curr-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.curr-save-btn{border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:750}
+.curr-clear-btn{border:1px solid var(--line);background:var(--soft);color:var(--muted);padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700}
+.curr-clear-btn:hover{color:var(--ink)}
+.active-curr-bar{display:none;align-items:center;justify-content:space-between;gap:8px;width:min(880px,100%);margin:0 auto 7px;padding:6px 12px;border-radius:11px;background:color-mix(in srgb, var(--panel) 88%, transparent);border:1px solid var(--line);font-size:12px;color:var(--ink)}
+.active-curr-bar.show{display:flex}
+.active-curr-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.active-curr-btns{display:flex;gap:6px;flex-shrink:0}
+.active-curr-pill{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:750}
+.active-curr-pill:hover{border-color:var(--brand);color:var(--brand)}
+
 .custom-row{display:grid;gap:6px}
 .custom-row label{font-size:12px;color:var(--muted);font-weight:700}
 .custom-row input,.custom-row textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12.5px;outline:0}
@@ -235,7 +253,7 @@ button.settings-row:hover{background:#ffffff07}
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
 .msg img{width:180px !important;max-width:180px !important;height:auto !important;display:block;margin-top:8px;border-radius:12px}
-.msg-tools{display:flex;gap:6px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px}
+.msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
 
 /* الشريط السفلي بدون أي شريط أسود محيط به */
 .composer-area{
@@ -283,7 +301,7 @@ button.settings-row:hover{background:#ffffff07}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
-  .quick-cards{grid-template-columns:1fr}
+  .quick-cards,.curr-grid{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
   .composer textarea{font-size:14px;padding:11px 6px}
@@ -370,6 +388,13 @@ button.settings-row:hover{background:#ffffff07}
     <section class="messages" id="messages"></section>
   </main>
   <div class="composer-area">
+    <div class="active-curr-bar" id="activeCurrBar">
+      <span class="active-curr-text" id="activeCurrText"></span>
+      <div class="active-curr-btns">
+        <button class="active-curr-pill" id="quickExamFromBar" type="button">اختبار</button>
+        <button class="active-curr-pill" id="editCurrFromBar" type="button">تغيير</button>
+      </div>
+    </div>
     <div class="composer-files" id="fileList"></div>
     <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple style="display:none">
     <form class="composer" id="chatForm">
@@ -478,6 +503,57 @@ const STORAGE_CUSTOM_KEY = "khanky_ai_custom_v1";
 const STORAGE_THEME_KEY = "khanky_ai_theme_v1";
 const STORAGE_MODE_KEY = "khanky_ai_mode_v1";
 const STORAGE_MOTION_KEY = "khanky_ai_motion_v1";
+const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
+
+const CURRICULA_OPTIONS = [
+  "المنهج المصري",
+  "المنهج البريطاني (IGCSE)",
+  "المنهج الأمريكي",
+  "البكالوريا الدولية (IB)",
+  "المنهج الفرنسي",
+  "المنهج الألماني",
+  "المنهج السعودي",
+  "المنهج الإماراتي",
+  "المنهج الكندي",
+  "المنهج الأسترالي",
+  "مناهج دول أخرى"
+];
+
+let studyPrefs = {
+  curriculum: "",
+  otherCurriculum: "",
+  subject: "",
+  grade: ""
+};
+
+try {
+  const savedStudy = JSON.parse(localStorage.getItem(STORAGE_STUDY_KEY) || "{}");
+  if (savedStudy && typeof savedStudy === "object") {
+    studyPrefs = {
+      curriculum: CURRICULA_OPTIONS.includes(savedStudy.curriculum) ? savedStudy.curriculum : "",
+      otherCurriculum: savedStudy.otherCurriculum || "",
+      subject: savedStudy.subject || "",
+      grade: savedStudy.grade || ""
+    };
+  }
+} catch (e) {}
+
+function getEffectiveCurriculumName() {
+  if (!studyPrefs.curriculum) return "";
+  if (studyPrefs.curriculum === "مناهج دول أخرى") {
+    return studyPrefs.otherCurriculum.trim() || "مناهج دول أخرى";
+  }
+  return studyPrefs.curriculum;
+}
+
+function getStudySummaryText() {
+  const parts = [];
+  const curr = getEffectiveCurriculumName();
+  if (curr) parts.push(curr);
+  if (studyPrefs.subject.trim()) parts.push(studyPrefs.subject.trim());
+  if (studyPrefs.grade.trim()) parts.push(studyPrefs.grade.trim());
+  return parts.join(" • ");
+}
 
 const DISPLAY_MODES = {
   night: { name: "الليلي", light: false },
@@ -782,6 +858,49 @@ let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
+function syncStudyBar() {
+  const bar = $("#activeCurrBar");
+  const txt = $("#activeCurrText");
+  if (!bar || !txt) return;
+  const summary = getStudySummaryText();
+  if (!summary) {
+    bar.classList.remove("show");
+    txt.textContent = "";
+    return;
+  }
+  txt.textContent = "المنهج النشط: " + summary;
+  bar.classList.add("show");
+}
+
+function saveStudyPrefs(showMsg = false) {
+  try {
+    localStorage.setItem(STORAGE_STUDY_KEY, JSON.stringify(studyPrefs));
+  } catch (e) {}
+  syncStudyBar();
+  if (showMsg) {
+    const summary = getStudySummaryText();
+    toast(summary ? `تم حفظ المنهج: ${summary}` : "تم إلغاء تحديد المنهج");
+  }
+}
+
+function buildStudyPrompt(mode) {
+  const curr = getEffectiveCurriculumName() || "المناهج الدراسية";
+  const subj = studyPrefs.subject.trim() ? ` في مادة ${studyPrefs.subject.trim()}` : "";
+  const grade = studyPrefs.grade.trim() ? ` للصف/المستوى ${studyPrefs.grade.trim()}` : "";
+  if (mode === "exam") {
+    return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${subj}${grade}، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
+  }
+  if (mode === "solve") {
+    return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${subj}${grade}: `;
+  }
+  return `اشرح لي هذا الدرس أو المفهوم ببساطة مع أمثلة واضحة تناسب ${curr}${subj}${grade}: `;
+}
+
+function looksLikeExam(text) {
+  const s = String(text || "");
+  return /(اختبار|سؤال\s*1|1\s*[-.)]|أ\)|ب\)|ج\)|د\)|اختر الإجابة|صح أم خطأ|أجب عن)/i.test(s);
+}
+
 function setActiveNav(id) {
   document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active-nav"));
   if (id && $(id)) $(id).classList.add("active-nav");
@@ -847,16 +966,82 @@ function openFeaturePanel(type) {
     });
   } else if (type === "students") {
     setActiveNav("#navStudents");
-    title.textContent = "🎓 الطلاب";
-    const studyTools = [
-      { t: "شرح درس", d: "اشرح فكرة دراسية ببساطة", p: "اشرح لي هذا الدرس ببساطة مع أمثلة: " },
-      { t: "اختبار تدريبي", d: "أسئلة مراجعة مع الحلول", p: "اعمل لي اختبار أسئلة تدريبية في مادة: " },
-      { t: "حل مسألة", d: "خطوات الحل بالتفصيل", p: "اشرح لي طريقة حل هذه المسألة خطوة بخطوة: " }
-    ];
-    body.innerHTML = `<div class="quick-cards">${studyTools.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
-    body.querySelectorAll(".quick-card").forEach(btn => {
-      btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || "");
-    });
+    title.textContent = "🎓 الطلاب — المناهج الدولية والدراسية";
+    const showOther = studyPrefs.curriculum === "مناهج دول أخرى";
+    body.innerHTML = `
+      <div class="curr-grid">
+        <div class="curr-field">
+          <label for="currSelect">المنهج</label>
+          <select id="currSelect">
+            <option value="">اختر المنهج...</option>
+            ${CURRICULA_OPTIONS.map(opt => `<option value="${escapeHTML(opt)}" ${studyPrefs.curriculum === opt ? "selected" : ""}>${escapeHTML(opt)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="curr-field">
+          <label for="subjInput">المادة</label>
+          <input id="subjInput" type="text" placeholder="مثال: رياضيات، فيزياء، Math" value="${escapeHTML(studyPrefs.subject)}">
+        </div>
+        <div class="curr-field">
+          <label for="gradeInput">الصف / المستوى</label>
+          <input id="gradeInput" type="text" placeholder="مثال: Grade 10، ثالثة ثانوي" value="${escapeHTML(studyPrefs.grade)}">
+        </div>
+      </div>
+      <div class="curr-field" id="otherCurrWrap" style="display:${showOther ? "grid" : "none"}">
+        <label for="otherCurrInput">اسم الدولة أو المنهج الآخر</label>
+        <input id="otherCurrInput" type="text" placeholder="مثال: المنهج الأردني، الكويتي، الهندي..." value="${escapeHTML(studyPrefs.otherCurriculum)}">
+      </div>
+      <div class="curr-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="curr-save-btn" id="saveStudyBtn" type="button">حفظ المنهج</button>
+          <button class="curr-clear-btn" id="clearStudyBtn" type="button">مسح التحديد</button>
+        </div>
+        <span style="font-size:11.5px;color:var(--muted)" id="currLiveStatus">${escapeHTML(getStudySummaryText() ? "النشط: " + getStudySummaryText() : "لم يتم حفظ منهج بعد")}</span>
+      </div>
+      <div class="quick-cards">
+        <button class="quick-card" id="stuExamCard" type="button"><strong>📝 عمل اختبار</strong><span>اختبار تدريبي وتصحيح إجاباتك</span></button>
+        <button class="quick-card" id="stuSolveCard" type="button"><strong>✍️ حل سؤال / مسألة</strong><span>حل خطوة بخطوة أو عبر صورة</span></button>
+        <button class="quick-card" id="stuExplainCard" type="button"><strong>📖 إجابة وشرح</strong><span>شرح مبسّط مع أمثلة للمنهج</span></button>
+      </div>`;
+
+    const syncStudyFromInputs = (showMsg = false) => {
+      studyPrefs = {
+        curriculum: $("#currSelect")?.value || "",
+        otherCurriculum: ($("#otherCurrInput")?.value || "").trim(),
+        subject: ($("#subjInput")?.value || "").trim(),
+        grade: ($("#gradeInput")?.value || "").trim()
+      };
+      if ($("#otherCurrWrap")) {
+        $("#otherCurrWrap").style.display = studyPrefs.curriculum === "مناهج دول أخرى" ? "grid" : "none";
+      }
+      if ($("#currLiveStatus")) {
+        const s = getStudySummaryText();
+        $("#currLiveStatus").textContent = s ? "النشط: " + s : "لم يتم حفظ منهج بعد";
+      }
+      saveStudyPrefs(showMsg);
+    };
+
+    $("#currSelect").onchange = () => syncStudyFromInputs(false);
+    $("#subjInput").oninput = () => syncStudyFromInputs(false);
+    $("#gradeInput").oninput = () => syncStudyFromInputs(false);
+    $("#otherCurrInput").oninput = () => syncStudyFromInputs(false);
+    $("#saveStudyBtn").onclick = () => syncStudyFromInputs(true);
+    $("#clearStudyBtn").onclick = () => {
+      studyPrefs = { curriculum: "", otherCurriculum: "", subject: "", grade: "" };
+      saveStudyPrefs(true);
+      openFeaturePanel("students");
+    };
+    $("#stuExamCard").onclick = () => {
+      syncStudyFromInputs(false);
+      usePromptTemplate(buildStudyPrompt("exam"));
+    };
+    $("#stuSolveCard").onclick = () => {
+      syncStudyFromInputs(false);
+      usePromptTemplate(buildStudyPrompt("solve"));
+    };
+    $("#stuExplainCard").onclick = () => {
+      syncStudyFromInputs(false);
+      usePromptTemplate(buildStudyPrompt("explain"));
+    };
   } else if (type === "customize") {
     setActiveNav("#navCustomize");
     title.textContent = "◎ تخصيص";
@@ -928,6 +1113,8 @@ function openFeaturePanel(type) {
 }
 
 $("#closeFeaturePanel").onclick = () => closeFeaturePanel();
+$("#quickExamFromBar").onclick = () => usePromptTemplate(buildStudyPrompt("exam"));
+$("#editCurrFromBar").onclick = () => openFeaturePanel("students");
 
 function openSettingsView() {
   setDrawerOpen(false);
@@ -1102,7 +1289,18 @@ function addMessage(role, text, imgs = []) {
     const a = document.createElement("div"); a.className = "msg-tools";
     const cp = document.createElement("button"); cp.textContent = "نسخ"; cp.onclick = async () => { try { await navigator.clipboard.writeText(text); toast("تم النسخ"); } catch {} };
     const sp = document.createElement("button"); sp.textContent = "استمع"; sp.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = currentVoiceLang; speechSynthesis.speak(u); };
-    a.append(cp, sp); content.append(a);
+    a.append(cp, sp);
+    if (looksLikeExam(text)) {
+      const gr = document.createElement("button");
+      gr.textContent = "إرسال إجاباتي للتصحيح";
+      gr.onclick = () => {
+        $("#prompt").value = "إجاباتي على الاختبار:\n1- \n2- \n3- \n4- \n5- \n\nصحح إجاباتي واشرح الأخطاء إن وجدت.";
+        $("#prompt").focus();
+        toast("اكتب إجاباتك ثم اضغط إرسال");
+      };
+      a.append(gr);
+    }
+    content.append(a);
   }
   row.append(av, content); $("#messages").append(row); row.scrollIntoView({ behavior: "smooth" }); return bubble;
 }
@@ -1204,13 +1402,26 @@ $("#chatForm").addEventListener("submit", async e => {
 
   try {
     let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
+    const effCurr = getEffectiveCurriculumName();
+    if (effCurr) sys += ` المنهج الدراسي المعتمد: ${effCurr}. التزم بمصطلحاته ونظام أسئلته وتقييمه.`;
+    if (studyPrefs.subject.trim()) sys += ` المادة الدراسية: ${studyPrefs.subject.trim()}.`;
+    if (studyPrefs.grade.trim()) sys += ` الصف أو المستوى الدراسي: ${studyPrefs.grade.trim()}.`;
+    if (effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) {
+      sys += " عند إنشاء اختبار ضع أسئلة واضحة وصحّح إجابات الطالب بدقة مع شرح كل نقطة، وعند حل الأسئلة أو المسائل اشرح الخطوات بوضوح.";
+    }
     if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
     if (customPrefs.extraPrompt) sys += ` تعليمات إضافية: ${customPrefs.extraPrompt}.`;
     const promptToSend = text || (compressedImgs.length ? "ما هذا؟ صِف الصورة دي بالتفصيل" : "أهلا");
 
+    const historyPayload = (c.messages || []).slice(-8).map(m => ({
+      role: m.role,
+      content: m.content
+    }));
+
     const payload = {
       messages: [
         { role: "system", content: sys },
+        ...historyPayload.slice(0, -1),
         { role: "user", content: promptToSend, images: compressedImgs }
       ],
       image: compressedImgs[0] || "",
@@ -1230,6 +1441,22 @@ $("#chatForm").addEventListener("submit", async e => {
     answer = answer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
 
     pending.innerHTML = formatText(answer);
+    if (looksLikeExam(answer)) {
+      const msgRow = pending.closest(".msg");
+      const contentBox = msgRow?.querySelector(".message-content");
+      const toolsBox = contentBox?.querySelector(".msg-tools");
+      if (toolsBox && !toolsBox.querySelector(".grade-btn")) {
+        const gr = document.createElement("button");
+        gr.className = "grade-btn";
+        gr.textContent = "إرسال إجاباتي للتصحيح";
+        gr.onclick = () => {
+          $("#prompt").value = "إجاباتي على الاختبار:\n1- \n2- \n3- \n4- \n5- \n\nصحح إجاباتي واشرح الأخطاء إن وجدت.";
+          $("#prompt").focus();
+          toast("اكتب إجاباتك ثم اضغط إرسال");
+        };
+        toolsBox.appendChild(gr);
+      }
+    }
     c.messages.push({ role: "assistant", content: answer, imgs: [], thumbImgs: [] });
     c.updated = Date.now();
     saveToStorage();
@@ -1240,6 +1467,7 @@ $("#chatForm").addEventListener("submit", async e => {
   }
 });
 
+syncStudyBar();
 if (!loadFromStorage()) {
   createChat();
 } else {
