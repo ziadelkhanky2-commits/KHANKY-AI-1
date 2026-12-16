@@ -7,7 +7,8 @@
 :root{
   color-scheme:dark;
   --bg:#06070c;
-  --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%);
+  --glow-rgb:26, 58, 168;
+  --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, rgba(6, 7, 12, 0) 78%);
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -77,32 +78,20 @@ body.color-motion-active{
   }
 }
 
-/* تغيير ألوان الشعار العلوي (حرف K) عند تفعيل ميزة تحريك الألوان */
-@keyframes topLogoColorShift{
+/* نبضة متناسقة للشعار العلوي مع لون النمط الحالي عند تفعيل ميزة تحريك الألوان */
+@keyframes topLogoSyncPulse{
   0%{
-    background:linear-gradient(140deg,#5053d8,#9b9cff);
-    box-shadow:0 0 14px rgba(133,134,255,.45);
-  }
-  25%{
-    background:linear-gradient(140deg,#059669,#34d399);
-    box-shadow:0 0 14px rgba(52,211,153,.45);
-  }
-  50%{
-    background:linear-gradient(140deg,#db2777,#f472b6);
-    box-shadow:0 0 14px rgba(244,114,182,.45);
-  }
-  75%{
-    background:linear-gradient(140deg,#d97706,#fbbf24);
-    box-shadow:0 0 14px rgba(251,191,36,.45);
+    transform:scale(1);
+    box-shadow:0 0 0 rgba(var(--glow-rgb), 0);
   }
   100%{
-    background:linear-gradient(140deg,#7c3aed,#c084fc);
-    box-shadow:0 0 14px rgba(192,132,252,.45);
+    transform:scale(1.06);
+    box-shadow:0 0 16px rgba(var(--glow-rgb), 0.55);
   }
 }
 
 body.color-motion-active .topbar .mark{
-  animation:topLogoColorShift 4.5s ease-in-out infinite alternate;
+  animation:topLogoSyncPulse 1.9s ease-in-out infinite alternate;
 }
 
 button,textarea,input,select{font:inherit}
@@ -113,7 +102,17 @@ button{cursor:pointer;color:inherit}
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
-.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900}
+.mark{
+  width:39px;
+  height:39px;
+  border-radius:13px;
+  background:linear-gradient(140deg, rgba(var(--glow-rgb), 0.92), var(--brand));
+  display:grid;
+  place-items:center;
+  color:#ffffff;
+  font-weight:900;
+  transition:background .35s ease, box-shadow .35s ease, transform .25s ease;
+}
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
 
 .search-box{position:relative;display:flex;align-items:center}
@@ -509,104 +508,96 @@ const COLOR_THEMES = {
   gemini_blue: {
     name: "النيلي الليلي",
     dot: "#2554ff",
+    rgb: "26, 58, 168",
     darkBg: "#06070c",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(26, 58, 168, 0.44) 0%, rgba(15, 25, 78, 0.16) 45%, rgba(6, 7, 12, 0) 78%)",
     darkPanel: "#141928",
     darkSoft: "#292b4b",
     brand: "#8586ff",
     lightBg: "#f2f5fc",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(59, 108, 255, 0.18) 0%, rgba(133, 134, 255, 0.08) 50%, rgba(242, 245, 252, 0) 80%)",
     lightPanel: "#ffffff"
   },
   midnight_violet: {
     name: "البنفسجي الفخم",
     dot: "#8b5cf6",
+    rgb: "109, 40, 217",
     darkBg: "#08070e",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(109, 40, 217, 0.44) 0%, rgba(59, 7, 100, 0.18) 45%, rgba(8, 7, 14, 0) 78%)",
     darkPanel: "#181529",
     darkSoft: "#2e2449",
     brand: "#a78bfa",
     lightBg: "#f6f3ff",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.2) 0%, rgba(167, 139, 250, 0.08) 50%, rgba(246, 243, 255, 0) 80%)",
     lightPanel: "#ffffff"
   },
   emerald_night: {
     name: "الزمردي الليلي",
     dot: "#10b981",
+    rgb: "16, 185, 129",
     darkBg: "#060b09",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 78, 59, 0.15) 45%, rgba(6, 11, 9, 0) 78%)",
     darkPanel: "#12211c",
     darkSoft: "#1d3830",
     brand: "#34d399",
     lightBg: "#f1faf6",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.08) 50%, rgba(241, 250, 246, 0) 80%)",
     lightPanel: "#ffffff"
   },
   rose_dusk: {
     name: "الوردي الغسقي",
     dot: "#ec4899",
+    rgb: "219, 39, 119",
     darkBg: "#0c070a",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(219, 39, 119, 0.36) 0%, rgba(131, 24, 67, 0.15) 45%, rgba(12, 7, 10, 0) 78%)",
     darkPanel: "#21141c",
     darkSoft: "#3c2130",
     brand: "#f472b6",
     lightBg: "#fdf2f8",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(236, 72, 153, 0.18) 0%, rgba(244, 114, 182, 0.08) 50%, rgba(253, 242, 248, 0) 80%)",
     lightPanel: "#ffffff"
   },
   amber_glow: {
     name: "الكهرماني الدافئ",
     dot: "#f59e0b",
+    rgb: "217, 119, 6",
     darkBg: "#0b0906",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(217, 119, 6, 0.35) 0%, rgba(120, 53, 15, 0.15) 45%, rgba(11, 9, 6, 0) 78%)",
     darkPanel: "#1f1b13",
     darkSoft: "#3a2e1c",
     brand: "#fbbf24",
     lightBg: "#fffbeb",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(245, 158, 11, 0.18) 0%, rgba(251, 191, 36, 0.08) 50%, rgba(255, 251, 235, 0) 80%)",
     lightPanel: "#ffffff"
   },
   classic_slate: {
     name: "الداكن الكلاسيكي",
     dot: "#64748b",
+    rgb: "71, 85, 105",
     darkBg: "#111522",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(71, 85, 105, 0.24) 0%, rgba(25, 31, 48, 0.1) 50%, rgba(17, 21, 34, 0) 80%)",
     darkPanel: "#191f30",
     darkSoft: "#292b4b",
     brand: "#8586ff",
     lightBg: "#f5f7fb",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(100, 116, 139, 0.15) 0%, rgba(148, 163, 184, 0.07) 50%, rgba(245, 247, 251, 0) 80%)",
     lightPanel: "#ffffff"
   },
   obsidian_black: {
     name: "الأسود",
     dot: "#000000",
+    rgb: "105, 105, 105",
     darkBg: "#000000",
-    darkGrad: "radial-gradient(ellipse 128% 76% at 50% 105%, rgba(105, 105, 105, 0.34) 0%, rgba(42, 42, 42, 0.18) 44%, rgba(0, 0, 0, 0) 78%)",
     darkPanel: "#0c0c0c",
     darkSoft: "#1d1d1d",
     brand: "#e5e7eb",
     lightBg: "#f3f4f6",
-    lightGrad: "radial-gradient(ellipse 125% 74% at 50% 105%, rgba(31, 41, 55, 0.2) 0%, rgba(75, 85, 99, 0.09) 48%, rgba(243, 244, 246, 0) 80%)",
     lightPanel: "#ffffff"
   },
   crimson_red: {
     name: "الأحمر",
     dot: "#ef4444",
+    rgb: "220, 38, 38",
     darkBg: "#0d0506",
-    darkGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(220, 38, 38, 0.42) 0%, rgba(127, 29, 29, 0.18) 45%, rgba(13, 5, 6, 0) 78%)",
     darkPanel: "#1d1012",
     darkSoft: "#381b20",
     brand: "#f87171",
     lightBg: "#fef2f2",
-    lightGrad: "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(239, 68, 68, 0.2) 0%, rgba(248, 113, 113, 0.08) 50%, rgba(254, 242, 242, 0) 80%)",
     lightPanel: "#ffffff"
   }
 };
 
 /* التدرجات داخل كل نمط فقط دون الخروج إلى نمط آخر */
 const MODE_SHADES = {
-  night: ["gemini_blue", "emerald_night", "rose_dusk", "amber_glow", "crimson_red", "classic_slate"],
+  night: ["amber_glow", "gemini_blue", "emerald_night", "rose_dusk", "crimson_red", "classic_slate"],
   day: ["gemini_blue", "emerald_night", "rose_dusk", "amber_glow", "midnight_violet"],
   purple: ["midnight_violet", "rose_dusk", "gemini_blue"]
 };
@@ -648,7 +639,7 @@ function syncMotionUI() {
   }
   if (document.querySelector("#settingsMotionSub")) {
     document.querySelector("#settingsMotionSub").textContent = colorMotionEnabled
-      ? "مفعّلة (تحريك هادئ داخل النمط الحالي)"
+      ? "مفعّلة (تحريك متناسق داخل النمط الحالي)"
       : "متوقفة (حركة خفيفة مستمرة داخل النمط الحالي)";
   }
   if (document.querySelector("#settingsMotionStatus")) {
@@ -669,7 +660,7 @@ function setColorMotion(enabled, showMsg = false) {
   syncMotionUI();
   if (showMsg) {
     toast(colorMotionEnabled
-      ? "تم تشغيل تحريك الألوان داخل النمط الحالي فقط"
+      ? "تم تشغيل تحريك الألوان المتناسق داخل النمط الحالي"
       : "تم إيقاف تحريك الألوان المتنقل مع بقاء النمط ثابتاً");
   }
 }
@@ -688,22 +679,23 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
   const style = rootEl.style;
 
   rootEl.classList.toggle("light-mode", mode.light);
+  style.setProperty("--glow-rgb", th.rgb);
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
-    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(139, 92, 246, 0.48) 0%, rgba(88, 28, 135, 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.48) 0%, rgba(var(--glow-rgb), 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
-    style.setProperty("--brand", "#b388ff");
+    style.setProperty("--brand", th.brand);
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
-    style.setProperty("--bg-grad", th.lightGrad);
+    style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 50%, ${th.lightBg}00 80%)`);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
   } else {
     style.setProperty("--bg", th.darkBg);
-    style.setProperty("--bg-grad", th.darkGrad);
+    style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, ${th.darkBg}00 78%)`);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
@@ -913,7 +905,7 @@ function openFeaturePanel(type) {
       <div class="motion-toggle-box">
         <div>
           <div class="motion-toggle-title">ميزة تحريك الألوان</div>
-          <div class="motion-toggle-sub">تحريك هادئ داخل النمط الذي تختاره فقط دون تغيير نمط آخر</div>
+          <div class="motion-toggle-sub">تحريك متناسق داخل النمط الذي تختاره فقط دون تغيير نمط آخر</div>
         </div>
         <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">
           ${colorMotionEnabled ? "مفعّلة" : "متوقفة"}
@@ -1275,4 +1267,3 @@ if (!loadFromStorage()) {
 }
 </script>
 </body></html>
-
