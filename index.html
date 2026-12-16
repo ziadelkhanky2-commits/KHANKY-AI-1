@@ -42,43 +42,22 @@ body{
   animation:softModeGlide 14s ease-in-out infinite alternate;
 }
 
-/* حركة ناعمة داخل النمط الحالي فقط بدون تغيير ألوان الشعار أو القفز بين الأنماط */
 @keyframes softModeGlide{
-  0%{
-    background-position:35% 97%;
-    background-size:150% 150%;
-  }
-  50%{
-    background-position:50% 90%;
-    background-size:164% 158%;
-  }
-  100%{
-    background-position:65% 97%;
-    background-size:152% 152%;
-  }
+  0%{background-position:35% 97%;background-size:150% 150%}
+  50%{background-position:50% 90%;background-size:164% 158%}
+  100%{background-position:65% 97%;background-size:152% 152%}
 }
 
-/* حركة أوسع داخل نفس النمط عند تفعيل الميزة */
 body.color-motion-active{
   animation:activeModeGlide 9s ease-in-out infinite alternate;
 }
 
 @keyframes activeModeGlide{
-  0%{
-    background-position:20% 98%;
-    background-size:155% 155%;
-  }
-  50%{
-    background-position:50% 85%;
-    background-size:178% 168%;
-  }
-  100%{
-    background-position:80% 98%;
-    background-size:158% 156%;
-  }
+  0%{background-position:20% 98%;background-size:155% 155%}
+  50%{background-position:50% 85%;background-size:178% 168%}
+  100%{background-position:80% 98%;background-size:158% 156%}
 }
 
-/* تغيير لون الشعار العلوي فقط عندما تكون ميزة تحريك الألوان مفعلة */
 body.color-motion-active .topbar .mark{
   background:linear-gradient(140deg, rgba(var(--glow-rgb), 0.95), var(--brand));
   box-shadow:0 0 16px rgba(var(--glow-rgb), 0.52);
@@ -124,7 +103,7 @@ button{cursor:pointer;color:inherit}
 .settings-btn svg{transition:transform .35s ease}
 .settings-btn:hover svg{transform:rotate(65deg)}
 
-/* لوحات المميزات الفرعية وميزة الألوان والأوضاع */
+/* لوحات المميزات الفرعية */
 .feature-panel{display:none;background:color-mix(in srgb, var(--panel) 92%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;gap:12px;flex-direction:column}
 .feature-panel.open{display:flex}
 .feature-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -140,8 +119,10 @@ button{cursor:pointer;color:inherit}
 .quick-card:hover{border-color:var(--brand)}
 .quick-card strong{font-size:12.5px;color:var(--ink);line-height:1.35}
 .quick-card span{font-size:11px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.curr-guide-box{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 72%, transparent);border-radius:11px;padding:9px 11px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.curr-guide-box strong{color:var(--ink)}
 
-/* عناصر لوحة الطلاب والمناهج والأوضاع لكل منهج */
+/* عناصر لوحة الطلاب */
 .curr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .curr-field{display:grid;gap:5px}
 .curr-field label{font-size:11.5px;font-weight:700;color:var(--muted)}
@@ -166,34 +147,11 @@ button{cursor:pointer;color:inherit}
 .custom-row input,.custom-row textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12.5px;outline:0}
 .save-pref-btn{justify-self:start;border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:750}
 
-.motion-toggle-box{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:12px;
-  padding:10px 12px;
-}
+.motion-toggle-box{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 12px}
 .motion-toggle-title{font-size:13px;font-weight:800;color:var(--ink)}
 .motion-toggle-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
-.motion-switch-btn{
-  border:1px solid var(--line);
-  background:var(--soft);
-  color:var(--ink);
-  border-radius:999px;
-  padding:6px 14px;
-  font-size:12px;
-  font-weight:800;
-  flex-shrink:0;
-  transition:all .18s ease;
-}
-.motion-switch-btn.on{
-  background:var(--brand);
-  border-color:var(--brand);
-  color:#fff;
-}
+.motion-switch-btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;flex-shrink:0;transition:all .18s ease}
+.motion-switch-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
 
 .mode-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mode-pill{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:750;color:var(--ink);transition:all .18s ease}
@@ -230,7 +188,6 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي ثابت اللون مع الثيم المختار */
 .topbar{
   height:68px;
   border-bottom:1px solid var(--line);
@@ -258,6 +215,65 @@ button.settings-row:hover{background:#ffffff07}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
 .msg img{width:260px !important;max-width:100% !important;height:auto !important;display:block;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
 .msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
+
+/* قائمة الزر (+) المنبثقة */
+.plus-backdrop{display:none;position:fixed;inset:0;background:rgba(4,6,12,.52);z-index:34}
+.plus-backdrop.open{display:block}
+.plus-menu{
+  display:none;
+  position:fixed;
+  left:50%;
+  bottom:84px;
+  transform:translateX(-50%);
+  width:min(520px,calc(100% - 24px));
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:14px;
+  z-index:36;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+  flex-direction:column;
+  gap:12px;
+}
+.plus-menu.open{display:flex}
+.plus-handle{width:38px;height:4px;border-radius:999px;background:var(--line);margin:0 auto 2px}
+.plus-top-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.plus-tile{
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  border-radius:15px;
+  padding:12px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:750;
+  transition:all .16s ease;
+}
+.plus-tile:hover{border-color:var(--brand);transform:translateY(-1px)}
+.plus-tile-ico{font-size:20px}
+.plus-list-row{display:grid;gap:6px}
+.plus-action-item{
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ink);
+  border-radius:14px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  text-align:right;
+  width:100%;
+  transition:background .15s ease;
+}
+.plus-action-item:hover{background:var(--soft);border-color:var(--line)}
+.plus-action-main{display:flex;align-items:center;gap:11px}
+.plus-action-ico{font-size:18px;width:24px;text-align:center;color:var(--brand)}
+.plus-action-title{font-size:13.5px;font-weight:800;color:var(--ink)}
+.plus-action-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 
 /* الشريط السفلي بدون أي شريط أسود محيط به */
 .composer-area{
@@ -294,7 +310,7 @@ button.settings-row:hover{background:#ffffff07}
 @keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(255,123,138,.45)}50%{box-shadow:0 0 0 8px rgba(255,123,138,0)}}
 .send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px;flex-shrink:0;display:grid;place-items:center}
 .composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-.file-chip{max-width:220px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
+.file-chip{max-width:240px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
 .toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:50;transition:opacity .2s}
 .toast.show{opacity:1}
@@ -315,6 +331,7 @@ button.settings-row:hover{background:#ffffff07}
 </head>
 <body>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
+<div class="plus-backdrop" id="plusBackdrop"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="side-head">
@@ -391,6 +408,54 @@ button.settings-row:hover{background:#ffffff07}
 
     <section class="messages" id="messages"></section>
   </main>
+
+  <div class="plus-menu" id="plusMenu" role="dialog" aria-label="خيارات الإضافة">
+    <div class="plus-handle"></div>
+    <div class="plus-top-row">
+      <button class="plus-tile" id="plusPhotosBtn" type="button">
+        <span class="plus-tile-ico">🖼+</span>
+        <span>الصور</span>
+      </button>
+      <button class="plus-tile" id="plusCameraBtn" type="button">
+        <span class="plus-tile-ico">📷</span>
+        <span>الكاميرا</span>
+      </button>
+      <button class="plus-tile" id="plusFilesBtn" type="button">
+        <span class="plus-tile-ico">📎</span>
+        <span>الملفات</span>
+      </button>
+    </div>
+    <div class="plus-list-row">
+      <button class="plus-action-item" id="plusCreateImgBtn" type="button">
+        <span class="plus-action-main">
+          <span class="plus-action-ico">🎨</span>
+          <span>
+            <span class="plus-action-title">إنشاء الصور</span>
+            <span class="plus-action-sub">إنشاء بطاقات شرح وأمثلة مرئية داخل المحادثة</span>
+          </span>
+        </span>
+      </button>
+      <button class="plus-action-item" id="plusCanvasBtn" type="button">
+        <span class="plus-action-main">
+          <span class="plus-action-ico">⊞+</span>
+          <span>
+            <span class="plus-action-title">Canvas</span>
+            <span class="plus-action-sub">الترميز أو الكتابة أو إنشاء الشرائح المنظمة</span>
+          </span>
+        </span>
+      </button>
+      <button class="plus-action-item" id="plusGuidedBtn" type="button">
+        <span class="plus-action-main">
+          <span class="plus-action-ico">📖</span>
+          <span>
+            <span class="plus-action-title">التعلّم الموجّه</span>
+            <span class="plus-action-sub">شرح خطوة بخطوة واختبارات حسب المنهج المختار</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+
   <div class="composer-area">
     <div class="active-curr-bar" id="activeCurrBar">
       <span class="active-curr-text" id="activeCurrText"></span>
@@ -402,8 +467,10 @@ button.settings-row:hover{background:#ffffff07}
     </div>
     <div class="composer-files" id="fileList"></div>
     <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple style="display:none">
+    <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none">
+    <input id="docInput" type="file" accept=".txt,.md,.csv,.json,.html,.js,.css,.py,.pdf,.doc,.docx,image/*" multiple style="display:none">
     <form class="composer" id="chatForm">
-      <label class="plus-attach" for="fileInput" title="إرفاق صورة">＋</label>
+      <button class="plus-attach" id="plusMenuBtn" type="button" title="خيارات الإضافة" aria-label="خيارات الإضافة">＋</button>
       <textarea id="prompt" rows="1" placeholder="اسأل KHANKY AI"></textarea>
       <div class="action-group">
         <button class="voice-btn-modern" id="voiceBtn" type="button" title="إملاء صوتي" aria-label="إملاء صوتي">
@@ -525,7 +592,6 @@ const CURRICULA_OPTIONS = [
   "مناهج دول أخرى"
 ];
 
-/* وضع/مسار مخصص لكل منهج */
 const CURRICULUM_TRACKS = {
   "البكالوريا": ["شعبة علمية", "شعبة أدبية", "مسار عام", "مسار متقدم"],
   "المنهج المصري": ["عام", "بكالوريا", "علمي علوم", "علمي رياضة", "أدبي"],
@@ -539,6 +605,58 @@ const CURRICULUM_TRACKS = {
   "المنهج الكندي": ["Academic", "Applied", "University Prep"],
   "المنهج الأسترالي": ["Foundation", "General", "ATAR"],
   "مناهج دول أخرى": ["مسار علمي", "مسار أدبي", "مسار عام"]
+};
+
+/* قاعدة معلومات تفصيلية لدعم المناهج عند توليد الاختبارات والشرح والحل */
+const CURRICULUM_KNOWLEDGE = {
+  "البكالوريا": {
+    summary: "تعتمد على الفهم التحليلي، الربط بين المفاهيم، تطبيق القواعد والنظريات، والأسئلة المركبة والمقالية القصيرة.",
+    topics: "الأدلة والنتائج، المقارنة والتحليل، حل المسائل والنماذج التطبيقية، واستنتاج القواعد."
+  },
+  "المنهج المصري": {
+    summary: "يركّز على نواتج التعلّم، الفهم والاستنتاج، ربط الأحداث أو القوانين بالواقع، والأسئلة الموضوعية والمقالية القصيرة (في التاريخ يشمل الحضارات القديمة، التاريخ الإسلامي، والتاريخ الحديث والمعاصر حسب الصف).",
+    topics: "المفاهيم الأساسية، الأسباب والنتائج، المقارنات التاريخية/العلمية، المسائل والتطبيقات."
+  },
+  "المنهج البريطاني (IGCSE)": {
+    summary: "يركّز على دقة المصطلحات العلمية والأكاديمية، خطوات الحل الواضحة، تحليل البيانات والرسوم، وأسئلة الورقات الامتحانية (Paper 1/2/4/6).",
+    topics: "Definitions & Key Terms, Data Analysis, Structured Questions, Past-Paper Style."
+  },
+  "المنهج الأمريكي": {
+    summary: "يعتمد على معايير Common Core وNGSS، التفكير النقدي، حل المشكلات الواقعية، والاختيار من متعدد والكتابة التحليلية.",
+    topics: "Core Concepts, Inquiry & Evidence, Problem Solving, Analytical Prompts."
+  },
+  "البكالوريا الدولية (IB)": {
+    summary: "يركّز على الفهم المفاهيمي، الربط الدولي والتطبيقي، والأسئلة التحليلية بمعايير SL وHL.",
+    topics: "Conceptual Understanding, TOK Connections, Criterion-Based Analysis."
+  },
+  "المنهج الفرنسي": {
+    summary: "يعتمد على المنهجية التحليلية المنظمة، الإشكالية، البرهنة المنطقية، والتحرير الواضح.",
+    topics: "Problématique, Analyse Argumentée, Méthode et Synthèse."
+  },
+  "المنهج الألماني": {
+    summary: "يركّز على التحليل الدقيق، الاستنتاج المنطقي، والعمل المنهجي في Grundkurs وLeistungskurs.",
+    topics: "Analyse, Begründung, Systematische Problemlösung."
+  },
+  "المنهج السعودي": {
+    summary: "يركّز على المهارات الأساسية، التطبيق العملي، الفهم العميق، وأسئلة الاختيار من متعدد والأسئلة التحريرية القصيرة.",
+    topics: "المفاهيم والمهارات، التطبيقات، التقويم والقياس."
+  },
+  "المنهج الإماراتي": {
+    summary: "يركّز على نواتج التعلّم ومعايير المنهج الوطني، الربط بالحياة، والمهارات التحليلية والبحثية.",
+    topics: "Learning Outcomes, Real-World Application, Critical Thinking."
+  },
+  "المنهج الكندي": {
+    summary: "يركّز على الفهم العميق، التواصل الواضح، التطبيق العملي، ومهارات التفكير النقدي.",
+    topics: "Knowledge & Understanding, Thinking, Application, Communication."
+  },
+  "المنهج الأسترالي": {
+    summary: "يركّز على المفاهيم والمهارات العامة، الاستقصاء، وتطبيق المعرفة في سياقات متنوعة.",
+    topics: "Understanding, Inquiry Skills, Application in Context."
+  },
+  "مناهج دول أخرى": {
+    summary: "يتم ضبط الأسئلة والشرح وفق نظام المنهج والصف والمادة المحددة مع التركيز على الفهم والتطبيق.",
+    topics: "المفاهيم الأساسية، الأمثلة التطبيقية، الأسئلة التدريبية."
+  }
 };
 
 let studyPrefs = {
@@ -568,6 +686,13 @@ function getEffectiveCurriculumName() {
     return studyPrefs.otherCurriculum.trim() || "مناهج دول أخرى";
   }
   return studyPrefs.curriculum;
+}
+
+function getCurriculumKnowledgeNote() {
+  const key = studyPrefs.curriculum || getEffectiveCurriculumName();
+  const info = CURRICULUM_KNOWLEDGE[key] || CURRICULUM_KNOWLEDGE["مناهج دول أخرى"];
+  const trackLine = studyPrefs.track.trim() ? ` المسار/الوضع (${studyPrefs.track.trim()}): يراعي مستوى التعمق والاختصاص المناسب له.` : "";
+  return `${info.summary}${trackLine} أبرز المحاور: ${info.topics} (إذا لم يحدد المستخدم درساً فرعياً، ابدأ فوراً بأسئلة/شرح متنوع من أبرز محاور المادة والصف دون الاعتذار عن نقص تفاصيل الوحدة).`;
 }
 
 function getStudySummaryText() {
@@ -677,7 +802,6 @@ const COLOR_THEMES = {
   }
 };
 
-/* التدرجات داخل كل نمط فقط دون الخروج إلى نمط آخر */
 const MODE_SHADES = {
   night: ["amber_glow", "gemini_blue", "emerald_night", "rose_dusk", "crimson_red", "classic_slate"],
   day: ["gemini_blue", "emerald_night", "rose_dusk", "amber_glow", "midnight_violet"],
@@ -878,7 +1002,6 @@ async function makeThumbnail(dataUrl) {
   }
 }
 
-/* توليد بطاقة مثال مصور تلقائياً أثناء كلام المساعد */
 function generateStudyDiagramDataUrl(titleText, subtitleText, bodyLines = []) {
   try {
     const c = document.createElement("canvas");
@@ -972,6 +1095,53 @@ let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
+/* التحكم في قائمة الزر (+) المنبثقة */
+function setPlusMenuOpen(open) {
+  $("#plusMenu").classList.toggle("open", open);
+  $("#plusBackdrop").classList.toggle("open", open);
+}
+
+$("#plusMenuBtn").onclick = e => {
+  e.preventDefault();
+  setPlusMenuOpen(!$("#plusMenu").classList.contains("open"));
+};
+$("#plusBackdrop").onclick = () => setPlusMenuOpen(false);
+
+$("#plusPhotosBtn").onclick = () => {
+  setPlusMenuOpen(false);
+  $("#fileInput").click();
+};
+$("#plusCameraBtn").onclick = () => {
+  setPlusMenuOpen(false);
+  $("#cameraInput").click();
+};
+$("#plusFilesBtn").onclick = () => {
+  setPlusMenuOpen(false);
+  $("#docInput").click();
+};
+$("#plusCreateImgBtn").onclick = () => {
+  setPlusMenuOpen(false);
+  const currentTopic = $("#prompt").value.trim();
+  $("#prompt").value = currentTopic
+    ? `اعمل لي صورة وبطاقة شرح توضيحية عن: ${currentTopic}`
+    : "اعمل لي صورة وبطاقة شرح توضيحية مع أمثلة عن: ";
+  $("#prompt").focus();
+  toast("اكتب الموضوع لإنشاء الصورة داخل المحادثة");
+};
+$("#plusCanvasBtn").onclick = () => {
+  setPlusMenuOpen(false);
+  const currentTopic = $("#prompt").value.trim();
+  $("#prompt").value = currentTopic
+    ? `نظّم لي هذا في Canvas (كود أو شرائح أو جدول منظم): ${currentTopic}`
+    : "نظّم لي في Canvas (كود أو شرائح أو ملخص منظم): ";
+  $("#prompt").focus();
+  toast("تم تفعيل وضع Canvas");
+};
+$("#plusGuidedBtn").onclick = () => {
+  setPlusMenuOpen(false);
+  usePromptTemplate(buildStudyPrompt("guided"));
+};
+
 function syncStudyBar() {
   const bar = $("#activeCurrBar");
   const txt = $("#activeCurrText");
@@ -1003,13 +1173,16 @@ function buildStudyPrompt(mode) {
   const subj = studyPrefs.subject.trim() ? ` في مادة ${studyPrefs.subject.trim()}` : "";
   const grade = studyPrefs.grade.trim() ? ` للصف/المستوى ${studyPrefs.grade.trim()}` : "";
   if (mode === "exam") {
-    return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${track}${subj}${grade}، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
+    return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${track}${subj}${grade} مباشرة بناءً على محاور المنهج، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
   }
   if (mode === "solve") {
     return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${track}${subj}${grade}: `;
   }
   if (mode === "visual") {
     return `اشرح لي هذا الدرس أو المفهوم مع أمثلة توضيحية وصور تناسب ${curr}${track}${subj}${grade}: `;
+  }
+  if (mode === "guided") {
+    return `ابدأ معي تعلّماً موجّهاً خطوة بخطوة في ${curr}${track}${subj}${grade} مع شرح مبسّط وسؤال تفاعلي في النهاية: `;
   }
   return `اشرح لي هذا الدرس أو المفهوم ببساطة مع أمثلة واضحة تناسب ${curr}${track}${subj}${grade}: `;
 }
@@ -1033,6 +1206,7 @@ function usePromptTemplate(text) {
   closeSettingsView();
   closeFeaturePanel();
   setDrawerOpen(false);
+  setPlusMenuOpen(false);
   $("#prompt").value = text;
   $("#prompt").focus();
   toast("تم وضع الطلب في شريط الكتابة");
@@ -1041,6 +1215,7 @@ function usePromptTemplate(text) {
 function openFeaturePanel(type) {
   closeSettingsView();
   setDrawerOpen(false);
+  setPlusMenuOpen(false);
   const panel = $("#featurePanel");
   const title = $("#featureTitle");
   const body = $("#featureBody");
@@ -1112,6 +1287,9 @@ function openFeaturePanel(type) {
       <div class="track-chips" id="trackChips">
         ${suggestedTracks.map(tr => `<button class="track-chip ${studyPrefs.track === tr ? "active" : ""}" data-tr="${escapeHTML(tr)}" type="button">${escapeHTML(tr)}</button>`).join("")}
       </div>
+      <div class="curr-guide-box" id="currGuideBox">
+        <strong>معلومات المنهج المعتمدة:</strong> ${escapeHTML(getCurriculumKnowledgeNote())}
+      </div>
       <div class="curr-field" id="otherCurrWrap" style="display:${showOther ? "grid" : "none"}">
         <label for="otherCurrInput">اسم الدولة أو المنهج الآخر</label>
         <input id="otherCurrInput" type="text" placeholder="مثال: المنهج الأردني، الكويتي، الهندي..." value="${escapeHTML(studyPrefs.otherCurriculum)}">
@@ -1140,6 +1318,9 @@ function openFeaturePanel(type) {
       };
       if ($("#otherCurrWrap")) {
         $("#otherCurrWrap").style.display = studyPrefs.curriculum === "مناهج دول أخرى" ? "grid" : "none";
+      }
+      if ($("#currGuideBox")) {
+        $("#currGuideBox").innerHTML = `<strong>معلومات المنهج المعتمدة:</strong> ${escapeHTML(getCurriculumKnowledgeNote())}`;
       }
       if ($("#currLiveStatus")) {
         const s = getStudySummaryText();
@@ -1273,6 +1454,7 @@ $("#editCurrFromBar").onclick = () => openFeaturePanel("students");
 
 function openSettingsView() {
   setDrawerOpen(false);
+  setPlusMenuOpen(false);
   closeFeaturePanel();
   $("#chatMain").style.display = "none";
   $("#settingsView").classList.add("open");
@@ -1290,6 +1472,7 @@ function setDrawerOpen(open) {
 
 $("#twoLineBtn").onclick = () => {
   closeSettingsView();
+  setPlusMenuOpen(false);
   setDrawerOpen(!$("#sidebar").classList.contains("open"));
 };
 $("#closeSideBtn").onclick = () => setDrawerOpen(false);
@@ -1367,6 +1550,7 @@ function loadFromStorage() {
 
 function createChat() {
   closeFeaturePanel();
+  setPlusMenuOpen(false);
   const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now() };
   chats.unshift(chat);
   activeId = chat.id;
@@ -1479,7 +1663,16 @@ function fileAsDataURL(file) {
   });
 }
 
-$("#fileInput").addEventListener("change", async e => {
+function fileAsText(file) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => res(typeof r.result === "string" ? r.result.slice(0, 1500) : "");
+    r.onerror = () => res("");
+    r.readAsText(file);
+  });
+}
+
+async function handleImageSelection(e) {
   const files = [...e.target.files];
   for (const f of files) {
     if (!f.type.startsWith("image/")) { toast("صور بس"); continue; }
@@ -1488,6 +1681,32 @@ $("#fileInput").addEventListener("change", async e => {
     selectedFiles.push(f);
     selectedData.push(compressedUrl);
     latestCompressedImage = compressedUrl;
+  }
+  renderChips();
+  e.target.value = "";
+}
+
+$("#fileInput").addEventListener("change", handleImageSelection);
+$("#cameraInput").addEventListener("change", handleImageSelection);
+
+$("#docInput").addEventListener("change", async e => {
+  const files = [...e.target.files];
+  for (const f of files) {
+    if (f.type.startsWith("image/")) {
+      const rawDataUrl = await fileAsDataURL(f);
+      const compressedUrl = await compressImage(rawDataUrl);
+      selectedFiles.push(f);
+      selectedData.push(compressedUrl);
+      latestCompressedImage = compressedUrl;
+    } else {
+      const snippet = await fileAsText(f);
+      selectedFiles.push(f);
+      selectedData.push("");
+      if (snippet.trim()) {
+        $("#prompt").value = ($("#prompt").value + "\n[محتوى " + f.name + "]:\n" + snippet.trim()).trim();
+      }
+      toast("تم إرفاق الملف: " + f.name);
+    }
   }
   renderChips();
   e.target.value = "";
@@ -1522,6 +1741,7 @@ $("#chatForm").addEventListener("submit", async e => {
   const text = $("#prompt").value.trim();
   if (!text && !selectedFiles.length && !latestCompressedImage) return;
   closeFeaturePanel();
+  setPlusMenuOpen(false);
   let c = current(); if (!c) { createChat(); c = current(); }
   $("#prompt").value = "";
 
@@ -1559,12 +1779,12 @@ $("#chatForm").addEventListener("submit", async e => {
   try {
     let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
     const effCurr = getEffectiveCurriculumName();
-    if (effCurr) sys += ` المنهج الدراسي المعتمد: ${effCurr}. التزم بمصطلحاته ونظام أسئلته وتقييمه.`;
+    if (effCurr) sys += ` المنهج الدراسي المعتمد: ${effCurr}.`;
     if (studyPrefs.track.trim()) sys += ` الوضع أو المسار المختار للمنهج: ${studyPrefs.track.trim()}.`;
     if (studyPrefs.subject.trim()) sys += ` المادة الدراسية: ${studyPrefs.subject.trim()}.`;
     if (studyPrefs.grade.trim()) sys += ` الصف أو المستوى الدراسي: ${studyPrefs.grade.trim()}.`;
     if (effCurr || studyPrefs.track.trim() || studyPrefs.subject.trim() || studyPrefs.grade.trim()) {
-      sys += " عند إنشاء اختبار ضع أسئلة واضحة وصحّح إجابات الطالب بدقة مع شرح كل نقطة، وعند حل الأسئلة أو المسائل اشرح الخطوات بوضوح.";
+      sys += ` مرجع المنهج: ${getCurriculumKnowledgeNote()} نفّذ الاختبار أو الشرح أو الحل مباشرة دون أن تقول إنك لا تعرف تفاصيل الوحدة أو المنهج.`;
     }
     if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
     if (customPrefs.extraPrompt) sys += ` تعليمات إضافية: ${customPrefs.extraPrompt}.`;
