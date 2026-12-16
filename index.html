@@ -206,7 +206,7 @@ button.settings-row:hover{background:#ffffff07}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
-.chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
+.chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 32px;flex:1;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 28px}
 .hero-mark{margin:0 auto 18px;width:66px;height:66px;border-radius:22px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:#fff;font-size:28px;font-weight:900;box-shadow:0 12px 30px rgba(80,83,216,.28)}
 h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
@@ -217,44 +217,7 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 .msg img{width:180px !important;max-width:180px !important;height:auto !important;display:block;margin-top:8px;border-radius:12px}
 .msg-tools{display:flex;gap:6px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px}
 
-/* الشريط السفلي ثابت اللون مع الثيم المختار */
-.composer-area{
-  position:sticky;
-  bottom:0;
-  padding:12px 22px 18px;
-  background-color:var(--bg) !important;
-  background-image:none !important;
-  border-top:1px solid color-mix(in srgb, var(--line) 55%, transparent);
-  z-index:20;
-  isolation:isolate;
-}
-.composer{
-  width:min(880px,100%);
-  margin:0 auto;
-  background-color:var(--panel) !important;
-  background-image:none !important;
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:10px 12px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  box-shadow:0 10px 28px rgba(0,0,0,.22);
-}
-.plus-attach{width:42px;height:42px;border-radius:13px;border:0;background:transparent;color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center;flex-shrink:0}
-.plus-attach:hover{background:var(--soft)}
-.composer textarea{flex:1;min-width:0;border:0;outline:0;padding:11px 8px;background:transparent;color:var(--ink);resize:none;height:44px;min-height:44px;max-height:140px;line-height:22px;font-size:15px;overflow-y:auto;white-space:nowrap;text-overflow:ellipsis}
-.composer textarea::placeholder{color:var(--muted);opacity:1}
-.action-group{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.voice-btn-modern{width:45px;height:45px;border-radius:14px;border:1px solid #7778ed44;background:var(--soft);color:var(--brand);display:grid;place-items:center;transition:all .2s ease}
-.voice-btn-modern:hover{background:#343761;transform:translateY(-1px)}
-.voice-btn-modern.listening{background:#461e2b;border-color:#ff7b8a;color:#ff9aa6;animation:pulseMic 1.2s infinite}
-@keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(255,123,138,.45)}50%{box-shadow:0 0 0 8px rgba(255,123,138,0)}}
-.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px;flex-shrink:0;display:grid;place-items:center}
-.composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-.file-chip{max-width:220px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
-.file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:50;transition:opacity .2s}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:50;transition:opacity .2s}
 .toast.show{opacity:1}
 
 @media(max-width:760px){
@@ -262,12 +225,8 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
   .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
-  .chat-wrap{padding:20px 14px}
+  .chat-wrap{padding:20px 14px 28px}
   .quick-cards{grid-template-columns:1fr}
-  .composer-area{padding:10px 12px 16px}
-  .composer{padding:8px 10px;gap:6px}
-  .composer textarea{font-size:14px;padding:11px 6px}
-  .plus-attach,.voice-btn-modern,.send{width:40px;height:40px;border-radius:12px}
 }
 </style>
 </head>
@@ -350,25 +309,6 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
     <section class="welcome" id="welcome"><div class="hero-mark">K</div><h1>كيف أستطيع مساعدتك؟</h1><p>اسأل عن موضوع، أو ابعت صورة واسأل عنها.</p></section>
     <section class="messages" id="messages"></section>
   </main>
-  <div class="composer-area">
-    <div class="composer-files" id="fileList"></div>
-    <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple style="display:none">
-    <form class="composer" id="chatForm">
-      <label class="plus-attach" for="fileInput" title="إرفاق صورة">＋</label>
-      <textarea id="prompt" rows="1" placeholder="اسأل KHANKY AI"></textarea>
-      <div class="action-group">
-        <button class="voice-btn-modern" id="voiceBtn" type="button" title="إملاء صوتي" aria-label="إملاء صوتي">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
-            <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
-            <line x1="12" y1="19" x2="12" y2="22"></line>
-            <line x1="8" y1="22" x2="16" y2="22"></line>
-          </svg>
-        </button>
-        <button class="send" id="sendBtn" type="submit" title="إرسال">➤</button>
-      </div>
-    </form>
-  </div>
 </section>
 
 <section class="settings-view" id="settingsView">
@@ -452,7 +392,6 @@ h1{font-size:32px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
 </section>
 </div><div class="toast" id="toast"></div>
 <script>
-const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
 const STORAGE_CUSTOM_KEY = "khanky_ai_custom_v1";
@@ -655,7 +594,6 @@ function applyAppearance(modeKey, themeKey, showMsg = false) {
 applyAppearance(currentModeKey, currentThemeKey, false);
 syncMotionUI();
 
-let latestCompressedImage = "";
 let currentVoiceLang = "ar-EG";
 let customPrefs = { persona: "", extraPrompt: "" };
 
@@ -669,66 +607,8 @@ try {
   }
 } catch (e) {}
 
-async function compressImage(dataUrl) {
-  try {
-    if (!dataUrl || typeof dataUrl !== "string") return "";
-    const img = new Image();
-    img.src = dataUrl;
-    await new Promise((res, rej) => {
-      img.onload = res;
-      img.onerror = rej;
-    });
-    const max = 768;
-    let w = img.width || max;
-    let h = img.height || max;
-    if (w > max || h > max) {
-      const r = Math.min(max / w, max / h);
-      w = Math.round(w * r);
-      h = Math.round(h * r);
-    }
-    const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/jpeg", 0.78);
-  } catch (e) {
-    return dataUrl;
-  }
-}
-
-async function makeThumbnail(dataUrl) {
-  try {
-    if (!dataUrl || typeof dataUrl !== "string") return "";
-    const img = new Image();
-    img.src = dataUrl;
-    await new Promise((res, rej) => {
-      img.onload = res;
-      img.onerror = rej;
-    });
-    const max = 220;
-    let w = img.width || max;
-    let h = img.height || max;
-    if (w > max || h > max) {
-      const r = Math.min(max / w, max / h);
-      w = Math.round(w * r);
-      h = Math.round(h * r);
-    }
-    const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
-    const ctx = c.getContext("2d");
-    ctx.drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/jpeg", 0.55);
-  } catch (e) {
-    return "";
-  }
-}
-
 const $ = s => document.querySelector(s);
-let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData = [];
+let chats = [], activeId = null;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
@@ -748,15 +628,6 @@ function closeFeaturePanel() {
   $("#featurePanel").classList.remove("open");
   setActiveNav(null);
   syncWelcomeVisibility();
-}
-
-function usePromptTemplate(text) {
-  closeSettingsView();
-  closeFeaturePanel();
-  setDrawerOpen(false);
-  $("#prompt").value = text;
-  $("#prompt").focus();
-  toast("تم وضع الطلب في شريط الكتابة");
 }
 
 function openFeaturePanel(type) {
@@ -788,7 +659,7 @@ function openFeaturePanel(type) {
     const imgs = [];
     chats.forEach(c => (c.messages || []).forEach(m => (m.imgs || []).forEach(src => imgs.push(src))));
     if (!imgs.length) {
-      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور مرفقة بعد. يمكنك إرفاق صورة من زر <strong>＋</strong>.</p>`;
+      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور مرفقة بعد في سجل المحادثات.</p>`;
     } else {
       body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 12).map(src => `<img src="${src}" alt="مرفق">`).join("")}</div>`;
     }
@@ -796,26 +667,20 @@ function openFeaturePanel(type) {
     setActiveNav("#navScheduled");
     title.textContent = "🕒 الطلبات المُجدوَلة";
     const tasks = [
-      { t: "ملخص سريع", d: "لخّص أهم النقاط بوضوح", p: "لخّص لي هذا الموضوع في نقاط واضحة ومختصرة: " },
-      { t: "تحسين نص", d: "صحّح الأخطاء وحسّن الأسلوب", p: "راجع النص التالي وحسّن صياغته: " },
-      { t: "خطة عمل", d: "قسّم هدفاً لخطوات عملية", p: "اعمل لي خطة خطوة بخطوة لتحقيق: " }
+      { t: "ملخص سريع", d: "لخّص أهم النقاط بوضوح" },
+      { t: "تحسين نص", d: "صحّح الأخطاء وحسّن الأسلوب" },
+      { t: "خطة عمل", d: "قسّم هدفاً لخطوات عملية" }
     ];
-    body.innerHTML = `<div class="quick-cards">${tasks.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
-    body.querySelectorAll(".quick-card").forEach(btn => {
-      btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || "");
-    });
+    body.innerHTML = `<div class="quick-cards">${tasks.map(x => `<div class="quick-card"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></div>`).join("")}</div>`;
   } else if (type === "students") {
     setActiveNav("#navStudents");
     title.textContent = "🎓 الطلاب";
     const studyTools = [
-      { t: "شرح درس", d: "اشرح فكرة دراسية ببساطة", p: "اشرح لي هذا الدرس ببساطة مع أمثلة: " },
-      { t: "اختبار تدريبي", d: "أسئلة مراجعة مع الحلول", p: "اعمل لي اختبار أسئلة تدريبية في مادة: " },
-      { t: "حل مسألة", d: "خطوات الحل بالتفصيل", p: "اشرح لي طريقة حل هذه المسألة خطوة بخطوة: " }
+      { t: "شرح درس", d: "اشرح فكرة دراسية ببساطة" },
+      { t: "اختبار تدريبي", d: "أسئلة مراجعة مع الحلول" },
+      { t: "حل مسألة", d: "خطوات الحل بالتفصيل" }
     ];
-    body.innerHTML = `<div class="quick-cards">${studyTools.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
-    body.querySelectorAll(".quick-card").forEach(btn => {
-      btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || "");
-    });
+    body.innerHTML = `<div class="quick-cards">${studyTools.map(x => `<div class="quick-card"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></div>`).join("")}</div>`;
   } else if (type === "customize") {
     setActiveNav("#navCustomize");
     title.textContent = "◎ تخصيص";
@@ -845,7 +710,7 @@ function openFeaturePanel(type) {
       <div class="motion-toggle-box">
         <div>
           <div class="motion-toggle-title">ميزة تحريك الألوان</div>
-          <div class="motion-toggle-sub">تشغيل أو إيقاف حركة ألوان الخلفية مع بقاء الشريطين ثابتين</div>
+          <div class="motion-toggle-sub">تشغيل أو إيقاف حركة ألوان الخلفية مع بقاء الشريط العلوي ثابتاً</div>
         </div>
         <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">
           ${colorMotionEnabled ? "مفعّلة" : "متوقفة"}
@@ -1073,130 +938,6 @@ function renderChat() {
 
 $("#newChat").onclick = () => createChat();
 $("#clearAllChats").onclick = () => clearAllChats();
-
-function fileAsDataURL(file) {
-  return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = rej;
-    r.readAsDataURL(file);
-  });
-}
-
-$("#fileInput").addEventListener("change", async e => {
-  const files = [...e.target.files];
-  for (const f of files) {
-    if (!f.type.startsWith("image/")) { toast("صور بس"); continue; }
-    const rawDataUrl = await fileAsDataURL(f);
-    const compressedUrl = await compressImage(rawDataUrl);
-    selectedFiles.push(f);
-    selectedData.push(compressedUrl);
-    latestCompressedImage = compressedUrl;
-  }
-  renderChips();
-  e.target.value = "";
-});
-
-function renderChips() {
-  const wrap = $("#fileList"); wrap.innerHTML = "";
-  selectedFiles.forEach((f, i) => {
-    const chip = document.createElement("span"); chip.className = "file-chip";
-    if (selectedData[i]) { const im = document.createElement("img"); im.src = selectedData[i]; chip.appendChild(im); }
-    const tx = document.createElement("span"); tx.textContent = "📎 " + f.name; chip.appendChild(tx);
-    const x = document.createElement("button"); x.textContent = "×"; x.style.cssText = "background:none;border:0;color:var(--bubble-ink);cursor:pointer";
-    x.onclick = () => { selectedFiles.splice(i, 1); selectedData.splice(i, 1); if (!selectedData.length) latestCompressedImage = ""; renderChips(); };
-    chip.appendChild(x); wrap.appendChild(chip);
-  });
-}
-
-$("#voiceBtn").onclick = () => {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { toast("الإملاء غير مدعوم"); return; }
-  const rec = new SR();
-  rec.lang = currentVoiceLang;
-  $("#voiceBtn").classList.add("listening");
-  rec.onresult = e => { $("#prompt").value = ($("#prompt").value + " " + e.results[0][0].transcript).trim(); };
-  rec.onend = () => $("#voiceBtn").classList.remove("listening");
-  rec.onerror = () => $("#voiceBtn").classList.remove("listening");
-  rec.start();
-};
-
-$("#chatForm").addEventListener("submit", async e => {
-  e.preventDefault(); if (busy) return;
-  const text = $("#prompt").value.trim();
-  if (!text && !selectedFiles.length && !latestCompressedImage) return;
-  closeFeaturePanel();
-  let c = current(); if (!c) { createChat(); c = current(); }
-  $("#welcome").style.display = "none"; $("#prompt").value = "";
-
-  const files = selectedFiles.splice(0);
-  const datas = selectedData.splice(0);
-  renderChips();
-
-  const storedText = [text, ...files.map(f => "[مرفق: " + f.name + "]")].filter(Boolean).join("\n");
-  const imgDatas = datas.filter(d => typeof d === "string" && d.startsWith("data:image"));
-  if (!imgDatas.length && latestCompressedImage) imgDatas.push(latestCompressedImage);
-  latestCompressedImage = "";
-
-  const compressedImgs = [];
-  for (const src of imgDatas) {
-    const comp = await compressImage(src);
-    if (comp) compressedImgs.push(comp);
-  }
-
-  const thumbImgs = [];
-  for (const src of compressedImgs) {
-    const th = await makeThumbnail(src);
-    if (th) thumbImgs.push(th);
-  }
-
-  c.messages.push({ role: "user", content: storedText, imgs: compressedImgs, thumbImgs });
-  c.updated = Date.now();
-  if (c.messages.length === 1) c.title = (text || "محادثة").slice(0, 36);
-  saveToStorage();
-  addMessage("user", text || ("📎 " + files.map(f => f.name).join("، ")), compressedImgs);
-  renderHistory();
-
-  busy = true; $("#sendBtn").disabled = true;
-  const pending = addMessage("assistant", "يفكر KHANKY AI…", []);
-
-  try {
-    let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
-    if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
-    if (customPrefs.extraPrompt) sys += ` تعليمات إضافية: ${customPrefs.extraPrompt}.`;
-    const promptToSend = text || (compressedImgs.length ? "ما هذا؟ صِف الصورة دي بالتفصيل" : "أهلا");
-
-    const payload = {
-      messages: [
-        { role: "system", content: sys },
-        { role: "user", content: promptToSend, images: compressedImgs }
-      ],
-      image: compressedImgs[0] || "",
-      images: compressedImgs,
-      mimeType: "image/jpeg"
-    };
-
-    const res = await fetch(API_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    const data = await res.json();
-    let answer = data.reply || data.text || "";
-    if (!answer) throw new Error("Empty");
-    answer = answer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
-
-    pending.innerHTML = formatText(answer);
-    c.messages.push({ role: "assistant", content: answer, imgs: [], thumbImgs: [] });
-    c.updated = Date.now();
-    saveToStorage();
-  } catch (err) {
-    pending.textContent = "تعذر الحصول على رد.";
-  } finally {
-    busy = false; $("#sendBtn").disabled = false; $("#prompt").focus();
-  }
-});
 
 if (!loadFromStorage()) {
   createChat();
