@@ -31,55 +31,49 @@ body{
   margin:0;
   background-color:var(--bg);
   background-image:var(--bg-grad);
-  background-size:150% 150%;
-  background-position:50% 95%;
+  background-size:155% 155%;
+  background-position:50% 96%;
   color:var(--ink);
   font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;
-  transition:background-color .45s ease, background-image .45s ease, color .25s ease;
+  transition:background-color .4s ease, background-image .4s ease, color .25s ease;
   position:relative;
   overflow-x:hidden;
-  animation:idleColorDrift 11s ease-in-out infinite alternate;
+  animation:softModeGlide 14s ease-in-out infinite alternate;
 }
 
-/* حركة ناعمة مستمرة حتى عندما تكون الميزة متوقفة */
-@keyframes idleColorDrift{
+/* حركة ناعمة داخل النمط الحالي فقط بدون تغيير ألوان الشعار أو القفز بين الأنماط */
+@keyframes softModeGlide{
   0%{
-    background-position:35% 96%;
-    background-size:145% 145%;
-    filter:hue-rotate(-8deg) saturate(1.05);
+    background-position:35% 97%;
+    background-size:150% 150%;
   }
   50%{
     background-position:50% 90%;
-    background-size:156% 152%;
-    filter:hue-rotate(8deg) saturate(1.12);
+    background-size:164% 158%;
   }
   100%{
-    background-position:65% 96%;
-    background-size:148% 146%;
-    filter:hue-rotate(16deg) saturate(1.08);
+    background-position:65% 97%;
+    background-size:152% 152%;
   }
 }
 
-/* حركة أوسع عند تفعيل ميزة تحريك الألوان مع التبديل التلقائي بين جميع الألوان والأوضاع */
+/* حركة أوسع داخل نفس النمط عند تفعيل الميزة */
 body.color-motion-active{
-  animation:ambientGlowShift 6s ease-in-out infinite alternate;
+  animation:activeModeGlide 9s ease-in-out infinite alternate;
 }
 
-@keyframes ambientGlowShift{
+@keyframes activeModeGlide{
   0%{
-    background-position:22% 98%;
-    background-size:150% 150%;
-    filter:hue-rotate(0deg) saturate(1.25);
+    background-position:20% 98%;
+    background-size:155% 155%;
   }
   50%{
-    background-position:50% 86%;
-    background-size:172% 165%;
-    filter:hue-rotate(42deg) saturate(1.4);
+    background-position:50% 85%;
+    background-size:178% 168%;
   }
   100%{
-    background-position:78% 98%;
-    background-size:155% 152%;
-    filter:hue-rotate(-36deg) saturate(1.3);
+    background-position:80% 98%;
+    background-size:158% 156%;
   }
 }
 
@@ -586,15 +580,12 @@ const COLOR_THEMES = {
   }
 };
 
-const ALL_COLOR_CYCLE = [
-  { mode: "night", theme: "gemini_blue" },
-  { mode: "purple", theme: "midnight_violet" },
-  { mode: "night", theme: "emerald_night" },
-  { mode: "night", theme: "rose_dusk" },
-  { mode: "night", theme: "amber_glow" },
-  { mode: "night", theme: "crimson_red" },
-  { mode: "day", theme: "gemini_blue" }
-];
+/* التدرجات داخل كل نمط فقط دون الخروج إلى نمط آخر */
+const MODE_SHADES = {
+  night: ["gemini_blue", "emerald_night", "rose_dusk", "amber_glow", "crimson_red", "classic_slate"],
+  day: ["gemini_blue", "emerald_night", "rose_dusk", "amber_glow", "midnight_violet"],
+  purple: ["midnight_violet", "rose_dusk", "gemini_blue"]
+};
 
 let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
 if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
@@ -603,23 +594,25 @@ let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
 if (!COLOR_THEMES[currentThemeKey]) currentThemeKey = "gemini_blue";
 
 let colorMotionEnabled = localStorage.getItem(STORAGE_MOTION_KEY) === "true";
-let motionCycleTimer = null;
-let motionCycleIndex = 0;
+let shadeCycleTimer = null;
+let shadeCycleIdx = 0;
 
-function stopAllColorCycle() {
-  if (motionCycleTimer) {
-    clearInterval(motionCycleTimer);
-    motionCycleTimer = null;
+function stopShadeCycle() {
+  if (shadeCycleTimer) {
+    clearInterval(shadeCycleTimer);
+    shadeCycleTimer = null;
   }
 }
 
-function startAllColorCycle() {
-  stopAllColorCycle();
-  motionCycleTimer = setInterval(() => {
-    motionCycleIndex = (motionCycleIndex + 1) % ALL_COLOR_CYCLE.length;
-    const step = ALL_COLOR_CYCLE[motionCycleIndex];
-    applyAppearance(step.mode, step.theme, false, true);
-  }, 1800);
+function startShadeCycle() {
+  stopShadeCycle();
+  const list = MODE_SHADES[currentModeKey] || MODE_SHADES.night;
+  shadeCycleIdx = Math.max(0, list.indexOf(currentThemeKey));
+  shadeCycleTimer = setInterval(() => {
+    const activeList = MODE_SHADES[currentModeKey] || MODE_SHADES.night;
+    shadeCycleIdx = (shadeCycleIdx + 1) % activeList.length;
+    applyAppearance(currentModeKey, activeList[shadeCycleIdx], false, true);
+  }, 3800);
 }
 
 function syncMotionUI() {
@@ -631,16 +624,16 @@ function syncMotionUI() {
   }
   if (document.querySelector("#settingsMotionSub")) {
     document.querySelector("#settingsMotionSub").textContent = colorMotionEnabled
-      ? "مفعّلة (تبديل كل الألوان والأوضاع مستمر)"
-      : "متوقفة (حركة اللون مستمرة على اللون الحالي)";
+      ? "مفعّلة (تحريك هادئ داخل النمط الحالي)"
+      : "متوقفة (حركة خفيفة مستمرة داخل النمط الحالي)";
   }
   if (document.querySelector("#settingsMotionStatus")) {
     document.querySelector("#settingsMotionStatus").textContent = colorMotionEnabled ? "تشغيل" : "إيقاف";
   }
   if (colorMotionEnabled) {
-    startAllColorCycle();
+    startShadeCycle();
   } else {
-    stopAllColorCycle();
+    stopShadeCycle();
   }
 }
 
@@ -652,8 +645,8 @@ function setColorMotion(enabled, showMsg = false) {
   syncMotionUI();
   if (showMsg) {
     toast(colorMotionEnabled
-      ? "تم تشغيل تحريك وتبديل جميع الألوان والأوضاع"
-      : "تم إيقاف التبديل التلقائي مع استمرار حركة اللون");
+      ? "تم تشغيل تحريك الألوان داخل النمط الحالي فقط"
+      : "تم إيقاف تحريك الألوان المتنقل مع بقاء النمط ثابتاً");
   }
 }
 
@@ -905,7 +898,7 @@ function openFeaturePanel(type) {
       <div class="motion-toggle-box">
         <div>
           <div class="motion-toggle-title">ميزة تحريك الألوان</div>
-          <div class="motion-toggle-sub">تبديل كل الألوان والأوضاع؛ وحركة اللون مستمرة حتى عند الإيقاف</div>
+          <div class="motion-toggle-sub">تحريك هادئ داخل النمط الذي تختاره فقط دون تغيير نمط آخر</div>
         </div>
         <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">
           ${colorMotionEnabled ? "مفعّلة" : "متوقفة"}
@@ -929,18 +922,18 @@ function openFeaturePanel(type) {
     $("#motionSwitchBtn").onclick = () => setColorMotion(!colorMotionEnabled, true);
     body.querySelectorAll(".mode-pill").forEach(btn => {
       btn.onclick = () => {
-        setColorMotion(false, false);
         const pickedMode = btn.getAttribute("data-mode");
         const nextTheme = pickedMode === "purple" ? "midnight_violet" : currentThemeKey;
         applyAppearance(pickedMode, nextTheme, true);
+        if (colorMotionEnabled) startShadeCycle();
       };
     });
     body.querySelectorAll(".theme-swatch").forEach(btn => {
       btn.onclick = () => {
-        setColorMotion(false, false);
         const pickedTheme = btn.getAttribute("data-theme");
         const nextMode = currentModeKey === "purple" && pickedTheme !== "midnight_violet" ? "night" : currentModeKey;
         applyAppearance(nextMode, pickedTheme, true);
+        if (colorMotionEnabled) startShadeCycle();
       };
     });
   }
