@@ -135,17 +135,21 @@ button{cursor:pointer;color:inherit}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .photo-grid img{width:100%;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .quick-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quick-cards.four-col{grid-template-columns:repeat(4,minmax(0,1fr))}
 .quick-card{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 80%, transparent);border-radius:11px;padding:9px 10px;text-align:right;display:grid;gap:3px;transition:all .15s ease;min-width:0}
 .quick-card:hover{border-color:var(--brand)}
 .quick-card strong{font-size:12.5px;color:var(--ink);line-height:1.35}
 .quick-card span{font-size:11px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* عناصر لوحة الطلاب والمناهج الدولية */
-.curr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+/* عناصر لوحة الطلاب والمناهج والأوضاع لكل منهج */
+.curr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .curr-field{display:grid;gap:5px}
 .curr-field label{font-size:11.5px;font-weight:700;color:var(--muted)}
 .curr-field select,.curr-field input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12.5px;outline:0}
 .curr-field select:focus,.curr-field input:focus{border-color:var(--brand)}
+.track-chips{display:flex;flex-wrap:wrap;gap:6px}
+.track-chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;transition:all .15s ease}
+.track-chip:hover,.track-chip.active{border-color:var(--brand);background:var(--brand);color:#fff}
 .curr-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .curr-save-btn{border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:750}
 .curr-clear-btn{border:1px solid var(--line);background:var(--soft);color:var(--muted);padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700}
@@ -252,7 +256,7 @@ button.settings-row:hover{background:#ffffff07}
 .avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
-.msg img{width:180px !important;max-width:180px !important;height:auto !important;display:block;margin-top:8px;border-radius:12px}
+.msg img{width:240px !important;max-width:100% !important;height:auto !important;display:block;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
 .msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
 
 /* الشريط السفلي بدون أي شريط أسود محيط به */
@@ -301,7 +305,7 @@ button.settings-row:hover{background:#ffffff07}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
-  .quick-cards,.curr-grid{grid-template-columns:1fr}
+  .quick-cards,.quick-cards.four-col,.curr-grid{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
   .composer textarea{font-size:14px;padding:11px 6px}
@@ -392,6 +396,7 @@ button.settings-row:hover{background:#ffffff07}
       <span class="active-curr-text" id="activeCurrText"></span>
       <div class="active-curr-btns">
         <button class="active-curr-pill" id="quickExamFromBar" type="button">اختبار</button>
+        <button class="active-curr-pill" id="quickImgFromBar" type="button">صورة</button>
         <button class="active-curr-pill" id="editCurrFromBar" type="button">تغيير</button>
       </div>
     </div>
@@ -506,6 +511,7 @@ const STORAGE_MOTION_KEY = "khanky_ai_motion_v1";
 const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
 
 const CURRICULA_OPTIONS = [
+  "البكالوريا",
   "المنهج المصري",
   "المنهج البريطاني (IGCSE)",
   "المنهج الأمريكي",
@@ -519,9 +525,26 @@ const CURRICULA_OPTIONS = [
   "مناهج دول أخرى"
 ];
 
+/* وضع/مسار مخصص لكل منهج */
+const CURRICULUM_TRACKS = {
+  "البكالوريا": ["شعبة علمية", "شعبة أدبية", "مسار عام", "مسار متقدم"],
+  "المنهج المصري": ["عام", "بكالوريا", "علمي علوم", "علمي رياضة", "أدبي"],
+  "المنهج البريطاني (IGCSE)": ["Core", "Extended", "AS Level", "A Level", "O-Level"],
+  "المنهج الأمريكي": ["Standard", "Honors", "AP", "SAT"],
+  "البكالوريا الدولية (IB)": ["SL", "HL", "MYP", "PYP"],
+  "المنهج الفرنسي": ["Tronc Commun", "Spécialités Scientifiques", "Humanités"],
+  "المنهج الألماني": ["Grundkurs", "Leistungskurs", "Abitur"],
+  "المنهج السعودي": ["المسار العام", "مسار علوم الحاسب والهندسة", "مسار الصحة والحياة", "مسار إدارة الأعمال"],
+  "المنهج الإماراتي": ["المسار العام", "المسار المتقدم", "المسار النخبوي"],
+  "المنهج الكندي": ["Academic", "Applied", "University Prep"],
+  "المنهج الأسترالي": ["Foundation", "General", "ATAR"],
+  "مناهج دول أخرى": ["مسار علمي", "مسار أدبي", "مسار عام"]
+};
+
 let studyPrefs = {
   curriculum: "",
   otherCurriculum: "",
+  track: "",
   subject: "",
   grade: ""
 };
@@ -532,6 +555,7 @@ try {
     studyPrefs = {
       curriculum: CURRICULA_OPTIONS.includes(savedStudy.curriculum) ? savedStudy.curriculum : "",
       otherCurriculum: savedStudy.otherCurriculum || "",
+      track: savedStudy.track || "",
       subject: savedStudy.subject || "",
       grade: savedStudy.grade || ""
     };
@@ -550,6 +574,7 @@ function getStudySummaryText() {
   const parts = [];
   const curr = getEffectiveCurriculumName();
   if (curr) parts.push(curr);
+  if (studyPrefs.track.trim()) parts.push(studyPrefs.track.trim());
   if (studyPrefs.subject.trim()) parts.push(studyPrefs.subject.trim());
   if (studyPrefs.grade.trim()) parts.push(studyPrefs.grade.trim());
   return parts.join(" • ");
@@ -853,6 +878,94 @@ async function makeThumbnail(dataUrl) {
   }
 }
 
+/* توليد بطاقة/صورة تعليمية أثناء المحادثة عند طلب صورة أو عند الحاجة لصورة توضيحية */
+function generateStudyDiagramDataUrl(titleText, subtitleText, bodyLines = []) {
+  try {
+    const c = document.createElement("canvas");
+    c.width = 680;
+    c.height = 380;
+    const ctx = c.getContext("2d");
+    const brandHex = (getComputedStyle(document.documentElement).getPropertyValue("--brand") || "#8586ff").trim();
+
+    const grad = ctx.createLinearGradient(0, 0, 680, 380);
+    grad.addColorStop(0, "#12172a");
+    grad.addColorStop(1, "#1e2540");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 680, 380);
+
+    ctx.strokeStyle = brandHex;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(16, 16, 648, 348);
+
+    ctx.fillStyle = brandHex;
+    ctx.fillRect(36, 36, 150, 30);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 15px Tahoma, Arial, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("KHANKY AI • بطاقة شرح", 174, 56);
+
+    ctx.fillStyle = "#f4f6ff";
+    ctx.font = "bold 24px Tahoma, Arial, sans-serif";
+    ctx.fillText(String(titleText || "موضوع دراسي").slice(0, 44), 640, 108);
+
+    ctx.fillStyle = "#b5c0dc";
+    ctx.font = "16px Tahoma, Arial, sans-serif";
+    ctx.fillText(String(subtitleText || "توضيح مرئي مبسّط").slice(0, 62), 640, 140);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(40, 162);
+    ctx.lineTo(640, 162);
+    ctx.stroke();
+
+    const lines = bodyLines.length ? bodyLines.slice(0, 4) : [
+      "• الفكرة الرئيسية: فهم المفهوم خطوة بخطوة",
+      "• التطبيق العملي: ربط القاعدة بأمثلة واضحة",
+      "• نقطة مراجعة: ركّز على المصطلحات والشروط الأساسية"
+    ];
+    ctx.fillStyle = "#e5e9f8";
+    ctx.font = "16px Tahoma, Arial, sans-serif";
+    lines.forEach((ln, idx) => {
+      ctx.fillText(String(ln).slice(0, 66), 636, 198 + idx * 38);
+    });
+
+    return c.toDataURL("image/jpeg", 0.82);
+  } catch (e) {
+    return "";
+  }
+}
+
+function extractResponseImages(data, userPrompt, answerText) {
+  const found = [];
+  const pushImg = val => {
+    if (typeof val === "string" && val.trim() && !found.includes(val.trim())) {
+      if (val.startsWith("data:image/") || val.startsWith("http://") || val.startsWith("https://")) {
+        found.push(val.trim());
+      }
+    }
+  };
+  if (data && typeof data === "object") {
+    pushImg(data.image);
+    pushImg(data.imageUrl);
+    pushImg(data.img);
+    pushImg(data.url);
+    if (Array.isArray(data.images)) data.images.forEach(pushImg);
+  }
+  const wantsImage = /(ارسم|صورة|صور|مخطط|رسم توضيحي|بطاقة|diagram|image|draw)/i.test(String(userPrompt || ""));
+  if (!found.length && wantsImage) {
+    const summary = getStudySummaryText() || "مراجعة دراسية";
+    const lines = String(answerText || "")
+      .split(/\n+/)
+      .map(l => l.replace(/^[-*•#\d.)]+\s*/, "").trim())
+      .filter(Boolean)
+      .slice(0, 4);
+    const card = generateStudyDiagramDataUrl(userPrompt || "توضيح مرئي", summary, lines);
+    if (card) found.push(card);
+  }
+  return found;
+}
+
 const $ = s => document.querySelector(s);
 let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData = [];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -868,7 +981,7 @@ function syncStudyBar() {
     txt.textContent = "";
     return;
   }
-  txt.textContent = "المنهج النشط: " + summary;
+  txt.textContent = "النشط: " + summary;
   bar.classList.add("show");
 }
 
@@ -879,21 +992,25 @@ function saveStudyPrefs(showMsg = false) {
   syncStudyBar();
   if (showMsg) {
     const summary = getStudySummaryText();
-    toast(summary ? `تم حفظ المنهج: ${summary}` : "تم إلغاء تحديد المنهج");
+    toast(summary ? `تم الحفظ: ${summary}` : "تم إلغاء تحديد المنهج");
   }
 }
 
 function buildStudyPrompt(mode) {
   const curr = getEffectiveCurriculumName() || "المناهج الدراسية";
+  const track = studyPrefs.track.trim() ? ` (الوضع/المسار: ${studyPrefs.track.trim()})` : "";
   const subj = studyPrefs.subject.trim() ? ` في مادة ${studyPrefs.subject.trim()}` : "";
   const grade = studyPrefs.grade.trim() ? ` للصف/المستوى ${studyPrefs.grade.trim()}` : "";
   if (mode === "exam") {
-    return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${subj}${grade}، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
+    return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${track}${subj}${grade}، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
   }
   if (mode === "solve") {
-    return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${subj}${grade}: `;
+    return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${track}${subj}${grade}: `;
   }
-  return `اشرح لي هذا الدرس أو المفهوم ببساطة مع أمثلة واضحة تناسب ${curr}${subj}${grade}: `;
+  if (mode === "visual") {
+    return `اشرح لي هذا الدرس أو المفهوم مع رسم توضيحي أو بطاقة شرح مرئية تناسب ${curr}${track}${subj}${grade}: `;
+  }
+  return `اشرح لي هذا الدرس أو المفهوم ببساطة مع أمثلة واضحة تناسب ${curr}${track}${subj}${grade}: `;
 }
 
 function looksLikeExam(text) {
@@ -948,9 +1065,9 @@ function openFeaturePanel(type) {
     const imgs = [];
     chats.forEach(c => (c.messages || []).forEach(m => (m.imgs || []).forEach(src => imgs.push(src))));
     if (!imgs.length) {
-      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور مرفقة بعد. يمكنك إرفاق صورة من زر <strong>＋</strong>.</p>`;
+      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور في المحادثات بعد. يمكنك إرفاق صورة من <strong>＋</strong> أو طلب رسم توضيحي.</p>`;
     } else {
-      body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 12).map(src => `<img src="${src}" alt="مرفق">`).join("")}</div>`;
+      body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 12).map(src => `<img src="${src}" alt="صورة">`).join("")}</div>`;
     }
   } else if (type === "scheduled") {
     setActiveNav("#navScheduled");
@@ -966,8 +1083,9 @@ function openFeaturePanel(type) {
     });
   } else if (type === "students") {
     setActiveNav("#navStudents");
-    title.textContent = "🎓 الطلاب — المناهج الدولية والدراسية";
+    title.textContent = "🎓 الطلاب — المناهج والأوضاع والصور";
     const showOther = studyPrefs.curriculum === "مناهج دول أخرى";
+    const suggestedTracks = CURRICULUM_TRACKS[studyPrefs.curriculum] || ["مسار عام", "مسار علمي", "مسار أدبي"];
     body.innerHTML = `
       <div class="curr-grid">
         <div class="curr-field">
@@ -978,13 +1096,20 @@ function openFeaturePanel(type) {
           </select>
         </div>
         <div class="curr-field">
+          <label for="trackInput">الوضع / المسار الخاص بالمنهج</label>
+          <input id="trackInput" type="text" placeholder="مثال: علمي علوم، بكالوريا، SL، متقدم" value="${escapeHTML(studyPrefs.track)}">
+        </div>
+        <div class="curr-field">
           <label for="subjInput">المادة</label>
-          <input id="subjInput" type="text" placeholder="مثال: رياضيات، فيزياء، Math" value="${escapeHTML(studyPrefs.subject)}">
+          <input id="subjInput" type="text" placeholder="مثال: تاريخ، رياضيات، Math" value="${escapeHTML(studyPrefs.subject)}">
         </div>
         <div class="curr-field">
           <label for="gradeInput">الصف / المستوى</label>
-          <input id="gradeInput" type="text" placeholder="مثال: Grade 10، ثالثة ثانوي" value="${escapeHTML(studyPrefs.grade)}">
+          <input id="gradeInput" type="text" placeholder="مثال: ثالث إعدادي، Grade 10" value="${escapeHTML(studyPrefs.grade)}">
         </div>
+      </div>
+      <div class="track-chips" id="trackChips">
+        ${suggestedTracks.map(tr => `<button class="track-chip ${studyPrefs.track === tr ? "active" : ""}" data-tr="${escapeHTML(tr)}" type="button">${escapeHTML(tr)}</button>`).join("")}
       </div>
       <div class="curr-field" id="otherCurrWrap" style="display:${showOther ? "grid" : "none"}">
         <label for="otherCurrInput">اسم الدولة أو المنهج الآخر</label>
@@ -992,21 +1117,23 @@ function openFeaturePanel(type) {
       </div>
       <div class="curr-actions">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="curr-save-btn" id="saveStudyBtn" type="button">حفظ المنهج</button>
+          <button class="curr-save-btn" id="saveStudyBtn" type="button">حفظ المنهج والوضع</button>
           <button class="curr-clear-btn" id="clearStudyBtn" type="button">مسح التحديد</button>
         </div>
         <span style="font-size:11.5px;color:var(--muted)" id="currLiveStatus">${escapeHTML(getStudySummaryText() ? "النشط: " + getStudySummaryText() : "لم يتم حفظ منهج بعد")}</span>
       </div>
-      <div class="quick-cards">
-        <button class="quick-card" id="stuExamCard" type="button"><strong>📝 عمل اختبار</strong><span>اختبار تدريبي وتصحيح إجاباتك</span></button>
-        <button class="quick-card" id="stuSolveCard" type="button"><strong>✍️ حل سؤال / مسألة</strong><span>حل خطوة بخطوة أو عبر صورة</span></button>
-        <button class="quick-card" id="stuExplainCard" type="button"><strong>📖 إجابة وشرح</strong><span>شرح مبسّط مع أمثلة للمنهج</span></button>
+      <div class="quick-cards four-col">
+        <button class="quick-card" id="stuExamCard" type="button"><strong>📝 عمل اختبار</strong><span>اختبار وتصحيح إجاباتك</span></button>
+        <button class="quick-card" id="stuSolveCard" type="button"><strong>✍️ حل سؤال</strong><span>حل خطوة بخطوة</span></button>
+        <button class="quick-card" id="stuExplainCard" type="button"><strong>📖 إجابة وشرح</strong><span>شرح مع أمثلة</span></button>
+        <button class="quick-card" id="stuVisualCard" type="button"><strong>🖼 إرسال صورة</strong><span>بطاقة شرح أو رسم بالمحادثة</span></button>
       </div>`;
 
     const syncStudyFromInputs = (showMsg = false) => {
       studyPrefs = {
         curriculum: $("#currSelect")?.value || "",
         otherCurriculum: ($("#otherCurrInput")?.value || "").trim(),
+        track: ($("#trackInput")?.value || "").trim(),
         subject: ($("#subjInput")?.value || "").trim(),
         grade: ($("#gradeInput")?.value || "").trim()
       };
@@ -1020,13 +1147,35 @@ function openFeaturePanel(type) {
       saveStudyPrefs(showMsg);
     };
 
-    $("#currSelect").onchange = () => syncStudyFromInputs(false);
+    $("#currSelect").onchange = () => {
+      const prevCurr = studyPrefs.curriculum;
+      const nextCurr = $("#currSelect").value || "";
+      const prevTracks = CURRICULUM_TRACKS[prevCurr] || [];
+      const nextTracks = CURRICULUM_TRACKS[nextCurr] || [];
+      if (!studyPrefs.track || prevTracks.includes(studyPrefs.track)) {
+        studyPrefs.track = nextTracks[0] || "";
+        if ($("#trackInput")) $("#trackInput").value = studyPrefs.track;
+      }
+      syncStudyFromInputs(false);
+      openFeaturePanel("students");
+    };
+    $("#trackInput").oninput = () => syncStudyFromInputs(false);
     $("#subjInput").oninput = () => syncStudyFromInputs(false);
     $("#gradeInput").oninput = () => syncStudyFromInputs(false);
     $("#otherCurrInput").oninput = () => syncStudyFromInputs(false);
+
+    body.querySelectorAll(".track-chip").forEach(chip => {
+      chip.onclick = () => {
+        const tr = chip.getAttribute("data-tr") || "";
+        if ($("#trackInput")) $("#trackInput").value = tr;
+        syncStudyFromInputs(true);
+        body.querySelectorAll(".track-chip").forEach(c => c.classList.toggle("active", c.getAttribute("data-tr") === tr));
+      };
+    });
+
     $("#saveStudyBtn").onclick = () => syncStudyFromInputs(true);
     $("#clearStudyBtn").onclick = () => {
-      studyPrefs = { curriculum: "", otherCurriculum: "", subject: "", grade: "" };
+      studyPrefs = { curriculum: "", otherCurriculum: "", track: "", subject: "", grade: "" };
       saveStudyPrefs(true);
       openFeaturePanel("students");
     };
@@ -1041,6 +1190,10 @@ function openFeaturePanel(type) {
     $("#stuExplainCard").onclick = () => {
       syncStudyFromInputs(false);
       usePromptTemplate(buildStudyPrompt("explain"));
+    };
+    $("#stuVisualCard").onclick = () => {
+      syncStudyFromInputs(false);
+      usePromptTemplate(buildStudyPrompt("visual"));
     };
   } else if (type === "customize") {
     setActiveNav("#navCustomize");
@@ -1114,6 +1267,7 @@ function openFeaturePanel(type) {
 
 $("#closeFeaturePanel").onclick = () => closeFeaturePanel();
 $("#quickExamFromBar").onclick = () => usePromptTemplate(buildStudyPrompt("exam"));
+$("#quickImgFromBar").onclick = () => usePromptTemplate(buildStudyPrompt("visual"));
 $("#editCurrFromBar").onclick = () => openFeaturePanel("students");
 
 function openSettingsView() {
@@ -1283,7 +1437,7 @@ function addMessage(role, text, imgs = []) {
   const content = document.createElement("div"); content.className = "message-content";
   const bubble = document.createElement("div"); bubble.className = "bubble";
   if (role === "assistant") bubble.innerHTML = formatText(text); else bubble.textContent = text;
-  imgs.forEach(src => { const im = document.createElement("img"); im.src = src; bubble.appendChild(im); });
+  imgs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = "صورة المحادثة"; bubble.appendChild(im); });
   content.append(bubble);
   if (role === "assistant") {
     const a = document.createElement("div"); a.className = "msg-tools";
@@ -1292,6 +1446,7 @@ function addMessage(role, text, imgs = []) {
     a.append(cp, sp);
     if (looksLikeExam(text)) {
       const gr = document.createElement("button");
+      gr.className = "grade-btn";
       gr.textContent = "إرسال إجاباتي للتصحيح";
       gr.onclick = () => {
         $("#prompt").value = "إجاباتي على الاختبار:\n1- \n2- \n3- \n4- \n5- \n\nصحح إجاباتي واشرح الأخطاء إن وجدت.";
@@ -1404,9 +1559,10 @@ $("#chatForm").addEventListener("submit", async e => {
     let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
     const effCurr = getEffectiveCurriculumName();
     if (effCurr) sys += ` المنهج الدراسي المعتمد: ${effCurr}. التزم بمصطلحاته ونظام أسئلته وتقييمه.`;
+    if (studyPrefs.track.trim()) sys += ` الوضع أو المسار المختار للمنهج: ${studyPrefs.track.trim()}.`;
     if (studyPrefs.subject.trim()) sys += ` المادة الدراسية: ${studyPrefs.subject.trim()}.`;
     if (studyPrefs.grade.trim()) sys += ` الصف أو المستوى الدراسي: ${studyPrefs.grade.trim()}.`;
-    if (effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) {
+    if (effCurr || studyPrefs.track.trim() || studyPrefs.subject.trim() || studyPrefs.grade.trim()) {
       sys += " عند إنشاء اختبار ضع أسئلة واضحة وصحّح إجابات الطالب بدقة مع شرح كل نقطة، وعند حل الأسئلة أو المسائل اشرح الخطوات بوضوح.";
     }
     if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
@@ -1440,7 +1596,21 @@ $("#chatForm").addEventListener("submit", async e => {
     if (!answer) throw new Error("Empty");
     answer = answer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
 
+    const replyImgs = extractResponseImages(data, promptToSend, answer);
+    const replyThumbs = [];
+    for (const rSrc of replyImgs) {
+      const rTh = await makeThumbnail(rSrc);
+      replyThumbs.push(rTh || rSrc);
+    }
+
     pending.innerHTML = formatText(answer);
+    replyImgs.forEach(src => {
+      const im = document.createElement("img");
+      im.src = src;
+      im.alt = "صورة مرسلة من KHANKY AI";
+      pending.appendChild(im);
+    });
+
     if (looksLikeExam(answer)) {
       const msgRow = pending.closest(".msg");
       const contentBox = msgRow?.querySelector(".message-content");
@@ -1457,7 +1627,7 @@ $("#chatForm").addEventListener("submit", async e => {
         toolsBox.appendChild(gr);
       }
     }
-    c.messages.push({ role: "assistant", content: answer, imgs: [], thumbImgs: [] });
+    c.messages.push({ role: "assistant", content: answer, imgs: replyImgs, thumbImgs: replyThumbs });
     c.updated = Date.now();
     saveToStorage();
   } catch (err) {
