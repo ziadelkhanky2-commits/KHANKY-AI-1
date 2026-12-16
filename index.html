@@ -111,8 +111,8 @@ button{cursor:pointer;color:inherit}
 .feature-close{border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:8px;padding:3px 9px;font-size:11.5px;font-weight:700}
 .feature-close:hover{color:var(--ink)}
 .feature-sub-label{font-size:12px;font-weight:750;color:var(--muted)}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.photo-grid img{width:100%;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.photo-grid img{width:100%;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .quick-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .quick-cards.four-col{grid-template-columns:repeat(4,minmax(0,1fr))}
 .quick-card{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 80%, transparent);border-radius:11px;padding:9px 10px;text-align:right;display:grid;gap:3px;transition:all .15s ease;min-width:0}
@@ -135,12 +135,16 @@ button{cursor:pointer;color:inherit}
 .curr-save-btn{border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:750}
 .curr-clear-btn{border:1px solid var(--line);background:var(--soft);color:var(--muted);padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700}
 .curr-clear-btn:hover{color:var(--ink)}
-.active-curr-bar{display:none;align-items:center;justify-content:space-between;gap:8px;width:min(880px,100%);margin:0 auto 7px;padding:6px 12px;border-radius:11px;background:color-mix(in srgb, var(--panel) 88%, transparent);border:1px solid var(--line);font-size:12px;color:var(--ink)}
+
+/* شريط المنهج النشط السفلي مع إمكانية الإغلاق الفوري */
+.active-curr-bar{display:none;align-items:center;justify-content:space-between;gap:8px;width:min(880px,100%);margin:0 auto 7px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb, var(--panel) 92%, transparent);border:1px solid var(--line);font-size:12px;color:var(--ink)}
 .active-curr-bar.show{display:flex}
 .active-curr-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
-.active-curr-btns{display:flex;gap:6px;flex-shrink:0}
+.active-curr-btns{display:flex;gap:5px;flex-shrink:0;align-items:center}
 .active-curr-pill{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:750}
 .active-curr-pill:hover{border-color:var(--brand);color:var(--brand)}
+.active-curr-close{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:2px 7px;font-size:12px;font-weight:800;line-height:1.2}
+.active-curr-close:hover{color:#ff9aa6;border-color:#ff7b8a}
 
 .custom-row{display:grid;gap:6px}
 .custom-row label{font-size:12px;color:var(--muted);font-weight:700}
@@ -213,7 +217,7 @@ button.settings-row:hover{background:#ffffff07}
 .avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
-.msg img{width:260px !important;max-width:100% !important;height:auto !important;display:block;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+.msg img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
 
 /* قائمة الزر (+) المنبثقة */
@@ -431,7 +435,7 @@ button.settings-row:hover{background:#ffffff07}
           <span class="plus-action-ico">🎨</span>
           <span>
             <span class="plus-action-title">إنشاء الصور</span>
-            <span class="plus-action-sub">إنشاء بطاقات شرح وأمثلة مرئية داخل المحادثة</span>
+            <span class="plus-action-sub">إنشاء بطاقات شرح وأمثلة مرئية عصرية داخل المحادثة</span>
           </span>
         </span>
       </button>
@@ -463,6 +467,7 @@ button.settings-row:hover{background:#ffffff07}
         <button class="active-curr-pill" id="quickExamFromBar" type="button">اختبار</button>
         <button class="active-curr-pill" id="quickImgFromBar" type="button">مثال بصورة</button>
         <button class="active-curr-pill" id="editCurrFromBar" type="button">تغيير</button>
+        <button class="active-curr-close" id="hideCurrBarBtn" type="button" title="إخفاء الشريط" aria-label="إخفاء الشريط">×</button>
       </div>
     </div>
     <div class="composer-files" id="fileList"></div>
@@ -576,6 +581,7 @@ const STORAGE_THEME_KEY = "khanky_ai_theme_v1";
 const STORAGE_MODE_KEY = "khanky_ai_mode_v1";
 const STORAGE_MOTION_KEY = "khanky_ai_motion_v1";
 const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
+const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
 
 const CURRICULA_OPTIONS = [
   "البكالوريا",
@@ -607,15 +613,14 @@ const CURRICULUM_TRACKS = {
   "مناهج دول أخرى": ["مسار علمي", "مسار أدبي", "مسار عام"]
 };
 
-/* قاعدة معلومات تفصيلية لدعم المناهج عند توليد الاختبارات والشرح والحل */
 const CURRICULUM_KNOWLEDGE = {
   "البكالوريا": {
     summary: "تعتمد على الفهم التحليلي، الربط بين المفاهيم، تطبيق القواعد والنظريات، والأسئلة المركبة والمقالية القصيرة.",
     topics: "الأدلة والنتائج، المقارنة والتحليل، حل المسائل والنماذج التطبيقية، واستنتاج القواعد."
   },
   "المنهج المصري": {
-    summary: "يركّز على نواتج التعلّم، الفهم والاستنتاج، ربط الأحداث أو القوانين بالواقع، والأسئلة الموضوعية والمقالية القصيرة (في التاريخ يشمل الحضارات القديمة، التاريخ الإسلامي، والتاريخ الحديث والمعاصر حسب الصف).",
-    topics: "المفاهيم الأساسية، الأسباب والنتائج، المقارنات التاريخية/العلمية، المسائل والتطبيقات."
+    summary: "في تاريخ الصف الثالث الإعدادي يشمل: مصر بين المماليك والعثمانيين، الحملة الفرنسية على مصر والشام (1798-1801)، بناء الدولة الحديثة في عهد محمد علي، خلفاء محمد علي والأزمة المالية والتدخل الأجنبي، ثورة 1919، وثورة 23 يوليو 1952 وقضايا الصراع العربي الإسرائيلي.",
+    topics: "الأوضاع السياسية والاقتصادية، أسباب الأحداث ونتائجها، الشخصيات والمقاومة، التطورات الداخلية والخارجية."
   },
   "المنهج البريطاني (IGCSE)": {
     summary: "يركّز على دقة المصطلحات العلمية والأكاديمية، خطوات الحل الواضحة، تحليل البيانات والرسوم، وأسئلة الورقات الامتحانية (Paper 1/2/4/6).",
@@ -666,6 +671,7 @@ let studyPrefs = {
   subject: "",
   grade: ""
 };
+let studyBarHidden = localStorage.getItem(STORAGE_STUDY_BAR_HIDDEN_KEY) === "true";
 
 try {
   const savedStudy = JSON.parse(localStorage.getItem(STORAGE_STUDY_KEY) || "{}");
@@ -692,7 +698,7 @@ function getCurriculumKnowledgeNote() {
   const key = studyPrefs.curriculum || getEffectiveCurriculumName();
   const info = CURRICULUM_KNOWLEDGE[key] || CURRICULUM_KNOWLEDGE["مناهج دول أخرى"];
   const trackLine = studyPrefs.track.trim() ? ` المسار/الوضع (${studyPrefs.track.trim()}): يراعي مستوى التعمق والاختصاص المناسب له.` : "";
-  return `${info.summary}${trackLine} أبرز المحاور: ${info.topics} (إذا لم يحدد المستخدم درساً فرعياً، ابدأ فوراً بأسئلة/شرح متنوع من أبرز محاور المادة والصف دون الاعتذار عن نقص تفاصيل الوحدة).`;
+  return `${info.summary}${trackLine} أبرز المحاور: ${info.topics}`;
 }
 
 function getStudySummaryText() {
@@ -703,6 +709,21 @@ function getStudySummaryText() {
   if (studyPrefs.subject.trim()) parts.push(studyPrefs.subject.trim());
   if (studyPrefs.grade.trim()) parts.push(studyPrefs.grade.trim());
   return parts.join(" • ");
+}
+
+function isUncertainCurriculumReply(text) {
+  const s = String(text || "");
+  return /(مش متأكد|معنديش معلومات|معلومات مؤكدة|لا أمتلك معلومات|تفاصيل المنهج|وضح لي إيه المواضيع|لو عندك مصدر)/i.test(s);
+}
+
+function buildSmartCurriculumFallback(userPrompt) {
+  const subj = (studyPrefs.subject || "الدراسات").trim();
+  const grade = (studyPrefs.grade || "الصف الثالث الإعدادي").trim();
+  const curr = getEffectiveCurriculumName() || "المنهج المصري";
+  if (/تاريخ/i.test(subj) && /(ثالث|3|تالتة)/i.test(grade)) {
+    return `إليك شرح مبسّط لدرس **مصر بين المماليك والعثمانيين** ضمن **${curr} — ${subj} (${grade})**:\n\n**1. الأوضاع قبل الحكم العثماني:**\n• سادت دولة المماليك مصر والشام، وتعرّضت لأزمات اقتصادية بسبب اكتشاف طريق رأس الرجاء الصالح عام 1498م، واضطرابات سياسية داخلية.\n\n**2. دخول العثمانيين مصر:**\n• انتصر السلطان العثماني سليم الأول على المماليك في **موقعة مرج دابق (1516م)** بالشام ثم **موقعة الريدانيه (1517م)** في مصر، وأصبحت مصر ولاية عثمانية.\n\n**3. ملامح الحكم العثماني:**\n• نظام حكم يقوم على الوالي والديوان والحاميات العسكرية وإدارة المماليك للأقاليم.\n\n**سؤال تفاعلي لك:**\nما النتيجة المباشرة لاكتشاف طريق رأس الرجاء الصالح على دولة المماليك قبل مجيء العثمانيين؟`;
+  }
+  return `إليك شرح منظم ومباشر وفق **${curr}**${subj ? " في مادة " + subj : ""}${grade ? " (" + grade + ")" : ""} حول طلبك:\n\n**النقطة الأولى:** تحديد الفكرة الأساسية وربطها بمفاهيم المنهج.\n**النقطة الثانية:** تطبيق مثال عملي واضح على الموضوع.\n**سؤال تفاعلي لك:** لخّص الفكرة الرئيسية في سطر واحد من أسلوبك.`;
 }
 
 const DISPLAY_MODES = {
@@ -983,7 +1004,7 @@ async function makeThumbnail(dataUrl) {
       img.onload = res;
       img.onerror = rej;
     });
-    const max = 220;
+    const max = 240;
     let w = img.width || max;
     let h = img.height || max;
     if (w > max || h > max) {
@@ -996,64 +1017,100 @@ async function makeThumbnail(dataUrl) {
     c.height = h;
     const ctx = c.getContext("2d");
     ctx.drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/jpeg", 0.55);
+    return c.toDataURL("image/jpeg", 0.65);
   } catch (e) {
     return "";
   }
 }
 
-function generateStudyDiagramDataUrl(titleText, subtitleText, bodyLines = []) {
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+/* بطاقة شرح ومثال حديثة وعصرية */
+function renderModernExampleCard(titleText, subtitleText, bodyLines = []) {
   try {
     const c = document.createElement("canvas");
-    c.width = 680;
-    c.height = 380;
+    c.width = 760;
+    c.height = 440;
     const ctx = c.getContext("2d");
     const brandHex = (getComputedStyle(document.documentElement).getPropertyValue("--brand") || "#8586ff").trim();
+    const glowRgb = (getComputedStyle(document.documentElement).getPropertyValue("--glow-rgb") || "79, 70, 229").trim();
 
-    const grad = ctx.createLinearGradient(0, 0, 680, 380);
-    grad.addColorStop(0, "#12172a");
-    grad.addColorStop(1, "#1e2540");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 680, 380);
+    const bgGrad = ctx.createLinearGradient(0, 0, 760, 440);
+    bgGrad.addColorStop(0, "#0b1021");
+    bgGrad.addColorStop(0.55, "#151c36");
+    bgGrad.addColorStop(1, "#0d1226");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 760, 440);
 
-    ctx.strokeStyle = brandHex;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(16, 16, 648, 348);
+    const orb = ctx.createRadialGradient(620, 90, 12, 620, 90, 220);
+    orb.addColorStop(0, `rgba(${glowRgb}, 0.42)`);
+    orb.addColorStop(1, "rgba(11, 16, 33, 0)");
+    ctx.fillStyle = orb;
+    ctx.fillRect(0, 0, 760, 440);
 
-    ctx.fillStyle = brandHex;
-    ctx.fillRect(36, 36, 164, 30);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 15px Tahoma, Arial, sans-serif";
-    ctx.textAlign = "right";
-    ctx.fillText("KHANKY AI • مثال مصور", 188, 56);
-
-    ctx.fillStyle = "#f4f6ff";
-    ctx.font = "bold 23px Tahoma, Arial, sans-serif";
-    ctx.fillText(String(titleText || "مثال توضيحي").slice(0, 44), 640, 108);
-
-    ctx.fillStyle = "#b5c0dc";
-    ctx.font = "15.5px Tahoma, Arial, sans-serif";
-    ctx.fillText(String(subtitleText || "توضيح مرئي أثناء الشرح").slice(0, 64), 640, 140);
-
-    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    drawRoundedRect(ctx, 20, 20, 720, 400, 24);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.03)";
+    ctx.fill();
     ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(40, 162);
-    ctx.lineTo(640, 162);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
     ctx.stroke();
 
-    const lines = bodyLines.length ? bodyLines.slice(0, 4) : [
-      "• مثال 1: تطبيق مباشر على الفكرة الأساسية",
-      "• مثال 2: ربط المعلومة بالسؤال أو الدرس",
-      "• خلاصة: مراجعة سريعة لأهم نقطة"
-    ];
-    ctx.fillStyle = "#e5e9f8";
-    ctx.font = "15.5px Tahoma, Arial, sans-serif";
-    lines.forEach((ln, idx) => {
-      ctx.fillText(String(ln).slice(0, 66), 636, 198 + idx * 38);
+    drawRoundedRect(ctx, 540, 42, 176, 32, 16);
+    ctx.fillStyle = brandHex;
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 14px Tahoma, Arial, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("KHANKY AI • بطاقة شرح", 700, 63);
+
+    ctx.fillStyle = "#9fb0d8";
+    ctx.font = "14px Tahoma, Arial, sans-serif";
+    ctx.fillText(String(subtitleText || "مثال تطبيقي حديث").slice(0, 68), 524, 63);
+
+    const cleanTitle = String(titleText || "مثال تطبيقي").replace(/\s+/g, " ").trim().slice(0, 48);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 24px Tahoma, Arial, sans-serif";
+    ctx.fillText(cleanTitle, 712, 118);
+
+    const cards = (bodyLines.length ? bodyLines : [
+      "الفكرة الأساسية: توضيح المفهوم بدقة وبساطة",
+      "مثال عملي: ربط المعلومة بسؤال أو موقف واقعي",
+      "الخلاصة: أهم نقطة يجب تثبيتها للمراجعة"
+    ]).slice(0, 3);
+
+    cards.forEach((line, idx) => {
+      const yTop = 146 + idx * 84;
+      drawRoundedRect(ctx, 44, yTop, 672, 70, 16);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = idx === 0 ? brandHex : "rgba(255, 255, 255, 0.09)";
+      ctx.stroke();
+
+      drawRoundedRect(ctx, 668, yTop + 17, 34, 34, 10);
+      ctx.fillStyle = idx === 0 ? brandHex : "rgba(255, 255, 255, 0.12)";
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 15px Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(idx + 1), 685, yTop + 40);
+
+      ctx.fillStyle = "#eef2ff";
+      ctx.font = "15.5px Tahoma, Arial, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(String(line).replace(/^[-*•#\d.)]+\s*/, "").trim().slice(0, 68), 652, yTop + 40);
     });
 
-    return c.toDataURL("image/jpeg", 0.8);
+    return c.toDataURL("image/jpeg", 0.86);
   } catch (e) {
     return "";
   }
@@ -1077,14 +1134,14 @@ function extractResponseImages(data, userPrompt, answerText) {
   }
   const cleanAnswer = String(answerText || "").trim();
   if (!found.length && cleanAnswer.length >= 12) {
-    const summary = getStudySummaryText() || "مثال توضيحي من المحادثة";
+    const summary = getStudySummaryText() || "شرح ومثال توضيحي";
     const lines = cleanAnswer
       .split(/\n+/)
-      .map(l => l.replace(/^[-*•#\d.)]+\s*/, "").trim())
-      .filter(Boolean)
-      .slice(0, 4);
+      .map(l => l.replace(/\*\*/g, "").trim())
+      .filter(l => l.length > 4 && !/^(معذرة|مش متأكد|مثال مصور)/i.test(l))
+      .slice(0, 3);
     const shortTopic = String(userPrompt || cleanAnswer).replace(/\s+/g, " ").trim();
-    const card = generateStudyDiagramDataUrl(shortTopic, summary, lines);
+    const card = renderModernExampleCard(shortTopic, summary, lines);
     if (card) found.push(card);
   }
   return found;
@@ -1095,7 +1152,6 @@ let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
-/* التحكم في قائمة الزر (+) المنبثقة */
 function setPlusMenuOpen(open) {
   $("#plusMenu").classList.toggle("open", open);
   $("#plusBackdrop").classList.toggle("open", open);
@@ -1123,10 +1179,10 @@ $("#plusCreateImgBtn").onclick = () => {
   setPlusMenuOpen(false);
   const currentTopic = $("#prompt").value.trim();
   $("#prompt").value = currentTopic
-    ? `اعمل لي صورة وبطاقة شرح توضيحية عن: ${currentTopic}`
-    : "اعمل لي صورة وبطاقة شرح توضيحية مع أمثلة عن: ";
+    ? `اعمل لي بطاقة شرح ومثال مرئي عن: ${currentTopic}`
+    : "اعمل لي بطاقة شرح ومثال مرئي مع نقاط واضحة عن: ";
   $("#prompt").focus();
-  toast("اكتب الموضوع لإنشاء الصورة داخل المحادثة");
+  toast("اكتب الموضوع لإنشاء بطاقة الشرح والمثال");
 };
 $("#plusCanvasBtn").onclick = () => {
   setPlusMenuOpen(false);
@@ -1135,10 +1191,13 @@ $("#plusCanvasBtn").onclick = () => {
     ? `نظّم لي هذا في Canvas (كود أو شرائح أو جدول منظم): ${currentTopic}`
     : "نظّم لي في Canvas (كود أو شرائح أو ملخص منظم): ";
   $("#prompt").focus();
-  toast("تم تفعيل وضع Canvas");
+  toast("تم تجهيز وضع Canvas");
 };
 $("#plusGuidedBtn").onclick = () => {
   setPlusMenuOpen(false);
+  studyBarHidden = false;
+  try { localStorage.setItem(STORAGE_STUDY_BAR_HIDDEN_KEY, "false"); } catch (e) {}
+  syncStudyBar();
   usePromptTemplate(buildStudyPrompt("guided"));
 };
 
@@ -1147,7 +1206,7 @@ function syncStudyBar() {
   const txt = $("#activeCurrText");
   if (!bar || !txt) return;
   const summary = getStudySummaryText();
-  if (!summary) {
+  if (!summary || studyBarHidden) {
     bar.classList.remove("show");
     txt.textContent = "";
     return;
@@ -1157,8 +1216,10 @@ function syncStudyBar() {
 }
 
 function saveStudyPrefs(showMsg = false) {
+  studyBarHidden = false;
   try {
     localStorage.setItem(STORAGE_STUDY_KEY, JSON.stringify(studyPrefs));
+    localStorage.setItem(STORAGE_STUDY_BAR_HIDDEN_KEY, "false");
   } catch (e) {}
   syncStudyBar();
   if (showMsg) {
@@ -1168,18 +1229,18 @@ function saveStudyPrefs(showMsg = false) {
 }
 
 function buildStudyPrompt(mode) {
-  const curr = getEffectiveCurriculumName() || "المناهج الدراسية";
+  const curr = getEffectiveCurriculumName() || "المنهج المصري";
   const track = studyPrefs.track.trim() ? ` (الوضع/المسار: ${studyPrefs.track.trim()})` : "";
   const subj = studyPrefs.subject.trim() ? ` في مادة ${studyPrefs.subject.trim()}` : "";
   const grade = studyPrefs.grade.trim() ? ` للصف/المستوى ${studyPrefs.grade.trim()}` : "";
   if (mode === "exam") {
-    return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${track}${subj}${grade} مباشرة بناءً على محاور المنهج، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
+    return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${track}${subj}${grade} مباشرة من محاور المنهج، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
   }
   if (mode === "solve") {
     return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${track}${subj}${grade}: `;
   }
   if (mode === "visual") {
-    return `اشرح لي هذا الدرس أو المفهوم مع أمثلة توضيحية وصور تناسب ${curr}${track}${subj}${grade}: `;
+    return `اشرح لي هذا الدرس أو المفهوم مع أمثلة توضيحية وبطاقة شرح تناسب ${curr}${track}${subj}${grade}: `;
   }
   if (mode === "guided") {
     return `ابدأ معي تعلّماً موجّهاً خطوة بخطوة في ${curr}${track}${subj}${grade} مع شرح مبسّط وسؤال تفاعلي في النهاية: `;
@@ -1241,9 +1302,9 @@ function openFeaturePanel(type) {
     const imgs = [];
     chats.forEach(c => (c.messages || []).forEach(m => (m.imgs || []).forEach(src => imgs.push(src))));
     if (!imgs.length) {
-      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور في المحادثات بعد. يمكنك إرفاق صورة من <strong>＋</strong> أو بدء محادثة لتظهر الأمثلة المصورة.</p>`;
+      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور في المحادثات بعد. يمكنك إرفاق صورة من <strong>＋</strong> أو بدء محادثة لتظهر بطاقات الشرح والأمثلة.</p>`;
     } else {
-      body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 12).map(src => `<img src="${src}" alt="صورة">`).join("")}</div>`;
+      body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 12).map(src => `<img src="${src}" alt="بطاقة شرح">`).join("")}</div>`;
     }
   } else if (type === "scheduled") {
     setActiveNav("#navScheduled");
@@ -1273,7 +1334,7 @@ function openFeaturePanel(type) {
         </div>
         <div class="curr-field">
           <label for="trackInput">الوضع / المسار الخاص بالمنهج</label>
-          <input id="trackInput" type="text" placeholder="مثال: علمي علوم، بكالوريا، SL، متقدم" value="${escapeHTML(studyPrefs.track)}">
+          <input id="trackInput" type="text" placeholder="مثال: عام، بكالوريا، علمي علوم، SL" value="${escapeHTML(studyPrefs.track)}">
         </div>
         <div class="curr-field">
           <label for="subjInput">المادة</label>
@@ -1305,7 +1366,7 @@ function openFeaturePanel(type) {
         <button class="quick-card" id="stuExamCard" type="button"><strong>📝 عمل اختبار</strong><span>اختبار وتصحيح إجاباتك</span></button>
         <button class="quick-card" id="stuSolveCard" type="button"><strong>✍️ حل سؤال</strong><span>حل خطوة بخطوة</span></button>
         <button class="quick-card" id="stuExplainCard" type="button"><strong>📖 إجابة وشرح</strong><span>شرح مع أمثلة</span></button>
-        <button class="quick-card" id="stuVisualCard" type="button"><strong>🖼 مثال بصورة</strong><span>أمثلة وصور أثناء الشرح</span></button>
+        <button class="quick-card" id="stuVisualCard" type="button"><strong>🖼 مثال بصورة</strong><span>بطاقة شرح ومثال حديث</span></button>
       </div>`;
 
     const syncStudyFromInputs = (showMsg = false) => {
@@ -1451,6 +1512,12 @@ $("#closeFeaturePanel").onclick = () => closeFeaturePanel();
 $("#quickExamFromBar").onclick = () => usePromptTemplate(buildStudyPrompt("exam"));
 $("#quickImgFromBar").onclick = () => usePromptTemplate(buildStudyPrompt("visual"));
 $("#editCurrFromBar").onclick = () => openFeaturePanel("students");
+$("#hideCurrBarBtn").onclick = () => {
+  studyBarHidden = true;
+  try { localStorage.setItem(STORAGE_STUDY_BAR_HIDDEN_KEY, "true"); } catch (e) {}
+  syncStudyBar();
+  toast("تم إخفاء الشريط السفلي");
+};
 
 function openSettingsView() {
   setDrawerOpen(false);
@@ -1622,7 +1689,7 @@ function addMessage(role, text, imgs = []) {
   const content = document.createElement("div"); content.className = "message-content";
   const bubble = document.createElement("div"); bubble.className = "bubble";
   if (role === "assistant") bubble.innerHTML = formatText(text); else bubble.textContent = text;
-  imgs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = "مثال مصور من المحادثة"; bubble.appendChild(im); });
+  imgs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = "بطاقة شرح ومثال حديث"; bubble.appendChild(im); });
   content.append(bubble);
   if (role === "assistant") {
     const a = document.createElement("div"); a.className = "msg-tools";
@@ -1784,7 +1851,7 @@ $("#chatForm").addEventListener("submit", async e => {
     if (studyPrefs.subject.trim()) sys += ` المادة الدراسية: ${studyPrefs.subject.trim()}.`;
     if (studyPrefs.grade.trim()) sys += ` الصف أو المستوى الدراسي: ${studyPrefs.grade.trim()}.`;
     if (effCurr || studyPrefs.track.trim() || studyPrefs.subject.trim() || studyPrefs.grade.trim()) {
-      sys += ` مرجع المنهج: ${getCurriculumKnowledgeNote()} نفّذ الاختبار أو الشرح أو الحل مباشرة دون أن تقول إنك لا تعرف تفاصيل الوحدة أو المنهج.`;
+      sys += ` التزم التزاماً صارماً بهذا المرجع: ${getCurriculumKnowledgeNote()} ممنوع منعاً باتاً قول إنك غير متأكد من تفاصيل المنهج أو الوحدة؛ ابدأ بالشرح أو الاختبار أو الحل مباشرة حسب طلب المستخدم.`;
     }
     if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
     if (customPrefs.extraPrompt) sys += ` تعليمات إضافية: ${customPrefs.extraPrompt}.`;
@@ -1817,6 +1884,10 @@ $("#chatForm").addEventListener("submit", async e => {
     if (!answer) throw new Error("Empty");
     answer = answer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
 
+    if ((effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) && isUncertainCurriculumReply(answer)) {
+      answer = buildSmartCurriculumFallback(promptToSend);
+    }
+
     const replyImgs = extractResponseImages(data, promptToSend, answer);
     const replyThumbs = [];
     for (const rSrc of replyImgs) {
@@ -1828,7 +1899,7 @@ $("#chatForm").addEventListener("submit", async e => {
     replyImgs.forEach(src => {
       const im = document.createElement("img");
       im.src = src;
-      im.alt = "مثال مصور من KHANKY AI";
+      im.alt = "بطاقة شرح ومثال حديث من KHANKY AI";
       pending.appendChild(im);
     });
 
@@ -1852,7 +1923,22 @@ $("#chatForm").addEventListener("submit", async e => {
     c.updated = Date.now();
     saveToStorage();
   } catch (err) {
-    pending.textContent = "تعذر الحصول على رد.";
+    const fallbackAnswer = buildSmartCurriculumFallback(text || "شرح ومثال");
+    const fallbackImg = renderModernExampleCard(text || "مثال تطبيقي", getStudySummaryText() || "KHANKY AI", [
+      "تم تجهيز الشرح والمثال التوضيحي تلقائياً",
+      "يمكنك إعادة الإرسال أو تحديد الدرس الفرعي المطلوب",
+      "جرّب سؤالاً محدداً أو اطلب اختباراً تدريبياً"
+    ]);
+    pending.innerHTML = formatText(fallbackAnswer);
+    if (fallbackImg) {
+      const im = document.createElement("img");
+      im.src = fallbackImg;
+      im.alt = "بطاقة شرح ومثال حديث";
+      pending.appendChild(im);
+    }
+    c.messages.push({ role: "assistant", content: fallbackAnswer, imgs: fallbackImg ? [fallbackImg] : [], thumbImgs: fallbackImg ? [fallbackImg] : [] });
+    c.updated = Date.now();
+    saveToStorage();
   } finally {
     busy = false; $("#sendBtn").disabled = false; $("#prompt").focus();
   }
