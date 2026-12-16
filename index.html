@@ -256,7 +256,7 @@ button.settings-row:hover{background:#ffffff07}
 .avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
-.msg img{width:240px !important;max-width:100% !important;height:auto !important;display:block;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
+.msg img{width:260px !important;max-width:100% !important;height:auto !important;display:block;margin-top:10px;border-radius:12px;border:1px solid var(--line)}
 .msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
 
 /* الشريط السفلي بدون أي شريط أسود محيط به */
@@ -396,7 +396,7 @@ button.settings-row:hover{background:#ffffff07}
       <span class="active-curr-text" id="activeCurrText"></span>
       <div class="active-curr-btns">
         <button class="active-curr-pill" id="quickExamFromBar" type="button">اختبار</button>
-        <button class="active-curr-pill" id="quickImgFromBar" type="button">صورة</button>
+        <button class="active-curr-pill" id="quickImgFromBar" type="button">مثال بصورة</button>
         <button class="active-curr-pill" id="editCurrFromBar" type="button">تغيير</button>
       </div>
     </div>
@@ -878,7 +878,7 @@ async function makeThumbnail(dataUrl) {
   }
 }
 
-/* توليد بطاقة/صورة تعليمية أثناء المحادثة عند طلب صورة أو عند الحاجة لصورة توضيحية */
+/* توليد بطاقة مثال مصور تلقائياً أثناء كلام المساعد */
 function generateStudyDiagramDataUrl(titleText, subtitleText, bodyLines = []) {
   try {
     const c = document.createElement("canvas");
@@ -898,19 +898,19 @@ function generateStudyDiagramDataUrl(titleText, subtitleText, bodyLines = []) {
     ctx.strokeRect(16, 16, 648, 348);
 
     ctx.fillStyle = brandHex;
-    ctx.fillRect(36, 36, 150, 30);
+    ctx.fillRect(36, 36, 164, 30);
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 15px Tahoma, Arial, sans-serif";
     ctx.textAlign = "right";
-    ctx.fillText("KHANKY AI • بطاقة شرح", 174, 56);
+    ctx.fillText("KHANKY AI • مثال مصور", 188, 56);
 
     ctx.fillStyle = "#f4f6ff";
-    ctx.font = "bold 24px Tahoma, Arial, sans-serif";
-    ctx.fillText(String(titleText || "موضوع دراسي").slice(0, 44), 640, 108);
+    ctx.font = "bold 23px Tahoma, Arial, sans-serif";
+    ctx.fillText(String(titleText || "مثال توضيحي").slice(0, 44), 640, 108);
 
     ctx.fillStyle = "#b5c0dc";
-    ctx.font = "16px Tahoma, Arial, sans-serif";
-    ctx.fillText(String(subtitleText || "توضيح مرئي مبسّط").slice(0, 62), 640, 140);
+    ctx.font = "15.5px Tahoma, Arial, sans-serif";
+    ctx.fillText(String(subtitleText || "توضيح مرئي أثناء الشرح").slice(0, 64), 640, 140);
 
     ctx.strokeStyle = "rgba(255,255,255,0.14)";
     ctx.lineWidth = 1.5;
@@ -920,17 +920,17 @@ function generateStudyDiagramDataUrl(titleText, subtitleText, bodyLines = []) {
     ctx.stroke();
 
     const lines = bodyLines.length ? bodyLines.slice(0, 4) : [
-      "• الفكرة الرئيسية: فهم المفهوم خطوة بخطوة",
-      "• التطبيق العملي: ربط القاعدة بأمثلة واضحة",
-      "• نقطة مراجعة: ركّز على المصطلحات والشروط الأساسية"
+      "• مثال 1: تطبيق مباشر على الفكرة الأساسية",
+      "• مثال 2: ربط المعلومة بالسؤال أو الدرس",
+      "• خلاصة: مراجعة سريعة لأهم نقطة"
     ];
     ctx.fillStyle = "#e5e9f8";
-    ctx.font = "16px Tahoma, Arial, sans-serif";
+    ctx.font = "15.5px Tahoma, Arial, sans-serif";
     lines.forEach((ln, idx) => {
       ctx.fillText(String(ln).slice(0, 66), 636, 198 + idx * 38);
     });
 
-    return c.toDataURL("image/jpeg", 0.82);
+    return c.toDataURL("image/jpeg", 0.8);
   } catch (e) {
     return "";
   }
@@ -952,15 +952,16 @@ function extractResponseImages(data, userPrompt, answerText) {
     pushImg(data.url);
     if (Array.isArray(data.images)) data.images.forEach(pushImg);
   }
-  const wantsImage = /(ارسم|صورة|صور|مخطط|رسم توضيحي|بطاقة|diagram|image|draw)/i.test(String(userPrompt || ""));
-  if (!found.length && wantsImage) {
-    const summary = getStudySummaryText() || "مراجعة دراسية";
-    const lines = String(answerText || "")
+  const cleanAnswer = String(answerText || "").trim();
+  if (!found.length && cleanAnswer.length >= 12) {
+    const summary = getStudySummaryText() || "مثال توضيحي من المحادثة";
+    const lines = cleanAnswer
       .split(/\n+/)
       .map(l => l.replace(/^[-*•#\d.)]+\s*/, "").trim())
       .filter(Boolean)
       .slice(0, 4);
-    const card = generateStudyDiagramDataUrl(userPrompt || "توضيح مرئي", summary, lines);
+    const shortTopic = String(userPrompt || cleanAnswer).replace(/\s+/g, " ").trim();
+    const card = generateStudyDiagramDataUrl(shortTopic, summary, lines);
     if (card) found.push(card);
   }
   return found;
@@ -1008,7 +1009,7 @@ function buildStudyPrompt(mode) {
     return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${track}${subj}${grade}: `;
   }
   if (mode === "visual") {
-    return `اشرح لي هذا الدرس أو المفهوم مع رسم توضيحي أو بطاقة شرح مرئية تناسب ${curr}${track}${subj}${grade}: `;
+    return `اشرح لي هذا الدرس أو المفهوم مع أمثلة توضيحية وصور تناسب ${curr}${track}${subj}${grade}: `;
   }
   return `اشرح لي هذا الدرس أو المفهوم ببساطة مع أمثلة واضحة تناسب ${curr}${track}${subj}${grade}: `;
 }
@@ -1065,7 +1066,7 @@ function openFeaturePanel(type) {
     const imgs = [];
     chats.forEach(c => (c.messages || []).forEach(m => (m.imgs || []).forEach(src => imgs.push(src))));
     if (!imgs.length) {
-      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور في المحادثات بعد. يمكنك إرفاق صورة من <strong>＋</strong> أو طلب رسم توضيحي.</p>`;
+      body.innerHTML = `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور في المحادثات بعد. يمكنك إرفاق صورة من <strong>＋</strong> أو بدء محادثة لتظهر الأمثلة المصورة.</p>`;
     } else {
       body.innerHTML = `<div class="photo-grid">${imgs.slice(0, 12).map(src => `<img src="${src}" alt="صورة">`).join("")}</div>`;
     }
@@ -1126,7 +1127,7 @@ function openFeaturePanel(type) {
         <button class="quick-card" id="stuExamCard" type="button"><strong>📝 عمل اختبار</strong><span>اختبار وتصحيح إجاباتك</span></button>
         <button class="quick-card" id="stuSolveCard" type="button"><strong>✍️ حل سؤال</strong><span>حل خطوة بخطوة</span></button>
         <button class="quick-card" id="stuExplainCard" type="button"><strong>📖 إجابة وشرح</strong><span>شرح مع أمثلة</span></button>
-        <button class="quick-card" id="stuVisualCard" type="button"><strong>🖼 إرسال صورة</strong><span>بطاقة شرح أو رسم بالمحادثة</span></button>
+        <button class="quick-card" id="stuVisualCard" type="button"><strong>🖼 مثال بصورة</strong><span>أمثلة وصور أثناء الشرح</span></button>
       </div>`;
 
     const syncStudyFromInputs = (showMsg = false) => {
@@ -1437,7 +1438,7 @@ function addMessage(role, text, imgs = []) {
   const content = document.createElement("div"); content.className = "message-content";
   const bubble = document.createElement("div"); bubble.className = "bubble";
   if (role === "assistant") bubble.innerHTML = formatText(text); else bubble.textContent = text;
-  imgs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = "صورة المحادثة"; bubble.appendChild(im); });
+  imgs.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = "مثال مصور من المحادثة"; bubble.appendChild(im); });
   content.append(bubble);
   if (role === "assistant") {
     const a = document.createElement("div"); a.className = "msg-tools";
@@ -1607,7 +1608,7 @@ $("#chatForm").addEventListener("submit", async e => {
     replyImgs.forEach(src => {
       const im = document.createElement("img");
       im.src = src;
-      im.alt = "صورة مرسلة من KHANKY AI";
+      im.alt = "مثال مصور من KHANKY AI";
       pending.appendChild(im);
     });
 
