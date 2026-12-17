@@ -250,8 +250,8 @@ button.settings-row:hover{background:#ffffff07}
 }
 .welcome-hero.hidden{display:none}
 .hero-logo-ring{
-  width:176px;
-  height:176px;
+  width:184px;
+  height:184px;
   background:transparent;
   border:0;
   box-shadow:none;
@@ -260,8 +260,8 @@ button.settings-row:hover{background:#ffffff07}
   animation:heroFloat 5.5s ease-in-out infinite;
 }
 .hero-logo-ring svg{
-  width:166px;
-  height:166px;
+  width:174px;
+  height:174px;
   display:block;
   filter:drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.35));
 }
@@ -407,8 +407,8 @@ button.settings-row:hover{background:#ffffff07}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
-  .hero-logo-ring{width:150px;height:150px}
-  .hero-logo-ring svg{width:140px;height:140px}
+  .hero-logo-ring{width:154px;height:154px}
+  .hero-logo-ring svg{width:144px;height:144px}
   .quick-cards,.quick-cards.four-col,.curr-grid{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
@@ -421,35 +421,40 @@ button.settings-row:hover{background:#ffffff07}
 <template id="khankyLogoSvgTpl">
   <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <linearGradient id="kCuspTL" x1="56" y1="44" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kPadGradA" x1="18" y1="18" x2="72" y2="74" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
         <stop offset="52%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
-      <linearGradient id="kCuspTR" x1="76" y1="56" x2="96" y2="22" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kPadGradB" x1="98" y1="24" x2="48" y2="76" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
         <stop offset="52%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
-      <linearGradient id="kCuspBR" x1="64" y1="76" x2="98" y2="96" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kPadGradC" x1="100" y1="100" x2="46" y2="48" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
         <stop offset="52%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
-      <linearGradient id="kCuspBL" x1="44" y1="64" x2="24" y2="98" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kPadGradD" x1="22" y1="98" x2="72" y2="44" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
         <stop offset="52%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
     </defs>
-    <!-- ربع علوي أيسر: نصف بيضاوي ينطلق من الخارج ويضيق للداخل -->
-    <path d="M56 14C31 14 14 31 14 56C24 46 38 45 50 50C54 41 56 29 56 14Z" fill="url(#kCuspTL)"/>
+    <!-- ربع علوي أيسر -->
+    <path d="M58 14C28 14 14 28 14 58C24 44 40 38 56 36C60 28 60 20 58 14Z" fill="url(#kPadGradA)"/>
     <!-- ربع علوي أيمن -->
-    <path d="M106 56C106 31 89 14 64 14C74 24 75 38 70 50C79 54 91 56 106 56Z" fill="url(#kCuspTR)"/>
+    <path d="M106 58C106 28 92 14 62 14C76 24 82 40 84 56C92 60 100 60 106 58Z" fill="url(#kPadGradB)"/>
     <!-- ربع سفلي أيمن -->
-    <path d="M64 106C89 106 106 89 106 64C96 74 82 75 70 70C66 79 64 91 64 106Z" fill="url(#kCuspBR)"/>
+    <path d="M62 106C92 106 106 92 106 62C96 76 80 82 64 84C60 92 60 100 62 106Z" fill="url(#kPadGradC)"/>
     <!-- ربع سفلي أيسر -->
-    <path d="M14 64C14 89 31 106 56 106C46 96 45 82 50 70C41 66 29 64 14 64Z" fill="url(#kCuspBL)"/>
+    <path d="M14 62C14 92 28 106 58 106C44 96 38 80 36 64C28 60 20 60 14 62Z" fill="url(#kPadGradD)"/>
+    <!-- الأذرع المتداخلة المكملة للشكل الوسادي والفتحة الماسية الوسطى -->
+    <path d="M22 24C44 14 72 18 86 38C68 34 50 40 38 54C26 46 20 35 22 24Z" fill="url(#kPadGradA)"/>
+    <path d="M96 22C106 44 102 72 82 86C86 68 80 50 66 38C74 26 85 20 96 22Z" fill="url(#kPadGradB)"/>
+    <path d="M98 96C76 106 48 102 34 82C52 86 70 80 82 66C94 74 100 85 98 96Z" fill="url(#kPadGradC)"/>
+    <path d="M24 98C14 76 18 48 38 34C34 52 40 70 54 82C46 94 35 100 24 98Z" fill="url(#kPadGradD)"/>
   </svg>
 </template>
 
