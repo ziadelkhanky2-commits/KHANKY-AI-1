@@ -59,8 +59,7 @@ body.color-motion-active{
 }
 
 body.color-motion-active .topbar .mark{
-  background:linear-gradient(140deg, rgba(var(--glow-rgb), 0.95), var(--brand));
-  box-shadow:0 0 16px rgba(var(--glow-rgb), 0.52);
+  box-shadow:0 0 18px rgba(255, 255, 255, 0.24);
   transform:scale(1.04);
 }
 
@@ -72,7 +71,19 @@ button{cursor:pointer;color:inherit}
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
-.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(140deg,#5053d8,#9b9cff);display:grid;place-items:center;color:white;font-weight:900;transition:background .4s ease, box-shadow .4s ease, transform .25s ease}
+.mark{
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:#141518;
+  border:1px solid rgba(255,255,255,.12);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink:0;
+  transition:box-shadow .3s ease, transform .25s ease;
+}
+.mark svg{width:32px;height:32px;display:block}
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
 
 .search-box{position:relative;display:flex;align-items:center}
@@ -136,7 +147,6 @@ button{cursor:pointer;color:inherit}
 .curr-clear-btn{border:1px solid var(--line);background:var(--soft);color:var(--muted);padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700}
 .curr-clear-btn:hover{color:var(--ink)}
 
-/* شريط المنهج النشط السفلي مع إمكانية الإغلاق الفوري */
 .active-curr-bar{display:none;align-items:center;justify-content:space-between;gap:8px;width:min(880px,100%);margin:0 auto 7px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb, var(--panel) 92%, transparent);border:1px solid var(--line);font-size:12px;color:var(--ink)}
 .active-curr-bar.show{display:flex}
 .active-curr-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
@@ -213,8 +223,42 @@ button.settings-row:hover{background:#ffffff07}
 
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
+
+/* واجهة البداية الترحيبية في منتصف الشاشة */
+.welcome-hero{
+  flex:1;
+  min-height:54vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:16px;
+  padding:24px 12px;
+}
+.welcome-hero.hidden{display:none}
+.hero-logo-ring{
+  width:84px;
+  height:84px;
+  border-radius:26px;
+  background:#141518;
+  border:1px solid rgba(255,255,255,.14);
+  display:grid;
+  place-items:center;
+  box-shadow:0 16px 38px rgba(0,0,0,.38);
+}
+.hero-logo-ring svg{width:64px;height:64px;display:block}
+.hero-greeting{
+  margin:0;
+  font-size:clamp(24px,4vw,34px);
+  font-weight:850;
+  letter-spacing:-0.3px;
+  color:var(--ink);
+}
+
 .messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}
-.avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:850}
+.avatar{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#141518;border:1px solid rgba(255,255,255,.12);color:var(--brand);display:grid;place-items:center;font-weight:850;overflow:hidden}
+.avatar svg{width:26px;height:26px;display:block}
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
 .msg img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
@@ -334,12 +378,32 @@ button.settings-row:hover{background:#ffffff07}
 </style>
 </head>
 <body>
+<template id="khankyLogoSvgTpl">
+  <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="kSwirlA" x1="22" y1="22" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#e5e7eb"/>
+        <stop offset="55%" stop-color="#8b9099"/>
+        <stop offset="100%" stop-color="#3c4048"/>
+      </linearGradient>
+      <linearGradient id="kSwirlB" x1="96" y1="30" x2="32" y2="96" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#f3f4f6"/>
+        <stop offset="55%" stop-color="#9ca3af"/>
+        <stop offset="100%" stop-color="#34373e"/>
+      </linearGradient>
+    </defs>
+    <path d="M24 62C24 34 45 18 68 20C83 21 90 32 82 43C75 52 57 48 48 40C40 33 27 42 24 62Z" fill="url(#kSwirlA)"/>
+    <path d="M96 58C96 86 75 102 52 100C37 99 30 88 38 77C45 68 63 72 72 80C80 87 93 78 96 58Z" fill="url(#kSwirlB)"/>
+    <path d="M58 19C78 19 98 34 98 58C98 44 82 36 69 44C58 51 54 64 62 74C69 83 80 86 88 80C76 96 52 102 33 90C46 88 53 74 47 59C42 47 29 44 22 50C28 31 42 19 58 19Z" fill="#a8adb8" fill-opacity="0.72"/>
+  </svg>
+</template>
+
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <div class="plus-backdrop" id="plusBackdrop"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="side-head">
-    <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
+    <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
     <button class="close-side-btn" id="closeSideBtn" type="button" title="إغلاق">×</button>
   </div>
 
@@ -395,7 +459,7 @@ button.settings-row:hover{background:#ffffff07}
 
 <section class="main" id="chatMain">
   <header class="topbar">
-    <div class="brand"><div class="mark">K</div><span>KHANKY AI</span></div>
+    <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
     <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة">
       <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
       <span>المحادثات</span>
@@ -408,6 +472,11 @@ button.settings-row:hover{background:#ffffff07}
         <button class="feature-close" id="closeFeaturePanel" type="button">إغلاق</button>
       </div>
       <div id="featureBody"></div>
+    </section>
+
+    <section class="welcome-hero" id="welcomeHero">
+      <div class="hero-logo-ring" data-logo-slot></div>
+      <h1 class="hero-greeting" id="heroGreeting">بماذا تفكر اليوم؟</h1>
     </section>
 
     <section class="messages" id="messages"></section>
@@ -582,6 +651,47 @@ const STORAGE_MODE_KEY = "khanky_ai_mode_v1";
 const STORAGE_MOTION_KEY = "khanky_ai_motion_v1";
 const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
 const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
+
+const GREETING_PHRASES = [
+  "مرحبًا",
+  "أهلًا بك",
+  "مرحبًا بعودتك",
+  "بماذا تفكر اليوم؟"
+];
+let greetingIndex = Math.floor(Math.random() * GREETING_PHRASES.length);
+
+function pickGreetingPhrase(advance = false) {
+  if (advance) {
+    greetingIndex = (greetingIndex + 1) % GREETING_PHRASES.length;
+  }
+  const el = document.querySelector("#heroGreeting");
+  if (el) el.textContent = GREETING_PHRASES[greetingIndex];
+}
+
+function syncWelcomeHero() {
+  const hero = document.querySelector("#welcomeHero");
+  const msgs = document.querySelector("#messages");
+  if (!hero || !msgs) return;
+  const hasMsgs = msgs.children.length > 0;
+  hero.classList.toggle("hidden", hasMsgs);
+}
+
+function createLogoElement() {
+  const tpl = document.querySelector("#khankyLogoSvgTpl");
+  if (tpl && tpl.content && tpl.content.firstElementChild) {
+    return tpl.content.firstElementChild.cloneNode(true);
+  }
+  const fallback = document.createElement("span");
+  fallback.textContent = "K";
+  return fallback;
+}
+
+function hydrateLogoSlots() {
+  document.querySelectorAll("[data-logo-slot]").forEach(slot => {
+    slot.innerHTML = "";
+    slot.appendChild(createLogoElement());
+  });
+}
 
 const CURRICULA_OPTIONS = [
   "البكالوريا",
@@ -948,6 +1058,8 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
   if (showMsg) toast(`تم التبديل إلى الوضع ${mode.name} (${th.name})`);
 }
 
+hydrateLogoSlots();
+pickGreetingPhrase(false);
 applyAppearance(currentModeKey, currentThemeKey, false);
 syncMotionUI();
 
@@ -1034,7 +1146,6 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-/* بطاقة شرح ومثال حديثة وعصرية */
 function renderModernExampleCard(titleText, subtitleText, bodyLines = []) {
   try {
     const c = document.createElement("canvas");
@@ -1618,6 +1729,7 @@ function loadFromStorage() {
 function createChat() {
   closeFeaturePanel();
   setPlusMenuOpen(false);
+  pickGreetingPhrase(true);
   const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now() };
   chats.unshift(chat);
   activeId = chat.id;
@@ -1685,7 +1797,12 @@ function formatText(t) { let s = escapeHTML(t); s = s.replace(/```([\s\S]*?)```/
 
 function addMessage(role, text, imgs = []) {
   const row = document.createElement("div"); row.className = "msg " + role;
-  const av = document.createElement("div"); av.className = "avatar"; av.textContent = role === "user" ? "أنت" : "K";
+  const av = document.createElement("div"); av.className = "avatar";
+  if (role === "user") {
+    av.textContent = "أنت";
+  } else {
+    av.appendChild(createLogoElement());
+  }
   const content = document.createElement("div"); content.className = "message-content";
   const bubble = document.createElement("div"); bubble.className = "bubble";
   if (role === "assistant") bubble.innerHTML = formatText(text); else bubble.textContent = text;
@@ -1709,13 +1826,17 @@ function addMessage(role, text, imgs = []) {
     }
     content.append(a);
   }
-  row.append(av, content); $("#messages").append(row); row.scrollIntoView({ behavior: "smooth" }); return bubble;
+  row.append(av, content); $("#messages").append(row);
+  syncWelcomeHero();
+  row.scrollIntoView({ behavior: "smooth" });
+  return bubble;
 }
 
 function renderChat() {
   const c = current();
   $("#messages").innerHTML = "";
   (c?.messages || []).forEach(m => addMessage(m.role, m.content, m.imgs || []));
+  syncWelcomeHero();
 }
 
 $("#newChat").onclick = () => createChat();
