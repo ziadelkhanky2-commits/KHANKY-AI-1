@@ -250,8 +250,8 @@ button.settings-row:hover{background:#ffffff07}
 }
 .welcome-hero.hidden{display:none}
 .hero-logo-ring{
-  width:164px;
-  height:164px;
+  width:176px;
+  height:176px;
   background:transparent;
   border:0;
   box-shadow:none;
@@ -260,10 +260,10 @@ button.settings-row:hover{background:#ffffff07}
   animation:heroFloat 5.5s ease-in-out infinite;
 }
 .hero-logo-ring svg{
-  width:154px;
-  height:154px;
+  width:166px;
+  height:166px;
   display:block;
-  filter:drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.36));
+  filter:drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.35));
 }
 @keyframes heroFloat{
   0%,100%{transform:translateY(0)}
@@ -407,8 +407,8 @@ button.settings-row:hover{background:#ffffff07}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
-  .hero-logo-ring{width:142px;height:142px}
-  .hero-logo-ring svg{width:132px;height:132px}
+  .hero-logo-ring{width:150px;height:150px}
+  .hero-logo-ring svg{width:140px;height:140px}
   .quick-cards,.quick-cards.four-col,.curr-grid{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
@@ -421,35 +421,35 @@ button.settings-row:hover{background:#ffffff07}
 <template id="khankyLogoSvgTpl">
   <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <linearGradient id="kQuadGrad1" x1="20" y1="22" x2="72" y2="66" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kCuspTL" x1="56" y1="44" x2="22" y2="24" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="58%" stop-color="var(--logo-mid)"/>
+        <stop offset="52%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
-      <linearGradient id="kQuadGrad2" x1="98" y1="24" x2="54" y2="72" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kCuspTR" x1="76" y1="56" x2="96" y2="22" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="58%" stop-color="var(--logo-mid)"/>
+        <stop offset="52%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
-      <linearGradient id="kQuadGrad3" x1="96" y1="98" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kCuspBR" x1="64" y1="76" x2="98" y2="96" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="58%" stop-color="var(--logo-mid)"/>
+        <stop offset="52%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
-      <linearGradient id="kQuadGrad4" x1="22" y1="96" x2="66" y2="48" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kCuspBL" x1="44" y1="64" x2="24" y2="98" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="58%" stop-color="var(--logo-mid)"/>
+        <stop offset="52%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
     </defs>
-    <!-- ذراع علوي يسار يتجه لمركز معيني -->
-    <path d="M56 14C34 14 16 32 16 54C16 63 22 68 30 65C39 62 43 52 46 44C49 36 57 32 65 30C73 28 74 14 56 14Z" fill="url(#kQuadGrad1)"/>
-    <!-- ذراع علوي يمين -->
-    <path d="M106 56C106 34 88 16 66 16C57 16 52 22 55 30C58 39 68 43 76 46C84 49 88 57 90 65C92 73 106 74 106 56Z" fill="url(#kQuadGrad2)"/>
-    <!-- ذراع سفلي يمين -->
-    <path d="M64 106C86 106 104 88 104 66C104 57 98 52 90 55C81 58 77 68 74 76C71 84 63 88 55 90C47 92 46 106 64 106Z" fill="url(#kQuadGrad3)"/>
-    <!-- ذراع سفلي يسار -->
-    <path d="M14 64C14 86 32 104 54 104C63 104 68 98 65 90C62 81 52 77 44 74C36 71 32 63 30 55C28 47 14 46 14 64Z" fill="url(#kQuadGrad4)"/>
+    <!-- ربع علوي أيسر: نصف بيضاوي ينطلق من الخارج ويضيق للداخل -->
+    <path d="M56 14C31 14 14 31 14 56C24 46 38 45 50 50C54 41 56 29 56 14Z" fill="url(#kCuspTL)"/>
+    <!-- ربع علوي أيمن -->
+    <path d="M106 56C106 31 89 14 64 14C74 24 75 38 70 50C79 54 91 56 106 56Z" fill="url(#kCuspTR)"/>
+    <!-- ربع سفلي أيمن -->
+    <path d="M64 106C89 106 106 89 106 64C96 74 82 75 70 70C66 79 64 91 64 106Z" fill="url(#kCuspBR)"/>
+    <!-- ربع سفلي أيسر -->
+    <path d="M14 64C14 89 31 106 56 106C46 96 45 82 50 70C41 66 29 64 14 64Z" fill="url(#kCuspBL)"/>
   </svg>
 </template>
 
