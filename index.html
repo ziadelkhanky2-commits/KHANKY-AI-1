@@ -287,18 +287,22 @@ button.settings-row:hover{background:#ffffff07}
   animation:heroFloat 5.5s ease-in-out infinite;
 }
 .hero-logo-ring img,.hero-logo-ring svg{
-  width:174px;
-  height:174px;
+  width:196px;
+  height:196px;
   display:block;
   object-fit:contain;
   border-radius:50%;
   mix-blend-mode:lighten;
+  -webkit-mask-image:radial-gradient(circle, #000 54%, rgba(0,0,0,0.45) 68%, transparent 80%);
+  mask-image:radial-gradient(circle, #000 54%, rgba(0,0,0,0.45) 68%, transparent 80%);
   filter:grayscale(1) contrast(1.22);
   transition:filter .45s ease;
 }
 html.light-mode .hero-logo-ring img,
 html.light-mode .hero-logo-ring svg{
   mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(circle, #000 56%, rgba(0,0,0,0.45) 70%, transparent 82%);
+  mask-image:radial-gradient(circle, #000 56%, rgba(0,0,0,0.45) 70%, transparent 82%);
   filter:grayscale(1) contrast(1.28);
 }
 body.color-motion-active .hero-logo-ring img,
@@ -480,7 +484,7 @@ html.light-mode body.color-motion-active .avatar svg{
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
   .hero-logo-ring{width:154px;height:154px;border-radius:50%}
-  .hero-logo-ring img,.hero-logo-ring svg{width:144px;height:144px;border-radius:50%}
+  .hero-logo-ring img,.hero-logo-ring svg{width:166px;height:166px;border-radius:50%}
   .quick-cards,.quick-cards.four-col,.curr-grid{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
