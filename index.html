@@ -421,40 +421,29 @@ button.settings-row:hover{background:#ffffff07}
 <template id="khankyLogoSvgTpl">
   <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <linearGradient id="kPadGradA" x1="18" y1="18" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+      <linearGradient id="kSwirlGrad" x1="42" y1="48" x2="78" y2="12" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="52%" stop-color="var(--logo-mid)"/>
+        <stop offset="48%" stop-color="var(--logo-mid)"/>
         <stop offset="100%" stop-color="var(--logo-lo)"/>
       </linearGradient>
-      <linearGradient id="kPadGradB" x1="98" y1="24" x2="48" y2="76" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="52%" stop-color="var(--logo-mid)"/>
-        <stop offset="100%" stop-color="var(--logo-lo)"/>
-      </linearGradient>
-      <linearGradient id="kPadGradC" x1="100" y1="100" x2="46" y2="48" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="52%" stop-color="var(--logo-mid)"/>
-        <stop offset="100%" stop-color="var(--logo-lo)"/>
-      </linearGradient>
-      <linearGradient id="kPadGradD" x1="22" y1="98" x2="72" y2="44" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="52%" stop-color="var(--logo-mid)"/>
-        <stop offset="100%" stop-color="var(--logo-lo)"/>
-      </linearGradient>
+
+      <g id="kLobe">
+        <path d="M 60 12
+                 C 36 12, 18 30, 18 52
+                 C 18 61, 24 68, 33 68
+                 C 43 68, 46 58, 52 50
+                 C 58 42, 68 38, 79 38
+                 C 73 22, 67 12, 60 12 Z"
+              fill="url(#kSwirlGrad)"/>
+      </g>
     </defs>
-    <!-- ربع علوي أيسر -->
-    <path d="M58 14C28 14 14 28 14 58C24 44 40 38 56 36C60 28 60 20 58 14Z" fill="url(#kPadGradA)"/>
-    <!-- ربع علوي أيمن -->
-    <path d="M106 58C106 28 92 14 62 14C76 24 82 40 84 56C92 60 100 60 106 58Z" fill="url(#kPadGradB)"/>
-    <!-- ربع سفلي أيمن -->
-    <path d="M62 106C92 106 106 92 106 62C96 76 80 82 64 84C60 92 60 100 62 106Z" fill="url(#kPadGradC)"/>
-    <!-- ربع سفلي أيسر -->
-    <path d="M14 62C14 92 28 106 58 106C44 96 38 80 36 64C28 60 20 60 14 62Z" fill="url(#kPadGradD)"/>
-    <!-- الأذرع المتداخلة المكملة للشكل الوسادي والفتحة الماسية الوسطى -->
-    <path d="M22 24C44 14 72 18 86 38C68 34 50 40 38 54C26 46 20 35 22 24Z" fill="url(#kPadGradA)"/>
-    <path d="M96 22C106 44 102 72 82 86C86 68 80 50 66 38C74 26 85 20 96 22Z" fill="url(#kPadGradB)"/>
-    <path d="M98 96C76 106 48 102 34 82C52 86 70 80 82 66C94 74 100 85 98 96Z" fill="url(#kPadGradC)"/>
-    <path d="M24 98C14 76 18 48 38 34C34 52 40 70 54 82C46 94 35 100 24 98Z" fill="url(#kPadGradD)"/>
+
+    <g transform="rotate(45 60 60)">
+      <use href="#kLobe"/>
+      <use href="#kLobe" transform="rotate(90 60 60)"/>
+      <use href="#kLobe" transform="rotate(180 60 60)"/>
+      <use href="#kLobe" transform="rotate(270 60 60)"/>
+    </g>
   </svg>
 </template>
 
@@ -755,7 +744,6 @@ function scheduleHeroAutoHide() {
   const msgs = document.querySelector("#messages");
   if (!hero || !msgs || msgs.children.length > 0) return;
   hero.classList.remove("hidden", "fading");
-  // يختفي تلقائياً بعد 20 ثانية
   heroAutoHideTimer = setTimeout(() => {
     const activeMsgs = document.querySelector("#messages");
     if (!activeMsgs || activeMsgs.children.length > 0) return;
