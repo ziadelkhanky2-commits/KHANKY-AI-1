@@ -312,7 +312,7 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي الشفاف + الشريطان في الناحية الأخرى من الشعار + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب */
+/* الشريط العلوي الشفاف + الشرطتان جنب الشعار + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب */
 .topbar{
   min-height:68px;
   border-bottom:0;
@@ -333,7 +333,7 @@ button.settings-row:hover{background:#ffffff07}
 }
 .topbar-start{
   display:flex;
-  flex-direction:row-reverse;
+  flex-direction:row;
   align-items:center;
   gap:8px;
   min-width:0;
@@ -448,12 +448,12 @@ button.settings-row:hover{background:#ffffff07}
 .temp-banner.show{display:flex}
 
 .two-line-btn{
-  width:38px;
-  height:36px;
+  width:32px;
+  height:32px;
   border:1px solid var(--line);
   background:color-mix(in srgb, var(--soft) 72%, transparent);
   color:var(--ink);
-  border-radius:12px;
+  border-radius:10px;
   padding:0;
   display:inline-flex;
   align-items:center;
@@ -462,7 +462,7 @@ button.settings-row:hover{background:#ffffff07}
   transition:all .18s ease;
 }
 .two-line-btn:hover{background:#333761}
-.two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
+.two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:15px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
@@ -714,7 +714,7 @@ html.light-mode body.color-motion-active .avatar svg{
   .mark{width:30px;height:30px}
   .mark img,.mark svg{width:28px;height:28px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
-  .two-line-btn{width:34px;height:34px}
+  .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
   .hero-logo-ring{width:158px;height:158px}
   .hero-logo-ring img,.hero-logo-ring svg{width:150px;height:150px}
@@ -839,10 +839,13 @@ html.light-mode body.color-motion-active .avatar svg{
 <section class="main" id="chatMain">
   <header class="topbar">
     <div class="topbar-start">
-      <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
-        <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
-      </button>
-      <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
+      <div class="brand">
+        <div class="mark" data-logo-slot></div>
+        <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
+          <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+        <span>KHANKY AI</span>
+      </div>
       <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false">
         <span id="currentModeLabel">المتكيّف</span>
         <span>▾</span>
@@ -3442,7 +3445,7 @@ $("#chatForm").addEventListener("submit", async e => {
 
   try {
     const activeLangObj = WORLD_LANGUAGES.find(l => l.code === currentVoiceLang) || WORLD_LANGUAGES[0];
-    let sys = `أنت KHANKY AI من إنشاء زياد الخانكي. أجب باللغة المختارة (${activeLangObj.name}) وبمنطق مباشر مرتبط بسؤال المستخدم فقط. لا تقحم مواضيع دراسية أو دروساً لم يطلبها المستخدم. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.`;
+    let sys = `أنت KHANKY AI من إنشاء زياد الخانكي. لغة الموقع المختارة حالياً هي (${activeLangObj.name} — ${activeLangObj.code}): التزم بالكتابة والرد بهذه اللغة المختارة في كل رد بشكل كامل وواضح ومنطقي مرتبط بسؤال المستخدم فقط. لا تقحم مواضيع دراسية أو دروساً لم يطلبها المستخدم. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.`;
     const modeCfg = ASSISTANT_MODES[currentAssistantMode] || ASSISTANT_MODES.adaptive;
     sys += ` وضع المساعد الحالي (${modeCfg.label}): ${modeCfg.prompt}`;
     const effCurr = getEffectiveCurriculumName();
@@ -3484,6 +3487,7 @@ $("#chatForm").addEventListener("submit", async e => {
       systemPrompt: sys,
       mode: currentAssistantMode,
       language: currentVoiceLang,
+      languageName: activeLangObj.name,
       messages: apiMessages,
       images: compressedImgs,
       mimeType: "image/jpeg"
@@ -3558,4 +3562,5 @@ if (!loadFromStorage()) {
   renderChat(true);
 }
 </script>
-</body></html>
+</body>
+</html>
