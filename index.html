@@ -312,7 +312,7 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي الشفاف + الشريطان جنب الشعار + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب */
+/* الشريط العلوي الشفاف + الشريطان في الناحية الأخرى من الشعار + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب */
 .topbar{
   min-height:68px;
   border-bottom:0;
@@ -333,6 +333,7 @@ button.settings-row:hover{background:#ffffff07}
 }
 .topbar-start{
   display:flex;
+  flex-direction:row-reverse;
   align-items:center;
   gap:8px;
   min-width:0;
@@ -838,10 +839,10 @@ html.light-mode body.color-motion-active .avatar svg{
 <section class="main" id="chatMain">
   <header class="topbar">
     <div class="topbar-start">
-      <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
       <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
         <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
+      <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
       <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false">
         <span id="currentModeLabel">المتكيّف</span>
         <span>▾</span>
@@ -1150,7 +1151,6 @@ const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
 const STORAGE_AVATAR_KEY = "khanky_ai_avatar_v1";
 const STORAGE_LANG_KEY = "khanky_ai_lang_v1";
 
-/* جميع لغات العالم تقريبًا باستثناء العبرية */
 const WORLD_LANGUAGES = [
   { code: "ar-EG", name: "العربية (مصر)", rtl: true },
   { code: "ar-SA", name: "العربية (السعودية)", rtl: true },
@@ -1603,7 +1603,7 @@ function translateInterfaceToLanguage(langObj) {
   setTxt("#modeTitleAnalysis", t.modeAnalysis);
   setTxt("#modeSubAnalysis", t.modeAnalysisSub);
   setTxt("#modeTitleCode", t.modeCode);
-  setTxt("#modeSubCode", t.modeCodeSub);
+  setTxt("#modeSubCode", t.modeSubCode);
 
   const curModeObj = ASSISTANT_MODES[currentAssistantMode];
   if (curModeObj) {
@@ -3353,6 +3353,53 @@ $("#voiceBtn").onclick = () => {
   rec.start();
 };
 
+function extractAiText(data) {
+  if (!data) return "";
+  if (typeof data === "string") return data.trim();
+  const direct = data.reply || data.text || data.message || data.content || data.response || data.output;
+  if (typeof direct === "string" && direct.trim()) return direct.trim();
+  if (Array.isArray(data.choices) && data.choices[0]?.message?.content) {
+    const c = data.choices[0].message.content;
+    if (typeof c === "string" && c.trim()) return c.trim();
+    if (Array.isArray(c)) {
+      const joined = c.map(part => (typeof part === "string" ? part : part?.text || "")).join("\n").trim();
+      if (joined) return joined;
+    }
+  }
+  return "";
+}
+
+async function requestAiReply(payload) {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 25000);
+      const res = await fetch(API_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      const rawBody = await res.text();
+      let data = null;
+      try { data = JSON.parse(rawBody); } catch (_) { data = { reply: rawBody }; }
+      if (!res.ok) {
+        const errDetail = extractAiText(data) || ("HTTP " + res.status);
+        throw new Error(errDetail);
+      }
+      const textOut = extractAiText(data);
+      if (textOut) return { text: textOut, data };
+      throw new Error("Empty");
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 0) await new Promise(r => setTimeout(r, 450));
+    }
+  }
+  throw lastErr || new Error("Network error");
+}
+
 $("#chatForm").addEventListener("submit", async e => {
   e.preventDefault(); if (busy) return;
   const text = $("#prompt").value.trim();
@@ -3433,6 +3480,8 @@ $("#chatForm").addEventListener("submit", async e => {
     }
 
     const payload = {
+      prompt: promptToSend,
+      systemPrompt: sys,
       mode: currentAssistantMode,
       language: currentVoiceLang,
       messages: apiMessages,
@@ -3440,16 +3489,8 @@ $("#chatForm").addEventListener("submit", async e => {
       mimeType: "image/jpeg"
     };
 
-    const res = await fetch(API_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    const data = await res.json();
-    let answer = data.reply || data.text || data.error || "";
-    if (!answer) throw new Error("Empty");
-    answer = answer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
+    const { text: rawAnswer, data } = await requestAiReply(payload);
+    let answer = rawAnswer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
 
     if (!compressedImgs.length && (effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) && isUncertainCurriculumReply(answer)) {
       answer = buildSmartFallback(promptToSend);
