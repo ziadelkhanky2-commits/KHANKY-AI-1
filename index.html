@@ -310,13 +310,15 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
+/* الشريط العلوي الشفاف + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب */
 .topbar{
-  height:68px;
+  min-height:68px;
   border-bottom:0;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 20px;
+  gap:10px;
+  padding:8px 16px;
   background:transparent !important;
   background-color:transparent !important;
   background-image:none !important;
@@ -327,13 +329,128 @@ button.settings-row:hover{background:#ffffff07}
   z-index:20;
   isolation:isolate;
 }
-.two-line-btn{border:1px solid var(--line);background:color-mix(in srgb, var(--soft) 72%, transparent);color:var(--ink);border-radius:12px;padding:8px 13px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .18s ease}
+.topbar-start{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  position:relative;
+}
+.topbar-end{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.mode-picker-btn{
+  border:1px solid var(--line);
+  background:color-mix(in srgb, var(--panel) 75%, transparent);
+  color:var(--ink);
+  border-radius:12px;
+  padding:6px 11px;
+  font-size:12.5px;
+  font-weight:750;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+.mode-picker-btn:hover{border-color:var(--brand)}
+.mode-dropdown{
+  display:none;
+  position:absolute;
+  top:calc(100% + 6px);
+  right:0;
+  width:255px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:6px;
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+  z-index:40;
+  flex-direction:column;
+  gap:2px;
+}
+.mode-dropdown.open{display:flex}
+.mode-option-item{
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  border-radius:11px;
+  padding:9px 10px;
+  text-align:right;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.mode-option-item:hover,.mode-option-item.active{background:var(--soft)}
+.mode-option-title{font-size:13px;font-weight:800;display:block}
+.mode-option-sub{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+
+.temp-chat-btn{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:color-mix(in srgb, var(--soft) 72%, transparent);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  transition:all .18s ease;
+}
+.temp-chat-btn.active{
+  border-color:var(--brand);
+  background:var(--brand);
+  color:#fff;
+  box-shadow:0 0 14px rgba(133,134,255,.35);
+}
+
+.profile-avatar-btn{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1.5px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  padding:0;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.profile-avatar-btn img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.temp-banner{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:min(880px,100%);
+  margin:0 auto 12px;
+  padding:8px 14px;
+  border-radius:14px;
+  background:color-mix(in srgb, var(--soft) 85%, transparent);
+  border:1px dashed var(--brand);
+  font-size:12.5px;
+  font-weight:700;
+}
+.temp-banner.show{display:flex}
+
+.two-line-btn{border:1px solid var(--line);background:color-mix(in srgb, var(--soft) 72%, transparent);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .18s ease}
 .two-line-btn:hover{background:#333761}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
-.chat-wrap{width:min(930px,100%);margin:0 auto;padding:24px 22px 18px;flex:1;display:flex;flex-direction:column}
+.chat-wrap{width:min(930px,100%);margin:0 auto;padding:18px 22px 18px;flex:1;display:flex;flex-direction:column}
 
 /* واجهة البداية الترحيبية الشفافة الكبيرة وتختفي بعد 20 ثانية */
 .welcome-hero{
@@ -429,6 +546,14 @@ html.light-mode body.color-motion-active .hero-logo-ring svg{
   background:var(--soft) !important;
   color:var(--ink);
   font-size:12px;
+  overflow:hidden;
+}
+.msg.user .avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50% !important;
+  filter:none !important;
 }
 .avatar img,.avatar svg{
   width:34px;
@@ -457,7 +582,7 @@ html.light-mode body.color-motion-active .avatar svg{
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
-.msg img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.msg img.chat-attached-img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
 
 /* قائمة الزر (+) المنبثقة */
@@ -552,7 +677,8 @@ html.light-mode body.color-motion-active .avatar svg{
 .voice-btn-modern:hover{background:#343761;transform:translateY(-1px)}
 .voice-btn-modern.listening{background:#461e2b;border-color:#ff7b8a;color:#ff9aa6;animation:pulseMic 1.2s infinite}
 @keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(255,123,138,.45)}50%{box-shadow:0 0 0 8px rgba(255,123,138,0)}}
-.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:19px;flex-shrink:0;display:grid;place-items:center}
+.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;flex-shrink:0;display:grid;place-items:center;transition:transform .15s ease, filter .15s ease}
+.send:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:240px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
@@ -564,7 +690,12 @@ html.light-mode body.color-motion-active .avatar svg{
   .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
-  .chat-wrap{padding:20px 14px}
+  .chat-wrap{padding:16px 12px}
+  .topbar{padding:8px 10px;gap:6px}
+  .brand{font-size:16px;gap:6px}
+  .mode-picker-btn{padding:6px 8px;font-size:11.5px}
+  .two-line-btn{padding:7px 9px;font-size:12px;gap:5px}
+  .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
   .hero-logo-ring{width:158px;height:158px}
   .hero-logo-ring img,.hero-logo-ring svg{width:150px;height:150px}
   .quick-cards,.quick-cards.four-col,.curr-grid,.img-editor-sliders{grid-template-columns:1fr}
@@ -618,7 +749,7 @@ html.light-mode body.color-motion-active .avatar svg{
 </head>
 <body>
 <template id="khankyLogoSvgTpl">
-  <img src="./0055420dfc7a184045282417c9591088.jpg?v=4" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent;" onerror="this.outerHTML='<svg viewBox=&quot;0 0 120 120&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;44&quot; fill=&quot;var(--brand)&quot;/><text x=&quot;60&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-size=&quot;44&quot; font-weight=&quot;800&quot; font-family=&quot;sans-serif&quot;>K</text></svg>';">
+  <img src="./0055420dfc7a184045282417c9591088.jpg?v=5" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent;" onerror="this.outerHTML='<svg viewBox=&quot;0 0 120 120&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;44&quot; fill=&quot;var(--brand)&quot;/><text x=&quot;60&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-size=&quot;44&quot; font-weight=&quot;800&quot; font-family=&quot;sans-serif&quot;>K</text></svg>';">
 </template>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -682,13 +813,68 @@ html.light-mode body.color-motion-active .avatar svg{
 
 <section class="main" id="chatMain">
   <header class="topbar">
-    <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
-    <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة">
-      <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
-      <span>المحادثات</span>
-    </button>
+    <div class="topbar-start">
+      <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
+      <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false">
+        <span id="currentModeLabel">المتكيّف</span>
+        <span>▾</span>
+      </button>
+      <div class="mode-dropdown" id="modeDropdown" role="menu">
+        <button class="mode-option-item active" data-assistant-mode="adaptive" type="button">
+          <span>
+            <span class="mode-option-title">المتكيّف</span>
+            <span class="mode-option-sub">يتكيّف مع سؤالك والصور والمنهج</span>
+          </span>
+          <span>✓</span>
+        </button>
+        <button class="mode-option-item" data-assistant-mode="study" type="button">
+          <span>
+            <span class="mode-option-title">شرح ومذاكرة</span>
+            <span class="mode-option-sub">شرح مبسّط خطوة بخطوة وأسئلة</span>
+          </span>
+          <span></span>
+        </button>
+        <button class="mode-option-item" data-assistant-mode="analysis" type="button">
+          <span>
+            <span class="mode-option-title">تحليل عميق</span>
+            <span class="mode-option-sub">فحص دقيق للصور والتفاصيل والمقارنات</span>
+          </span>
+          <span></span>
+        </button>
+        <button class="mode-option-item" data-assistant-mode="code" type="button">
+          <span>
+            <span class="mode-option-title">برمجة وأكواد</span>
+            <span class="mode-option-sub">كتابة أكواد منظمة وشرح حلول تقنية</span>
+          </span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="topbar-end">
+      <button class="temp-chat-btn" id="tempChatBtn" type="button" title="الرسائل المؤقتة" aria-label="الرسائل المؤقتة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a7 7 0 0 0-7 7c0 5-2 7-2 7h18s-2-2-2-7a7 7 0 0 0-7-7z"></path>
+          <path d="M10 20a2 2 0 0 0 4 0"></path>
+        </svg>
+      </button>
+      <button class="profile-avatar-btn" id="profileAvatarBtn" type="button" title="صورة الحساب" aria-label="صورة الحساب">
+        <span id="profileFallbackText">أنت</span>
+      </button>
+      <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة">
+        <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
+        <span>المحادثات</span>
+      </button>
+    </div>
   </header>
+  <input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
+
   <main class="chat-wrap">
+    <div class="temp-banner" id="tempBanner">
+      <span id="tempBannerText">وضع الرسائل المؤقتة نشط — تُحذف الرسائل تلقائيًا بعد 60 ثانية ولا تُحفظ.</span>
+      <button class="feature-close" id="disableTempBtn" type="button">إيقاف</button>
+    </div>
+
     <section class="feature-panel" id="featurePanel">
       <div class="feature-head">
         <div class="feature-title" id="featureTitle">❖ المكتبة</div>
@@ -787,7 +973,12 @@ html.light-mode body.color-motion-active .avatar svg{
             <line x1="8" y1="22" x2="16" y2="22"></line>
           </svg>
         </button>
-        <button class="send" id="sendBtn" type="submit" title="إرسال">➤</button>
+        <button class="send" id="sendBtn" type="submit" title="إرسال" aria-label="إرسال">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
       </div>
     </form>
   </div>
@@ -922,6 +1113,74 @@ const STORAGE_MOTION_KEY = "khanky_ai_motion_v1";
 const STORAGE_LOGO_COLOR_KEY = "khanky_ai_logo_color_v1";
 const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
 const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
+const STORAGE_AVATAR_KEY = "khanky_ai_avatar_v1";
+
+const ASSISTANT_MODES = {
+  adaptive: { label: "المتكيّف", prompt: "أجب بأسلوب متكيّف وواضح حسب طبيعة السؤال أو الصورة." },
+  study: { label: "شرح ومذاكرة", prompt: "اشرح بنقاط منظمة وبسيطة واختتم بسؤال مراجعة قصير." },
+  analysis: { label: "تحليل عميق", prompt: "حلل التفاصيل بدقة واذكر الملاحظات والنتائج بوضوح." },
+  code: { label: "برمجة وأكواد", prompt: "ركّز على الحلول البرمجية والأكواد الواضحة مع شرح مختصر." }
+};
+
+let currentAssistantMode = "adaptive";
+let tempMessagesEnabled = false;
+let tempExpiryTimer = null;
+let userProfileAvatar = "";
+
+try {
+  userProfileAvatar = localStorage.getItem(STORAGE_AVATAR_KEY) || "";
+} catch (e) {}
+
+function hydrateProfileAvatar() {
+  const btn = document.querySelector("#profileAvatarBtn");
+  if (!btn) return;
+  if (userProfileAvatar) {
+    btn.innerHTML = `<img src="${userProfileAvatar}" alt="صورة الحساب">`;
+  } else {
+    btn.innerHTML = `<span id="profileFallbackText">أنت</span>`;
+  }
+  document.querySelectorAll(".msg.user .avatar").forEach(av => {
+    if (userProfileAvatar) {
+      av.innerHTML = `<img src="${userProfileAvatar}" alt="أنت">`;
+    } else {
+      av.textContent = "أنت";
+    }
+  });
+}
+
+function scheduleTempMessageCleanup() {
+  if (tempExpiryTimer) {
+    clearTimeout(tempExpiryTimer);
+    tempExpiryTimer = null;
+  }
+  if (!tempMessagesEnabled) return;
+  tempExpiryTimer = setTimeout(() => {
+    const msgs = document.querySelector("#messages");
+    if (msgs) msgs.innerHTML = "";
+    const c = current();
+    if (c) c.messages = [];
+    syncWelcomeHero(true);
+    toast("تم حذف الرسائل المؤقتة تلقائيًا");
+  }, 60000);
+}
+
+function setTempMessagesMode(enabled, showMsg = false) {
+  tempMessagesEnabled = Boolean(enabled);
+  const btn = document.querySelector("#tempChatBtn");
+  const banner = document.querySelector("#tempBanner");
+  if (btn) btn.classList.toggle("active", tempMessagesEnabled);
+  if (banner) banner.classList.toggle("show", tempMessagesEnabled);
+  if (tempMessagesEnabled) {
+    scheduleTempMessageCleanup();
+    if (showMsg) toast("تم تفعيل الرسائل المؤقتة (تُحذف بعد 60 ثانية)");
+  } else {
+    if (tempExpiryTimer) {
+      clearTimeout(tempExpiryTimer);
+      tempExpiryTimer = null;
+    }
+    if (showMsg) toast("تم إيقاف وضع الرسائل المؤقتة");
+  }
+}
 
 const LOGO_COLOR_PRESETS = {
   auto: { label: "أبيض وأسود ثابت", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#111827" },
@@ -1075,7 +1334,7 @@ function removeBlackBackgroundFromImage(src) {
 
 function createLogoElement() {
   const img = document.createElement("img");
-  img.src = transparentLogoDataUrl || "./0055420dfc7a184045282417c9591088.jpg?v=4";
+  img.src = transparentLogoDataUrl || "./0055420dfc7a184045282417c9591088.jpg?v=5";
   img.alt = "KHANKY AI";
   img.decoding = "sync";
   img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;background:transparent;";
@@ -1090,7 +1349,7 @@ function hydrateLogoSlots() {
     slot.innerHTML = "";
     slot.appendChild(createLogoElement());
   });
-  removeBlackBackgroundFromImage("./0055420dfc7a184045282417c9591088.jpg?v=4").then(cleanedUrl => {
+  removeBlackBackgroundFromImage("./0055420dfc7a184045282417c9591088.jpg?v=5").then(cleanedUrl => {
     if (!cleanedUrl) return;
     document.querySelectorAll("[data-logo-slot] img").forEach(im => {
       im.src = cleanedUrl;
@@ -1498,6 +1757,7 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
 }
 
 hydrateLogoSlots();
+hydrateProfileAvatar();
 pickGreetingPhrase(false);
 applyAppearance(currentModeKey, currentThemeKey, false);
 syncMotionUI();
@@ -1525,7 +1785,7 @@ async function compressImage(dataUrl) {
       img.onload = res;
       img.onerror = rej;
     });
-    const max = 1400;
+    const max = 1024;
     let w = img.width || max;
     let h = img.height || max;
     if (w > max || h > max) {
@@ -1539,8 +1799,10 @@ async function compressImage(dataUrl) {
     const ctx = c.getContext("2d");
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/png");
+    return c.toDataURL("image/jpeg", 0.85);
   } catch (e) {
     return dataUrl;
   }
@@ -1555,7 +1817,7 @@ async function makeThumbnail(dataUrl) {
       img.onload = res;
       img.onerror = rej;
     });
-    const max = 520;
+    const max = 480;
     let w = img.width || max;
     let h = img.height || max;
     if (w > max || h > max) {
@@ -1570,7 +1832,7 @@ async function makeThumbnail(dataUrl) {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/png");
+    return c.toDataURL("image/jpeg", 0.8);
   } catch (e) {
     return "";
   }
@@ -1603,6 +1865,57 @@ const $ = s => document.querySelector(s);
 let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData = [];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
+
+/* قائمة الأوضاع والرسائل المؤقتة وصورة الحساب في الشريط العلوي */
+$("#modePickerBtn").onclick = e => {
+  e.stopPropagation();
+  const dd = $("#modeDropdown");
+  const isOpen = dd.classList.toggle("open");
+  $("#modePickerBtn").setAttribute("aria-expanded", String(isOpen));
+};
+
+document.querySelectorAll(".mode-option-item").forEach(btn => {
+  btn.onclick = () => {
+    const modeKey = btn.getAttribute("data-assistant-mode") || "adaptive";
+    if (!ASSISTANT_MODES[modeKey]) return;
+    currentAssistantMode = modeKey;
+    $("#currentModeLabel").textContent = ASSISTANT_MODES[modeKey].label;
+    document.querySelectorAll(".mode-option-item").forEach((item, idx) => {
+      const active = item.getAttribute("data-assistant-mode") === modeKey;
+      item.classList.toggle("active", active);
+      const checkSpan = item.querySelector("span:last-child");
+      if (checkSpan) checkSpan.textContent = active ? "✓" : "";
+    });
+    $("#modeDropdown").classList.remove("open");
+    $("#modePickerBtn").setAttribute("aria-expanded", "false");
+    toast(`الوضع الحالي: ${ASSISTANT_MODES[modeKey].label}`);
+  };
+});
+
+document.addEventListener("click", e => {
+  const dd = $("#modeDropdown");
+  const btn = $("#modePickerBtn");
+  if (dd && dd.classList.contains("open") && !dd.contains(e.target) && !btn?.contains(e.target)) {
+    dd.classList.remove("open");
+    btn?.setAttribute("aria-expanded", "false");
+  }
+});
+
+$("#tempChatBtn").onclick = () => setTempMessagesMode(!tempMessagesEnabled, true);
+$("#disableTempBtn").onclick = () => setTempMessagesMode(false, true);
+
+$("#profileAvatarBtn").onclick = () => $("#avatarInput").click();
+$("#avatarInput").addEventListener("change", async e => {
+  const f = e.target.files?.[0];
+  if (!f || !f.type.startsWith("image/")) return;
+  const raw = await fileAsDataURL(f);
+  const comp = await makeThumbnail(raw);
+  userProfileAvatar = comp || raw;
+  try { localStorage.setItem(STORAGE_AVATAR_KEY, userProfileAvatar); } catch (err) {}
+  hydrateProfileAvatar();
+  toast("تم تحديث صورة الحساب");
+  e.target.value = "";
+});
 
 /* أداة تعديل الصور */
 let editorSourceImg = null;
@@ -2146,6 +2459,7 @@ $("#navColors").onclick = () => openFeaturePanel("colors");
 $("#chatSearch").addEventListener("input", () => renderHistory());
 
 function saveToStorage() {
+  if (tempMessagesEnabled) return;
   try {
     const slimChats = chats.slice(0, 40).map(c => ({
       id: c.id,
@@ -2264,7 +2578,11 @@ function addMessage(role, text, imgs = []) {
   const row = document.createElement("div"); row.className = "msg " + role;
   const av = document.createElement("div"); av.className = "avatar";
   if (role === "user") {
-    av.textContent = "أنت";
+    if (userProfileAvatar) {
+      av.innerHTML = `<img src="${userProfileAvatar}" alt="أنت">`;
+    } else {
+      av.textContent = "أنت";
+    }
   } else {
     av.appendChild(createLogoElement());
   }
@@ -2273,6 +2591,7 @@ function addMessage(role, text, imgs = []) {
   if (role === "assistant") bubble.innerHTML = formatText(text); else bubble.textContent = text;
   imgs.forEach(src => {
     const im = document.createElement("img");
+    im.className = "chat-attached-img";
     im.src = src;
     im.alt = "صورة";
     bubble.appendChild(im);
@@ -2304,6 +2623,7 @@ function addMessage(role, text, imgs = []) {
   }
   row.append(av, content); $("#messages").append(row);
   syncWelcomeHero(false);
+  scheduleTempMessageCleanup();
   row.scrollIntoView({ behavior: "smooth" });
   return bubble;
 }
@@ -2450,6 +2770,8 @@ $("#chatForm").addEventListener("submit", async e => {
 
   try {
     let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
+    const modeCfg = ASSISTANT_MODES[currentAssistantMode] || ASSISTANT_MODES.adaptive;
+    sys += ` وضع المساعد الحالي (${modeCfg.label}): ${modeCfg.prompt}`;
     const effCurr = getEffectiveCurriculumName();
     if (effCurr) sys += ` المنهج الدراسي المعتمد: ${effCurr}.`;
     if (studyPrefs.track.trim()) sys += ` الوضع أو المسار المختار للمنهج: ${studyPrefs.track.trim()}.`;
@@ -2460,22 +2782,35 @@ $("#chatForm").addEventListener("submit", async e => {
     }
     if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
     if (customPrefs.extraPrompt) sys += ` تعليمات إضافية: ${customPrefs.extraPrompt}.`;
-    const promptToSend = text || (compressedImgs.length ? "ما هذا؟ صِف الصورة دي بالتفصيل" : "أهلا");
+    const promptToSend = text || (compressedImgs.length ? "صف محتوى هذه الصورة بدقة وأجب عن أي تفاصيل ظاهرة فيها." : "أهلا");
 
     const historyPayload = (c.messages || []).slice(-8).map(m => ({
       role: m.role,
       content: m.content
     }));
 
+    const apiMessages = [
+      { role: "system", content: sys },
+      ...historyPayload.slice(0, -1)
+    ];
+
+    if (compressedImgs.length) {
+      apiMessages.push({
+        role: "user",
+        content: [
+          { type: "text", text: promptToSend },
+          ...compressedImgs.map(url => ({ type: "image_url", image_url: { url } }))
+        ]
+      });
+    } else {
+      apiMessages.push({ role: "user", content: promptToSend });
+    }
+
     const payload = {
-      messages: [
-        { role: "system", content: sys },
-        ...historyPayload.slice(0, -1),
-        { role: "user", content: promptToSend, images: compressedImgs }
-      ],
-      image: compressedImgs[0] || "",
+      mode: currentAssistantMode,
+      messages: apiMessages,
       images: compressedImgs,
-      mimeType: "image/png"
+      mimeType: "image/jpeg"
     };
 
     const res = await fetch(API_ENDPOINT, {
@@ -2485,11 +2820,11 @@ $("#chatForm").addEventListener("submit", async e => {
     });
 
     const data = await res.json();
-    let answer = data.reply || data.text || "";
+    let answer = data.reply || data.text || data.error || "";
     if (!answer) throw new Error("Empty");
     answer = answer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
 
-    if ((effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) && isUncertainCurriculumReply(answer)) {
+    if (!compressedImgs.length && (effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) && isUncertainCurriculumReply(answer)) {
       answer = buildSmartCurriculumFallback(promptToSend);
     }
 
@@ -2503,6 +2838,7 @@ $("#chatForm").addEventListener("submit", async e => {
     pending.innerHTML = formatText(answer);
     replyImgs.forEach(src => {
       const im = document.createElement("img");
+      im.className = "chat-attached-img";
       im.src = src;
       im.alt = "صورة من KHANKY AI";
       pending.appendChild(im);
@@ -2534,9 +2870,11 @@ $("#chatForm").addEventListener("submit", async e => {
     c.updated = Date.now();
     saveToStorage();
   } catch (err) {
-    const fallbackAnswer = buildSmartCurriculumFallback(text || "شرح ومساعدة");
-    pending.innerHTML = formatText(fallbackAnswer);
-    c.messages.push({ role: "assistant", content: fallbackAnswer, imgs: [], thumbImgs: [] });
+    const errMsg = compressedImgs.length
+      ? "تعذّر تحليل الصورة في هذه المحاولة. تأكد من الاتصال وحجم الصورة ثم أعد المحاولة."
+      : buildSmartCurriculumFallback(text || "شرح ومساعدة");
+    pending.innerHTML = formatText(errMsg);
+    c.messages.push({ role: "assistant", content: errMsg, imgs: [], thumbImgs: [] });
     c.updated = Date.now();
     saveToStorage();
   } finally {
