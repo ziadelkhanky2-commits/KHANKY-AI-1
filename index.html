@@ -71,7 +71,7 @@ button{cursor:pointer;color:inherit}
 .app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
-.sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
+.sidebar{background:var(--panel);border-inline-end:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
 .mark{
@@ -115,20 +115,21 @@ html.light-mode body.color-motion-active .mark svg{
 
 .search-box{position:relative;display:flex;align-items:center}
 .search-box input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 36px 9px 12px;color:var(--ink);font-size:13px;outline:0}
+html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .search-box input:focus{border-color:var(--brand)}
-.search-ico{position:absolute;right:11px;color:var(--muted);font-size:14px;pointer-events:none}
+.search-ico{position:absolute;inset-inline-end:11px;color:var(--muted);font-size:14px;pointer-events:none}
 
 .nav-group{display:grid;gap:3px}
-.nav-item{border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:11px;font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:space-between;text-align:right;width:100%;transition:background .15s ease}
+.nav-item{border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:11px;font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:space-between;text-align:start;width:100%;transition:background .15s ease}
 .nav-item:hover,.nav-item.active-nav{background:var(--soft);color:var(--brand)}
 .nav-item-main{display:flex;align-items:center;gap:10px}
 .nav-ico{width:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
 .nav-item:hover .nav-ico,.nav-item.active-nav .nav-ico{color:var(--brand)}
 
 .section-label{font-size:12px;font-weight:750;color:var(--muted);padding:4px 6px 0;display:flex;align-items:center;justify-content:space-between}
-.history{display:grid;gap:5px;overflow:auto;max-height:26vh;padding-left:2px}
+.history{display:grid;gap:5px;overflow:auto;max-height:26vh;padding-inline-end:2px}
 .history-item{display:flex;gap:5px}
-.history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:right;padding:8px 10px;border-radius:10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:start;padding:8px 10px;border-radius:10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .history-item.active button:first-child{background:var(--soft);color:var(--brand);font-weight:700}
 .delete-chat{border:0;background:transparent;color:var(--muted);padding:0 7px;border-radius:8px}
 .delete-chat:hover{color:#ff7b8a;background:#ffffff0d}
@@ -153,7 +154,7 @@ html.light-mode body.color-motion-active .mark svg{
 .photo-grid img{width:100%;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .quick-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .quick-cards.four-col{grid-template-columns:repeat(4,minmax(0,1fr))}
-.quick-card{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 80%, transparent);border-radius:11px;padding:9px 10px;text-align:right;display:grid;gap:3px;transition:all .15s ease;min-width:0}
+.quick-card{border:1px solid var(--line);background:color-mix(in srgb, var(--bg) 80%, transparent);border-radius:11px;padding:9px 10px;text-align:start;display:grid;gap:3px;transition:all .15s ease;min-width:0}
 .quick-card:hover{border-color:var(--brand)}
 .quick-card strong{font-size:12.5px;color:var(--ink);line-height:1.35}
 .quick-card span{font-size:11px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -200,7 +201,7 @@ html.light-mode body.color-motion-active .mark svg{
 .mode-pill.active{border-color:var(--brand);background:var(--soft);color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
 
 .theme-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px}
-.theme-swatch{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 10px;display:flex;align-items:center;gap:9px;text-align:right;transition:all .18s ease}
+.theme-swatch{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 10px;display:flex;align-items:center;gap:9px;text-align:start;transition:all .18s ease}
 .theme-swatch:hover{border-color:var(--brand);transform:translateY(-1px)}
 .theme-swatch.active{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);background:var(--soft)}
 .swatch-dot{width:22px;height:22px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,.22)}
@@ -298,7 +299,7 @@ html.light-mode body.color-motion-active .mark svg{
 .settings-group-title{font-size:13px;font-weight:750;color:var(--muted);margin-bottom:8px;padding:0 4px}
 .settings-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .settings-color-box{padding:16px 18px;display:grid;gap:12px}
-.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:right;transition:background .15s ease}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:start;transition:background .15s ease}
 .settings-row:last-child{border-bottom:0}
 button.settings-row:hover{background:#ffffff07}
 .settings-row-info{display:flex;align-items:center;gap:12px}
@@ -306,12 +307,12 @@ button.settings-row:hover{background:#ffffff07}
 .settings-row-label{font-size:14.5px;font-weight:700;color:var(--ink)}
 .settings-row-sub{font-size:12px;color:var(--muted);margin-top:2px}
 .settings-row-action{color:var(--muted);font-size:14px;font-weight:700}
-.settings-select{max-width:250px;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:13px;outline:0}
+.settings-select{max-width:260px;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:13px;outline:0}
 .danger-text{color:#ff9aa6}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي الشفاف + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب + الشرطتان في الناحية الأخرى */
+/* الشريط العلوي الشفاف + الشريطان جنب الشعار + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب */
 .topbar{
   min-height:68px;
   border-bottom:0;
@@ -361,7 +362,7 @@ button.settings-row:hover{background:#ffffff07}
   display:none;
   position:absolute;
   top:calc(100% + 6px);
-  right:0;
+  inset-inline-start:0;
   width:255px;
   background:var(--panel);
   border:1px solid var(--line);
@@ -379,7 +380,7 @@ button.settings-row:hover{background:#ffffff07}
   color:var(--ink);
   border-radius:11px;
   padding:9px 10px;
-  text-align:right;
+  text-align:start;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -648,7 +649,7 @@ html.light-mode body.color-motion-active .avatar svg{
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  text-align:right;
+  text-align:start;
   width:100%;
   transition:background .15s ease;
 }
@@ -701,8 +702,10 @@ html.light-mode body.color-motion-active .avatar svg{
 
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
+  .sidebar{position:fixed;top:0;inset-inline-start:0;bottom:0;width:min(300px,84vw);transform:translateX(100%);transition:transform .22s ease}
+  html[dir="ltr"] .sidebar{transform:translateX(-100%)}
   .sidebar.open{transform:translateX(0)}
+  html[dir="ltr"] .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:16px 12px}
   .topbar{padding:8px 8px;gap:5px}
@@ -726,7 +729,12 @@ html.light-mode body.color-motion-active .avatar svg{
   try {
     var mode = localStorage.getItem("khanky_ai_mode_v1") || "night";
     var theme = localStorage.getItem("khanky_ai_theme_v1") || "gemini_blue";
+    var savedLang = localStorage.getItem("khanky_ai_lang_v1") || "ar-EG";
+    var rtlCodes = ["ar-","fa-","ur-","ps-","sd-","ug-","ckb","arc","dv","yi"];
+    var isRtl = rtlCodes.some(function(p){ return savedLang.indexOf(p) === 0; });
     var root = document.documentElement;
+    root.lang = savedLang.split("-")[0] || "ar";
+    root.dir = isRtl ? "rtl" : "ltr";
     if (mode === "day") root.classList.add("light-mode");
     var palette = {
       gemini_blue: { rgb: "26, 58, 168", darkBg: "#06070c", darkPanel: "#141928", darkSoft: "#292b4b", brand: "#8586ff", lightBg: "#f2f5fc", lightPanel: "#ffffff" },
@@ -784,33 +792,33 @@ html.light-mode body.color-motion-active .avatar svg{
 
   <div class="nav-group">
     <button class="nav-item" id="navLibrary" type="button">
-      <span class="nav-item-main"><span class="nav-ico">❖</span><span>المكتبة</span></span>
+      <span class="nav-item-main"><span class="nav-ico">❖</span><span id="lblNavLibrary">المكتبة</span></span>
     </button>
     <button class="nav-item" id="navPhotos" type="button">
-      <span class="nav-item-main"><span class="nav-ico">🖼</span><span>الصور</span></span>
+      <span class="nav-item-main"><span class="nav-ico">🖼</span><span id="lblNavPhotos">الصور</span></span>
     </button>
     <button class="nav-item" id="navScheduled" type="button">
-      <span class="nav-item-main"><span class="nav-ico">🕒</span><span>الطلبات المُجدوَلة</span></span>
+      <span class="nav-item-main"><span class="nav-ico">🕒</span><span id="lblNavScheduled">الطلبات المُجدوَلة</span></span>
     </button>
     <button class="nav-item" id="navStudents" type="button">
-      <span class="nav-item-main"><span class="nav-ico">🎓</span><span>الطلاب</span></span>
+      <span class="nav-item-main"><span class="nav-ico">🎓</span><span id="lblNavStudents">الطلاب</span></span>
     </button>
     <button class="nav-item" id="navCustomize" type="button">
-      <span class="nav-item-main"><span class="nav-ico">◎</span><span>تخصيص</span></span>
+      <span class="nav-item-main"><span class="nav-ico">◎</span><span id="lblNavCustomize">تخصيص</span></span>
     </button>
     <button class="nav-item" id="navColors" type="button">
-      <span class="nav-item-main"><span class="nav-ico">🎨</span><span>الألوان</span></span>
+      <span class="nav-item-main"><span class="nav-ico">🎨</span><span id="lblNavColors">الألوان</span></span>
     </button>
   </div>
 
   <div class="section-label">
-    <span>المحادثات</span>
+    <span id="lblHistorySection">المحادثات</span>
     <span id="chatCountBadge">0</span>
   </div>
   <div class="history" id="history"></div>
 
   <div class="side-footer">
-    <button class="fab-new-chat" id="newChat" type="button">✎ محادثة</button>
+    <button class="fab-new-chat" id="newChat" type="button">✎ <span id="lblNewChatBtn">محادثة</span></button>
     <button class="settings-btn" id="settingsBtn" type="button" title="الإعدادات" aria-label="الإعدادات">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="4" y1="21" x2="4" y2="14"></line>
@@ -831,6 +839,9 @@ html.light-mode body.color-motion-active .avatar svg{
   <header class="topbar">
     <div class="topbar-start">
       <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
+      <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
+        <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
       <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false">
         <span id="currentModeLabel">المتكيّف</span>
         <span>▾</span>
@@ -838,29 +849,29 @@ html.light-mode body.color-motion-active .avatar svg{
       <div class="mode-dropdown" id="modeDropdown" role="menu">
         <button class="mode-option-item active" data-assistant-mode="adaptive" type="button">
           <span>
-            <span class="mode-option-title">المتكيّف</span>
-            <span class="mode-option-sub">يتكيّف مع سؤالك والصور والمنهج</span>
+            <span class="mode-option-title" id="modeTitleAdaptive">المتكيّف</span>
+            <span class="mode-option-sub" id="modeSubAdaptive">يتكيّف مع سؤالك والصور والمنهج</span>
           </span>
           <span>✓</span>
         </button>
         <button class="mode-option-item" data-assistant-mode="study" type="button">
           <span>
-            <span class="mode-option-title">شرح ومذاكرة</span>
-            <span class="mode-option-sub">شرح مبسّط خطوة بخطوة وأسئلة</span>
+            <span class="mode-option-title" id="modeTitleStudy">شرح ومذاكرة</span>
+            <span class="mode-option-sub" id="modeSubStudy">شرح مبسّط خطوة بخطوة وأسئلة</span>
           </span>
           <span></span>
         </button>
         <button class="mode-option-item" data-assistant-mode="analysis" type="button">
           <span>
-            <span class="mode-option-title">تحليل عميق</span>
-            <span class="mode-option-sub">فحص دقيق للصور والتفاصيل والمقارنات</span>
+            <span class="mode-option-title" id="modeTitleAnalysis">تحليل عميق</span>
+            <span class="mode-option-sub" id="modeSubAnalysis">فحص دقيق للصور والتفاصيل والمقارنات</span>
           </span>
           <span></span>
         </button>
         <button class="mode-option-item" data-assistant-mode="code" type="button">
           <span>
-            <span class="mode-option-title">برمجة وأكواد</span>
-            <span class="mode-option-sub">كتابة أكواد منظمة وشرح حلول تقنية</span>
+            <span class="mode-option-title" id="modeTitleCode">برمجة وأكواد</span>
+            <span class="mode-option-sub" id="modeSubCode">كتابة أكواد منظمة وشرح حلول تقنية</span>
           </span>
           <span></span>
         </button>
@@ -876,9 +887,6 @@ html.light-mode body.color-motion-active .avatar svg{
       </button>
       <button class="profile-avatar-btn" id="profileAvatarBtn" type="button" title="صورة الحساب" aria-label="صورة الحساب">
         <span id="profileFallbackText">أنت</span>
-      </button>
-      <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
-        <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
   </header>
@@ -911,15 +919,15 @@ html.light-mode body.color-motion-active .avatar svg{
     <div class="plus-top-row">
       <button class="plus-tile" id="plusPhotosBtn" type="button">
         <span class="plus-tile-ico">🖼+</span>
-        <span>الصور</span>
+        <span id="lblPlusPhotos">الصور</span>
       </button>
       <button class="plus-tile" id="plusCameraBtn" type="button">
         <span class="plus-tile-ico">📷</span>
-        <span>الكاميرا</span>
+        <span id="lblPlusCamera">الكاميرا</span>
       </button>
       <button class="plus-tile" id="plusFilesBtn" type="button">
         <span class="plus-tile-ico">📎</span>
-        <span>الملفات</span>
+        <span id="lblPlusFiles">الملفات</span>
       </button>
     </div>
     <div class="plus-list-row">
@@ -927,8 +935,8 @@ html.light-mode body.color-motion-active .avatar svg{
         <span class="plus-action-main">
           <span class="plus-action-ico">✂️</span>
           <span>
-            <span class="plus-action-title">تعديل الصور</span>
-            <span class="plus-action-sub">ضبط السطوع والتباين والتشبع والقلب وحفظ الصورة المعدّلة</span>
+            <span class="plus-action-title" id="lblPlusEditImg">تعديل الصور</span>
+            <span class="plus-action-sub" id="lblPlusEditImgSub">ضبط السطوع والتباين والتشبع والقلب وحفظ الصورة المعدّلة</span>
           </span>
         </span>
       </button>
@@ -936,8 +944,8 @@ html.light-mode body.color-motion-active .avatar svg{
         <span class="plus-action-main">
           <span class="plus-action-ico">🎨</span>
           <span>
-            <span class="plus-action-title">طلب رسم / صورة</span>
-            <span class="plus-action-sub">إرسال طلب صورة أو وصف مرئي عند الحاجة فقط</span>
+            <span class="plus-action-title" id="lblPlusCreateImg">طلب رسم / صورة</span>
+            <span class="plus-action-sub" id="lblPlusCreateImgSub">إرسال طلب صورة أو وصف مرئي عند الحاجة فقط</span>
           </span>
         </span>
       </button>
@@ -945,8 +953,8 @@ html.light-mode body.color-motion-active .avatar svg{
         <span class="plus-action-main">
           <span class="plus-action-ico">⊞+</span>
           <span>
-            <span class="plus-action-title">Canvas</span>
-            <span class="plus-action-sub">الترميز أو الكتابة أو إنشاء الشرائح المنظمة</span>
+            <span class="plus-action-title" id="lblPlusCanvas">Canvas</span>
+            <span class="plus-action-sub" id="lblPlusCanvasSub">الترميز أو الكتابة أو إنشاء الشرائح المنظمة</span>
           </span>
         </span>
       </button>
@@ -954,8 +962,8 @@ html.light-mode body.color-motion-active .avatar svg{
         <span class="plus-action-main">
           <span class="plus-action-ico">📖</span>
           <span>
-            <span class="plus-action-title">التعلّم الموجّه</span>
-            <span class="plus-action-sub">شرح خطوة بخطوة واختبارات حسب المنهج المختار</span>
+            <span class="plus-action-title" id="lblPlusGuided">التعلّم الموجّه</span>
+            <span class="plus-action-sub" id="lblPlusGuidedSub">شرح خطوة بخطوة واختبارات حسب المنهج المختار</span>
           </span>
         </span>
       </button>
@@ -1001,18 +1009,18 @@ html.light-mode body.color-motion-active .avatar svg{
 
 <section class="settings-view" id="settingsView">
   <header class="settings-topbar">
-    <div class="settings-title">الإعدادات</div>
+    <div class="settings-title" id="lblSettingsTitle">الإعدادات</div>
     <button class="back-btn" id="backFromSettings" type="button" title="رجوع">→</button>
   </header>
   <div class="settings-body">
     <div>
-      <div class="settings-group-title">اللغة والمظهر</div>
+      <div class="settings-group-title" id="lblGroupLangTheme">اللغة والمظهر</div>
       <div class="settings-card">
         <div class="settings-row">
           <div class="settings-row-info">
             <span class="settings-row-ico">🌐</span>
             <div>
-              <div class="settings-row-label">اللغة</div>
+              <div class="settings-row-label" id="lblLangRow">اللغة</div>
               <div class="settings-row-sub" id="currentLangSub">العربية (مصر) — ar-EG</div>
             </div>
           </div>
@@ -1021,40 +1029,40 @@ html.light-mode body.color-motion-active .avatar svg{
         <div class="settings-color-box" id="settingsColorControls">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
             <div>
-              <div class="settings-row-label">الأوضاع والألوان</div>
+              <div class="settings-row-label" id="lblColorsRow">الأوضاع والألوان</div>
               <div class="settings-row-sub" id="currentThemeSub">الوضع الليلي • النيلي الليلي</div>
             </div>
           </div>
           <div class="motion-toggle-box">
             <div>
-              <div class="motion-toggle-title">ميزة تحريك الألوان</div>
-              <div class="motion-toggle-sub">الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة</div>
+              <div class="motion-toggle-title" id="lblMotionTitle">ميزة تحريك الألوان</div>
+              <div class="motion-toggle-sub" id="lblMotionSub">الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة</div>
             </div>
             <button class="motion-switch-btn" id="settingsMotionSwitchBtn" type="button">متوقفة</button>
           </div>
-          <div class="feature-sub-label">الأوضاع</div>
+          <div class="feature-sub-label" id="lblModesSub">الأوضاع</div>
           <div class="mode-pills" id="settingsModePills">
-            <button class="mode-pill" data-mode="night" type="button">🌙 الليلي</button>
-            <button class="mode-pill" data-mode="day" type="button">☀️ النهار</button>
-            <button class="mode-pill" data-mode="purple" type="button">💜 البنفسجي</button>
+            <button class="mode-pill" data-mode="night" type="button" id="pillModeNight">🌙 الليلي</button>
+            <button class="mode-pill" data-mode="day" type="button" id="pillModeDay">☀️ النهار</button>
+            <button class="mode-pill" data-mode="purple" type="button" id="pillModePurple">💜 البنفسجي</button>
           </div>
-          <div class="feature-sub-label">التدرجات والألوان</div>
+          <div class="feature-sub-label" id="lblGradientsSub">التدرجات والألوان</div>
           <div class="theme-swatches" id="settingsThemeSwatches"></div>
-          <div class="feature-sub-label">لون الشعار</div>
+          <div class="feature-sub-label" id="lblLogoColorsSub">لون الشعار</div>
           <div class="theme-swatches" id="settingsLogoSwatches"></div>
         </div>
       </div>
     </div>
 
     <div>
-      <div class="settings-group-title">المساعد والصوت</div>
+      <div class="settings-group-title" id="lblGroupAssistantVoice">المساعد والصوت</div>
       <div class="settings-card">
         <div class="settings-row">
           <div class="settings-row-info">
             <span class="settings-row-ico">🎙</span>
             <div>
-              <div class="settings-row-label">لغة الصوت والإملاء</div>
-              <div class="settings-row-sub">تتبع اللغة المختارة أعلاه أو يمكنك تخصيصها</div>
+              <div class="settings-row-label" id="lblVoiceLangRow">لغة الصوت والإملاء</div>
+              <div class="settings-row-sub" id="lblVoiceLangSub">تتبع اللغة المختارة أعلاه وتحدّث لغة واجهة الموقع</div>
             </div>
           </div>
           <span class="settings-row-action" id="voiceLangBadge">ar-EG</span>
@@ -1063,8 +1071,8 @@ html.light-mode body.color-motion-active .avatar svg{
           <div class="settings-row-info">
             <span class="settings-row-ico">✎</span>
             <div>
-              <div class="settings-row-label">محادثة جديدة</div>
-              <div class="settings-row-sub">بدء جلسة محادثة جديدة الآن</div>
+              <div class="settings-row-label" id="lblSettingsNewChat">محادثة جديدة</div>
+              <div class="settings-row-sub" id="lblSettingsNewChatSub">بدء جلسة محادثة جديدة الآن</div>
             </div>
           </div>
           <span class="settings-row-action">‹</span>
@@ -1073,14 +1081,14 @@ html.light-mode body.color-motion-active .avatar svg{
     </div>
 
     <div>
-      <div class="settings-group-title">إدارة المحادثات</div>
+      <div class="settings-group-title" id="lblGroupChatsManage">إدارة المحادثات</div>
       <div class="settings-card">
         <button class="settings-row" id="clearAllChats" type="button">
           <div class="settings-row-info">
             <span class="settings-row-ico">🗑</span>
             <div>
-              <div class="settings-row-label danger-text">مسح كل المحادثات</div>
-              <div class="settings-row-sub">حذف جميع المحادثات المحفوظة من المتصفح</div>
+              <div class="settings-row-label danger-text" id="lblClearAllChats">مسح كل المحادثات</div>
+              <div class="settings-row-sub" id="lblClearAllChatsSub">حذف جميع المحادثات المحفوظة من المتصفح</div>
             </div>
           </div>
           <span class="settings-row-action danger-text">‹</span>
@@ -1142,6 +1150,7 @@ const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
 const STORAGE_AVATAR_KEY = "khanky_ai_avatar_v1";
 const STORAGE_LANG_KEY = "khanky_ai_lang_v1";
 
+/* جميع لغات العالم تقريبًا باستثناء العبرية */
 const WORLD_LANGUAGES = [
   { code: "ar-EG", name: "العربية (مصر)", rtl: true },
   { code: "ar-SA", name: "العربية (السعودية)", rtl: true },
@@ -1149,21 +1158,36 @@ const WORLD_LANGUAGES = [
   { code: "ar-MA", name: "العربية (المغرب)", rtl: true },
   { code: "ar-DZ", name: "العربية (الجزائر)", rtl: true },
   { code: "ar-TN", name: "العربية (تونس)", rtl: true },
+  { code: "ar-LY", name: "العربية (ليبيا)", rtl: true },
   { code: "ar-IQ", name: "العربية (العراق)", rtl: true },
   { code: "ar-JO", name: "العربية (الأردن)", rtl: true },
   { code: "ar-LB", name: "العربية (لبنان)", rtl: true },
+  { code: "ar-SY", name: "العربية (سوريا)", rtl: true },
   { code: "ar-KW", name: "العربية (الكويت)", rtl: true },
   { code: "ar-QA", name: "العربية (قطر)", rtl: true },
+  { code: "ar-BH", name: "العربية (البحرين)", rtl: true },
+  { code: "ar-OM", name: "العربية (عُمان)", rtl: true },
+  { code: "ar-YE", name: "العربية (اليمن)", rtl: true },
   { code: "en-US", name: "English (United States)", rtl: false },
   { code: "en-GB", name: "English (United Kingdom)", rtl: false },
   { code: "en-CA", name: "English (Canada)", rtl: false },
   { code: "en-AU", name: "English (Australia)", rtl: false },
+  { code: "en-NZ", name: "English (New Zealand)", rtl: false },
+  { code: "en-IN", name: "English (India)", rtl: false },
+  { code: "en-ZA", name: "English (South Africa)", rtl: false },
   { code: "fr-FR", name: "Français (France)", rtl: false },
   { code: "fr-CA", name: "Français (Canada)", rtl: false },
+  { code: "fr-BE", name: "Français (Belgique)", rtl: false },
+  { code: "fr-CH", name: "Français (Suisse)", rtl: false },
   { code: "es-ES", name: "Español (España)", rtl: false },
   { code: "es-MX", name: "Español (México)", rtl: false },
   { code: "es-AR", name: "Español (Argentina)", rtl: false },
+  { code: "es-CO", name: "Español (Colombia)", rtl: false },
+  { code: "es-CL", name: "Español (Chile)", rtl: false },
+  { code: "es-PE", name: "Español (Perú)", rtl: false },
   { code: "de-DE", name: "Deutsch (Deutschland)", rtl: false },
+  { code: "de-AT", name: "Deutsch (Österreich)", rtl: false },
+  { code: "de-CH", name: "Deutsch (Schweiz)", rtl: false },
   { code: "it-IT", name: "Italiano (Italia)", rtl: false },
   { code: "pt-PT", name: "Português (Portugal)", rtl: false },
   { code: "pt-BR", name: "Português (Brasil)", rtl: false },
@@ -1171,34 +1195,468 @@ const WORLD_LANGUAGES = [
   { code: "tr-TR", name: "Türkçe (Türkiye)", rtl: false },
   { code: "fa-IR", name: "فارسی (ایران)", rtl: true },
   { code: "ur-PK", name: "اردو (پاکستان)", rtl: true },
+  { code: "ps-AF", name: "پښتو (افغانستان)", rtl: true },
+  { code: "sd-PK", name: "سنڌي", rtl: true },
+  { code: "ug-CN", name: "ئۇيغۇرچە", rtl: true },
+  { code: "ckb-IQ", name: "کوردیی ناوەندی (سۆرانی)", rtl: true },
   { code: "hi-IN", name: "हिन्दी (भारत)", rtl: false },
   { code: "bn-BD", name: "বাংলা (বাংলাদেশ)", rtl: false },
-  { code: "zh-CN", name: "中文 (简体)", rtl: false },
-  { code: "zh-TW", name: "中文 (繁體)", rtl: false },
+  { code: "bn-IN", name: "বাংলা (ভারত)", rtl: false },
+  { code: "pa-IN", name: "ਪੰਜਾਬੀ", rtl: false },
+  { code: "gu-IN", name: "ગુજરાતી", rtl: false },
+  { code: "mr-IN", name: "मराठी", rtl: false },
+  { code: "ta-IN", name: "தமிழ்", rtl: false },
+  { code: "te-IN", name: "తెలుగు", rtl: false },
+  { code: "kn-IN", name: "ಕನ್ನಡ", rtl: false },
+  { code: "ml-IN", name: "മലയാളം", rtl: false },
+  { code: "or-IN", name: "ଓଡ଼ିଆ", rtl: false },
+  { code: "as-IN", name: "অসমীয়া", rtl: false },
+  { code: "ne-NP", name: "नेपाली", rtl: false },
+  { code: "si-LK", name: "සිංහල", rtl: false },
+  { code: "zh-CN", name: "中文 (简体 - 中国)", rtl: false },
+  { code: "zh-TW", name: "中文 (繁體 - 台灣)", rtl: false },
+  { code: "zh-HK", name: "中文 (繁體 - 香港)", rtl: false },
   { code: "ja-JP", name: "日本語 (日本)", rtl: false },
   { code: "ko-KR", name: "한국어 (대한민국)", rtl: false },
   { code: "nl-NL", name: "Nederlands (Nederland)", rtl: false },
+  { code: "nl-BE", name: "Nederlands (België)", rtl: false },
   { code: "sv-SE", name: "Svenska (Sverige)", rtl: false },
   { code: "no-NO", name: "Norsk (Norge)", rtl: false },
   { code: "da-DK", name: "Dansk (Danmark)", rtl: false },
   { code: "fi-FI", name: "Suomi (Suomi)", rtl: false },
+  { code: "is-IS", name: "Íslenska (Ísland)", rtl: false },
   { code: "pl-PL", name: "Polski (Polska)", rtl: false },
   { code: "cs-CZ", name: "Čeština (Česko)", rtl: false },
+  { code: "sk-SK", name: "Slovenčina (Slovensko)", rtl: false },
+  { code: "sl-SI", name: "Slovenščina (Slovenija)", rtl: false },
+  { code: "hr-HR", name: "Hrvatski (Hrvatska)", rtl: false },
+  { code: "sr-RS", name: "Српски (Србија)", rtl: false },
+  { code: "bs-BA", name: "Bosanski", rtl: false },
+  { code: "mk-MK", name: "Македонски", rtl: false },
+  { code: "bg-BG", name: "Български (България)", rtl: false },
   { code: "el-GR", name: "Ελληνικά (Ελλάδα)", rtl: false },
-  { code: "he-IL", name: "עברית", rtl: true },
   { code: "uk-UA", name: "Українська (Україна)", rtl: false },
+  { code: "be-BY", name: "Беларуская", rtl: false },
   { code: "ro-RO", name: "Română (România)", rtl: false },
   { code: "hu-HU", name: "Magyar (Magyarország)", rtl: false },
+  { code: "et-EE", name: "Eesti (Eesti)", rtl: false },
+  { code: "lv-LV", name: "Latviešu (Latvija)", rtl: false },
+  { code: "lt-LT", name: "Lietuvių (Lietuva)", rtl: false },
+  { code: "ka-GE", name: "ქართული (საქართველო)", rtl: false },
+  { code: "hy-AM", name: "Հայերեն (Հայաստան)", rtl: false },
+  { code: "az-AZ", name: "Azərbaycan dili", rtl: false },
+  { code: "kk-KZ", name: "Қазақ тілі", rtl: false },
+  { code: "uz-UZ", name: "O‘zbek tili", rtl: false },
+  { code: "ky-KG", name: "Кыргызча", rtl: false },
+  { code: "tg-TJ", name: "Тоҷикӣ", rtl: false },
+  { code: "mn-MN", name: "Монгол хэл", rtl: false },
   { code: "th-TH", name: "ไทย (ประเทศไทย)", rtl: false },
+  { code: "lo-LA", name: "ລາວ", rtl: false },
+  { code: "my-MM", name: "မြန်မာဘာသာ", rtl: false },
+  { code: "km-KH", name: "ភាសាខ្មែរ", rtl: false },
   { code: "vi-VN", name: "Tiếng Việt (Việt Nam)", rtl: false },
   { code: "id-ID", name: "Bahasa Indonesia", rtl: false },
   { code: "ms-MY", name: "Bahasa Melayu", rtl: false },
+  { code: "fil-PH", name: "Filipino / Tagalog", rtl: false },
+  { code: "jw-ID", name: "Basa Jawa", rtl: false },
+  { code: "su-ID", name: "Basa Sunda", rtl: false },
   { code: "sw-KE", name: "Kiswahili (Kenya)", rtl: false },
-  { code: "am-ET", name: "አማርኛ (ኢትዮጵያ)", rtl: false }
+  { code: "sw-TZ", name: "Kiswahili (Tanzania)", rtl: false },
+  { code: "am-ET", name: "አማርኛ (ኢትዮጵያ)", rtl: false },
+  { code: "ti-ER", name: "ትግርኛ", rtl: false },
+  { code: "om-ET", name: "Afaan Oromoo", rtl: false },
+  { code: "so-SO", name: "Soomaali", rtl: false },
+  { code: "ha-NG", name: "Hausa", rtl: false },
+  { code: "yo-NG", name: "Yorùbá", rtl: false },
+  { code: "ig-NG", name: "Igbo", rtl: false },
+  { code: "zu-ZA", name: "isiZulu", rtl: false },
+  { code: "xh-ZA", name: "isiXhosa", rtl: false },
+  { code: "af-ZA", name: "Afrikaans", rtl: false },
+  { code: "rw-RW", name: "Kinyarwanda", rtl: false },
+  { code: "mg-MG", name: "Malagasy", rtl: false },
+  { code: "mt-MT", name: "Malti", rtl: false },
+  { code: "ga-IE", name: "Gaeilge", rtl: false },
+  { code: "cy-GB", name: "Cymraeg", rtl: false },
+  { code: "eu-ES", name: "Euskara", rtl: false },
+  { code: "ca-ES", name: "Català", rtl: false },
+  { code: "gl-ES", name: "Galego", rtl: false },
+  { code: "sq-AL", name: "Shqip", rtl: false },
+  { code: "ht-HT", name: "Kreyòl Ayisyen", rtl: false },
+  { code: "qu-PE", name: "Runasimi (Quechua)", rtl: false },
+  { code: "gn-PY", name: "Avañe'ẽ (Guaraní)", rtl: false },
+  { code: "mi-NZ", name: "Te Reo Māori", rtl: false },
+  { code: "sm-WS", name: "Gagana Sāmoa", rtl: false },
+  { code: "to-TO", name: "Lea Fakatonga", rtl: false },
+  { code: "fj-FJ", name: "Vosa Vakaviti", rtl: false },
+  { code: "haw-US", name: "ʻŌlelo Hawaiʻi", rtl: false }
 ];
+
+const UI_TRANSLATIONS = {
+  ar: {
+    searchPlaceholder: "ابحث في المحادثات...",
+    navLibrary: "المكتبة",
+    navPhotos: "الصور",
+    navScheduled: "الطلبات المُجدوَلة",
+    navStudents: "الطلاب",
+    navCustomize: "تخصيص",
+    navColors: "الألوان",
+    historySection: "المحادثات",
+    newChatBtn: "محادثة",
+    modeAdaptive: "المتكيّف",
+    modeAdaptiveSub: "يتكيّف مع سؤالك والصور والمنهج",
+    modeStudy: "شرح ومذاكرة",
+    modeStudySub: "شرح مبسّط خطوة بخطوة وأسئلة",
+    modeAnalysis: "تحليل عميق",
+    modeAnalysisSub: "فحص دقيق للصور والتفاصيل والمقارنات",
+    modeCode: "برمجة وأكواد",
+    modeCodeSub: "كتابة أكواد منظمة وشرح حلول تقنية",
+    tempBannerText: "وضع الرسائل المؤقتة نشط — تُحذف الرسائل تلقائيًا بعد 60 ثانية ولا تُحفظ.",
+    disableTempBtn: "إيقاف",
+    plusPhotos: "الصور",
+    plusCamera: "الكاميرا",
+    plusFiles: "الملفات",
+    plusEditImg: "تعديل الصور",
+    plusEditImgSub: "ضبط السطوع والتباين والتشبع والقلب وحفظ الصورة المعدّلة",
+    plusCreateImg: "طلب رسم / صورة",
+    plusCreateImgSub: "إرسال طلب صورة أو وصف مرئي عند الحاجة فقط",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "الترميز أو الكتابة أو إنشاء الشرائح المنظمة",
+    plusGuided: "التعلّم الموجّه",
+    plusGuidedSub: "شرح خطوة بخطوة واختبارات حسب المنهج المختار",
+    promptPlaceholder: "اسأل KHANKY AI",
+    settingsTitle: "الإعدادات",
+    groupLangTheme: "اللغة والمظهر",
+    langRow: "اللغة",
+    colorsRow: "الأوضاع والألوان",
+    motionTitle: "ميزة تحريك الألوان",
+    motionSub: "الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة",
+    modesSub: "الأوضاع",
+    modeNight: "🌙 الليلي",
+    modeDay: "☀️ النهار",
+    modePurple: "💜 البنفسجي",
+    gradientsSub: "التدرجات والألوان",
+    logoColorsSub: "لون الشعار",
+    groupAssistantVoice: "المساعد والصوت",
+    voiceLangRow: "لغة الصوت والإملاء",
+    voiceLangSub: "تتبع اللغة المختارة أعلاه وتحدّث لغة واجهة الموقع",
+    settingsNewChat: "محادثة جديدة",
+    settingsNewChatSub: "بدء جلسة محادثة جديدة الآن",
+    groupChatsManage: "إدارة المحادثات",
+    clearAllChats: "مسح كل المحادثات",
+    clearAllChatsSub: "حذف جميع المحادثات المحفوظة من المتصفح",
+    profileText: "أنت",
+    langAppliedToast: "تم تحويل لغة الموقع إلى"
+  },
+  en: {
+    searchPlaceholder: "Search chats...",
+    navLibrary: "Library",
+    navPhotos: "Photos",
+    navScheduled: "Scheduled",
+    navStudents: "Students",
+    navCustomize: "Customize",
+    navColors: "Colors",
+    historySection: "Chats",
+    newChatBtn: "New Chat",
+    modeAdaptive: "Adaptive",
+    modeAdaptiveSub: "Adapts to your prompt, images, and curriculum",
+    modeStudy: "Study & Explain",
+    modeStudySub: "Step-by-step simple explanation and questions",
+    modeAnalysis: "Deep Analysis",
+    modeAnalysisSub: "Detailed inspection of images, facts, and comparisons",
+    modeCode: "Coding & Scripts",
+    modeCodeSub: "Structured code and technical explanations",
+    tempBannerText: "Temporary chat mode is active — messages auto-delete after 60s and aren't saved.",
+    disableTempBtn: "Turn off",
+    plusPhotos: "Photos",
+    plusCamera: "Camera",
+    plusFiles: "Files",
+    plusEditImg: "Edit Images",
+    plusEditImgSub: "Adjust brightness, contrast, saturation, flip, and save",
+    plusCreateImg: "Generate Image",
+    plusCreateImgSub: "Request an illustration or visual description when needed",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Write code, documents, or structured slides",
+    plusGuided: "Guided Learning",
+    plusGuidedSub: "Step-by-step lessons and quizzes for your curriculum",
+    promptPlaceholder: "Ask KHANKY AI",
+    settingsTitle: "Settings",
+    groupLangTheme: "Language & Appearance",
+    langRow: "Language",
+    colorsRow: "Modes & Colors",
+    motionTitle: "Color Motion",
+    motionSub: "Logo stays black & white by default and shifts colors when enabled",
+    modesSub: "Modes",
+    modeNight: "🌙 Night",
+    modeDay: "☀️ Day",
+    modePurple: "💜 Purple",
+    gradientsSub: "Gradients & Themes",
+    logoColorsSub: "Logo Color",
+    groupAssistantVoice: "Assistant & Voice",
+    voiceLangRow: "Voice & Dictation Language",
+    voiceLangSub: "Follows the selected language and switches the site UI",
+    settingsNewChat: "New Chat",
+    settingsNewChatSub: "Start a fresh conversation now",
+    groupChatsManage: "Chat Management",
+    clearAllChats: "Clear All Chats",
+    clearAllChatsSub: "Delete all saved chats from your browser",
+    profileText: "You",
+    langAppliedToast: "Site language switched to"
+  },
+  fr: {
+    searchPlaceholder: "Rechercher dans les discussions...",
+    navLibrary: "Bibliothèque",
+    navPhotos: "Photos",
+    navScheduled: "Planifiées",
+    navStudents: "Étudiants",
+    navCustomize: "Personnaliser",
+    navColors: "Couleurs",
+    historySection: "Discussions",
+    newChatBtn: "Nouveau",
+    modeAdaptive: "Adaptatif",
+    modeAdaptiveSub: "S'adapte à votre question, images et programme",
+    modeStudy: "Étude & Explication",
+    modeStudySub: "Explication claire étape par étape et quiz",
+    modeAnalysis: "Analyse approfondie",
+    modeAnalysisSub: "Examen précis des images et comparaisons",
+    modeCode: "Code & Scripts",
+    modeCodeSub: "Code structuré et solutions techniques",
+    tempBannerText: "Mode temporaire actif — les messages sont supprimés après 60 s.",
+    disableTempBtn: "Désactiver",
+    plusPhotos: "Photos",
+    plusCamera: "Caméra",
+    plusFiles: "Fichiers",
+    plusEditImg: "Modifier l'image",
+    plusEditImgSub: "Luminosité, contraste, saturation, retournement et export",
+    plusCreateImg: "Créer une image",
+    plusCreateImgSub: "Demander un visuel ou une description illustrée",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Coder, rédiger ou structurer du contenu",
+    plusGuided: "Apprentissage guidé",
+    plusGuidedSub: "Leçons pas à pas et exercices selon le programme",
+    promptPlaceholder: "Demandez à KHANKY AI",
+    settingsTitle: "Paramètres",
+    groupLangTheme: "Langue et apparence",
+    langRow: "Langue",
+    colorsRow: "Modes et couleurs",
+    motionTitle: "Animation des couleurs",
+    motionSub: "Logo en noir et blanc par défaut, coloré lorsque activé",
+    modesSub: "Modes",
+    modeNight: "🌙 Nuit",
+    modeDay: "☀️ Jour",
+    modePurple: "💜 Violet",
+    gradientsSub: "Dégradés et thèmes",
+    logoColorsSub: "Couleur du logo",
+    groupAssistantVoice: "Assistant et voix",
+    voiceLangRow: "Langue vocale et dictée",
+    voiceLangSub: "Suit la langue choisie et traduit l'interface",
+    settingsNewChat: "Nouvelle discussion",
+    settingsNewChatSub: "Démarrer une nouvelle session maintenant",
+    groupChatsManage: "Gestion des discussions",
+    clearAllChats: "Effacer toutes les discussions",
+    clearAllChatsSub: "Supprimer l'historique enregistré dans le navigateur",
+    profileText: "Vous",
+    langAppliedToast: "Langue du site changée vers"
+  },
+  es: {
+    searchPlaceholder: "Buscar en los chats...",
+    navLibrary: "Biblioteca",
+    navPhotos: "Fotos",
+    navScheduled: "Programados",
+    navStudents: "Estudiantes",
+    navCustomize: "Personalizar",
+    navColors: "Colores",
+    historySection: "Chats",
+    newChatBtn: "Nuevo chat",
+    modeAdaptive: "Adaptativo",
+    modeAdaptiveSub: "Se adapta a tu consulta, imágenes y plan de estudios",
+    modeStudy: "Estudio y explicación",
+    modeStudySub: "Explicación paso a paso y preguntas de repaso",
+    modeAnalysis: "Análisis profundo",
+    modeAnalysisSub: "Revisión detallada de imágenes y comparaciones",
+    modeCode: "Código y desarrollo",
+    modeCodeSub: "Código limpio y soluciones técnicas",
+    tempBannerText: "Modo temporal activo — los mensajes se borran en 60 s y no se guardan.",
+    disableTempBtn: "Desactivar",
+    plusPhotos: "Fotos",
+    plusCamera: "Cámara",
+    plusFiles: "Archivos",
+    plusEditImg: "Editar imágenes",
+    plusEditImgSub: "Ajustar brillo, contraste, saturación, volteo y guardar",
+    plusCreateImg: "Crear imagen",
+    plusCreateImgSub: "Solicitar una imagen o descripción visual",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Escribir código, textos o esquemas organizados",
+    plusGuided: "Aprendizaje guiado",
+    plusGuidedSub: "Explicaciones paso a paso y pruebas según tu plan",
+    promptPlaceholder: "Pregunta a KHANKY AI",
+    settingsTitle: "Ajustes",
+    groupLangTheme: "Idioma y apariencia",
+    langRow: "Idioma",
+    colorsRow: "Modos y colores",
+    motionTitle: "Movimiento de color",
+    motionSub: "El logo es blanco y negro por defecto y cambia al activarse",
+    modesSub: "Modos",
+    modeNight: "🌙 Noche",
+    modeDay: "☀️ Día",
+    modePurple: "💜 Morado",
+    gradientsSub: "Degradados y temas",
+    logoColorsSub: "Color del logo",
+    groupAssistantVoice: "Asistente y voz",
+    voiceLangRow: "Idioma de voz y dictado",
+    voiceLangSub: "Sigue el idioma seleccionado y cambia toda la interfaz",
+    settingsNewChat: "Nuevo chat",
+    settingsNewChatSub: "Iniciar una nueva conversación ahora",
+    groupChatsManage: "Gestión de chats",
+    clearAllChats: "Borrar todos los chats",
+    clearAllChatsSub: "Eliminar todos los chats guardados en el navegador",
+    profileText: "Tú",
+    langAppliedToast: "Idioma del sitio cambiado a"
+  },
+  de: {
+    searchPlaceholder: "Chats durchsuchen...",
+    navLibrary: "Bibliothek",
+    navPhotos: "Fotos",
+    navScheduled: "Geplant",
+    navStudents: "Lernen",
+    navCustomize: "Anpassen",
+    navColors: "Farben",
+    historySection: "Chats",
+    newChatBtn: "Neuer Chat",
+    modeAdaptive: "Adaptiv",
+    modeAdaptiveSub: "Passt sich Frage, Bildern und Lehrplan an",
+    modeStudy: "Lernen & Erklären",
+    modeStudySub: "Schrittweise Erklärung und Übungsfragen",
+    modeAnalysis: "Tiefe Analyse",
+    modeAnalysisSub: "Genaue Prüfung von Bildern und Details",
+    modeCode: "Code & Technik",
+    modeCodeSub: "Strukturierter Code und technische Lösungen",
+    tempBannerText: "Temporärer Modus aktiv — Nachrichten werden nach 60 Sek. gelöscht.",
+    disableTempBtn: "Aus",
+    plusPhotos: "Fotos",
+    plusCamera: "Kamera",
+    plusFiles: "Dateien",
+    plusEditImg: "Bilder bearbeiten",
+    plusEditImgSub: "Helligkeit, Kontrast, Sättigung, Spiegeln und Speichern",
+    plusCreateImg: "Bild anfordern",
+    plusCreateImgSub: "Visuelle Darstellung oder Beschreibung anfordern",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Code, Texte oder strukturierte Übersichten erstellen",
+    plusGuided: "Geführtes Lernen",
+    plusGuidedSub: "Schritt-für-Schritt-Hilfe und Tests nach Lehrplan",
+    promptPlaceholder: "Frag KHANKY AI",
+    settingsTitle: "Einstellungen",
+    groupLangTheme: "Sprache & Darstellung",
+    langRow: "Sprache",
+    colorsRow: "Modi & Farben",
+    motionTitle: "Farbbewegung",
+    motionSub: "Standardmäßig schwarz-weiß; wechselt Farben bei Aktivierung",
+    modesSub: "Modi",
+    modeNight: "🌙 Nacht",
+    modeDay: "☀️ Tag",
+    modePurple: "💜 Violett",
+    gradientsSub: "Verläufe & Themen",
+    logoColorsSub: "Logofarbe",
+    groupAssistantVoice: "Assistent & Sprache",
+    voiceLangRow: "Sprach- & Diktatsprache",
+    voiceLangSub: "Folgt der gewählten Sprache und übersetzt die Oberfläche",
+    settingsNewChat: "Neuer Chat",
+    settingsNewChatSub: "Jetzt einen neuen Chat starten",
+    groupChatsManage: "Chat-Verwaltung",
+    clearAllChats: "Alle Chats löschen",
+    clearAllChatsSub: "Alle gespeicherten Chats im Browser entfernen",
+    profileText: "Du",
+    langAppliedToast: "Seitensprache geändert auf"
+  }
+};
+
+function getUiBundle(langCode) {
+  const base = (langCode || "ar-EG").split("-")[0].toLowerCase();
+  if (UI_TRANSLATIONS[base]) return UI_TRANSLATIONS[base];
+  return {
+    ...UI_TRANSLATIONS.en,
+    langAppliedToast: "Language / اللغة"
+  };
+}
 
 let currentVoiceLang = localStorage.getItem(STORAGE_LANG_KEY) || "ar-EG";
 if (!WORLD_LANGUAGES.some(l => l.code === currentVoiceLang)) currentVoiceLang = "ar-EG";
+
+function translateInterfaceToLanguage(langObj) {
+  const t = getUiBundle(langObj.code);
+  const setTxt = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+  const setPh = (sel, val) => { const el = document.querySelector(sel); if (el) el.placeholder = val; };
+
+  setPh("#chatSearch", t.searchPlaceholder);
+  setTxt("#lblNavLibrary", t.navLibrary);
+  setTxt("#lblNavPhotos", t.navPhotos);
+  setTxt("#lblNavScheduled", t.navScheduled);
+  setTxt("#lblNavStudents", t.navStudents);
+  setTxt("#lblNavCustomize", t.navCustomize);
+  setTxt("#lblNavColors", t.navColors);
+  setTxt("#lblHistorySection", t.historySection);
+  setTxt("#lblNewChatBtn", t.newChatBtn);
+
+  setTxt("#modeTitleAdaptive", t.modeAdaptive);
+  setTxt("#modeSubAdaptive", t.modeAdaptiveSub);
+  setTxt("#modeTitleStudy", t.modeStudy);
+  setTxt("#modeSubStudy", t.modeStudySub);
+  setTxt("#modeTitleAnalysis", t.modeAnalysis);
+  setTxt("#modeSubAnalysis", t.modeAnalysisSub);
+  setTxt("#modeTitleCode", t.modeCode);
+  setTxt("#modeSubCode", t.modeCodeSub);
+
+  const curModeObj = ASSISTANT_MODES[currentAssistantMode];
+  if (curModeObj) {
+    const modeMap = {
+      adaptive: t.modeAdaptive,
+      study: t.modeStudy,
+      analysis: t.modeAnalysis,
+      code: t.modeCode
+    };
+    setTxt("#currentModeLabel", modeMap[currentAssistantMode] || curModeObj.label);
+  }
+
+  setTxt("#tempBannerText", t.tempBannerText);
+  setTxt("#disableTempBtn", t.disableTempBtn);
+
+  setTxt("#lblPlusPhotos", t.plusPhotos);
+  setTxt("#lblPlusCamera", t.plusCamera);
+  setTxt("#lblPlusFiles", t.plusFiles);
+  setTxt("#lblPlusEditImg", t.plusEditImg);
+  setTxt("#lblPlusEditImgSub", t.plusEditImgSub);
+  setTxt("#lblPlusCreateImg", t.plusCreateImg);
+  setTxt("#lblPlusCreateImgSub", t.plusCreateImgSub);
+  setTxt("#lblPlusCanvas", t.plusCanvas);
+  setTxt("#lblPlusCanvasSub", t.plusCanvasSub);
+  setTxt("#lblPlusGuided", t.plusGuided);
+  setTxt("#lblPlusGuidedSub", t.plusGuidedSub);
+
+  setPh("#prompt", t.promptPlaceholder);
+
+  setTxt("#lblSettingsTitle", t.settingsTitle);
+  setTxt("#lblGroupLangTheme", t.groupLangTheme);
+  setTxt("#lblLangRow", t.langRow);
+  setTxt("#lblColorsRow", t.colorsRow);
+  setTxt("#lblMotionTitle", t.motionTitle);
+  setTxt("#lblMotionSub", t.motionSub);
+  setTxt("#lblModesSub", t.modesSub);
+  setTxt("#pillModeNight", t.modeNight);
+  setTxt("#pillModeDay", t.modeDay);
+  setTxt("#pillModePurple", t.modePurple);
+  setTxt("#lblGradientsSub", t.gradientsSub);
+  setTxt("#lblLogoColorsSub", t.logoColorsSub);
+  setTxt("#lblGroupAssistantVoice", t.groupAssistantVoice);
+  setTxt("#lblVoiceLangRow", t.voiceLangRow);
+  setTxt("#lblVoiceLangSub", t.voiceLangSub);
+  setTxt("#lblSettingsNewChat", t.settingsNewChat);
+  setTxt("#lblSettingsNewChatSub", t.settingsNewChatSub);
+  setTxt("#lblGroupChatsManage", t.groupChatsManage);
+  setTxt("#lblClearAllChats", t.clearAllChats);
+  setTxt("#lblClearAllChatsSub", t.clearAllChatsSub);
+
+  const fb = document.querySelector("#profileFallbackText");
+  if (fb) fb.textContent = t.profileText;
+}
 
 function applyWorldLanguage(langCode, showMsg = false) {
   const found = WORLD_LANGUAGES.find(l => l.code === langCode) || WORLD_LANGUAGES[0];
@@ -1206,13 +1664,20 @@ function applyWorldLanguage(langCode, showMsg = false) {
   try { localStorage.setItem(STORAGE_LANG_KEY, currentVoiceLang); } catch (e) {}
   document.documentElement.lang = found.code.split("-")[0] || "ar";
   document.documentElement.dir = found.rtl ? "rtl" : "ltr";
+
+  translateInterfaceToLanguage(found);
+
   const subEl = document.querySelector("#currentLangSub");
   if (subEl) subEl.textContent = `${found.name} — ${found.code}`;
   const badgeEl = document.querySelector("#voiceLangBadge");
   if (badgeEl) badgeEl.textContent = found.code;
   const selEl = document.querySelector("#worldLangSelect");
   if (selEl && selEl.value !== found.code) selEl.value = found.code;
-  if (showMsg) toast(`تم ضبط اللغة على: ${found.name}`);
+
+  if (showMsg) {
+    const t = getUiBundle(found.code);
+    toast(`${t.langAppliedToast}: ${found.name}`);
+  }
 }
 
 function populateWorldLanguageSelect() {
@@ -1245,13 +1710,14 @@ function hydrateProfileAvatar() {
   if (userProfileAvatar) {
     btn.innerHTML = `<img src="${userProfileAvatar}" alt="صورة الحساب">`;
   } else {
-    btn.innerHTML = `<span id="profileFallbackText">أنت</span>`;
+    const t = getUiBundle(currentVoiceLang);
+    btn.innerHTML = `<span id="profileFallbackText">${t.profileText}</span>`;
   }
   document.querySelectorAll(".msg.user .avatar").forEach(av => {
     if (userProfileAvatar) {
       av.innerHTML = `<img src="${userProfileAvatar}" alt="أنت">`;
     } else {
-      av.textContent = "أنت";
+      av.textContent = getUiBundle(currentVoiceLang).profileText;
     }
   });
 }
@@ -2039,7 +2505,9 @@ document.querySelectorAll(".mode-option-item").forEach(btn => {
     const modeKey = btn.getAttribute("data-assistant-mode") || "adaptive";
     if (!ASSISTANT_MODES[modeKey]) return;
     currentAssistantMode = modeKey;
-    $("#currentModeLabel").textContent = ASSISTANT_MODES[modeKey].label;
+    const t = getUiBundle(currentVoiceLang);
+    const modeMap = { adaptive: t.modeAdaptive, study: t.modeStudy, analysis: t.modeAnalysis, code: t.modeCode };
+    $("#currentModeLabel").textContent = modeMap[modeKey] || ASSISTANT_MODES[modeKey].label;
     document.querySelectorAll(".mode-option-item").forEach(item => {
       const active = item.getAttribute("data-assistant-mode") === modeKey;
       item.classList.toggle("active", active);
@@ -2048,7 +2516,7 @@ document.querySelectorAll(".mode-option-item").forEach(btn => {
     });
     $("#modeDropdown").classList.remove("open");
     $("#modePickerBtn").setAttribute("aria-expanded", "false");
-    toast(`الوضع الحالي: ${ASSISTANT_MODES[modeKey].label}`);
+    toast(`${modeMap[modeKey] || ASSISTANT_MODES[modeKey].label}`);
   };
 });
 
@@ -2738,7 +3206,7 @@ function addMessage(role, text, imgs = []) {
     if (userProfileAvatar) {
       av.innerHTML = `<img src="${userProfileAvatar}" alt="أنت">`;
     } else {
-      av.textContent = "أنت";
+      av.textContent = getUiBundle(currentVoiceLang).profileText;
     }
   } else {
     av.appendChild(createLogoElement());
@@ -2927,7 +3395,7 @@ $("#chatForm").addEventListener("submit", async e => {
 
   try {
     const activeLangObj = WORLD_LANGUAGES.find(l => l.code === currentVoiceLang) || WORLD_LANGUAGES[0];
-    let sys = `أنت KHANKY AI من إنشاء زياد الخانكي. أجب بلغة المستخدم أو باللغة المختارة (${activeLangObj.name}) وبمنطق مباشر مرتبط بسؤال المستخدم فقط. لا تقحم مواضيع دراسية أو دروساً لم يطلبها المستخدم. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.`;
+    let sys = `أنت KHANKY AI من إنشاء زياد الخانكي. أجب باللغة المختارة (${activeLangObj.name}) وبمنطق مباشر مرتبط بسؤال المستخدم فقط. لا تقحم مواضيع دراسية أو دروساً لم يطلبها المستخدم. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.`;
     const modeCfg = ASSISTANT_MODES[currentAssistantMode] || ASSISTANT_MODES.adaptive;
     sys += ` وضع المساعد الحالي (${modeCfg.label}): ${modeCfg.prompt}`;
     const effCurr = getEffectiveCurriculumName();
