@@ -298,7 +298,10 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .settings-body{width:min(760px,100%);margin:0 auto;padding:24px 18px 40px;display:grid;gap:22px}
 .settings-group-title{font-size:13px;font-weight:750;color:var(--muted);margin-bottom:8px;padding:0 4px}
 .settings-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.settings-color-box{padding:16px 18px;display:grid;gap:12px}
+.settings-color-box{padding:16px 18px;display:none;gap:12px;border-top:1px solid var(--line)}
+.settings-color-box.open{display:grid}
+.settings-accordion-arrow{display:inline-block;transition:transform .2s ease}
+.settings-accordion-arrow.open{transform:rotate(180deg)}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:start;transition:background .15s ease}
 .settings-row:last-child{border-bottom:0}
 button.settings-row:hover{background:#ffffff07}
@@ -312,7 +315,7 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي الشفاف + الشرطتان جنب الشعار + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب */
+/* الشريط العلوي الشفاف */
 .topbar{
   min-height:68px;
   border-bottom:0;
@@ -840,10 +843,10 @@ html.light-mode body.color-motion-active .avatar svg{
   <header class="topbar">
     <div class="topbar-start">
       <div class="brand">
-        <div class="mark" data-logo-slot></div>
         <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
           <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
         </button>
+        <div class="mark" data-logo-slot></div>
         <span>KHANKY AI</span>
       </div>
       <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false">
@@ -1030,13 +1033,19 @@ html.light-mode body.color-motion-active .avatar svg{
           </div>
           <select class="settings-select" id="worldLangSelect" aria-label="اختر لغة العالم"></select>
         </div>
-        <div class="settings-color-box" id="settingsColorControls">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+
+        <button class="settings-row" id="toggleColorsAccordion" type="button" aria-expanded="false">
+          <div class="settings-row-info">
+            <span class="settings-row-ico">🎨</span>
             <div>
               <div class="settings-row-label" id="lblColorsRow">الأوضاع والألوان</div>
               <div class="settings-row-sub" id="currentThemeSub">الوضع الليلي • النيلي الليلي</div>
             </div>
           </div>
+          <span class="settings-row-action"><span class="settings-accordion-arrow" id="colorsAccordionArrow">▾</span></span>
+        </button>
+
+        <div class="settings-color-box" id="settingsColorControls">
           <div class="motion-toggle-box">
             <div>
               <div class="motion-toggle-title" id="lblMotionTitle">ميزة تحريك الألوان</div>
@@ -1333,6 +1342,8 @@ const UI_TRANSLATIONS = {
     colorsRow: "الأوضاع والألوان",
     motionTitle: "ميزة تحريك الألوان",
     motionSub: "الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة",
+    motionOn: "مفعّلة",
+    motionOff: "متوقفة",
     modesSub: "الأوضاع",
     modeNight: "🌙 الليلي",
     modeDay: "☀️ النهار",
@@ -1348,7 +1359,10 @@ const UI_TRANSLATIONS = {
     clearAllChats: "مسح كل المحادثات",
     clearAllChatsSub: "حذف جميع المحادثات المحفوظة من المتصفح",
     profileText: "أنت",
-    langAppliedToast: "تم تحويل لغة الموقع إلى"
+    copyBtn: "نسخ",
+    listenBtn: "استمع",
+    langAppliedToast: "تم تحويل لغة الموقع إلى",
+    modePrefix: "الوضع"
   },
   en: {
     searchPlaceholder: "Search chats...",
@@ -1388,6 +1402,8 @@ const UI_TRANSLATIONS = {
     colorsRow: "Modes & Colors",
     motionTitle: "Color Motion",
     motionSub: "Logo stays black & white by default and shifts colors when enabled",
+    motionOn: "On",
+    motionOff: "Off",
     modesSub: "Modes",
     modeNight: "🌙 Night",
     modeDay: "☀️ Day",
@@ -1403,7 +1419,10 @@ const UI_TRANSLATIONS = {
     clearAllChats: "Clear All Chats",
     clearAllChatsSub: "Delete all saved chats from your browser",
     profileText: "You",
-    langAppliedToast: "Site language switched to"
+    copyBtn: "Copy",
+    listenBtn: "Listen",
+    langAppliedToast: "Site language switched to",
+    modePrefix: "Mode"
   },
   fr: {
     searchPlaceholder: "Rechercher dans les discussions...",
@@ -1443,6 +1462,8 @@ const UI_TRANSLATIONS = {
     colorsRow: "Modes et couleurs",
     motionTitle: "Animation des couleurs",
     motionSub: "Logo en noir et blanc par défaut, coloré lorsque activé",
+    motionOn: "Activée",
+    motionOff: "Désactivée",
     modesSub: "Modes",
     modeNight: "🌙 Nuit",
     modeDay: "☀️ Jour",
@@ -1458,7 +1479,10 @@ const UI_TRANSLATIONS = {
     clearAllChats: "Effacer toutes les discussions",
     clearAllChatsSub: "Supprimer l'historique enregistré dans le navigateur",
     profileText: "Vous",
-    langAppliedToast: "Langue du site changée vers"
+    copyBtn: "Copier",
+    listenBtn: "Écouter",
+    langAppliedToast: "Langue du site changée vers",
+    modePrefix: "Mode"
   },
   es: {
     searchPlaceholder: "Buscar en los chats...",
@@ -1498,6 +1522,8 @@ const UI_TRANSLATIONS = {
     colorsRow: "Modos y colores",
     motionTitle: "Movimiento de color",
     motionSub: "El logo es blanco y negro por defecto y cambia al activarse",
+    motionOn: "Activado",
+    motionOff: "Apagado",
     modesSub: "Modos",
     modeNight: "🌙 Noche",
     modeDay: "☀️ Día",
@@ -1513,7 +1539,10 @@ const UI_TRANSLATIONS = {
     clearAllChats: "Borrar todos los chats",
     clearAllChatsSub: "Eliminar todos los chats guardados en el navegador",
     profileText: "Tú",
-    langAppliedToast: "Idioma del sitio cambiado a"
+    copyBtn: "Copiar",
+    listenBtn: "Escuchar",
+    langAppliedToast: "Idioma del sitio cambiado a",
+    modePrefix: "Modo"
   },
   de: {
     searchPlaceholder: "Chats durchsuchen...",
@@ -1553,6 +1582,8 @@ const UI_TRANSLATIONS = {
     colorsRow: "Modi & Farben",
     motionTitle: "Farbbewegung",
     motionSub: "Standardmäßig schwarz-weiß; wechselt Farben bei Aktivierung",
+    motionOn: "An",
+    motionOff: "Aus",
     modesSub: "Modi",
     modeNight: "🌙 Nacht",
     modeDay: "☀️ Tag",
@@ -1568,7 +1599,10 @@ const UI_TRANSLATIONS = {
     clearAllChats: "Alle Chats löschen",
     clearAllChatsSub: "Alle gespeicherten Chats im Browser entfernen",
     profileText: "Du",
-    langAppliedToast: "Seitensprache geändert auf"
+    copyBtn: "Kopieren",
+    listenBtn: "Anhören",
+    langAppliedToast: "Seitensprache geändert auf",
+    modePrefix: "Modus"
   }
 };
 
@@ -1581,8 +1615,150 @@ function getUiBundle(langCode) {
   };
 }
 
+const DISPLAY_MODES = {
+  night: { name: "الليلي", nameEn: "Night", light: false },
+  day: { name: "النهار", nameEn: "Day", light: true },
+  purple: { name: "البنفسجي", nameEn: "Purple", light: false }
+};
+
+const COLOR_THEMES = {
+  gemini_blue: {
+    name: "النيلي الليلي",
+    nameEn: "Night Indigo",
+    dot: "#2554ff",
+    rgb: "26, 58, 168",
+    darkBg: "#06070c",
+    darkPanel: "#141928",
+    darkSoft: "#292b4b",
+    brand: "#8586ff",
+    lightBg: "#f2f5fc",
+    lightPanel: "#ffffff"
+  },
+  midnight_violet: {
+    name: "البنفسجي الفخم",
+    nameEn: "Midnight Violet",
+    dot: "#8b5cf6",
+    rgb: "109, 40, 217",
+    darkBg: "#08070e",
+    darkPanel: "#181529",
+    darkSoft: "#2e2449",
+    brand: "#a78bfa",
+    lightBg: "#f6f3ff",
+    lightPanel: "#ffffff"
+  },
+  emerald_night: {
+    name: "الزمردي الليلي",
+    nameEn: "Emerald Night",
+    dot: "#10b981",
+    rgb: "16, 185, 129",
+    darkBg: "#060b09",
+    darkPanel: "#12211c",
+    darkSoft: "#1d3830",
+    brand: "#34d399",
+    lightBg: "#f1faf6",
+    lightPanel: "#ffffff"
+  },
+  rose_dusk: {
+    name: "الوردي الغسقي",
+    nameEn: "Rose Dusk",
+    dot: "#ec4899",
+    rgb: "219, 39, 119",
+    darkBg: "#0c070a",
+    darkPanel: "#21141c",
+    darkSoft: "#3c2130",
+    brand: "#f472b6",
+    lightBg: "#fdf2f8",
+    lightPanel: "#ffffff"
+  },
+  amber_glow: {
+    name: "الكهرماني الدافئ",
+    nameEn: "Amber Glow",
+    dot: "#f59e0b",
+    rgb: "217, 119, 6",
+    darkBg: "#0b0906",
+    darkPanel: "#1f1b13",
+    darkSoft: "#3a2e1c",
+    brand: "#fbbf24",
+    lightBg: "#fffbeb",
+    lightPanel: "#ffffff"
+  },
+  classic_slate: {
+    name: "الداكن الكلاسيكي",
+    nameEn: "Classic Slate",
+    dot: "#64748b",
+    rgb: "71, 85, 105",
+    darkBg: "#111522",
+    darkPanel: "#191f30",
+    darkSoft: "#292b4b",
+    brand: "#8586ff",
+    lightBg: "#f5f7fb",
+    lightPanel: "#ffffff"
+  },
+  obsidian_black: {
+    name: "الأسود",
+    nameEn: "Obsidian Black",
+    dot: "#000000",
+    rgb: "105, 105, 105",
+    darkBg: "#000000",
+    darkPanel: "#0c0c0c",
+    darkSoft: "#1d1d1d",
+    brand: "#e5e7eb",
+    lightBg: "#f3f4f6",
+    lightPanel: "#ffffff"
+  },
+  crimson_red: {
+    name: "الأحمر",
+    nameEn: "Crimson Red",
+    dot: "#ef4444",
+    rgb: "220, 38, 38",
+    darkBg: "#0d0506",
+    darkPanel: "#1d1012",
+    darkSoft: "#381b20",
+    brand: "#f87171",
+    lightBg: "#fef2f2",
+    lightPanel: "#ffffff"
+  }
+};
+
+const LOGO_COLOR_PRESETS = {
+  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#111827" },
+  silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#f8fafc", mid: "#94a3b8", lo: "#475569" },
+  violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95" },
+  cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985" },
+  emerald: { label: "زمردي", labelEn: "Emerald", dot: "#34d399", hi: "#d1fae5", mid: "#10b981", lo: "#065f46" },
+  rose: { label: "وردي", labelEn: "Rose", dot: "#f472b6", hi: "#fce7f3", mid: "#ec4899", lo: "#831843" },
+  amber: { label: "كهرماني", labelEn: "Amber", dot: "#fbbf24", hi: "#fef3c7", mid: "#f59e0b", lo: "#78350f" }
+};
+
+function isArabicLang() {
+  return (currentVoiceLang || "ar-EG").startsWith("ar");
+}
+
+function getModeLabel(key) {
+  const m = DISPLAY_MODES[key] || DISPLAY_MODES.night;
+  return isArabicLang() ? m.name : m.nameEn;
+}
+
+function getThemeLabel(key) {
+  const t = COLOR_THEMES[key] || COLOR_THEMES.gemini_blue;
+  return isArabicLang() ? t.name : t.nameEn;
+}
+
+function getLogoLabel(key) {
+  const l = LOGO_COLOR_PRESETS[key] || LOGO_COLOR_PRESETS.auto;
+  return isArabicLang() ? l.label : l.labelEn;
+}
+
 let currentVoiceLang = localStorage.getItem(STORAGE_LANG_KEY) || "ar-EG";
 if (!WORLD_LANGUAGES.some(l => l.code === currentVoiceLang)) currentVoiceLang = "ar-EG";
+
+let currentAssistantMode = "adaptive";
+const ASSISTANT_MODES = {
+  adaptive: { label: "المتكيّف", prompt: "أجب بأسلوب متكيّف وواضح حسب طبيعة السؤال أو الصورة." },
+  study: { label: "شرح ومذاكرة", prompt: "اشرح بنقاط منظمة وبسيطة واختتم بسؤال مراجعة قصير." },
+  analysis: { label: "تحليل عميق", prompt: "حلل التفاصيل بدقة واذكر الملاحظات والنتائج بوضوح." },
+  code: { label: "برمجة وأكواد", prompt: "ركّز على الحلول البرمجية والأكواد الواضحة مع شرح مختصر." }
+};
 
 function translateInterfaceToLanguage(langObj) {
   const t = getUiBundle(langObj.code);
@@ -1606,18 +1782,10 @@ function translateInterfaceToLanguage(langObj) {
   setTxt("#modeTitleAnalysis", t.modeAnalysis);
   setTxt("#modeSubAnalysis", t.modeAnalysisSub);
   setTxt("#modeTitleCode", t.modeCode);
-  setTxt("#modeSubCode", t.modeSubCode);
+  setTxt("#modeSubCode", t.modeCodeSub);
 
-  const curModeObj = ASSISTANT_MODES[currentAssistantMode];
-  if (curModeObj) {
-    const modeMap = {
-      adaptive: t.modeAdaptive,
-      study: t.modeStudy,
-      analysis: t.modeAnalysis,
-      code: t.modeCode
-    };
-    setTxt("#currentModeLabel", modeMap[currentAssistantMode] || curModeObj.label);
-  }
+  const modeMap = { adaptive: t.modeAdaptive, study: t.modeStudy, analysis: t.modeAnalysis, code: t.modeCode };
+  setTxt("#currentModeLabel", modeMap[currentAssistantMode] || t.modeAdaptive);
 
   setTxt("#tempBannerText", t.tempBannerText);
   setTxt("#disableTempBtn", t.disableTempBtn);
@@ -1657,6 +1825,13 @@ function translateInterfaceToLanguage(langObj) {
   setTxt("#lblClearAllChats", t.clearAllChats);
   setTxt("#lblClearAllChatsSub", t.clearAllChatsSub);
 
+  setTxt("#currentThemeSub", `${t.modePrefix} ${getModeLabel(currentModeKey)} • ${getThemeLabel(currentThemeKey)}`);
+  const sMotionBtn = document.querySelector("#settingsMotionSwitchBtn");
+  if (sMotionBtn) sMotionBtn.textContent = colorMotionEnabled ? t.motionOn : t.motionOff;
+
+  document.querySelectorAll(".msg-copy-btn").forEach(b => b.textContent = t.copyBtn);
+  document.querySelectorAll(".msg-listen-btn").forEach(b => b.textContent = t.listenBtn);
+
   const fb = document.querySelector("#profileFallbackText");
   if (fb) fb.textContent = t.profileText;
 }
@@ -1669,6 +1844,7 @@ function applyWorldLanguage(langCode, showMsg = false) {
   document.documentElement.dir = found.rtl ? "rtl" : "ltr";
 
   translateInterfaceToLanguage(found);
+  renderSettingsColorControls();
 
   const subEl = document.querySelector("#currentLangSub");
   if (subEl) subEl.textContent = `${found.name} — ${found.code}`;
@@ -1691,21 +1867,11 @@ function populateWorldLanguageSelect() {
   sel.onchange = e => applyWorldLanguage(e.target.value, true);
 }
 
-const ASSISTANT_MODES = {
-  adaptive: { label: "المتكيّف", prompt: "أجب بأسلوب متكيّف وواضح حسب طبيعة السؤال أو الصورة." },
-  study: { label: "شرح ومذاكرة", prompt: "اشرح بنقاط منظمة وبسيطة واختتم بسؤال مراجعة قصير." },
-  analysis: { label: "تحليل عميق", prompt: "حلل التفاصيل بدقة واذكر الملاحظات والنتائج بوضوح." },
-  code: { label: "برمجة وأكواد", prompt: "ركّز على الحلول البرمجية والأكواد الواضحة مع شرح مختصر." }
-};
-
-let currentAssistantMode = "adaptive";
 let tempMessagesEnabled = false;
 let tempExpiryTimer = null;
 let userProfileAvatar = "";
 
-try {
-  userProfileAvatar = localStorage.getItem(STORAGE_AVATAR_KEY) || "";
-} catch (e) {}
+try { userProfileAvatar = localStorage.getItem(STORAGE_AVATAR_KEY) || ""; } catch (e) {}
 
 function hydrateProfileAvatar() {
   const btn = document.querySelector("#profileAvatarBtn");
@@ -1726,10 +1892,7 @@ function hydrateProfileAvatar() {
 }
 
 function scheduleTempMessageCleanup() {
-  if (tempExpiryTimer) {
-    clearTimeout(tempExpiryTimer);
-    tempExpiryTimer = null;
-  }
+  if (tempExpiryTimer) { clearTimeout(tempExpiryTimer); tempExpiryTimer = null; }
   if (!tempMessagesEnabled) return;
   tempExpiryTimer = setTimeout(() => {
     const msgs = document.querySelector("#messages");
@@ -1751,23 +1914,10 @@ function setTempMessagesMode(enabled, showMsg = false) {
     scheduleTempMessageCleanup();
     if (showMsg) toast("تم تفعيل الرسائل المؤقتة (تُحذف بعد 60 ثانية)");
   } else {
-    if (tempExpiryTimer) {
-      clearTimeout(tempExpiryTimer);
-      tempExpiryTimer = null;
-    }
+    if (tempExpiryTimer) { clearTimeout(tempExpiryTimer); tempExpiryTimer = null; }
     if (showMsg) toast("تم إيقاف وضع الرسائل المؤقتة");
   }
 }
-
-const LOGO_COLOR_PRESETS = {
-  auto: { label: "أبيض وأسود ثابت", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#111827" },
-  silver: { label: "فضي ناعم", dot: "#cbd5e1", hi: "#f8fafc", mid: "#94a3b8", lo: "#475569" },
-  violet: { label: "بنفسجي", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95" },
-  cyan: { label: "سماوي", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985" },
-  emerald: { label: "زمردي", dot: "#34d399", hi: "#d1fae5", mid: "#10b981", lo: "#065f46" },
-  rose: { label: "وردي", dot: "#f472b6", hi: "#fce7f3", mid: "#ec4899", lo: "#831843" },
-  amber: { label: "كهرماني", dot: "#fbbf24", hi: "#fef3c7", mid: "#f59e0b", lo: "#78350f" }
-};
 
 let currentLogoColorKey = localStorage.getItem(STORAGE_LOGO_COLOR_KEY) || "auto";
 if (!LOGO_COLOR_PRESETS[currentLogoColorKey]) currentLogoColorKey = "auto";
@@ -1806,9 +1956,7 @@ let heroAutoHideTimer = null;
 let heroFadeTimer = null;
 
 function pickGreetingPhrase(advance = false) {
-  if (advance) {
-    greetingIndex = (greetingIndex + 1) % GREETING_PHRASES.length;
-  }
+  if (advance) greetingIndex = (greetingIndex + 1) % GREETING_PHRASES.length;
   const el = document.querySelector("#heroGreeting");
   if (el) el.textContent = GREETING_PHRASES[greetingIndex];
 }
@@ -1828,9 +1976,7 @@ function scheduleHeroAutoHide() {
     const activeMsgs = document.querySelector("#messages");
     if (!activeMsgs || activeMsgs.children.length > 0) return;
     hero.classList.add("fading");
-    heroFadeTimer = setTimeout(() => {
-      hero.classList.add("hidden");
-    }, 900);
+    heroFadeTimer = setTimeout(() => { hero.classList.add("hidden"); }, 900);
   }, 20000);
 }
 
@@ -1838,14 +1984,11 @@ function syncWelcomeHero(resetTimer = false) {
   const hero = document.querySelector("#welcomeHero");
   const msgs = document.querySelector("#messages");
   if (!hero || !msgs) return;
-  const hasMsgs = msgs.children.length > 0;
-  if (hasMsgs) {
+  if (msgs.children.length > 0) {
     clearHeroTimers();
     hero.classList.add("hidden");
     hero.classList.remove("fading");
-  } else if (resetTimer) {
-    scheduleHeroAutoHide();
-  } else if (!hero.classList.contains("hidden") && !heroAutoHideTimer) {
+  } else if (resetTimer || (!hero.classList.contains("hidden") && !heroAutoHideTimer)) {
     scheduleHeroAutoHide();
   }
 }
@@ -1856,7 +1999,6 @@ let logoProcessingPromise = null;
 function removeBlackBackgroundFromImage(src) {
   if (transparentLogoDataUrl) return Promise.resolve(transparentLogoDataUrl);
   if (logoProcessingPromise) return logoProcessingPromise;
-
   logoProcessingPromise = new Promise(resolve => {
     try {
       const img = new Image();
@@ -1871,41 +2013,27 @@ function removeBlackBackgroundFromImage(src) {
           const w = Math.round(origW * scale);
           const h = Math.round(origH * scale);
           const c = document.createElement("canvas");
-          c.width = w;
-          c.height = h;
+          c.width = w; c.height = h;
           const ctx = c.getContext("2d");
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = "high";
           ctx.drawImage(img, 0, 0, w, h);
           const imageData = ctx.getImageData(0, 0, w, h);
           const data = imageData.data;
-
           for (let i = 0; i < data.length; i += 4) {
-            const r = data[i];
-            const g = data[i + 1];
-            const b = data[i + 2];
-            const maxCh = Math.max(r, g, b);
-            if (maxCh <= 22) {
-              data[i + 3] = 0;
-            } else if (maxCh < 72) {
-              const alphaRatio = (maxCh - 22) / (72 - 22);
-              data[i + 3] = Math.round(data[i + 3] * Math.min(1, Math.max(0, alphaRatio)));
-            }
+            const maxCh = Math.max(data[i], data[i + 1], data[i + 2]);
+            if (maxCh <= 22) data[i + 3] = 0;
+            else if (maxCh < 72) data[i + 3] = Math.round(data[i + 3] * ((maxCh - 22) / 50));
           }
           ctx.putImageData(imageData, 0, 0);
           transparentLogoDataUrl = c.toDataURL("image/png");
           resolve(transparentLogoDataUrl);
-        } catch (err) {
-          resolve("");
-        }
+        } catch (err) { resolve(""); }
       };
       img.onerror = () => resolve("");
       img.src = src;
-    } catch (e) {
-      resolve("");
-    }
+    } catch (e) { resolve(""); }
   });
-
   return logoProcessingPromise;
 }
 
@@ -1928,16 +2056,21 @@ function hydrateLogoSlots() {
   });
   removeBlackBackgroundFromImage("./0055420dfc7a184045282417c9591088.jpg?v=5").then(cleanedUrl => {
     if (!cleanedUrl) return;
-    document.querySelectorAll("[data-logo-slot] img").forEach(im => {
-      im.src = cleanedUrl;
-    });
+    document.querySelectorAll("[data-logo-slot] img").forEach(im => { im.src = cleanedUrl; });
   });
 }
+
+let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
+if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
+let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
+if (!COLOR_THEMES[currentThemeKey]) currentThemeKey = "gemini_blue";
+let colorMotionEnabled = localStorage.getItem(STORAGE_MOTION_KEY) === "true";
+let shadeCycleTimer = null;
+let shadeCycleIdx = 0;
 
 function applyLogoColor(colorKey, showMsg = false) {
   currentLogoColorKey = colorKey in LOGO_COLOR_PRESETS ? colorKey : "auto";
   try { localStorage.setItem(STORAGE_LOGO_COLOR_KEY, currentLogoColorKey); } catch (e) {}
-
   const rootStyle = document.documentElement.style;
   if (!colorMotionEnabled) {
     rootStyle.setProperty("--logo-hi", "#f8fafc");
@@ -1946,20 +2079,174 @@ function applyLogoColor(colorKey, showMsg = false) {
     rootStyle.setProperty("--motion-hue", "0deg");
   } else {
     const preset = LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.violet;
-    rootStyle.setProperty("--logo-hi", preset.hi || "#f8fafc");
-    rootStyle.setProperty("--logo-mid", preset.mid || "#8586ff");
-    rootStyle.setProperty("--logo-lo", preset.lo || "#312e81");
+    rootStyle.setProperty("--logo-hi", preset.hi);
+    rootStyle.setProperty("--logo-mid", preset.mid);
+    rootStyle.setProperty("--logo-lo", preset.lo);
   }
-
   document.querySelectorAll(".logo-color-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-logo-color") === currentLogoColorKey);
   });
-
-  if (showMsg) {
-    const presetLabel = LOGO_COLOR_PRESETS[currentLogoColorKey]?.label || "أبيض وأسود ثابت";
-    toast(`تم ضبط الشعار على: ${presetLabel}`);
-  }
+  if (showMsg) toast(getLogoLabel(currentLogoColorKey));
 }
+
+function stopShadeCycle() { if (shadeCycleTimer) { clearInterval(shadeCycleTimer); shadeCycleTimer = null; } }
+function startShadeCycle() {
+  stopShadeCycle();
+  const list = ["amber_glow", "gemini_blue", "emerald_night", "rose_dusk", "crimson_red", "classic_slate"];
+  shadeCycleIdx = Math.max(0, list.indexOf(currentThemeKey));
+  let hueStep = 0;
+  shadeCycleTimer = setInterval(() => {
+    hueStep = (hueStep + 45) % 360;
+    document.documentElement.style.setProperty("--motion-hue", `${hueStep}deg`);
+    shadeCycleIdx = (shadeCycleIdx + 1) % list.length;
+    applyAppearance(currentModeKey, list[shadeCycleIdx], false, true);
+  }, 3800);
+}
+
+function syncMotionUI() {
+  document.body.classList.toggle("color-motion-active", colorMotionEnabled);
+  applyLogoColor(currentLogoColorKey, false);
+  const t = getUiBundle(currentVoiceLang);
+  const panelBtn = document.querySelector("#motionSwitchBtn");
+  if (panelBtn) {
+    panelBtn.classList.toggle("on", colorMotionEnabled);
+    panelBtn.textContent = colorMotionEnabled ? t.motionOn : t.motionOff;
+  }
+  const sBtn = document.querySelector("#settingsMotionSwitchBtn");
+  if (sBtn) {
+    sBtn.classList.toggle("on", colorMotionEnabled);
+    sBtn.textContent = colorMotionEnabled ? t.motionOn : t.motionOff;
+  }
+  if (colorMotionEnabled) startShadeCycle();
+  else { stopShadeCycle(); document.documentElement.style.setProperty("--motion-hue", "0deg"); }
+}
+
+function setColorMotion(enabled, showMsg = false) {
+  colorMotionEnabled = Boolean(enabled);
+  try { localStorage.setItem(STORAGE_MOTION_KEY, String(colorMotionEnabled)); } catch (e) {}
+  syncMotionUI();
+  if (showMsg) toast(colorMotionEnabled ? getUiBundle(currentVoiceLang).motionOn : getUiBundle(currentVoiceLang).motionOff);
+}
+
+function renderSettingsColorControls() {
+  const themeSwatchesEl = document.querySelector("#settingsThemeSwatches");
+  const logoSwatchesEl = document.querySelector("#settingsLogoSwatches");
+  if (themeSwatchesEl) {
+    themeSwatchesEl.innerHTML = Object.entries(COLOR_THEMES).map(([k, v]) => `
+      <button class="theme-swatch ${k === currentThemeKey ? "active" : ""}" data-theme="${k}" type="button">
+        <span class="swatch-dot" style="background:${v.dot}"></span>
+        <span>${escapeHTML(getThemeLabel(k))}</span>
+      </button>
+    `).join("");
+    themeSwatchesEl.querySelectorAll(".theme-swatch").forEach(btn => {
+      btn.onclick = () => {
+        const pickedTheme = btn.getAttribute("data-theme");
+        const nextMode = currentModeKey === "purple" && pickedTheme !== "midnight_violet" ? "night" : currentModeKey;
+        applyAppearance(nextMode, pickedTheme, true);
+        if (colorMotionEnabled) startShadeCycle();
+      };
+    });
+  }
+  if (logoSwatchesEl) {
+    logoSwatchesEl.innerHTML = Object.entries(LOGO_COLOR_PRESETS).map(([k, v]) => `
+      <button class="theme-swatch logo-color-btn ${k === currentLogoColorKey ? "active" : ""}" data-logo-color="${k}" type="button">
+        <span class="swatch-dot" style="background:${v.dot}"></span>
+        <span>${escapeHTML(getLogoLabel(k))}</span>
+      </button>
+    `).join("");
+    logoSwatchesEl.querySelectorAll(".logo-color-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (!colorMotionEnabled) setColorMotion(true, false);
+        applyLogoColor(btn.getAttribute("data-logo-color"), true);
+      };
+    });
+  }
+  document.querySelectorAll("#settingsModePills .mode-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-mode") === currentModeKey);
+    btn.onclick = () => {
+      const pickedMode = btn.getAttribute("data-mode");
+      const nextTheme = pickedMode === "purple" ? "midnight_violet" : currentThemeKey;
+      applyAppearance(pickedMode, nextTheme, true);
+      if (colorMotionEnabled) startShadeCycle();
+    };
+  });
+  const sMotionBtn = document.querySelector("#settingsMotionSwitchBtn");
+  if (sMotionBtn) sMotionBtn.onclick = () => setColorMotion(!colorMotionEnabled, true);
+}
+
+function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) {
+  currentModeKey = modeKey in DISPLAY_MODES ? modeKey : "night";
+  currentThemeKey = themeKey in COLOR_THEMES ? themeKey : "gemini_blue";
+  if (currentModeKey === "purple" && currentThemeKey === "gemini_blue") currentThemeKey = "midnight_violet";
+
+  const mode = DISPLAY_MODES[currentModeKey];
+  const th = COLOR_THEMES[currentThemeKey] || COLOR_THEMES.gemini_blue;
+  const rootEl = document.documentElement;
+  const style = rootEl.style;
+
+  rootEl.classList.toggle("light-mode", mode.light);
+  style.setProperty("--glow-rgb", th.rgb);
+
+  if (currentModeKey === "purple") {
+    style.setProperty("--bg", "#090712");
+    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--panel", "#19142b");
+    style.setProperty("--soft", "#31254d");
+    style.setProperty("--brand", th.brand);
+  } else if (mode.light) {
+    style.setProperty("--bg", th.lightBg);
+    style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 50%, ${th.lightBg}00 80%)`);
+    style.setProperty("--panel", th.lightPanel);
+    style.setProperty("--soft", "#e7ecf6");
+    style.setProperty("--brand", th.brand);
+  } else {
+    style.setProperty("--bg", th.darkBg);
+    style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, ${th.darkBg}00 78%)`);
+    style.setProperty("--panel", th.darkPanel);
+    style.setProperty("--soft", th.darkSoft);
+    style.setProperty("--brand", th.brand);
+  }
+
+  if (!fromCycle) {
+    try {
+      localStorage.setItem(STORAGE_MODE_KEY, currentModeKey);
+      localStorage.setItem(STORAGE_THEME_KEY, currentThemeKey);
+    } catch (e) {}
+  }
+
+  applyLogoColor(currentLogoColorKey, false);
+
+  const t = getUiBundle(currentVoiceLang);
+  if (document.querySelector("#currentThemeSub")) {
+    document.querySelector("#currentThemeSub").textContent = `${t.modePrefix} ${getModeLabel(currentModeKey)} • ${getThemeLabel(currentThemeKey)}`;
+  }
+  document.querySelectorAll(".mode-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-mode") === currentModeKey);
+  });
+  document.querySelectorAll(".theme-swatch").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-theme") === currentThemeKey);
+  });
+
+  if (showMsg) toast(`${getModeLabel(currentModeKey)} • ${getThemeLabel(currentThemeKey)}`);
+}
+
+document.querySelector("#toggleColorsAccordion")?.addEventListener("click", () => {
+  const box = document.querySelector("#settingsColorControls");
+  const arrow = document.querySelector("#colorsAccordionArrow");
+  const btn = document.querySelector("#toggleColorsAccordion");
+  if (!box) return;
+  const isOpen = box.classList.toggle("open");
+  arrow?.classList.toggle("open", isOpen);
+  btn?.setAttribute("aria-expanded", String(isOpen));
+});
+
+hydrateLogoSlots();
+hydrateProfileAvatar();
+pickGreetingPhrase(false);
+applyAppearance(currentModeKey, currentThemeKey, false);
+populateWorldLanguageSelect();
+applyWorldLanguage(currentVoiceLang, false);
+syncMotionUI();
 
 const CURRICULA_OPTIONS = [
   "البكالوريا",
@@ -2042,15 +2329,8 @@ const CURRICULUM_KNOWLEDGE = {
   }
 };
 
-let studyPrefs = {
-  curriculum: "",
-  otherCurriculum: "",
-  track: "",
-  subject: "",
-  grade: ""
-};
+let studyPrefs = { curriculum: "", otherCurriculum: "", track: "", subject: "", grade: "" };
 let studyBarHidden = localStorage.getItem(STORAGE_STUDY_BAR_HIDDEN_KEY) === "true";
-
 try {
   const savedStudy = JSON.parse(localStorage.getItem(STORAGE_STUDY_KEY) || "{}");
   if (savedStudy && typeof savedStudy === "object") {
@@ -2066,9 +2346,7 @@ try {
 
 function getEffectiveCurriculumName() {
   if (!studyPrefs.curriculum) return "";
-  if (studyPrefs.curriculum === "مناهج دول أخرى") {
-    return studyPrefs.otherCurriculum.trim() || "مناهج دول أخرى";
-  }
+  if (studyPrefs.curriculum === "مناهج دول أخرى") return studyPrefs.otherCurriculum.trim() || "مناهج دول أخرى";
   return studyPrefs.curriculum;
 }
 
@@ -2100,308 +2378,21 @@ function buildSmartFallback(userPrompt) {
   const subj = studyPrefs.subject.trim();
   const grade = studyPrefs.grade.trim();
   const hasStudyContext = Boolean(curr || subj || grade);
-
   if (/عارف\s*(مين|انا|أنا)/i.test(q)) {
     return "أنا **KHANKY AI**، مساعدك الذكي. لا أملك وصولًا تلقائيًا لبياناتك الشخصية أو هويتك ما لم تخبرني بها بنفسك هنا، ويمكنك دائمًا اختيار صورة لحسابك من الأعلى.";
   }
-
   if (hasStudyContext) {
     return `إليك مساعدة مباشرة وفق **${curr || "المنهج المحدد"}**${subj ? " — مادة " + subj : ""}${grade ? " (" + grade + ")" : ""}:\n\n• اكتب اسم الدرس أو السؤال المحدد الذي تريد شرحه أو حله أو عمل اختبار عليه.\n• إذا كنت تقصد نقطة معينة من المنهج، وضّح عنوانها وسأبدأ معك خطوة بخطوة.`;
   }
-
   return "أهلاً بك! واجهت مشكلة مؤقتة في إتمام الرد الآن. أعد إرسال سؤالك أو وضّح المطلوب بدقة وسأجيبك بشكل مباشر ومنطقي.";
 }
 
-const DISPLAY_MODES = {
-  night: { name: "الليلي", light: false },
-  day: { name: "النهار", light: true },
-  purple: { name: "البنفسجي", light: false }
-};
-
-const COLOR_THEMES = {
-  gemini_blue: {
-    name: "النيلي الليلي",
-    dot: "#2554ff",
-    rgb: "26, 58, 168",
-    darkBg: "#06070c",
-    darkPanel: "#141928",
-    darkSoft: "#292b4b",
-    brand: "#8586ff",
-    lightBg: "#f2f5fc",
-    lightPanel: "#ffffff"
-  },
-  midnight_violet: {
-    name: "البنفسجي الفخم",
-    dot: "#8b5cf6",
-    rgb: "109, 40, 217",
-    darkBg: "#08070e",
-    darkPanel: "#181529",
-    darkSoft: "#2e2449",
-    brand: "#a78bfa",
-    lightBg: "#f6f3ff",
-    lightPanel: "#ffffff"
-  },
-  emerald_night: {
-    name: "الزمردي الليلي",
-    dot: "#10b981",
-    rgb: "16, 185, 129",
-    darkBg: "#060b09",
-    darkPanel: "#12211c",
-    darkSoft: "#1d3830",
-    brand: "#34d399",
-    lightBg: "#f1faf6",
-    lightPanel: "#ffffff"
-  },
-  rose_dusk: {
-    name: "الوردي الغسقي",
-    dot: "#ec4899",
-    rgb: "219, 39, 119",
-    darkBg: "#0c070a",
-    darkPanel: "#21141c",
-    darkSoft: "#3c2130",
-    brand: "#f472b6",
-    lightBg: "#fdf2f8",
-    lightPanel: "#ffffff"
-  },
-  amber_glow: {
-    name: "الكهرماني الدافئ",
-    dot: "#f59e0b",
-    rgb: "217, 119, 6",
-    darkBg: "#0b0906",
-    darkPanel: "#1f1b13",
-    darkSoft: "#3a2e1c",
-    brand: "#fbbf24",
-    lightBg: "#fffbeb",
-    lightPanel: "#ffffff"
-  },
-  classic_slate: {
-    name: "الداكن الكلاسيكي",
-    dot: "#64748b",
-    rgb: "71, 85, 105",
-    darkBg: "#111522",
-    darkPanel: "#191f30",
-    darkSoft: "#292b4b",
-    brand: "#8586ff",
-    lightBg: "#f5f7fb",
-    lightPanel: "#ffffff"
-  },
-  obsidian_black: {
-    name: "الأسود",
-    dot: "#000000",
-    rgb: "105, 105, 105",
-    darkBg: "#000000",
-    darkPanel: "#0c0c0c",
-    darkSoft: "#1d1d1d",
-    brand: "#e5e7eb",
-    lightBg: "#f3f4f6",
-    lightPanel: "#ffffff"
-  },
-  crimson_red: {
-    name: "الأحمر",
-    dot: "#ef4444",
-    rgb: "220, 38, 38",
-    darkBg: "#0d0506",
-    darkPanel: "#1d1012",
-    darkSoft: "#381b20",
-    brand: "#f87171",
-    lightBg: "#fef2f2",
-    lightPanel: "#ffffff"
-  }
-};
-
-const MODE_SHADES = {
-  night: ["amber_glow", "gemini_blue", "emerald_night", "rose_dusk", "crimson_red", "classic_slate"],
-  day: ["gemini_blue", "emerald_night", "rose_dusk", "amber_glow", "midnight_violet"],
-  purple: ["midnight_violet", "rose_dusk", "gemini_blue"]
-};
-
-let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
-if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
-
-let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
-if (!COLOR_THEMES[currentThemeKey]) currentThemeKey = "gemini_blue";
-
-let colorMotionEnabled = localStorage.getItem(STORAGE_MOTION_KEY) === "true";
-let shadeCycleTimer = null;
-let shadeCycleIdx = 0;
-
-function stopShadeCycle() {
-  if (shadeCycleTimer) {
-    clearInterval(shadeCycleTimer);
-    shadeCycleTimer = null;
-  }
-}
-
-function startShadeCycle() {
-  stopShadeCycle();
-  const list = MODE_SHADES[currentModeKey] || MODE_SHADES.night;
-  shadeCycleIdx = Math.max(0, list.indexOf(currentThemeKey));
-  let hueStep = 0;
-  shadeCycleTimer = setInterval(() => {
-    hueStep = (hueStep + 45) % 360;
-    document.documentElement.style.setProperty("--motion-hue", `${hueStep}deg`);
-    const activeList = MODE_SHADES[currentModeKey] || MODE_SHADES.night;
-    shadeCycleIdx = (shadeCycleIdx + 1) % activeList.length;
-    applyAppearance(currentModeKey, activeList[shadeCycleIdx], false, true);
-  }, 3800);
-}
-
-function syncMotionUI() {
-  document.body.classList.toggle("color-motion-active", colorMotionEnabled);
-  applyLogoColor(currentLogoColorKey, false);
-  const panelBtn = document.querySelector("#motionSwitchBtn");
-  if (panelBtn) {
-    panelBtn.classList.toggle("on", colorMotionEnabled);
-    panelBtn.textContent = colorMotionEnabled ? "مفعّلة" : "متوقفة";
-  }
-  const settingsBtnSwitch = document.querySelector("#settingsMotionSwitchBtn");
-  if (settingsBtnSwitch) {
-    settingsBtnSwitch.classList.toggle("on", colorMotionEnabled);
-    settingsBtnSwitch.textContent = colorMotionEnabled ? "مفعّلة" : "متوقفة";
-  }
-  if (colorMotionEnabled) {
-    startShadeCycle();
-  } else {
-    stopShadeCycle();
-    document.documentElement.style.setProperty("--motion-hue", "0deg");
-  }
-}
-
-function setColorMotion(enabled, showMsg = false) {
-  colorMotionEnabled = Boolean(enabled);
-  try {
-    localStorage.setItem(STORAGE_MOTION_KEY, String(colorMotionEnabled));
-  } catch (e) {}
-  syncMotionUI();
-  if (showMsg) {
-    toast(colorMotionEnabled
-      ? "تم تشغيل تحريك الألوان وتفعيل ألوان الشعار"
-      : "تم إيقاف تحريك الألوان وعاد الشعار للأبيض والأسود");
-  }
-}
-
-function renderSettingsColorControls() {
-  const themeSwatchesEl = document.querySelector("#settingsThemeSwatches");
-  const logoSwatchesEl = document.querySelector("#settingsLogoSwatches");
-  if (themeSwatchesEl) {
-    themeSwatchesEl.innerHTML = Object.entries(COLOR_THEMES).map(([k, v]) => `
-      <button class="theme-swatch ${k === currentThemeKey ? "active" : ""}" data-theme="${k}" type="button">
-        <span class="swatch-dot" style="background:${v.dot}"></span>
-        <span>${escapeHTML(v.name)}</span>
-      </button>
-    `).join("");
-    themeSwatchesEl.querySelectorAll(".theme-swatch").forEach(btn => {
-      btn.onclick = () => {
-        const pickedTheme = btn.getAttribute("data-theme");
-        const nextMode = currentModeKey === "purple" && pickedTheme !== "midnight_violet" ? "night" : currentModeKey;
-        applyAppearance(nextMode, pickedTheme, true);
-        if (colorMotionEnabled) startShadeCycle();
-      };
-    });
-  }
-  if (logoSwatchesEl) {
-    logoSwatchesEl.innerHTML = Object.entries(LOGO_COLOR_PRESETS).map(([k, v]) => `
-      <button class="theme-swatch logo-color-btn ${k === currentLogoColorKey ? "active" : ""}" data-logo-color="${k}" type="button">
-        <span class="swatch-dot" style="background:${v.dot}"></span>
-        <span>${escapeHTML(v.label)}</span>
-      </button>
-    `).join("");
-    logoSwatchesEl.querySelectorAll(".logo-color-btn").forEach(btn => {
-      btn.onclick = () => {
-        if (!colorMotionEnabled) setColorMotion(true, false);
-        applyLogoColor(btn.getAttribute("data-logo-color"), true);
-      };
-    });
-  }
-  document.querySelectorAll("#settingsModePills .mode-pill").forEach(btn => {
-    btn.onclick = () => {
-      const pickedMode = btn.getAttribute("data-mode");
-      const nextTheme = pickedMode === "purple" ? "midnight_violet" : currentThemeKey;
-      applyAppearance(pickedMode, nextTheme, true);
-      if (colorMotionEnabled) startShadeCycle();
-    };
-  });
-  const sMotionBtn = document.querySelector("#settingsMotionSwitchBtn");
-  if (sMotionBtn) sMotionBtn.onclick = () => setColorMotion(!colorMotionEnabled, true);
-}
-
-function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) {
-  currentModeKey = modeKey in DISPLAY_MODES ? modeKey : "night";
-  currentThemeKey = themeKey in COLOR_THEMES ? themeKey : "gemini_blue";
-
-  if (currentModeKey === "purple" && currentThemeKey === "gemini_blue") {
-    currentThemeKey = "midnight_violet";
-  }
-
-  const mode = DISPLAY_MODES[currentModeKey];
-  const th = COLOR_THEMES[currentThemeKey] || COLOR_THEMES.gemini_blue;
-  const rootEl = document.documentElement;
-  const style = rootEl.style;
-
-  rootEl.classList.toggle("light-mode", mode.light);
-  style.setProperty("--glow-rgb", th.rgb);
-
-  if (currentModeKey === "purple") {
-    style.setProperty("--bg", "#090712");
-    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
-    style.setProperty("--panel", "#19142b");
-    style.setProperty("--soft", "#31254d");
-    style.setProperty("--brand", th.brand);
-  } else if (mode.light) {
-    style.setProperty("--bg", th.lightBg);
-    style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 50%, ${th.lightBg}00 80%)`);
-    style.setProperty("--panel", th.lightPanel);
-    style.setProperty("--soft", "#e7ecf6");
-    style.setProperty("--brand", th.brand);
-  } else {
-    style.setProperty("--bg", th.darkBg);
-    style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, ${th.darkBg}00 78%)`);
-    style.setProperty("--panel", th.darkPanel);
-    style.setProperty("--soft", th.darkSoft);
-    style.setProperty("--brand", th.brand);
-  }
-
-  if (!fromCycle) {
-    try {
-      localStorage.setItem(STORAGE_MODE_KEY, currentModeKey);
-      localStorage.setItem(STORAGE_THEME_KEY, currentThemeKey);
-    } catch (e) {}
-  }
-
-  applyLogoColor(currentLogoColorKey, false);
-
-  if (document.querySelector("#currentThemeSub")) {
-    document.querySelector("#currentThemeSub").textContent = `الوضع ${mode.name} • ${th.name}`;
-  }
-  document.querySelectorAll(".mode-pill").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-mode") === currentModeKey);
-  });
-  document.querySelectorAll(".theme-swatch").forEach(btn => {
-    btn.classList.toggle("active", btn.getAttribute("data-theme") === currentThemeKey);
-  });
-
-  if (showMsg) toast(`تم التبديل إلى الوضع ${mode.name} (${th.name})`);
-}
-
-hydrateLogoSlots();
-hydrateProfileAvatar();
-pickGreetingPhrase(false);
-applyAppearance(currentModeKey, currentThemeKey, false);
-populateWorldLanguageSelect();
-applyWorldLanguage(currentVoiceLang, false);
-renderSettingsColorControls();
-syncMotionUI();
-
 let latestCompressedImage = "";
 let customPrefs = { persona: "", extraPrompt: "" };
-
 try {
   const savedPref = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || "{}");
   if (savedPref && typeof savedPref === "object") {
-    customPrefs = {
-      persona: savedPref.persona || "",
-      extraPrompt: savedPref.extraPrompt || ""
-    };
+    customPrefs = { persona: savedPref.persona || "", extraPrompt: savedPref.extraPrompt || "" };
   }
 } catch (e) {}
 
@@ -2410,31 +2401,21 @@ async function compressImage(dataUrl) {
     if (!dataUrl || typeof dataUrl !== "string") return "";
     const img = new Image();
     img.src = dataUrl;
-    await new Promise((res, rej) => {
-      img.onload = res;
-      img.onerror = rej;
-    });
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
     const max = 1024;
-    let w = img.width || max;
-    let h = img.height || max;
+    let w = img.width || max, h = img.height || max;
     if (w > max || h > max) {
       const r = Math.min(max / w, max / h);
-      w = Math.round(w * r);
-      h = Math.round(h * r);
+      w = Math.round(w * r); h = Math.round(h * r);
     }
     const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
+    c.width = w; c.height = h;
     const ctx = c.getContext("2d");
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
     return c.toDataURL("image/jpeg", 0.85);
-  } catch (e) {
-    return dataUrl;
-  }
+  } catch (e) { return dataUrl; }
 }
 
 async function makeThumbnail(dataUrl) {
@@ -2442,29 +2423,20 @@ async function makeThumbnail(dataUrl) {
     if (!dataUrl || typeof dataUrl !== "string") return "";
     const img = new Image();
     img.src = dataUrl;
-    await new Promise((res, rej) => {
-      img.onload = res;
-      img.onerror = rej;
-    });
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
     const max = 480;
-    let w = img.width || max;
-    let h = img.height || max;
+    let w = img.width || max, h = img.height || max;
     if (w > max || h > max) {
       const r = Math.min(max / w, max / h);
-      w = Math.round(w * r);
-      h = Math.round(h * r);
+      w = Math.round(w * r); h = Math.round(h * r);
     }
     const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
+    c.width = w; c.height = h;
     const ctx = c.getContext("2d");
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, w, h);
     return c.toDataURL("image/jpeg", 0.8);
-  } catch (e) {
-    return "";
-  }
+  } catch (e) { return ""; }
 }
 
 function wantsImageExplicitly(promptText) {
@@ -2475,15 +2447,11 @@ function extractResponseImages(data, userPrompt) {
   const found = [];
   const pushImg = val => {
     if (typeof val === "string" && val.trim() && !found.includes(val.trim())) {
-      if (val.startsWith("data:image/") || val.startsWith("http://") || val.startsWith("https://")) {
-        found.push(val.trim());
-      }
+      if (val.startsWith("data:image/") || val.startsWith("http://") || val.startsWith("https://")) found.push(val.trim());
     }
   };
   if (data && typeof data === "object") {
-    pushImg(data.image);
-    pushImg(data.imageUrl);
-    pushImg(data.img);
+    pushImg(data.image); pushImg(data.imageUrl); pushImg(data.img);
     if (Array.isArray(data.images)) data.images.forEach(pushImg);
   }
   if (!wantsImageExplicitly(userPrompt)) return [];
@@ -2495,7 +2463,6 @@ let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData 
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 
-/* قائمة الأوضاع والرسائل المؤقتة وصورة الحساب في الشريط العلوي */
 $("#modePickerBtn").onclick = e => {
   e.stopPropagation();
   const dd = $("#modeDropdown");
@@ -2549,9 +2516,7 @@ $("#avatarInput").addEventListener("change", async e => {
 });
 
 /* أداة تعديل الصور */
-let editorSourceImg = null;
-let editorFlipX = false;
-let editorPresetFilter = "none";
+let editorSourceImg = null, editorFlipX = false, editorPresetFilter = "none";
 
 function renderEditorCanvas() {
   const canvas = $("#imgEditorCanvas");
@@ -2562,26 +2527,15 @@ function renderEditorCanvas() {
   if ($("#edBrightVal")) $("#edBrightVal").textContent = bright + "%";
   if ($("#edContrastVal")) $("#edContrastVal").textContent = contrast + "%";
   if ($("#edSaturateVal")) $("#edSaturateVal").textContent = saturate + "%";
-
   const w = editorSourceImg.naturalWidth || editorSourceImg.width || 600;
   const h = editorSourceImg.naturalHeight || editorSourceImg.height || 400;
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext("2d");
-  ctx.save();
-  ctx.clearRect(0, 0, w, h);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  const extraFilter = editorPresetFilter === "gray"
-    ? " grayscale(100%)"
-    : editorPresetFilter === "warm"
-      ? " sepia(32%)"
-      : "";
+  ctx.save(); ctx.clearRect(0, 0, w, h);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  const extraFilter = editorPresetFilter === "gray" ? " grayscale(100%)" : editorPresetFilter === "warm" ? " sepia(32%)" : "";
   ctx.filter = `brightness(${bright}%) contrast(${contrast}%) saturate(${saturate}%)${extraFilter}`;
-  if (editorFlipX) {
-    ctx.translate(w, 0);
-    ctx.scale(-1, 1);
-  }
+  if (editorFlipX) { ctx.translate(w, 0); ctx.scale(-1, 1); }
   ctx.drawImage(editorSourceImg, 0, 0, w, h);
   ctx.restore();
 }
@@ -2596,9 +2550,7 @@ function openImageEditor(src) {
   const img = new Image();
   img.crossOrigin = "anonymous";
   img.onload = () => {
-    editorSourceImg = img;
-    editorFlipX = false;
-    editorPresetFilter = "none";
+    editorSourceImg = img; editorFlipX = false; editorPresetFilter = "none";
     if ($("#edBright")) $("#edBright").value = "100";
     if ($("#edContrast")) $("#edContrast").value = "100";
     if ($("#edSaturate")) $("#edSaturate").value = "100";
@@ -2609,93 +2561,57 @@ function openImageEditor(src) {
   img.src = targetSrc;
 }
 
-function closeImageEditor() {
-  $("#imgEditorModal").classList.remove("open");
-}
+function closeImageEditor() { $("#imgEditorModal").classList.remove("open"); }
 
-["#edBright", "#edContrast", "#edSaturate"].forEach(sel => {
-  $(sel)?.addEventListener("input", renderEditorCanvas);
-});
+["#edBright", "#edContrast", "#edSaturate"].forEach(sel => { $(sel)?.addEventListener("input", renderEditorCanvas); });
 $("#edFlipBtn").onclick = () => { editorFlipX = !editorFlipX; renderEditorCanvas(); };
 $("#edGrayBtn").onclick = () => { editorPresetFilter = editorPresetFilter === "gray" ? "none" : "gray"; renderEditorCanvas(); };
 $("#edWarmBtn").onclick = () => { editorPresetFilter = editorPresetFilter === "warm" ? "none" : "warm"; renderEditorCanvas(); };
 $("#edResetBtn").onclick = () => {
-  editorFlipX = false;
-  editorPresetFilter = "none";
+  editorFlipX = false; editorPresetFilter = "none";
   if ($("#edBright")) $("#edBright").value = "100";
   if ($("#edContrast")) $("#edContrast").value = "100";
   if ($("#edSaturate")) $("#edSaturate").value = "100";
   renderEditorCanvas();
 };
 $("#edDownloadBtn").onclick = () => {
-  const canvas = $("#imgEditorCanvas");
-  if (!canvas) return;
-  const a = document.createElement("a");
-  a.href = canvas.toDataURL("image/png");
-  a.download = "khanky-edited.png";
-  a.click();
+  const canvas = $("#imgEditorCanvas"); if (!canvas) return;
+  const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = "khanky-edited.png"; a.click();
   toast("تم تحميل الصورة المعدّلة");
 };
 $("#edAttachBtn").onclick = () => {
-  const canvas = $("#imgEditorCanvas");
-  if (!canvas) return;
+  const canvas = $("#imgEditorCanvas"); if (!canvas) return;
   const editedUrl = canvas.toDataURL("image/png");
   selectedFiles.push({ name: "صورة-معدّلة.png", type: "image/png" });
   selectedData.push(editedUrl);
   latestCompressedImage = editedUrl;
-  renderChips();
-  closeImageEditor();
+  renderChips(); closeImageEditor();
   toast("تم إرفاق الصورة المعدّلة بالمحادثة");
 };
 $("#closeImgEditor").onclick = closeImageEditor;
-$("#imgEditorModal").addEventListener("click", e => {
-  if (e.target.id === "imgEditorModal") closeImageEditor();
-});
+$("#imgEditorModal").addEventListener("click", e => { if (e.target.id === "imgEditorModal") closeImageEditor(); });
 
 function setPlusMenuOpen(open) {
   $("#plusMenu").classList.toggle("open", open);
   $("#plusBackdrop").classList.toggle("open", open);
 }
-
-$("#plusMenuBtn").onclick = e => {
-  e.preventDefault();
-  setPlusMenuOpen(!$("#plusMenu").classList.contains("open"));
-};
+$("#plusMenuBtn").onclick = e => { e.preventDefault(); setPlusMenuOpen(!$("#plusMenu").classList.contains("open")); };
 $("#plusBackdrop").onclick = () => setPlusMenuOpen(false);
-
-$("#plusPhotosBtn").onclick = () => {
-  setPlusMenuOpen(false);
-  $("#fileInput").click();
-};
-$("#plusCameraBtn").onclick = () => {
-  setPlusMenuOpen(false);
-  $("#cameraInput").click();
-};
-$("#plusFilesBtn").onclick = () => {
-  setPlusMenuOpen(false);
-  $("#docInput").click();
-};
-$("#plusEditImgBtn").onclick = () => {
-  setPlusMenuOpen(false);
-  openImageEditor();
-};
+$("#plusPhotosBtn").onclick = () => { setPlusMenuOpen(false); $("#fileInput").click(); };
+$("#plusCameraBtn").onclick = () => { setPlusMenuOpen(false); $("#cameraInput").click(); };
+$("#plusFilesBtn").onclick = () => { setPlusMenuOpen(false); $("#docInput").click(); };
+$("#plusEditImgBtn").onclick = () => { setPlusMenuOpen(false); openImageEditor(); };
 $("#plusCreateImgBtn").onclick = () => {
   setPlusMenuOpen(false);
   const currentTopic = $("#prompt").value.trim();
-  $("#prompt").value = currentTopic
-    ? `صمّم لي صورة أو رسم توضيحي عن: ${currentTopic}`
-    : "صمّم لي صورة أو رسم توضيحي عن: ";
-  $("#prompt").focus();
-  toast("اكتب وصف الصورة المطلوبة");
+  $("#prompt").value = currentTopic ? `صمّم لي صورة أو رسم توضيحي عن: ${currentTopic}` : "صمّم لي صورة أو رسم توضيحي عن: ";
+  $("#prompt").focus(); toast("اكتب وصف الصورة المطلوبة");
 };
 $("#plusCanvasBtn").onclick = () => {
   setPlusMenuOpen(false);
   const currentTopic = $("#prompt").value.trim();
-  $("#prompt").value = currentTopic
-    ? `نظّم لي هذا في Canvas (كود أو شرائح أو جدول منظم): ${currentTopic}`
-    : "نظّم لي في Canvas (كود أو شرائح أو ملخص منظم): ";
-  $("#prompt").focus();
-  toast("تم تجهيز وضع Canvas");
+  $("#prompt").value = currentTopic ? `نظّم لي هذا في Canvas (كود أو شرائح أو جدول منظم): ${currentTopic}` : "نظّم لي في Canvas (كود أو شرائح أو ملخص منظم): ";
+  $("#prompt").focus(); toast("تم تجهيز وضع Canvas");
 };
 $("#plusGuidedBtn").onclick = () => {
   setPlusMenuOpen(false);
@@ -2706,15 +2622,10 @@ $("#plusGuidedBtn").onclick = () => {
 };
 
 function syncStudyBar() {
-  const bar = $("#activeCurrBar");
-  const txt = $("#activeCurrText");
+  const bar = $("#activeCurrBar"), txt = $("#activeCurrText");
   if (!bar || !txt) return;
   const summary = getStudySummaryText();
-  if (!summary || studyBarHidden) {
-    bar.classList.remove("show");
-    txt.textContent = "";
-    return;
-  }
+  if (!summary || studyBarHidden) { bar.classList.remove("show"); txt.textContent = ""; return; }
   txt.textContent = "النشط: " + summary;
   bar.classList.add("show");
 }
@@ -2737,15 +2648,9 @@ function buildStudyPrompt(mode) {
   const track = studyPrefs.track.trim() ? ` (الوضع/المسار: ${studyPrefs.track.trim()})` : "";
   const subj = studyPrefs.subject.trim() ? ` في مادة ${studyPrefs.subject.trim()}` : "";
   const grade = studyPrefs.grade.trim() ? ` للصف/المستوى ${studyPrefs.grade.trim()}` : "";
-  if (mode === "exam") {
-    return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${track}${subj}${grade} مباشرة من محاور المنهج، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
-  }
-  if (mode === "solve") {
-    return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${track}${subj}${grade}: `;
-  }
-  if (mode === "guided") {
-    return `ابدأ معي تعلّماً موجّهاً خطوة بخطوة في ${curr}${track}${subj}${grade} مع شرح مبسّط وسؤال تفاعلي في النهاية: `;
-  }
+  if (mode === "exam") return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${track}${subj}${grade} مباشرة من محاور المنهج، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
+  if (mode === "solve") return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${track}${subj}${grade}: `;
+  if (mode === "guided") return `ابدأ معي تعلّماً موجّهاً خطوة بخطوة في ${curr}${track}${subj}${grade} مع شرح مبسّط وسؤال تفاعلي في النهاية: `;
   return `اشرح لي هذا الدرس أو المفهوم ببساطة مع أمثلة واضحة تناسب ${curr}${track}${subj}${grade}: `;
 }
 
@@ -2765,27 +2670,18 @@ function closeFeaturePanel() {
 }
 
 function usePromptTemplate(text) {
-  closeSettingsView();
-  closeFeaturePanel();
-  setDrawerOpen(false);
-  setPlusMenuOpen(false);
-  $("#prompt").value = text;
-  $("#prompt").focus();
+  closeSettingsView(); closeFeaturePanel(); setDrawerOpen(false); setPlusMenuOpen(false);
+  $("#prompt").value = text; $("#prompt").focus();
   toast("تم وضع الطلب في شريط الكتابة");
 }
 
 function openFeaturePanel(type) {
-  closeSettingsView();
-  setDrawerOpen(false);
-  setPlusMenuOpen(false);
-  const panel = $("#featurePanel");
-  const title = $("#featureTitle");
-  const body = $("#featureBody");
+  closeSettingsView(); setDrawerOpen(false); setPlusMenuOpen(false);
+  const panel = $("#featurePanel"), title = $("#featureTitle"), body = $("#featureBody");
   panel.classList.add("open");
 
   if (type === "library") {
-    setActiveNav("#navLibrary");
-    title.textContent = "❖ المكتبة";
+    setActiveNav("#navLibrary"); title.textContent = "❖ المكتبة";
     const totalMsgs = chats.reduce((acc, c) => acc + (c.messages?.length || 0), 0);
     body.innerHTML = `
       <div class="quick-cards">
@@ -2793,13 +2689,9 @@ function openFeaturePanel(type) {
         <div class="quick-card"><strong>الرسائل</strong><span>${totalMsgs} رسالة في السجل</span></div>
         <button class="quick-card" id="libSearchJump" type="button"><strong>بحث سريع</strong><span>ابحث في محادثاتك الآن</span></button>
       </div>`;
-    $("#libSearchJump").onclick = () => {
-      setDrawerOpen(true);
-      setTimeout(() => $("#chatSearch").focus(), 200);
-    };
+    $("#libSearchJump").onclick = () => { setDrawerOpen(true); setTimeout(() => $("#chatSearch").focus(), 200); };
   } else if (type === "photos") {
-    setActiveNav("#navPhotos");
-    title.textContent = "🖼 الصور وأداة التعديل";
+    setActiveNav("#navPhotos"); title.textContent = "🖼 الصور وأداة التعديل";
     const imgs = [];
     chats.forEach(c => (c.messages || []).forEach(m => (m.imgs || []).forEach(src => imgs.push(src))));
     body.innerHTML = `
@@ -2811,24 +2703,18 @@ function openFeaturePanel(type) {
         : `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور في المحادثات بعد. يمكنك إرفاق صورة من <strong>＋</strong> أو فتح أداة التعديل مباشرة.</p>`
       }`;
     $("#openEditorFromPhotos").onclick = () => openImageEditor(imgs[0] || "");
-    body.querySelectorAll(".saved-photo-thumb").forEach(im => {
-      im.onclick = () => openImageEditor(im.getAttribute("src") || "");
-    });
+    body.querySelectorAll(".saved-photo-thumb").forEach(im => { im.onclick = () => openImageEditor(im.getAttribute("src") || ""); });
   } else if (type === "scheduled") {
-    setActiveNav("#navScheduled");
-    title.textContent = "🕒 الطلبات المُجدوَلة";
+    setActiveNav("#navScheduled"); title.textContent = "🕒 الطلبات المُجدوَلة";
     const tasks = [
       { t: "ملخص سريع", d: "لخّص أهم النقاط بوضوح", p: "لخّص لي هذا الموضوع في نقاط واضحة ومختصرة: " },
       { t: "تحسين نص", d: "صحّح الأخطاء وحسّن الأسلوب", p: "راجع النص التالي وحسّن صياغته: " },
       { t: "خطة عمل", d: "قسّم هدفاً لخطوات عملية", p: "اعمل لي خطة خطوة بخطوة لتحقيق: " }
     ];
     body.innerHTML = `<div class="quick-cards">${tasks.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
-    body.querySelectorAll(".quick-card").forEach(btn => {
-      btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || "");
-    });
+    body.querySelectorAll(".quick-card").forEach(btn => { btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || ""); });
   } else if (type === "students") {
-    setActiveNav("#navStudents");
-    title.textContent = "🎓 الطلاب — المناهج والأوضاع";
+    setActiveNav("#navStudents"); title.textContent = "🎓 الطلاب — المناهج والأوضاع";
     const showOther = studyPrefs.curriculum === "مناهج دول أخرى";
     const suggestedTracks = CURRICULUM_TRACKS[studyPrefs.curriculum] || ["مسار عام", "مسار علمي", "مسار أدبي"];
     body.innerHTML = `
@@ -2884,12 +2770,8 @@ function openFeaturePanel(type) {
         subject: ($("#subjInput")?.value || "").trim(),
         grade: ($("#gradeInput")?.value || "").trim()
       };
-      if ($("#otherCurrWrap")) {
-        $("#otherCurrWrap").style.display = studyPrefs.curriculum === "مناهج دول أخرى" ? "grid" : "none";
-      }
-      if ($("#currGuideBox")) {
-        $("#currGuideBox").innerHTML = `<strong>معلومات المنهج المعتمدة:</strong> ${escapeHTML(getCurriculumKnowledgeNote())}`;
-      }
+      if ($("#otherCurrWrap")) $("#otherCurrWrap").style.display = studyPrefs.curriculum === "مناهج دول أخرى" ? "grid" : "none";
+      if ($("#currGuideBox")) $("#currGuideBox").innerHTML = `<strong>معلومات المنهج المعتمدة:</strong> ${escapeHTML(getCurriculumKnowledgeNote())}`;
       if ($("#currLiveStatus")) {
         const s = getStudySummaryText();
         $("#currLiveStatus").textContent = s ? "النشط: " + s : "لم يتم حفظ منهج بعد";
@@ -2898,16 +2780,13 @@ function openFeaturePanel(type) {
     };
 
     $("#currSelect").onchange = () => {
-      const prevCurr = studyPrefs.curriculum;
-      const nextCurr = $("#currSelect").value || "";
-      const prevTracks = CURRICULUM_TRACKS[prevCurr] || [];
-      const nextTracks = CURRICULUM_TRACKS[nextCurr] || [];
+      const prevCurr = studyPrefs.curriculum, nextCurr = $("#currSelect").value || "";
+      const prevTracks = CURRICULUM_TRACKS[prevCurr] || [], nextTracks = CURRICULUM_TRACKS[nextCurr] || [];
       if (!studyPrefs.track || prevTracks.includes(studyPrefs.track)) {
         studyPrefs.track = nextTracks[0] || "";
         if ($("#trackInput")) $("#trackInput").value = studyPrefs.track;
       }
-      syncStudyFromInputs(false);
-      openFeaturePanel("students");
+      syncStudyFromInputs(false); openFeaturePanel("students");
     };
     $("#trackInput").oninput = () => syncStudyFromInputs(false);
     $("#subjInput").oninput = () => syncStudyFromInputs(false);
@@ -2924,26 +2803,12 @@ function openFeaturePanel(type) {
     });
 
     $("#saveStudyBtn").onclick = () => syncStudyFromInputs(true);
-    $("#clearStudyBtn").onclick = () => {
-      studyPrefs = { curriculum: "", otherCurriculum: "", track: "", subject: "", grade: "" };
-      saveStudyPrefs(true);
-      openFeaturePanel("students");
-    };
-    $("#stuExamCard").onclick = () => {
-      syncStudyFromInputs(false);
-      usePromptTemplate(buildStudyPrompt("exam"));
-    };
-    $("#stuSolveCard").onclick = () => {
-      syncStudyFromInputs(false);
-      usePromptTemplate(buildStudyPrompt("solve"));
-    };
-    $("#stuExplainCard").onclick = () => {
-      syncStudyFromInputs(false);
-      usePromptTemplate(buildStudyPrompt("explain"));
-    };
+    $("#clearStudyBtn").onclick = () => { studyPrefs = { curriculum: "", otherCurriculum: "", track: "", subject: "", grade: "" }; saveStudyPrefs(true); openFeaturePanel("students"); };
+    $("#stuExamCard").onclick = () => { syncStudyFromInputs(false); usePromptTemplate(buildStudyPrompt("exam")); };
+    $("#stuSolveCard").onclick = () => { syncStudyFromInputs(false); usePromptTemplate(buildStudyPrompt("solve")); };
+    $("#stuExplainCard").onclick = () => { syncStudyFromInputs(false); usePromptTemplate(buildStudyPrompt("explain")); };
   } else if (type === "customize") {
-    setActiveNav("#navCustomize");
-    title.textContent = "◎ تخصيص";
+    setActiveNav("#navCustomize"); title.textContent = "◎ تخصيص";
     body.innerHTML = `
       <div class="custom-row">
         <label for="prefPersona">أسلوب الرد المفضّل</label>
@@ -2955,59 +2820,50 @@ function openFeaturePanel(type) {
       </div>
       <button class="save-pref-btn" id="saveCustomBtn" type="button">حفظ التخصيص</button>`;
     $("#saveCustomBtn").onclick = () => {
-      customPrefs = {
-        persona: ($("#prefPersona")?.value || "").trim(),
-        extraPrompt: ($("#prefExtra")?.value || "").trim()
-      };
+      customPrefs = { persona: ($("#prefPersona")?.value || "").trim(), extraPrompt: ($("#prefExtra")?.value || "").trim() };
       try { localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customPrefs)); } catch (e) {}
-      closeFeaturePanel();
-      toast("تم حفظ إعدادات التخصيص");
+      closeFeaturePanel(); toast("تم حفظ إعدادات التخصيص");
     };
   } else if (type === "colors") {
-    setActiveNav("#navColors");
-    title.textContent = "🎨 الأوضاع والألوان";
+    setActiveNav("#navColors"); title.textContent = "🎨 الأوضاع والألوان";
+    const t = getUiBundle(currentVoiceLang);
     body.innerHTML = `
       <div class="motion-toggle-box">
         <div>
-          <div class="motion-toggle-title">ميزة تحريك الألوان</div>
-          <div class="motion-toggle-sub">الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة</div>
+          <div class="motion-toggle-title">${escapeHTML(t.motionTitle)}</div>
+          <div class="motion-toggle-sub">${escapeHTML(t.motionSub)}</div>
         </div>
         <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">
-          ${colorMotionEnabled ? "مفعّلة" : "متوقفة"}
+          ${escapeHTML(colorMotionEnabled ? t.motionOn : t.motionOff)}
         </button>
       </div>
-      <div class="feature-sub-label">لون الشعار عند تفعيل التحريك</div>
+      <div class="feature-sub-label">${escapeHTML(t.logoColorsSub)}</div>
       <div class="theme-swatches">
         ${Object.entries(LOGO_COLOR_PRESETS).map(([k, v]) => `
           <button class="theme-swatch logo-color-btn ${k === currentLogoColorKey ? "active" : ""}" data-logo-color="${k}" type="button">
             <span class="swatch-dot" style="background:${v.dot}"></span>
-            <span>${escapeHTML(v.label)}</span>
+            <span>${escapeHTML(getLogoLabel(k))}</span>
           </button>
         `).join("")}
       </div>
-      <div class="feature-sub-label">الأوضاع</div>
+      <div class="feature-sub-label">${escapeHTML(t.modesSub)}</div>
       <div class="mode-pills">
-        <button class="mode-pill ${currentModeKey === "night" ? "active" : ""}" data-mode="night" type="button">🌙 الليلي</button>
-        <button class="mode-pill ${currentModeKey === "day" ? "active" : ""}" data-mode="day" type="button">☀️ النهار</button>
-        <button class="mode-pill ${currentModeKey === "purple" ? "active" : ""}" data-mode="purple" type="button">💜 البنفسجي</button>
+        <button class="mode-pill ${currentModeKey === "night" ? "active" : ""}" data-mode="night" type="button">${escapeHTML(t.modeNight)}</button>
+        <button class="mode-pill ${currentModeKey === "day" ? "active" : ""}" data-mode="day" type="button">${escapeHTML(t.modeDay)}</button>
+        <button class="mode-pill ${currentModeKey === "purple" ? "active" : ""}" data-mode="purple" type="button">${escapeHTML(t.modePurple)}</button>
       </div>
-      <div class="feature-sub-label">التدرجات والألوان</div>
+      <div class="feature-sub-label">${escapeHTML(t.gradientsSub)}</div>
       <div class="theme-swatches">
         ${Object.entries(COLOR_THEMES).map(([k, v]) => `
           <button class="theme-swatch ${k === currentThemeKey ? "active" : ""}" data-theme="${k}" type="button">
             <span class="swatch-dot" style="background:${v.dot}"></span>
-            <span>${escapeHTML(v.name)}</span>
+            <span>${escapeHTML(getThemeLabel(k))}</span>
           </button>
         `).join("")}
       </div>`;
     $("#motionSwitchBtn").onclick = () => setColorMotion(!colorMotionEnabled, true);
     body.querySelectorAll(".logo-color-btn").forEach(btn => {
-      btn.onclick = () => {
-        if (!colorMotionEnabled) {
-          setColorMotion(true, false);
-        }
-        applyLogoColor(btn.getAttribute("data-logo-color"), true);
-      };
+      btn.onclick = () => { if (!colorMotionEnabled) setColorMotion(true, false); applyLogoColor(btn.getAttribute("data-logo-color"), true); };
     });
     body.querySelectorAll(".mode-pill").forEach(btn => {
       btn.onclick = () => {
@@ -3035,47 +2891,23 @@ $("#editCurrFromBar").onclick = () => openFeaturePanel("students");
 $("#hideCurrBarBtn").onclick = () => {
   studyBarHidden = true;
   try { localStorage.setItem(STORAGE_STUDY_BAR_HIDDEN_KEY, "true"); } catch (e) {}
-  syncStudyBar();
-  toast("تم إخفاء الشريط السفلي");
+  syncStudyBar(); toast("تم إخفاء الشريط السفلي");
 };
 
 function openSettingsView() {
-  setDrawerOpen(false);
-  setPlusMenuOpen(false);
-  closeFeaturePanel();
-  populateWorldLanguageSelect();
-  applyWorldLanguage(currentVoiceLang, false);
-  renderSettingsColorControls();
-  syncMotionUI();
-  $("#chatMain").style.display = "none";
-  $("#settingsView").classList.add("open");
+  setDrawerOpen(false); setPlusMenuOpen(false); closeFeaturePanel();
+  populateWorldLanguageSelect(); applyWorldLanguage(currentVoiceLang, false); syncMotionUI();
+  $("#chatMain").style.display = "none"; $("#settingsView").classList.add("open");
 }
+function closeSettingsView() { $("#settingsView").classList.remove("open"); $("#chatMain").style.display = ""; }
+function setDrawerOpen(open) { $("#sidebar").classList.toggle("open", open); $("#drawerBackdrop").classList.toggle("open", open); }
 
-function closeSettingsView() {
-  $("#settingsView").classList.remove("open");
-  $("#chatMain").style.display = "";
-}
-
-function setDrawerOpen(open) {
-  $("#sidebar").classList.toggle("open", open);
-  $("#drawerBackdrop").classList.toggle("open", open);
-}
-
-$("#twoLineBtn").onclick = () => {
-  closeSettingsView();
-  setPlusMenuOpen(false);
-  setDrawerOpen(!$("#sidebar").classList.contains("open"));
-};
+$("#twoLineBtn").onclick = () => { closeSettingsView(); setPlusMenuOpen(false); setDrawerOpen(!$("#sidebar").classList.contains("open")); };
 $("#closeSideBtn").onclick = () => setDrawerOpen(false);
 $("#drawerBackdrop").onclick = () => setDrawerOpen(false);
-
 $("#settingsBtn").onclick = () => openSettingsView();
 $("#backFromSettings").onclick = () => closeSettingsView();
-
-$("#settingsNewChat").onclick = () => {
-  closeSettingsView();
-  createChat();
-};
+$("#settingsNewChat").onclick = () => { closeSettingsView(); createChat(); };
 
 $("#navLibrary").onclick = () => openFeaturePanel("library");
 $("#navPhotos").onclick = () => openFeaturePanel("photos");
@@ -3090,41 +2922,24 @@ function saveToStorage() {
   if (tempMessagesEnabled) return;
   try {
     const slimChats = chats.slice(0, 40).map(c => ({
-      id: c.id,
-      title: c.title,
-      updated: c.updated || Date.now(),
-      messages: (c.messages || []).map(m => ({
-        role: m.role,
-        content: m.content,
-        imgs: Array.isArray(m.thumbImgs) ? m.thumbImgs : []
-      }))
+      id: c.id, title: c.title, updated: c.updated || Date.now(),
+      messages: (c.messages || []).map(m => ({ role: m.role, content: m.content, imgs: Array.isArray(m.thumbImgs) ? m.thumbImgs : [] }))
     }));
     localStorage.setItem(STORAGE_CHATS_KEY, JSON.stringify(slimChats));
     if (activeId) localStorage.setItem(STORAGE_ACTIVE_KEY, activeId);
   } catch (e) {
-    if (chats.length > 1) {
-      chats.pop();
-      saveToStorage();
-    }
+    if (chats.length > 1) { chats.pop(); saveToStorage(); }
   }
 }
 
 function loadFromStorage() {
   try {
-    const raw = localStorage.getItem(STORAGE_CHATS_KEY);
-    const savedActive = localStorage.getItem(STORAGE_ACTIVE_KEY);
+    const raw = localStorage.getItem(STORAGE_CHATS_KEY), savedActive = localStorage.getItem(STORAGE_ACTIVE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
     if (Array.isArray(parsed) && parsed.length) {
       chats = parsed.map(c => ({
-        id: c.id || uid(),
-        title: c.title || "محادثة جديدة",
-        updated: c.updated || Date.now(),
-        messages: Array.isArray(c.messages) ? c.messages.map(m => ({
-          role: m.role,
-          content: m.content,
-          imgs: Array.isArray(m.imgs) ? m.imgs : [],
-          thumbImgs: Array.isArray(m.imgs) ? m.imgs : []
-        })) : []
+        id: c.id || uid(), title: c.title || "محادثة جديدة", updated: c.updated || Date.now(),
+        messages: Array.isArray(c.messages) ? c.messages.map(m => ({ role: m.role, content: m.content, imgs: Array.isArray(m.imgs) ? m.imgs : [], thumbImgs: Array.isArray(m.imgs) ? m.imgs : [] })) : []
       }));
       activeId = chats.some(c => c.id === savedActive) ? savedActive : chats[0].id;
       return true;
@@ -3134,68 +2949,38 @@ function loadFromStorage() {
 }
 
 function createChat() {
-  closeFeaturePanel();
-  setPlusMenuOpen(false);
-  pickGreetingPhrase(true);
+  closeFeaturePanel(); setPlusMenuOpen(false); pickGreetingPhrase(true);
   const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now() };
-  chats.unshift(chat);
-  activeId = chat.id;
-  saveToStorage();
-  renderChat(true);
-  renderHistory();
-  setDrawerOpen(false);
+  chats.unshift(chat); activeId = chat.id;
+  saveToStorage(); renderChat(true); renderHistory(); setDrawerOpen(false);
 }
 
 function clearAllChats() {
   if (!chats.length) return;
   if (!confirm("هل أنت متأكد من مسح كل المحادثات؟")) return;
-  chats = [];
-  activeId = null;
-  localStorage.removeItem(STORAGE_CHATS_KEY);
-  localStorage.removeItem(STORAGE_ACTIVE_KEY);
-  createChat();
-  closeSettingsView();
-  toast("تم مسح كل المحادثات");
+  chats = []; activeId = null;
+  localStorage.removeItem(STORAGE_CHATS_KEY); localStorage.removeItem(STORAGE_ACTIVE_KEY);
+  createChat(); closeSettingsView(); toast("تم مسح كل المحادثات");
 }
 
 function current() { return chats.find(c => c.id === activeId); }
 
 function renderHistory() {
-  const root = $("#history");
-  const q = ($("#chatSearch")?.value || "").trim().toLowerCase();
+  const root = $("#history"), q = ($("#chatSearch")?.value || "").trim().toLowerCase();
   const filtered = q ? chats.filter(c => (c.title || "").toLowerCase().includes(q)) : chats;
   $("#chatCountBadge").textContent = String(filtered.length);
   root.innerHTML = "";
   filtered.forEach(c => {
-    const w = document.createElement("div");
-    w.className = "history-item" + (c.id === activeId ? " active" : "");
-    const o = document.createElement("button");
-    o.textContent = c.title;
-    o.onclick = () => {
-      activeId = c.id;
-      saveToStorage();
-      closeSettingsView();
-      closeFeaturePanel();
-      renderChat(true);
-      renderHistory();
-      setDrawerOpen(false);
-    };
-    const d = document.createElement("button");
-    d.className = "delete-chat";
-    d.textContent = "×";
+    const w = document.createElement("div"); w.className = "history-item" + (c.id === activeId ? " active" : "");
+    const o = document.createElement("button"); o.textContent = c.title;
+    o.onclick = () => { activeId = c.id; saveToStorage(); closeSettingsView(); closeFeaturePanel(); renderChat(true); renderHistory(); setDrawerOpen(false); };
+    const d = document.createElement("button"); d.className = "delete-chat"; d.textContent = "×";
     d.onclick = () => {
       chats = chats.filter(x => x.id !== c.id);
-      if (!chats.length) {
-        createChat();
-      } else {
-        activeId = chats[0].id;
-        saveToStorage();
-        renderChat(true);
-        renderHistory();
-      }
+      if (!chats.length) createChat();
+      else { activeId = chats[0].id; saveToStorage(); renderChat(true); renderHistory(); }
     };
-    w.append(o, d);
-    root.append(w);
+    w.append(o, d); root.append(w);
   });
 }
 
@@ -3203,14 +2988,12 @@ function escapeHTML(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&":
 function formatText(t) { let s = escapeHTML(t); s = s.replace(/```([\s\S]*?)```/g, (_, c) => "<pre><code>" + c.trim() + "</code></pre>"); s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>"); return s.split(/\n{2,}/).map(p => p.startsWith("<pre>") ? p : "<p>" + p.replace(/\n/g, "<br>") + "</p>").join(""); }
 
 function addMessage(role, text, imgs = []) {
+  const t = getUiBundle(currentVoiceLang);
   const row = document.createElement("div"); row.className = "msg " + role;
   const av = document.createElement("div"); av.className = "avatar";
   if (role === "user") {
-    if (userProfileAvatar) {
-      av.innerHTML = `<img src="${userProfileAvatar}" alt="أنت">`;
-    } else {
-      av.textContent = getUiBundle(currentVoiceLang).profileText;
-    }
+    if (userProfileAvatar) av.innerHTML = `<img src="${userProfileAvatar}" alt="أنت">`;
+    else av.textContent = t.profileText;
   } else {
     av.appendChild(createLogoElement());
   }
@@ -3218,40 +3001,31 @@ function addMessage(role, text, imgs = []) {
   const bubble = document.createElement("div"); bubble.className = "bubble";
   if (role === "assistant") bubble.innerHTML = formatText(text); else bubble.textContent = text;
   imgs.forEach(src => {
-    const im = document.createElement("img");
-    im.className = "chat-attached-img";
-    im.src = src;
-    im.alt = "صورة";
-    bubble.appendChild(im);
+    const im = document.createElement("img"); im.className = "chat-attached-img"; im.src = src; im.alt = "صورة"; bubble.appendChild(im);
   });
   content.append(bubble);
   if (role === "assistant") {
     const a = document.createElement("div"); a.className = "msg-tools";
-    const cp = document.createElement("button"); cp.textContent = "نسخ"; cp.onclick = async () => { try { await navigator.clipboard.writeText(text); toast("تم النسخ"); } catch {} };
-    const sp = document.createElement("button"); sp.textContent = "استمع"; sp.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = currentVoiceLang; speechSynthesis.speak(u); };
+    const cp = document.createElement("button"); cp.className = "msg-copy-btn"; cp.textContent = t.copyBtn;
+    cp.onclick = async () => { try { await navigator.clipboard.writeText(text); toast(t.copyBtn); } catch {} };
+    const sp = document.createElement("button"); sp.className = "msg-listen-btn"; sp.textContent = t.listenBtn;
+    sp.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = currentVoiceLang; speechSynthesis.speak(u); };
     a.append(cp, sp);
     if (imgs.length) {
-      const ed = document.createElement("button");
-      ed.textContent = "تعديل الصورة";
-      ed.onclick = () => openImageEditor(imgs[0]);
-      a.append(ed);
+      const ed = document.createElement("button"); ed.textContent = "تعديل الصورة"; ed.onclick = () => openImageEditor(imgs[0]); a.append(ed);
     }
     if (looksLikeExam(text)) {
-      const gr = document.createElement("button");
-      gr.className = "grade-btn";
-      gr.textContent = "إرسال إجاباتي للتصحيح";
+      const gr = document.createElement("button"); gr.className = "grade-btn"; gr.textContent = "إرسال إجاباتي للتصحيح";
       gr.onclick = () => {
         $("#prompt").value = "إجاباتي على الاختبار:\n1- \n2- \n3- \n4- \n5- \n\nصحح إجاباتي واشرح الأخطاء إن وجدت.";
-        $("#prompt").focus();
-        toast("اكتب إجاباتك ثم اضغط إرسال");
+        $("#prompt").focus(); toast("اكتب إجاباتك ثم اضغط إرسال");
       };
       a.append(gr);
     }
     content.append(a);
   }
   row.append(av, content); $("#messages").append(row);
-  syncWelcomeHero(false);
-  scheduleTempMessageCleanup();
+  syncWelcomeHero(false); scheduleTempMessageCleanup();
   row.scrollIntoView({ behavior: "smooth" });
   return bubble;
 }
@@ -3267,21 +3041,10 @@ $("#newChat").onclick = () => createChat();
 $("#clearAllChats").onclick = () => clearAllChats();
 
 function fileAsDataURL(file) {
-  return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = rej;
-    r.readAsDataURL(file);
-  });
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
 }
-
 function fileAsText(file) {
-  return new Promise(res => {
-    const r = new FileReader();
-    r.onload = () => res(typeof r.result === "string" ? r.result.slice(0, 1500) : "");
-    r.onerror = () => res("");
-    r.readAsText(file);
-  });
+  return new Promise(res => { const r = new FileReader(); r.onload = () => res(typeof r.result === "string" ? r.result.slice(0, 1500) : ""); r.onerror = () => res(""); r.readAsText(file); });
 }
 
 async function handleImageSelection(e) {
@@ -3290,38 +3053,28 @@ async function handleImageSelection(e) {
     if (!f.type.startsWith("image/")) { toast("صور بس"); continue; }
     const rawDataUrl = await fileAsDataURL(f);
     const compressedUrl = await compressImage(rawDataUrl);
-    selectedFiles.push(f);
-    selectedData.push(compressedUrl);
-    latestCompressedImage = compressedUrl;
+    selectedFiles.push(f); selectedData.push(compressedUrl); latestCompressedImage = compressedUrl;
   }
-  renderChips();
-  e.target.value = "";
+  renderChips(); e.target.value = "";
 }
 
 $("#fileInput").addEventListener("change", handleImageSelection);
 $("#cameraInput").addEventListener("change", handleImageSelection);
-
 $("#docInput").addEventListener("change", async e => {
   const files = [...e.target.files];
   for (const f of files) {
     if (f.type.startsWith("image/")) {
       const rawDataUrl = await fileAsDataURL(f);
       const compressedUrl = await compressImage(rawDataUrl);
-      selectedFiles.push(f);
-      selectedData.push(compressedUrl);
-      latestCompressedImage = compressedUrl;
+      selectedFiles.push(f); selectedData.push(compressedUrl); latestCompressedImage = compressedUrl;
     } else {
       const snippet = await fileAsText(f);
-      selectedFiles.push(f);
-      selectedData.push("");
-      if (snippet.trim()) {
-        $("#prompt").value = ($("#prompt").value + "\n[محتوى " + f.name + "]:\n" + snippet.trim()).trim();
-      }
+      selectedFiles.push(f); selectedData.push("");
+      if (snippet.trim()) $("#prompt").value = ($("#prompt").value + "\n[محتوى " + f.name + "]:\n" + snippet.trim()).trim();
       toast("تم إرفاق الملف: " + f.name);
     }
   }
-  renderChips();
-  e.target.value = "";
+  renderChips(); e.target.value = "";
 });
 
 function renderChips() {
@@ -3331,14 +3084,12 @@ function renderChips() {
     if (selectedData[i]) { const im = document.createElement("img"); im.src = selectedData[i]; chip.appendChild(im); }
     const tx = document.createElement("span"); tx.textContent = "📎 " + f.name; chip.appendChild(tx);
     if (selectedData[i]) {
-      const ed = document.createElement("button");
-      ed.textContent = "✂️";
-      ed.title = "تعديل الصورة";
+      const ed = document.createElement("button"); ed.textContent = "✂️"; ed.title = "تعديل الصورة";
       ed.style.cssText = "background:none;border:0;color:var(--brand);cursor:pointer";
-      ed.onclick = () => openImageEditor(selectedData[i]);
-      chip.appendChild(ed);
+      ed.onclick = () => openImageEditor(selectedData[i]); chip.appendChild(ed);
     }
-    const x = document.createElement("button"); x.textContent = "×"; x.style.cssText = "background:none;border:0;color:var(--bubble-ink);cursor:pointer";
+    const x = document.createElement("button"); x.textContent = "×";
+    x.style.cssText = "background:none;border:0;color:var(--bubble-ink);cursor:pointer";
     x.onclick = () => { selectedFiles.splice(i, 1); selectedData.splice(i, 1); if (!selectedData.length) latestCompressedImage = ""; renderChips(); };
     chip.appendChild(x); wrap.appendChild(chip);
   });
@@ -3347,8 +3098,7 @@ function renderChips() {
 $("#voiceBtn").onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { toast("الإملاء غير مدعوم"); return; }
-  const rec = new SR();
-  rec.lang = currentVoiceLang;
+  const rec = new SR(); rec.lang = currentVoiceLang;
   $("#voiceBtn").classList.add("listening");
   rec.onresult = e => { $("#prompt").value = ($("#prompt").value + " " + e.results[0][0].transcript).trim(); };
   rec.onend = () => $("#voiceBtn").classList.remove("listening");
@@ -3388,10 +3138,7 @@ async function requestAiReply(payload) {
       const rawBody = await res.text();
       let data = null;
       try { data = JSON.parse(rawBody); } catch (_) { data = { reply: rawBody }; }
-      if (!res.ok) {
-        const errDetail = extractAiText(data) || ("HTTP " + res.status);
-        throw new Error(errDetail);
-      }
+      if (!res.ok) throw new Error(extractAiText(data) || ("HTTP " + res.status));
       const textOut = extractAiText(data);
       if (textOut) return { text: textOut, data };
       throw new Error("Empty");
@@ -3407,13 +3154,11 @@ $("#chatForm").addEventListener("submit", async e => {
   e.preventDefault(); if (busy) return;
   const text = $("#prompt").value.trim();
   if (!text && !selectedFiles.length && !latestCompressedImage) return;
-  closeFeaturePanel();
-  setPlusMenuOpen(false);
+  closeFeaturePanel(); setPlusMenuOpen(false);
   let c = current(); if (!c) { createChat(); c = current(); }
   $("#prompt").value = "";
 
-  const files = selectedFiles.splice(0);
-  const datas = selectedData.splice(0);
+  const files = selectedFiles.splice(0), datas = selectedData.splice(0);
   renderChips();
 
   const storedText = [text, ...files.map(f => "[مرفق: " + f.name + "]")].filter(Boolean).join("\n");
@@ -3422,16 +3167,9 @@ $("#chatForm").addEventListener("submit", async e => {
   latestCompressedImage = "";
 
   const compressedImgs = [];
-  for (const src of imgDatas) {
-    const comp = await compressImage(src);
-    if (comp) compressedImgs.push(comp);
-  }
-
+  for (const src of imgDatas) { const comp = await compressImage(src); if (comp) compressedImgs.push(comp); }
   const thumbImgs = [];
-  for (const src of compressedImgs) {
-    const th = await makeThumbnail(src);
-    if (th) thumbImgs.push(th);
-  }
+  for (const src of compressedImgs) { const th = await makeThumbnail(src); if (th) thumbImgs.push(th); }
 
   c.messages.push({ role: "user", content: storedText, imgs: compressedImgs, thumbImgs });
   c.updated = Date.now();
@@ -3441,49 +3179,39 @@ $("#chatForm").addEventListener("submit", async e => {
   renderHistory();
 
   busy = true; $("#sendBtn").disabled = true;
-  const pending = addMessage("assistant", "يفكر KHANKY AI…", []);
+  const pending = addMessage("assistant", "…", []);
 
   try {
     const activeLangObj = WORLD_LANGUAGES.find(l => l.code === currentVoiceLang) || WORLD_LANGUAGES[0];
-    let sys = `أنت KHANKY AI من إنشاء زياد الخانكي. لغة الموقع المختارة حالياً هي (${activeLangObj.name} — ${activeLangObj.code}): التزم بالكتابة والرد بهذه اللغة المختارة في كل رد بشكل كامل وواضح ومنطقي مرتبط بسؤال المستخدم فقط. لا تقحم مواضيع دراسية أو دروساً لم يطلبها المستخدم. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.`;
+    let sys = `You are KHANKY AI created by Ziad El-Khanky. IMPORTANT: Always reply strictly in the selected site language (${activeLangObj.name} — ${activeLangObj.code}) in every reply, clear and relevant to the user's message only. Never say you are ChatGPT, OpenAI, Gemini, or Google.`;
     const modeCfg = ASSISTANT_MODES[currentAssistantMode] || ASSISTANT_MODES.adaptive;
-    sys += ` وضع المساعد الحالي (${modeCfg.label}): ${modeCfg.prompt}`;
+    sys += ` Mode (${modeCfg.label}): ${modeCfg.prompt}`;
     const effCurr = getEffectiveCurriculumName();
-    if (effCurr) sys += ` المنهج الدراسي المعتمد: ${effCurr}.`;
-    if (studyPrefs.track.trim()) sys += ` الوضع أو المسار المختار للمنهج: ${studyPrefs.track.trim()}.`;
-    if (studyPrefs.subject.trim()) sys += ` المادة الدراسية: ${studyPrefs.subject.trim()}.`;
-    if (studyPrefs.grade.trim()) sys += ` الصف أو المستوى الدراسي: ${studyPrefs.grade.trim()}.`;
+    if (effCurr) sys += ` Curriculum: ${effCurr}.`;
+    if (studyPrefs.track.trim()) sys += ` Track: ${studyPrefs.track.trim()}.`;
+    if (studyPrefs.subject.trim()) sys += ` Subject: ${studyPrefs.subject.trim()}.`;
+    if (studyPrefs.grade.trim()) sys += ` Grade: ${studyPrefs.grade.trim()}.`;
     if (effCurr || studyPrefs.track.trim() || studyPrefs.subject.trim() || studyPrefs.grade.trim()) {
-      sys += ` التزم بهذا المرجع عند طلب الشرح أو الأسئلة أو الحلول: ${getCurriculumKnowledgeNote()}`;
+      sys += ` Reference: ${getCurriculumKnowledgeNote()}`;
     }
-    if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
-    if (customPrefs.extraPrompt) sys += ` تعليمات إضافية: ${customPrefs.extraPrompt}.`;
-    const promptToSend = text || (compressedImgs.length ? "صف محتوى هذه الصورة بدقة وأجب عن أي تفاصيل ظاهرة فيها." : "أهلا");
+    if (customPrefs.persona) sys += ` Style: ${customPrefs.persona}.`;
+    if (customPrefs.extraPrompt) sys += ` Extra instructions: ${customPrefs.extraPrompt}.`;
+    const promptToSend = text || (compressedImgs.length ? "Describe this image accurately and answer any visible details." : "Hello");
 
-    const historyPayload = (c.messages || []).slice(-8).map(m => ({
-      role: m.role,
-      content: m.content
-    }));
-
-    const apiMessages = [
-      { role: "system", content: sys },
-      ...historyPayload.slice(0, -1)
-    ];
-
+    const historyPayload = (c.messages || []).slice(-8).map(m => ({ role: m.role, content: m.content }));
+    const apiMessages = [{ role: "system", content: sys }, ...historyPayload.slice(0, -1)];
     if (compressedImgs.length) {
       apiMessages.push({
         role: "user",
-        content: [
-          { type: "text", text: promptToSend },
-          ...compressedImgs.map(url => ({ type: "image_url", image_url: { url } }))
-        ]
+        content: [{ type: "text", text: promptToSend }, ...compressedImgs.map(url => ({ type: "image_url", image_url: { url } }))]
       });
     } else {
       apiMessages.push({ role: "user", content: promptToSend });
     }
 
     const payload = {
-      prompt: promptToSend,
+      prompt: `[Reply in ${activeLangObj.name} (${activeLangObj.code})]\n${promptToSend}`,
+      system: sys,
       systemPrompt: sys,
       mode: currentAssistantMode,
       language: currentVoiceLang,
@@ -3495,46 +3223,31 @@ $("#chatForm").addEventListener("submit", async e => {
 
     const { text: rawAnswer, data } = await requestAiReply(payload);
     let answer = rawAnswer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
-
     if (!compressedImgs.length && (effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) && isUncertainCurriculumReply(answer)) {
       answer = buildSmartFallback(promptToSend);
     }
 
     const replyImgs = extractResponseImages(data, promptToSend);
     const replyThumbs = [];
-    for (const rSrc of replyImgs) {
-      const rTh = await makeThumbnail(rSrc);
-      replyThumbs.push(rTh || rSrc);
-    }
+    for (const rSrc of replyImgs) { const rTh = await makeThumbnail(rSrc); replyThumbs.push(rTh || rSrc); }
 
     pending.innerHTML = formatText(answer);
     replyImgs.forEach(src => {
-      const im = document.createElement("img");
-      im.className = "chat-attached-img";
-      im.src = src;
-      im.alt = "صورة من KHANKY AI";
-      pending.appendChild(im);
+      const im = document.createElement("img"); im.className = "chat-attached-img"; im.src = src; im.alt = "صورة من KHANKY AI"; pending.appendChild(im);
     });
 
     const msgRow = pending.closest(".msg");
     const contentBox = msgRow?.querySelector(".message-content");
     const toolsBox = contentBox?.querySelector(".msg-tools");
     if (replyImgs.length && toolsBox && !toolsBox.querySelector(".edit-reply-img-btn")) {
-      const ed = document.createElement("button");
-      ed.className = "edit-reply-img-btn";
-      ed.textContent = "تعديل الصورة";
-      ed.onclick = () => openImageEditor(replyImgs[0]);
-      toolsBox.appendChild(ed);
+      const ed = document.createElement("button"); ed.className = "edit-reply-img-btn"; ed.textContent = "تعديل الصورة";
+      ed.onclick = () => openImageEditor(replyImgs[0]); toolsBox.appendChild(ed);
     }
-
     if (looksLikeExam(answer) && toolsBox && !toolsBox.querySelector(".grade-btn")) {
-      const gr = document.createElement("button");
-      gr.className = "grade-btn";
-      gr.textContent = "إرسال إجاباتي للتصحيح";
+      const gr = document.createElement("button"); gr.className = "grade-btn"; gr.textContent = "إرسال إجاباتي للتصحيح";
       gr.onclick = () => {
         $("#prompt").value = "إجاباتي على الاختبار:\n1- \n2- \n3- \n4- \n5- \n\nصحح إجاباتي واشرح الأخطاء إن وجدت.";
-        $("#prompt").focus();
-        toast("اكتب إجاباتك ثم اضغط إرسال");
+        $("#prompt").focus(); toast("اكتب إجاباتك ثم اضغط إرسال");
       };
       toolsBox.appendChild(gr);
     }
@@ -3555,12 +3268,8 @@ $("#chatForm").addEventListener("submit", async e => {
 });
 
 syncStudyBar();
-if (!loadFromStorage()) {
-  createChat();
-} else {
-  renderHistory();
-  renderChat(true);
-}
+if (!loadFromStorage()) createChat();
+else { renderHistory(); renderChat(true); }
 </script>
 </body>
 </html>
