@@ -73,10 +73,10 @@ button{cursor:pointer;color:inherit}
 /* القائمة الجانبية */
 .sidebar{background:var(--panel);border-left:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:19px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
 .mark{
-  width:38px;
-  height:38px;
+  width:36px;
+  height:36px;
   border-radius:0;
   background:transparent !important;
   border:0 !important;
@@ -88,8 +88,8 @@ button{cursor:pointer;color:inherit}
   transition:filter .35s ease, transform .25s ease;
 }
 .mark img,.mark svg{
-  width:36px;
-  height:36px;
+  width:34px;
+  height:34px;
   display:block;
   object-fit:contain;
   background:transparent !important;
@@ -297,6 +297,7 @@ html.light-mode body.color-motion-active .mark svg{
 .settings-body{width:min(760px,100%);margin:0 auto;padding:24px 18px 40px;display:grid;gap:22px}
 .settings-group-title{font-size:13px;font-weight:750;color:var(--muted);margin-bottom:8px;padding:0 4px}
 .settings-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.settings-color-box{padding:16px 18px;display:grid;gap:12px}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:right;transition:background .15s ease}
 .settings-row:last-child{border-bottom:0}
 button.settings-row:hover{background:#ffffff07}
@@ -317,8 +318,8 @@ button.settings-row:hover{background:#ffffff07}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
-  padding:8px 16px;
+  gap:8px;
+  padding:8px 14px;
   background:transparent !important;
   background-color:transparent !important;
   background-image:none !important;
@@ -332,14 +333,14 @@ button.settings-row:hover{background:#ffffff07}
 .topbar-start{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:6px;
   min-width:0;
   position:relative;
 }
 .topbar-end{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:6px;
   flex-shrink:0;
 }
 .mode-picker-btn{
@@ -347,12 +348,12 @@ button.settings-row:hover{background:#ffffff07}
   background:color-mix(in srgb, var(--panel) 75%, transparent);
   color:var(--ink);
   border-radius:12px;
-  padding:6px 11px;
-  font-size:12.5px;
+  padding:6px 10px;
+  font-size:12px;
   font-weight:750;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:4px;
   white-space:nowrap;
 }
 .mode-picker-btn:hover{border-color:var(--brand)}
@@ -389,8 +390,8 @@ button.settings-row:hover{background:#ffffff07}
 .mode-option-sub{font-size:11px;color:var(--muted);display:block;margin-top:2px}
 
 .temp-chat-btn{
-  width:38px;
-  height:38px;
+  width:36px;
+  height:36px;
   border-radius:12px;
   border:1px solid var(--line);
   background:color-mix(in srgb, var(--soft) 72%, transparent);
@@ -407,8 +408,8 @@ button.settings-row:hover{background:#ffffff07}
 }
 
 .profile-avatar-btn{
-  width:38px;
-  height:38px;
+  width:36px;
+  height:36px;
   border-radius:50%;
   border:1.5px solid var(--line);
   background:var(--soft);
@@ -417,7 +418,7 @@ button.settings-row:hover{background:#ffffff07}
   overflow:hidden;
   display:grid;
   place-items:center;
-  font-size:12px;
+  font-size:11.5px;
   font-weight:800;
   flex-shrink:0;
 }
@@ -444,7 +445,20 @@ button.settings-row:hover{background:#ffffff07}
 }
 .temp-banner.show{display:flex}
 
-.two-line-btn{border:1px solid var(--line);background:color-mix(in srgb, var(--soft) 72%, transparent);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:all .18s ease}
+.two-line-btn{
+  width:38px;
+  height:36px;
+  border:1px solid var(--line);
+  background:color-mix(in srgb, var(--soft) 72%, transparent);
+  color:var(--ink);
+  border-radius:12px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:all .18s ease;
+}
 .two-line-btn:hover{background:#333761}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
@@ -691,10 +705,12 @@ html.light-mode body.color-motion-active .avatar svg{
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:16px 12px}
-  .topbar{padding:8px 10px;gap:6px}
-  .brand{font-size:16px;gap:6px}
+  .topbar{padding:8px 8px;gap:5px}
+  .brand{font-size:15px;gap:5px}
+  .mark{width:30px;height:30px}
+  .mark img,.mark svg{width:28px;height:28px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
-  .two-line-btn{padding:7px 9px;font-size:12px;gap:5px}
+  .two-line-btn{width:34px;height:34px}
   .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
   .hero-logo-ring{width:158px;height:158px}
   .hero-logo-ring img,.hero-logo-ring svg{width:150px;height:150px}
@@ -815,6 +831,9 @@ html.light-mode body.color-motion-active .avatar svg{
   <header class="topbar">
     <div class="topbar-start">
       <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
+      <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
+        <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
       <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false">
         <span id="currentModeLabel">المتكيّف</span>
         <span>▾</span>
@@ -853,17 +872,13 @@ html.light-mode body.color-motion-active .avatar svg{
 
     <div class="topbar-end">
       <button class="temp-chat-btn" id="tempChatBtn" type="button" title="الرسائل المؤقتة" aria-label="الرسائل المؤقتة">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3a7 7 0 0 0-7 7c0 5-2 7-2 7h18s-2-2-2-7a7 7 0 0 0-7-7z"></path>
           <path d="M10 20a2 2 0 0 0 4 0"></path>
         </svg>
       </button>
       <button class="profile-avatar-btn" id="profileAvatarBtn" type="button" title="صورة الحساب" aria-label="صورة الحساب">
         <span id="profileFallbackText">أنت</span>
-      </button>
-      <button class="two-line-btn" id="twoLineBtn" type="button" aria-label="القائمة">
-        <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
-        <span>المحادثات</span>
       </button>
     </div>
   </header>
@@ -974,9 +989,9 @@ html.light-mode body.color-motion-active .avatar svg{
           </svg>
         </button>
         <button class="send" id="sendBtn" type="submit" title="إرسال" aria-label="إرسال">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            <line x1="22" y1="2" x2="11" y2="13"></line>
           </svg>
         </button>
       </div>
@@ -993,26 +1008,31 @@ html.light-mode body.color-motion-active .avatar svg{
     <div>
       <div class="settings-group-title">المظهر والألوان</div>
       <div class="settings-card">
-        <button class="settings-row" id="settingsOpenColors" type="button">
-          <div class="settings-row-info">
-            <span class="settings-row-ico">🎨</span>
+        <div class="settings-color-box" id="settingsColorControls">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
             <div>
               <div class="settings-row-label">الأوضاع والألوان</div>
               <div class="settings-row-sub" id="currentThemeSub">الوضع الليلي • النيلي الليلي</div>
             </div>
           </div>
-          <span class="settings-row-action">‹</span>
-        </button>
-        <button class="settings-row" id="settingsToggleMotion" type="button">
-          <div class="settings-row-info">
-            <span class="settings-row-ico">✨</span>
+          <div class="motion-toggle-box">
             <div>
-              <div class="settings-row-label">ميزة تحريك الألوان</div>
-              <div class="settings-row-sub" id="settingsMotionSub">متوقفة</div>
+              <div class="motion-toggle-title">ميزة تحريك الألوان</div>
+              <div class="motion-toggle-sub">الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة</div>
             </div>
+            <button class="motion-switch-btn" id="settingsMotionSwitchBtn" type="button">متوقفة</button>
           </div>
-          <span class="settings-row-action" id="settingsMotionStatus">إيقاف</span>
-        </button>
+          <div class="feature-sub-label">الأوضاع</div>
+          <div class="mode-pills" id="settingsModePills">
+            <button class="mode-pill" data-mode="night" type="button">🌙 الليلي</button>
+            <button class="mode-pill" data-mode="day" type="button">☀️ النهار</button>
+            <button class="mode-pill" data-mode="purple" type="button">💜 البنفسجي</button>
+          </div>
+          <div class="feature-sub-label">التدرجات والألوان</div>
+          <div class="theme-swatches" id="settingsThemeSwatches"></div>
+          <div class="feature-sub-label">لون الشعار</div>
+          <div class="theme-swatches" id="settingsLogoSwatches"></div>
+        </div>
       </div>
     </div>
 
@@ -1420,8 +1440,8 @@ const CURRICULUM_KNOWLEDGE = {
     topics: "الأدلة والنتائج، المقارنة والتحليل، حل المسائل والنماذج التطبيقية، واستنتاج القواعد."
   },
   "المنهج المصري": {
-    summary: "في تاريخ الصف الثالث الإعدادي يشمل: مصر بين المماليك والعثمانيين، الحملة الفرنسية على مصر والشام (1798-1801)، بناء الدولة الحديثة في عهد محمد علي، خلفاء محمد علي والأزمة المالية والتدخل الأجنبي، ثورة 1919، وثورة 23 يوليو 1952 وقضايا الصراع العربي الإسرائيلي.",
-    topics: "الأوضاع السياسية والاقتصادية، أسباب الأحداث ونتائجها، الشخصيات والمقاومة، التطورات الداخلية والخارجية."
+    summary: "يشمل المقررات الدراسية المعتمدة في المراحل التعليمية المختلفة (ابتدائي، إعدادي، ثانوي) مع التركيز على الفهم والتطبيق والأسئلة التدريبية.",
+    topics: "المفاهيم الأساسية، الأسباب والنتائج، التطبيقات، والنماذج التدريبية."
   },
   "المنهج البريطاني (IGCSE)": {
     summary: "يركّز على دقة المصطلحات العلمية والأكاديمية، خطوات الحل الواضحة، تحليل البيانات والرسوم، وأسئلة الورقات الامتحانية (Paper 1/2/4/6).",
@@ -1517,14 +1537,22 @@ function isUncertainCurriculumReply(text) {
   return /(مش متأكد|معنديش معلومات|معلومات مؤكدة|لا أمتلك معلومات|تفاصيل المنهج|وضح لي إيه المواضيع|لو عندك مصدر)/i.test(s);
 }
 
-function buildSmartCurriculumFallback(userPrompt) {
-  const subj = (studyPrefs.subject || "الدراسات").trim();
-  const grade = (studyPrefs.grade || "الصف الثالث الإعدادي").trim();
-  const curr = getEffectiveCurriculumName() || "المنهج المصري";
-  if (/تاريخ/i.test(subj) && /(ثالث|3|تالتة)/i.test(grade)) {
-    return `إليك شرح مبسّط لدرس **مصر بين المماليك والعثمانيين** ضمن **${curr} — ${subj} (${grade})**:\n\n**1. الأوضاع قبل الحكم العثماني:**\n• سادت دولة المماليك مصر والشام، وتعرّضت لأزمات اقتصادية بسبب اكتشاف طريق رأس الرجاء الصالح عام 1498م، واضطرابات سياسية داخلية.\n\n**2. دخول العثمانيين مصر:**\n• انتصر السلطان العثماني سليم الأول على المماليك في **موقعة مرج دابق (1516م)** بالشام ثم **موقعة الريدانيه (1517م)** في مصر، وأصبحت مصر ولاية عثمانية.\n\n**3. ملامح الحكم العثماني:**\n• نظام حكم يقوم على الوالي والديوان والحاميات العسكرية وإدارة المماليك للأقاليم.\n\n**سؤال تفاعلي لك:**\nما النتيجة المباشرة لاكتشاف طريق رأس الرجاء الصالح على دولة المماليك قبل مجيء العثمانيين؟`;
+function buildSmartFallback(userPrompt) {
+  const q = String(userPrompt || "").trim();
+  const curr = getEffectiveCurriculumName();
+  const subj = studyPrefs.subject.trim();
+  const grade = studyPrefs.grade.trim();
+  const hasStudyContext = Boolean(curr || subj || grade);
+
+  if (/عارف\s*(مين|انا|أنا)/i.test(q)) {
+    return "أنا **KHANKY AI**، مساعدك الذكي. لا أملك وصولًا تلقائيًا لبياناتك الشخصية أو هويتك ما لم تخبرني بها بنفسك هنا، ويمكنك دائمًا اختيار صورة لحسابك من الأعلى.";
   }
-  return `إليك شرح منظم ومباشر وفق **${curr}**${subj ? " في مادة " + subj : ""}${grade ? " (" + grade + ")" : ""} حول طلبك:\n\n**النقطة الأولى:** تحديد الفكرة الأساسية وربطها بمفاهيم المنهج.\n**النقطة الثانية:** تطبيق مثال عملي واضح على الموضوع.\n**سؤال تفاعلي لك:** لخّص الفكرة الرئيسية في سطر واحد من أسلوبك.`;
+
+  if (hasStudyContext) {
+    return `إليك مساعدة مباشرة وفق **${curr || "المنهج المحدد"}**${subj ? " — مادة " + subj : ""}${grade ? " (" + grade + ")" : ""}:\n\n• اكتب اسم الدرس أو السؤال المحدد الذي تريد شرحه أو حله أو عمل اختبار عليه.\n• إذا كنت تقصد نقطة معينة من المنهج، وضّح عنوانها وسأبدأ معك خطوة بخطوة.`;
+  }
+
+  return "أهلاً بك! واجهت مشكلة مؤقتة في إتمام الرد الآن. أعد إرسال سؤالك أو وضّح المطلوب بدقة وسأجيبك بشكل مباشر ومنطقي.";
 }
 
 const DISPLAY_MODES = {
@@ -1669,13 +1697,10 @@ function syncMotionUI() {
     panelBtn.classList.toggle("on", colorMotionEnabled);
     panelBtn.textContent = colorMotionEnabled ? "مفعّلة" : "متوقفة";
   }
-  if (document.querySelector("#settingsMotionSub")) {
-    document.querySelector("#settingsMotionSub").textContent = colorMotionEnabled
-      ? "مفعّلة (تحريك الألوان والشعار نشط)"
-      : "متوقفة (الشعار أبيض وأسود ثابت)";
-  }
-  if (document.querySelector("#settingsMotionStatus")) {
-    document.querySelector("#settingsMotionStatus").textContent = colorMotionEnabled ? "تشغيل" : "إيقاف";
+  const settingsBtnSwitch = document.querySelector("#settingsMotionSwitchBtn");
+  if (settingsBtnSwitch) {
+    settingsBtnSwitch.classList.toggle("on", colorMotionEnabled);
+    settingsBtnSwitch.textContent = colorMotionEnabled ? "مفعّلة" : "متوقفة";
   }
   if (colorMotionEnabled) {
     startShadeCycle();
@@ -1696,6 +1721,51 @@ function setColorMotion(enabled, showMsg = false) {
       ? "تم تشغيل تحريك الألوان وتفعيل ألوان الشعار"
       : "تم إيقاف تحريك الألوان وعاد الشعار للأبيض والأسود");
   }
+}
+
+function renderSettingsColorControls() {
+  const themeSwatchesEl = document.querySelector("#settingsThemeSwatches");
+  const logoSwatchesEl = document.querySelector("#settingsLogoSwatches");
+  if (themeSwatchesEl) {
+    themeSwatchesEl.innerHTML = Object.entries(COLOR_THEMES).map(([k, v]) => `
+      <button class="theme-swatch ${k === currentThemeKey ? "active" : ""}" data-theme="${k}" type="button">
+        <span class="swatch-dot" style="background:${v.dot}"></span>
+        <span>${escapeHTML(v.name)}</span>
+      </button>
+    `).join("");
+    themeSwatchesEl.querySelectorAll(".theme-swatch").forEach(btn => {
+      btn.onclick = () => {
+        const pickedTheme = btn.getAttribute("data-theme");
+        const nextMode = currentModeKey === "purple" && pickedTheme !== "midnight_violet" ? "night" : currentModeKey;
+        applyAppearance(nextMode, pickedTheme, true);
+        if (colorMotionEnabled) startShadeCycle();
+      };
+    });
+  }
+  if (logoSwatchesEl) {
+    logoSwatchesEl.innerHTML = Object.entries(LOGO_COLOR_PRESETS).map(([k, v]) => `
+      <button class="theme-swatch logo-color-btn ${k === currentLogoColorKey ? "active" : ""}" data-logo-color="${k}" type="button">
+        <span class="swatch-dot" style="background:${v.dot}"></span>
+        <span>${escapeHTML(v.label)}</span>
+      </button>
+    `).join("");
+    logoSwatchesEl.querySelectorAll(".logo-color-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (!colorMotionEnabled) setColorMotion(true, false);
+        applyLogoColor(btn.getAttribute("data-logo-color"), true);
+      };
+    });
+  }
+  document.querySelectorAll("#settingsModePills .mode-pill").forEach(btn => {
+    btn.onclick = () => {
+      const pickedMode = btn.getAttribute("data-mode");
+      const nextTheme = pickedMode === "purple" ? "midnight_violet" : currentThemeKey;
+      applyAppearance(pickedMode, nextTheme, true);
+      if (colorMotionEnabled) startShadeCycle();
+    };
+  });
+  const sMotionBtn = document.querySelector("#settingsMotionSwitchBtn");
+  if (sMotionBtn) sMotionBtn.onclick = () => setColorMotion(!colorMotionEnabled, true);
 }
 
 function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) {
@@ -1760,6 +1830,7 @@ hydrateLogoSlots();
 hydrateProfileAvatar();
 pickGreetingPhrase(false);
 applyAppearance(currentModeKey, currentThemeKey, false);
+renderSettingsColorControls();
 syncMotionUI();
 
 let latestCompressedImage = "";
@@ -1880,7 +1951,7 @@ document.querySelectorAll(".mode-option-item").forEach(btn => {
     if (!ASSISTANT_MODES[modeKey]) return;
     currentAssistantMode = modeKey;
     $("#currentModeLabel").textContent = ASSISTANT_MODES[modeKey].label;
-    document.querySelectorAll(".mode-option-item").forEach((item, idx) => {
+    document.querySelectorAll(".mode-option-item").forEach(item => {
       const active = item.getAttribute("data-assistant-mode") === modeKey;
       item.classList.toggle("active", active);
       const checkSpan = item.querySelector("span:last-child");
@@ -2102,7 +2173,7 @@ function saveStudyPrefs(showMsg = false) {
 }
 
 function buildStudyPrompt(mode) {
-  const curr = getEffectiveCurriculumName() || "المنهج المصري";
+  const curr = getEffectiveCurriculumName() || "المنهج الدراسي";
   const track = studyPrefs.track.trim() ? ` (الوضع/المسار: ${studyPrefs.track.trim()})` : "";
   const subj = studyPrefs.subject.trim() ? ` في مادة ${studyPrefs.subject.trim()}` : "";
   const grade = studyPrefs.grade.trim() ? ` للصف/المستوى ${studyPrefs.grade.trim()}` : "";
@@ -2412,6 +2483,8 @@ function openSettingsView() {
   setDrawerOpen(false);
   setPlusMenuOpen(false);
   closeFeaturePanel();
+  renderSettingsColorControls();
+  syncMotionUI();
   $("#chatMain").style.display = "none";
   $("#settingsView").classList.add("open");
 }
@@ -2436,8 +2509,6 @@ $("#drawerBackdrop").onclick = () => setDrawerOpen(false);
 
 $("#settingsBtn").onclick = () => openSettingsView();
 $("#backFromSettings").onclick = () => closeSettingsView();
-$("#settingsOpenColors").onclick = () => openFeaturePanel("colors");
-$("#settingsToggleMotion").onclick = () => setColorMotion(!colorMotionEnabled, true);
 
 $("#voiceLangSelect").onchange = e => {
   currentVoiceLang = e.target.value;
@@ -2769,7 +2840,7 @@ $("#chatForm").addEventListener("submit", async e => {
   const pending = addMessage("assistant", "يفكر KHANKY AI…", []);
 
   try {
-    let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية. حلل الصور المرفقة فعلياً وأجب عن الأسئلة المتعلقة بها. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
+    let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية وبمنطق مباشر مرتبط بسؤال المستخدم فقط. لا تقحم مواضيع دراسية أو دروساً لم يطلبها المستخدم. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
     const modeCfg = ASSISTANT_MODES[currentAssistantMode] || ASSISTANT_MODES.adaptive;
     sys += ` وضع المساعد الحالي (${modeCfg.label}): ${modeCfg.prompt}`;
     const effCurr = getEffectiveCurriculumName();
@@ -2778,7 +2849,7 @@ $("#chatForm").addEventListener("submit", async e => {
     if (studyPrefs.subject.trim()) sys += ` المادة الدراسية: ${studyPrefs.subject.trim()}.`;
     if (studyPrefs.grade.trim()) sys += ` الصف أو المستوى الدراسي: ${studyPrefs.grade.trim()}.`;
     if (effCurr || studyPrefs.track.trim() || studyPrefs.subject.trim() || studyPrefs.grade.trim()) {
-      sys += ` التزم التزاماً صارماً بهذا المرجع: ${getCurriculumKnowledgeNote()} ممنوع منعاً باتاً قول إنك غير متأكد من تفاصيل المنهج أو الوحدة؛ ابدأ بالشرح أو الاختبار أو الحل مباشرة حسب طلب المستخدم.`;
+      sys += ` التزم بهذا المرجع عند طلب الشرح أو الأسئلة أو الحلول: ${getCurriculumKnowledgeNote()}`;
     }
     if (customPrefs.persona) sys += ` الأسلوب المطلوب: ${customPrefs.persona}.`;
     if (customPrefs.extraPrompt) sys += ` تعليمات إضافية: ${customPrefs.extraPrompt}.`;
@@ -2825,7 +2896,7 @@ $("#chatForm").addEventListener("submit", async e => {
     answer = answer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
 
     if (!compressedImgs.length && (effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) && isUncertainCurriculumReply(answer)) {
-      answer = buildSmartCurriculumFallback(promptToSend);
+      answer = buildSmartFallback(promptToSend);
     }
 
     const replyImgs = extractResponseImages(data, promptToSend);
@@ -2872,7 +2943,7 @@ $("#chatForm").addEventListener("submit", async e => {
   } catch (err) {
     const errMsg = compressedImgs.length
       ? "تعذّر تحليل الصورة في هذه المحاولة. تأكد من الاتصال وحجم الصورة ثم أعد المحاولة."
-      : buildSmartCurriculumFallback(text || "شرح ومساعدة");
+      : buildSmartFallback(text || "مساعدة");
     pending.innerHTML = formatText(errMsg);
     c.messages.push({ role: "assistant", content: errMsg, imgs: [], thumbImgs: [] });
     c.updated = Date.now();
