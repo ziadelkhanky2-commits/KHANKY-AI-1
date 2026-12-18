@@ -315,20 +315,17 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي الشفاف */
+/* الشريط العلوي أسود داكن عند التمرير والصعود */
 .topbar{
   min-height:68px;
-  border-bottom:0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
   padding:8px 14px;
-  background:transparent !important;
-  background-color:transparent !important;
+  background-color:var(--bg) !important;
   background-image:none !important;
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
   position:sticky;
   top:0;
   z-index:20;
@@ -1028,7 +1025,7 @@ html.light-mode body.color-motion-active .avatar svg{
             <span class="settings-row-ico">🌐</span>
             <div>
               <div class="settings-row-label" id="lblLangRow">اللغة</div>
-              <div class="settings-row-sub" id="currentLangSub">العربية (مصر) — ar-EG</div>
+              <div class="settings-row-sub" id="currentLangSub">العربية — ar-EG</div>
             </div>
           </div>
           <select class="settings-select" id="worldLangSelect" aria-label="اختر لغة العالم"></select>
@@ -1163,75 +1160,29 @@ const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
 const STORAGE_AVATAR_KEY = "khanky_ai_avatar_v1";
 const STORAGE_LANG_KEY = "khanky_ai_lang_v1";
 
+/* خيار واحد فقط لكل دولة / لغة دون تكرار */
 const WORLD_LANGUAGES = [
   { code: "ar-EG", name: "العربية (مصر)", rtl: true },
-  { code: "ar-SA", name: "العربية (السعودية)", rtl: true },
-  { code: "ar-AE", name: "العربية (الإمارات)", rtl: true },
-  { code: "ar-MA", name: "العربية (المغرب)", rtl: true },
-  { code: "ar-DZ", name: "العربية (الجزائر)", rtl: true },
-  { code: "ar-TN", name: "العربية (تونس)", rtl: true },
-  { code: "ar-LY", name: "العربية (ليبيا)", rtl: true },
-  { code: "ar-IQ", name: "العربية (العراق)", rtl: true },
-  { code: "ar-JO", name: "العربية (الأردن)", rtl: true },
-  { code: "ar-LB", name: "العربية (لبنان)", rtl: true },
-  { code: "ar-SY", name: "العربية (سوريا)", rtl: true },
-  { code: "ar-KW", name: "العربية (الكويت)", rtl: true },
-  { code: "ar-QA", name: "العربية (قطر)", rtl: true },
-  { code: "ar-BH", name: "العربية (البحرين)", rtl: true },
-  { code: "ar-OM", name: "العربية (عُمان)", rtl: true },
-  { code: "ar-YE", name: "العربية (اليمن)", rtl: true },
   { code: "en-US", name: "English (United States)", rtl: false },
-  { code: "en-GB", name: "English (United Kingdom)", rtl: false },
-  { code: "en-CA", name: "English (Canada)", rtl: false },
-  { code: "en-AU", name: "English (Australia)", rtl: false },
-  { code: "en-NZ", name: "English (New Zealand)", rtl: false },
-  { code: "en-IN", name: "English (India)", rtl: false },
-  { code: "en-ZA", name: "English (South Africa)", rtl: false },
   { code: "fr-FR", name: "Français (France)", rtl: false },
-  { code: "fr-CA", name: "Français (Canada)", rtl: false },
-  { code: "fr-BE", name: "Français (Belgique)", rtl: false },
-  { code: "fr-CH", name: "Français (Suisse)", rtl: false },
   { code: "es-ES", name: "Español (España)", rtl: false },
-  { code: "es-MX", name: "Español (México)", rtl: false },
-  { code: "es-AR", name: "Español (Argentina)", rtl: false },
-  { code: "es-CO", name: "Español (Colombia)", rtl: false },
-  { code: "es-CL", name: "Español (Chile)", rtl: false },
-  { code: "es-PE", name: "Español (Perú)", rtl: false },
   { code: "de-DE", name: "Deutsch (Deutschland)", rtl: false },
-  { code: "de-AT", name: "Deutsch (Österreich)", rtl: false },
-  { code: "de-CH", name: "Deutsch (Schweiz)", rtl: false },
   { code: "it-IT", name: "Italiano (Italia)", rtl: false },
-  { code: "pt-PT", name: "Português (Portugal)", rtl: false },
   { code: "pt-BR", name: "Português (Brasil)", rtl: false },
   { code: "ru-RU", name: "Русский (Россия)", rtl: false },
   { code: "tr-TR", name: "Türkçe (Türkiye)", rtl: false },
   { code: "fa-IR", name: "فارسی (ایران)", rtl: true },
   { code: "ur-PK", name: "اردو (پاکستان)", rtl: true },
   { code: "ps-AF", name: "پښتو (افغانستان)", rtl: true },
-  { code: "sd-PK", name: "سنڌي", rtl: true },
-  { code: "ug-CN", name: "ئۇيغۇرچە", rtl: true },
-  { code: "ckb-IQ", name: "کوردیی ناوەندی (سۆرانی)", rtl: true },
+  { code: "ckb-IQ", name: "کوردیی ناوەندی (العراق)", rtl: true },
   { code: "hi-IN", name: "हिन्दी (भारत)", rtl: false },
   { code: "bn-BD", name: "বাংলা (বাংলাদেশ)", rtl: false },
-  { code: "bn-IN", name: "বাংলা (ভারত)", rtl: false },
-  { code: "pa-IN", name: "ਪੰਜਾਬੀ", rtl: false },
-  { code: "gu-IN", name: "ગુજરાતી", rtl: false },
-  { code: "mr-IN", name: "मराठी", rtl: false },
-  { code: "ta-IN", name: "தமிழ்", rtl: false },
-  { code: "te-IN", name: "తెలుగు", rtl: false },
-  { code: "kn-IN", name: "ಕನ್ನಡ", rtl: false },
-  { code: "ml-IN", name: "മലയാളം", rtl: false },
-  { code: "or-IN", name: "ଓଡ଼ିଆ", rtl: false },
-  { code: "as-IN", name: "অসমীয়া", rtl: false },
-  { code: "ne-NP", name: "नेपाली", rtl: false },
-  { code: "si-LK", name: "සිංහල", rtl: false },
-  { code: "zh-CN", name: "中文 (简体 - 中国)", rtl: false },
-  { code: "zh-TW", name: "中文 (繁體 - 台灣)", rtl: false },
-  { code: "zh-HK", name: "中文 (繁體 - 香港)", rtl: false },
+  { code: "ne-NP", name: "नेपाली (नेपाल)", rtl: false },
+  { code: "si-LK", name: "සිංහල (ශ්‍රී ලංකා)", rtl: false },
+  { code: "zh-CN", name: "中文 (中国)", rtl: false },
   { code: "ja-JP", name: "日本語 (日本)", rtl: false },
   { code: "ko-KR", name: "한국어 (대한민국)", rtl: false },
   { code: "nl-NL", name: "Nederlands (Nederland)", rtl: false },
-  { code: "nl-BE", name: "Nederlands (België)", rtl: false },
   { code: "sv-SE", name: "Svenska (Sverige)", rtl: false },
   { code: "no-NO", name: "Norsk (Norge)", rtl: false },
   { code: "da-DK", name: "Dansk (Danmark)", rtl: false },
@@ -1243,12 +1194,9 @@ const WORLD_LANGUAGES = [
   { code: "sl-SI", name: "Slovenščina (Slovenija)", rtl: false },
   { code: "hr-HR", name: "Hrvatski (Hrvatska)", rtl: false },
   { code: "sr-RS", name: "Српски (Србија)", rtl: false },
-  { code: "bs-BA", name: "Bosanski", rtl: false },
-  { code: "mk-MK", name: "Македонски", rtl: false },
   { code: "bg-BG", name: "Български (България)", rtl: false },
   { code: "el-GR", name: "Ελληνικά (Ελλάδα)", rtl: false },
   { code: "uk-UA", name: "Українська (Україна)", rtl: false },
-  { code: "be-BY", name: "Беларуская", rtl: false },
   { code: "ro-RO", name: "Română (România)", rtl: false },
   { code: "hu-HU", name: "Magyar (Magyarország)", rtl: false },
   { code: "et-EE", name: "Eesti (Eesti)", rtl: false },
@@ -1256,51 +1204,27 @@ const WORLD_LANGUAGES = [
   { code: "lt-LT", name: "Lietuvių (Lietuva)", rtl: false },
   { code: "ka-GE", name: "ქართული (საქართველო)", rtl: false },
   { code: "hy-AM", name: "Հայերեն (Հայաստան)", rtl: false },
-  { code: "az-AZ", name: "Azərbaycan dili", rtl: false },
-  { code: "kk-KZ", name: "Қазақ тілі", rtl: false },
-  { code: "uz-UZ", name: "O‘zbek tili", rtl: false },
-  { code: "ky-KG", name: "Кыргызча", rtl: false },
-  { code: "tg-TJ", name: "Тоҷикӣ", rtl: false },
-  { code: "mn-MN", name: "Монгол хэл", rtl: false },
+  { code: "az-AZ", name: "Azərbaycan dili (Azərbaycan)", rtl: false },
+  { code: "kk-KZ", name: "Қазақ тілі (Қазақстан)", rtl: false },
+  { code: "uz-UZ", name: "O‘zbek tili (O‘zbekiston)", rtl: false },
+  { code: "mn-MN", name: "Монгол хэл (Монгол)", rtl: false },
   { code: "th-TH", name: "ไทย (ประเทศไทย)", rtl: false },
-  { code: "lo-LA", name: "ລາວ", rtl: false },
-  { code: "my-MM", name: "မြန်မာဘာသာ", rtl: false },
-  { code: "km-KH", name: "ភាសាខ្មែរ", rtl: false },
+  { code: "my-MM", name: "မြန်မာဘာသာ (မြန်မာ)", rtl: false },
+  { code: "km-KH", name: "ភាសាខ្មែរ (កម្ពុជា)", rtl: false },
   { code: "vi-VN", name: "Tiếng Việt (Việt Nam)", rtl: false },
-  { code: "id-ID", name: "Bahasa Indonesia", rtl: false },
-  { code: "ms-MY", name: "Bahasa Melayu", rtl: false },
-  { code: "fil-PH", name: "Filipino / Tagalog", rtl: false },
-  { code: "jw-ID", name: "Basa Jawa", rtl: false },
-  { code: "su-ID", name: "Basa Sunda", rtl: false },
+  { code: "id-ID", name: "Bahasa Indonesia (Indonesia)", rtl: false },
+  { code: "ms-MY", name: "Bahasa Melayu (Malaysia)", rtl: false },
+  { code: "fil-PH", name: "Filipino (Pilipinas)", rtl: false },
   { code: "sw-KE", name: "Kiswahili (Kenya)", rtl: false },
-  { code: "sw-TZ", name: "Kiswahili (Tanzania)", rtl: false },
   { code: "am-ET", name: "አማርኛ (ኢትዮጵያ)", rtl: false },
-  { code: "ti-ER", name: "ትግርኛ", rtl: false },
-  { code: "om-ET", name: "Afaan Oromoo", rtl: false },
-  { code: "so-SO", name: "Soomaali", rtl: false },
-  { code: "ha-NG", name: "Hausa", rtl: false },
-  { code: "yo-NG", name: "Yorùbá", rtl: false },
-  { code: "ig-NG", name: "Igbo", rtl: false },
-  { code: "zu-ZA", name: "isiZulu", rtl: false },
-  { code: "xh-ZA", name: "isiXhosa", rtl: false },
-  { code: "af-ZA", name: "Afrikaans", rtl: false },
-  { code: "rw-RW", name: "Kinyarwanda", rtl: false },
-  { code: "mg-MG", name: "Malagasy", rtl: false },
-  { code: "mt-MT", name: "Malti", rtl: false },
-  { code: "ga-IE", name: "Gaeilge", rtl: false },
-  { code: "cy-GB", name: "Cymraeg", rtl: false },
-  { code: "eu-ES", name: "Euskara", rtl: false },
-  { code: "ca-ES", name: "Català", rtl: false },
-  { code: "gl-ES", name: "Galego", rtl: false },
-  { code: "sq-AL", name: "Shqip", rtl: false },
-  { code: "ht-HT", name: "Kreyòl Ayisyen", rtl: false },
-  { code: "qu-PE", name: "Runasimi (Quechua)", rtl: false },
-  { code: "gn-PY", name: "Avañe'ẽ (Guaraní)", rtl: false },
-  { code: "mi-NZ", name: "Te Reo Māori", rtl: false },
-  { code: "sm-WS", name: "Gagana Sāmoa", rtl: false },
-  { code: "to-TO", name: "Lea Fakatonga", rtl: false },
-  { code: "fj-FJ", name: "Vosa Vakaviti", rtl: false },
-  { code: "haw-US", name: "ʻŌlelo Hawaiʻi", rtl: false }
+  { code: "so-SO", name: "Soomaali (Soomaaliya)", rtl: false },
+  { code: "ha-NG", name: "Hausa (Nigeria)", rtl: false },
+  { code: "zu-ZA", name: "isiZulu (South Africa)", rtl: false },
+  { code: "mt-MT", name: "Malti (Malta)", rtl: false },
+  { code: "ga-IE", name: "Gaeilge (Éire)", rtl: false },
+  { code: "sq-AL", name: "Shqip (Shqipëri)", rtl: false },
+  { code: "ht-HT", name: "Kreyòl Ayisyen (Ayiti)", rtl: false },
+  { code: "mi-NZ", name: "Te Reo Māori (Aotearoa)", rtl: false }
 ];
 
 const UI_TRANSLATIONS = {
@@ -1423,196 +1347,13 @@ const UI_TRANSLATIONS = {
     listenBtn: "Listen",
     langAppliedToast: "Site language switched to",
     modePrefix: "Mode"
-  },
-  fr: {
-    searchPlaceholder: "Rechercher dans les discussions...",
-    navLibrary: "Bibliothèque",
-    navPhotos: "Photos",
-    navScheduled: "Planifiées",
-    navStudents: "Étudiants",
-    navCustomize: "Personnaliser",
-    navColors: "Couleurs",
-    historySection: "Discussions",
-    newChatBtn: "Nouveau",
-    modeAdaptive: "Adaptatif",
-    modeAdaptiveSub: "S'adapte à votre question, images et programme",
-    modeStudy: "Étude & Explication",
-    modeStudySub: "Explication claire étape par étape et quiz",
-    modeAnalysis: "Analyse approfondie",
-    modeAnalysisSub: "Examen précis des images et comparaisons",
-    modeCode: "Code & Scripts",
-    modeCodeSub: "Code structuré et solutions techniques",
-    tempBannerText: "Mode temporaire actif — les messages sont supprimés après 60 s.",
-    disableTempBtn: "Désactiver",
-    plusPhotos: "Photos",
-    plusCamera: "Caméra",
-    plusFiles: "Fichiers",
-    plusEditImg: "Modifier l'image",
-    plusEditImgSub: "Luminosité, contraste, saturation, retournement et export",
-    plusCreateImg: "Créer une image",
-    plusCreateImgSub: "Demander un visuel ou une description illustrée",
-    plusCanvas: "Canvas",
-    plusCanvasSub: "Coder, rédiger ou structurer du contenu",
-    plusGuided: "Apprentissage guidé",
-    plusGuidedSub: "Leçons pas à pas et exercices selon le programme",
-    promptPlaceholder: "Demandez à KHANKY AI",
-    settingsTitle: "Paramètres",
-    groupLangTheme: "Langue et apparence",
-    langRow: "Langue",
-    colorsRow: "Modes et couleurs",
-    motionTitle: "Animation des couleurs",
-    motionSub: "Logo en noir et blanc par défaut, coloré lorsque activé",
-    motionOn: "Activée",
-    motionOff: "Désactivée",
-    modesSub: "Modes",
-    modeNight: "🌙 Nuit",
-    modeDay: "☀️ Jour",
-    modePurple: "💜 Violet",
-    gradientsSub: "Dégradés et thèmes",
-    logoColorsSub: "Couleur du logo",
-    groupAssistantVoice: "Assistant et voix",
-    voiceLangRow: "Langue vocale et dictée",
-    voiceLangSub: "Suit la langue choisie et traduit l'interface",
-    settingsNewChat: "Nouvelle discussion",
-    settingsNewChatSub: "Démarrer une nouvelle session maintenant",
-    groupChatsManage: "Gestion des discussions",
-    clearAllChats: "Effacer toutes les discussions",
-    clearAllChatsSub: "Supprimer l'historique enregistré dans le navigateur",
-    profileText: "Vous",
-    copyBtn: "Copier",
-    listenBtn: "Écouter",
-    langAppliedToast: "Langue du site changée vers",
-    modePrefix: "Mode"
-  },
-  es: {
-    searchPlaceholder: "Buscar en los chats...",
-    navLibrary: "Biblioteca",
-    navPhotos: "Fotos",
-    navScheduled: "Programados",
-    navStudents: "Estudiantes",
-    navCustomize: "Personalizar",
-    navColors: "Colores",
-    historySection: "Chats",
-    newChatBtn: "Nuevo chat",
-    modeAdaptive: "Adaptativo",
-    modeAdaptiveSub: "Se adapta a tu consulta, imágenes y plan de estudios",
-    modeStudy: "Estudio y explicación",
-    modeStudySub: "Explicación paso a paso y preguntas de repaso",
-    modeAnalysis: "Análisis profundo",
-    modeAnalysisSub: "Revisión detallada de imágenes y comparaciones",
-    modeCode: "Código y desarrollo",
-    modeCodeSub: "Código limpio y soluciones técnicas",
-    tempBannerText: "Modo temporal activo — los mensajes se borran en 60 s y no se guardan.",
-    disableTempBtn: "Desactivar",
-    plusPhotos: "Fotos",
-    plusCamera: "Cámara",
-    plusFiles: "Archivos",
-    plusEditImg: "Editar imágenes",
-    plusEditImgSub: "Ajustar brillo, contraste, saturación, volteo y guardar",
-    plusCreateImg: "Crear imagen",
-    plusCreateImgSub: "Solicitar una imagen o descripción visual",
-    plusCanvas: "Canvas",
-    plusCanvasSub: "Escribir código, textos o esquemas organizados",
-    plusGuided: "Aprendizaje guiado",
-    plusGuidedSub: "Explicaciones paso a paso y pruebas según tu plan",
-    promptPlaceholder: "Pregunta a KHANKY AI",
-    settingsTitle: "Ajustes",
-    groupLangTheme: "Idioma y apariencia",
-    langRow: "Idioma",
-    colorsRow: "Modos y colores",
-    motionTitle: "Movimiento de color",
-    motionSub: "El logo es blanco y negro por defecto y cambia al activarse",
-    motionOn: "Activado",
-    motionOff: "Apagado",
-    modesSub: "Modos",
-    modeNight: "🌙 Noche",
-    modeDay: "☀️ Día",
-    modePurple: "💜 Morado",
-    gradientsSub: "Degradados y temas",
-    logoColorsSub: "Color del logo",
-    groupAssistantVoice: "Asistente y voz",
-    voiceLangRow: "Idioma de voz y dictado",
-    voiceLangSub: "Sigue el idioma seleccionado y cambia toda la interfaz",
-    settingsNewChat: "Nuevo chat",
-    settingsNewChatSub: "Iniciar una nueva conversación ahora",
-    groupChatsManage: "Gestión de chats",
-    clearAllChats: "Borrar todos los chats",
-    clearAllChatsSub: "Eliminar todos los chats guardados en el navegador",
-    profileText: "Tú",
-    copyBtn: "Copiar",
-    listenBtn: "Escuchar",
-    langAppliedToast: "Idioma del sitio cambiado a",
-    modePrefix: "Modo"
-  },
-  de: {
-    searchPlaceholder: "Chats durchsuchen...",
-    navLibrary: "Bibliothek",
-    navPhotos: "Fotos",
-    navScheduled: "Geplant",
-    navStudents: "Lernen",
-    navCustomize: "Anpassen",
-    navColors: "Farben",
-    historySection: "Chats",
-    newChatBtn: "Neuer Chat",
-    modeAdaptive: "Adaptiv",
-    modeAdaptiveSub: "Passt sich Frage, Bildern und Lehrplan an",
-    modeStudy: "Lernen & Erklären",
-    modeStudySub: "Schrittweise Erklärung und Übungsfragen",
-    modeAnalysis: "Tiefe Analyse",
-    modeAnalysisSub: "Genaue Prüfung von Bildern und Details",
-    modeCode: "Code & Technik",
-    modeCodeSub: "Strukturierter Code und technische Lösungen",
-    tempBannerText: "Temporärer Modus aktiv — Nachrichten werden nach 60 Sek. gelöscht.",
-    disableTempBtn: "Aus",
-    plusPhotos: "Fotos",
-    plusCamera: "Kamera",
-    plusFiles: "Dateien",
-    plusEditImg: "Bilder bearbeiten",
-    plusEditImgSub: "Helligkeit, Kontrast, Sättigung, Spiegeln und Speichern",
-    plusCreateImg: "Bild anfordern",
-    plusCreateImgSub: "Visuelle Darstellung oder Beschreibung anfordern",
-    plusCanvas: "Canvas",
-    plusCanvasSub: "Code, Texte oder strukturierte Übersichten erstellen",
-    plusGuided: "Geführtes Lernen",
-    plusGuidedSub: "Schritt-für-Schritt-Hilfe und Tests nach Lehrplan",
-    promptPlaceholder: "Frag KHANKY AI",
-    settingsTitle: "Einstellungen",
-    groupLangTheme: "Sprache & Darstellung",
-    langRow: "Sprache",
-    colorsRow: "Modi & Farben",
-    motionTitle: "Farbbewegung",
-    motionSub: "Standardmäßig schwarz-weiß; wechselt Farben bei Aktivierung",
-    motionOn: "An",
-    motionOff: "Aus",
-    modesSub: "Modi",
-    modeNight: "🌙 Nacht",
-    modeDay: "☀️ Tag",
-    modePurple: "💜 Violett",
-    gradientsSub: "Verläufe & Themen",
-    logoColorsSub: "Logofarbe",
-    groupAssistantVoice: "Assistent & Sprache",
-    voiceLangRow: "Sprach- & Diktatsprache",
-    voiceLangSub: "Folgt der gewählten Sprache und übersetzt die Oberfläche",
-    settingsNewChat: "Neuer Chat",
-    settingsNewChatSub: "Jetzt einen neuen Chat starten",
-    groupChatsManage: "Chat-Verwaltung",
-    clearAllChats: "Alle Chats löschen",
-    clearAllChatsSub: "Alle gespeicherten Chats im Browser entfernen",
-    profileText: "Du",
-    copyBtn: "Kopieren",
-    listenBtn: "Anhören",
-    langAppliedToast: "Seitensprache geändert auf",
-    modePrefix: "Modus"
   }
 };
 
 function getUiBundle(langCode) {
   const base = (langCode || "ar-EG").split("-")[0].toLowerCase();
   if (UI_TRANSLATIONS[base]) return UI_TRANSLATIONS[base];
-  return {
-    ...UI_TRANSLATIONS.en,
-    langAppliedToast: "Language / اللغة"
-  };
+  return UI_TRANSLATIONS.en;
 }
 
 const DISPLAY_MODES = {
@@ -1622,102 +1363,14 @@ const DISPLAY_MODES = {
 };
 
 const COLOR_THEMES = {
-  gemini_blue: {
-    name: "النيلي الليلي",
-    nameEn: "Night Indigo",
-    dot: "#2554ff",
-    rgb: "26, 58, 168",
-    darkBg: "#06070c",
-    darkPanel: "#141928",
-    darkSoft: "#292b4b",
-    brand: "#8586ff",
-    lightBg: "#f2f5fc",
-    lightPanel: "#ffffff"
-  },
-  midnight_violet: {
-    name: "البنفسجي الفخم",
-    nameEn: "Midnight Violet",
-    dot: "#8b5cf6",
-    rgb: "109, 40, 217",
-    darkBg: "#08070e",
-    darkPanel: "#181529",
-    darkSoft: "#2e2449",
-    brand: "#a78bfa",
-    lightBg: "#f6f3ff",
-    lightPanel: "#ffffff"
-  },
-  emerald_night: {
-    name: "الزمردي الليلي",
-    nameEn: "Emerald Night",
-    dot: "#10b981",
-    rgb: "16, 185, 129",
-    darkBg: "#060b09",
-    darkPanel: "#12211c",
-    darkSoft: "#1d3830",
-    brand: "#34d399",
-    lightBg: "#f1faf6",
-    lightPanel: "#ffffff"
-  },
-  rose_dusk: {
-    name: "الوردي الغسقي",
-    nameEn: "Rose Dusk",
-    dot: "#ec4899",
-    rgb: "219, 39, 119",
-    darkBg: "#0c070a",
-    darkPanel: "#21141c",
-    darkSoft: "#3c2130",
-    brand: "#f472b6",
-    lightBg: "#fdf2f8",
-    lightPanel: "#ffffff"
-  },
-  amber_glow: {
-    name: "الكهرماني الدافئ",
-    nameEn: "Amber Glow",
-    dot: "#f59e0b",
-    rgb: "217, 119, 6",
-    darkBg: "#0b0906",
-    darkPanel: "#1f1b13",
-    darkSoft: "#3a2e1c",
-    brand: "#fbbf24",
-    lightBg: "#fffbeb",
-    lightPanel: "#ffffff"
-  },
-  classic_slate: {
-    name: "الداكن الكلاسيكي",
-    nameEn: "Classic Slate",
-    dot: "#64748b",
-    rgb: "71, 85, 105",
-    darkBg: "#111522",
-    darkPanel: "#191f30",
-    darkSoft: "#292b4b",
-    brand: "#8586ff",
-    lightBg: "#f5f7fb",
-    lightPanel: "#ffffff"
-  },
-  obsidian_black: {
-    name: "الأسود",
-    nameEn: "Obsidian Black",
-    dot: "#000000",
-    rgb: "105, 105, 105",
-    darkBg: "#000000",
-    darkPanel: "#0c0c0c",
-    darkSoft: "#1d1d1d",
-    brand: "#e5e7eb",
-    lightBg: "#f3f4f6",
-    lightPanel: "#ffffff"
-  },
-  crimson_red: {
-    name: "الأحمر",
-    nameEn: "Crimson Red",
-    dot: "#ef4444",
-    rgb: "220, 38, 38",
-    darkBg: "#0d0506",
-    darkPanel: "#1d1012",
-    darkSoft: "#381b20",
-    brand: "#f87171",
-    lightBg: "#fef2f2",
-    lightPanel: "#ffffff"
-  }
+  gemini_blue: { name: "النيلي الليلي", nameEn: "Night Indigo", dot: "#2554ff", rgb: "26, 58, 168", darkBg: "#06070c", darkPanel: "#141928", darkSoft: "#292b4b", brand: "#8586ff", lightBg: "#f2f5fc", lightPanel: "#ffffff" },
+  midnight_violet: { name: "البنفسجي الفخم", nameEn: "Midnight Violet", dot: "#8b5cf6", rgb: "109, 40, 217", darkBg: "#08070e", darkPanel: "#181529", darkSoft: "#2e2449", brand: "#a78bfa", lightBg: "#f6f3ff", lightPanel: "#ffffff" },
+  emerald_night: { name: "الزمردي الليلي", nameEn: "Emerald Night", dot: "#10b981", rgb: "16, 185, 129", darkBg: "#060b09", darkPanel: "#12211c", darkSoft: "#1d3830", brand: "#34d399", lightBg: "#f1faf6", lightPanel: "#ffffff" },
+  rose_dusk: { name: "الوردي الغسقي", nameEn: "Rose Dusk", dot: "#ec4899", rgb: "219, 39, 119", darkBg: "#0c070a", darkPanel: "#21141c", darkSoft: "#3c2130", brand: "#f472b6", lightBg: "#fdf2f8", lightPanel: "#ffffff" },
+  amber_glow: { name: "الكهرماني الدافئ", nameEn: "Amber Glow", dot: "#f59e0b", rgb: "217, 119, 6", darkBg: "#0b0906", darkPanel: "#1f1b13", darkSoft: "#3a2e1c", brand: "#fbbf24", lightBg: "#fffbeb", lightPanel: "#ffffff" },
+  classic_slate: { name: "الداكن الكلاسيكي", nameEn: "Classic Slate", dot: "#64748b", rgb: "71, 85, 105", darkBg: "#111522", darkPanel: "#191f30", darkSoft: "#292b4b", brand: "#8586ff", lightBg: "#f5f7fb", lightPanel: "#ffffff" },
+  obsidian_black: { name: "الأسود", nameEn: "Obsidian Black", dot: "#000000", rgb: "105, 105, 105", darkBg: "#000000", darkPanel: "#0c0c0c", darkSoft: "#1d1d1d", brand: "#e5e7eb", lightBg: "#f3f4f6", lightPanel: "#ffffff" },
+  crimson_red: { name: "الأحمر", nameEn: "Crimson Red", dot: "#ef4444", rgb: "220, 38, 38", darkBg: "#0d0506", darkPanel: "#1d1012", darkSoft: "#381b20", brand: "#f87171", lightBg: "#fef2f2", lightPanel: "#ffffff" }
 };
 
 const LOGO_COLOR_PRESETS = {
@@ -1754,10 +1407,10 @@ if (!WORLD_LANGUAGES.some(l => l.code === currentVoiceLang)) currentVoiceLang = 
 
 let currentAssistantMode = "adaptive";
 const ASSISTANT_MODES = {
-  adaptive: { label: "المتكيّف", prompt: "أجب بأسلوب متكيّف وواضح حسب طبيعة السؤال أو الصورة." },
-  study: { label: "شرح ومذاكرة", prompt: "اشرح بنقاط منظمة وبسيطة واختتم بسؤال مراجعة قصير." },
-  analysis: { label: "تحليل عميق", prompt: "حلل التفاصيل بدقة واذكر الملاحظات والنتائج بوضوح." },
-  code: { label: "برمجة وأكواد", prompt: "ركّز على الحلول البرمجية والأكواد الواضحة مع شرح مختصر." }
+  adaptive: { label: "المتكيّف", prompt: "Adapt to the question, image, and curriculum." },
+  study: { label: "شرح ومذاكرة", prompt: "Explain clearly step by step and end with a short review question." },
+  analysis: { label: "تحليل عميق", prompt: "Analyze details carefully and present clear findings." },
+  code: { label: "برمجة وأكواد", prompt: "Focus on clean code and concise technical explanations." }
 };
 
 function translateInterfaceToLanguage(langObj) {
@@ -1926,30 +1579,7 @@ const GREETING_PHRASES = [
   "مرحبًا بك في مستقبل الذكاء الاصطناعي.",
   "كيف يمكنني مساعدتك اليوم؟",
   "أطلق العنان لأفكارك.",
-  "كل سؤال هو بداية لاكتشاف جديد.",
-  "هنا تبدأ الأفكار، وهنا تتحول إلى واقع.",
-  "مساعدك الذكي لكل ما يدور في ذهنك.",
-  "اكتشف إمكانيات بلا حدود.",
-  "فكّر أبعد، وأنجز أسرع.",
-  "المستقبل بين يديك.",
-  "ذكاؤك يستحق مساعدًا أذكى.",
-  "أفكارك ليس لها حدود.",
-  "اسأل، اكتشف، ابتكر.",
-  "عالم جديد من المعرفة يبدأ هنا.",
-  "حوّل فضولك إلى معرفة.",
-  "لا تتوقف عند السؤال، اكتشف الإجابة.",
-  "بماذا تفكر اليوم؟",
-  "ما الذي يدور في ذهنك؟",
-  "لنبدأ شيئًا مميزًا.",
-  "ما الذي تريد اكتشافه؟",
-  "أخبرني بفكرتك.",
-  "كل ما تحتاج معرفته يبدأ بسؤال.",
-  "فكّر بحرية، فالإمكانيات بلا حدود.",
-  "معًا نحو آفاق جديدة من الإبداع.",
-  "اجعل أفكارك واقعًا.",
-  "بوابتك إلى عالم من الذكاء والإبداع.",
-  "المعرفة أقرب إليك مما تتخيل.",
-  "اكتشف، تعلّم، وابتكر بلا قيود."
+  "كل سؤال هو بداية لاكتشاف جديد."
 ];
 let greetingIndex = Math.floor(Math.random() * GREETING_PHRASES.length);
 let heroAutoHideTimer = null;
@@ -2007,18 +1637,11 @@ function removeBlackBackgroundFromImage(src) {
         try {
           const origW = img.naturalWidth || img.width || 512;
           const origH = img.naturalHeight || img.height || 512;
-          const dprBoost = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
-          const targetMin = 1024;
-          const scale = Math.max(dprBoost, targetMin / Math.max(origW, origH));
-          const w = Math.round(origW * scale);
-          const h = Math.round(origH * scale);
           const c = document.createElement("canvas");
-          c.width = w; c.height = h;
+          c.width = origW; c.height = origH;
           const ctx = c.getContext("2d");
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
-          ctx.drawImage(img, 0, 0, w, h);
-          const imageData = ctx.getImageData(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, origW, origH);
+          const imageData = ctx.getImageData(0, 0, origW, origH);
           const data = imageData.data;
           for (let i = 0; i < data.length; i += 4) {
             const maxCh = Math.max(data[i], data[i + 1], data[i + 2]);
@@ -2041,7 +1664,6 @@ function createLogoElement() {
   const img = document.createElement("img");
   img.src = transparentLogoDataUrl || "./0055420dfc7a184045282417c9591088.jpg?v=5";
   img.alt = "KHANKY AI";
-  img.decoding = "sync";
   img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;background:transparent;";
   img.onerror = function () {
     this.outerHTML = '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="var(--brand)"/><text x="60" y="74" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="800" font-family="sans-serif">K</text></svg>';
@@ -2279,54 +1901,11 @@ const CURRICULUM_TRACKS = {
 };
 
 const CURRICULUM_KNOWLEDGE = {
-  "البكالوريا": {
-    summary: "تعتمد على الفهم التحليلي، الربط بين المفاهيم، تطبيق القواعد والنظريات، والأسئلة المركبة والمقالية القصيرة.",
-    topics: "الأدلة والنتائج، المقارنة والتحليل، حل المسائل والنماذج التطبيقية، واستنتاج القواعد."
-  },
-  "المنهج المصري": {
-    summary: "يشمل المقررات الدراسية المعتمدة في المراحل التعليمية المختلفة (ابتدائي، إعدادي، ثانوي) مع التركيز على الفهم والتطبيق والأسئلة التدريبية.",
-    topics: "المفاهيم الأساسية، الأسباب والنتائج، التطبيقات، والنماذج التدريبية."
-  },
-  "المنهج البريطاني (IGCSE)": {
-    summary: "يركّز على دقة المصطلحات العلمية والأكاديمية، خطوات الحل الواضحة، تحليل البيانات والرسوم، وأسئلة الورقات الامتحانية (Paper 1/2/4/6).",
-    topics: "Definitions & Key Terms, Data Analysis, Structured Questions, Past-Paper Style."
-  },
-  "المنهج الأمريكي": {
-    summary: "يعتمد على معايير Common Core وNGSS، التفكير النقدي، حل المشكلات الواقعية، والاختيار من متعدد والكتابة التحليلية.",
-    topics: "Core Concepts, Inquiry & Evidence, Problem Solving, Analytical Prompts."
-  },
-  "البكالوريا الدولية (IB)": {
-    summary: "يركّز على الفهم المفاهيمي، الربط الدولي والتطبيقي، والأسئلة التحليلية بمعايير SL وHL.",
-    topics: "Conceptual Understanding, TOK Connections, Criterion-Based Analysis."
-  },
-  "المنهج الفرنسي": {
-    summary: "يعتمد على المنهجية التحليلية المنظمة، الإشكالية، البرهنة المنطقية، والتحرير الواضح.",
-    topics: "Problématique, Analyse Argumentée, Méthode et Synthèse."
-  },
-  "المنهج الألماني": {
-    summary: "يركّز على التحليل الدقيق، الاستنتاج المنطقي، والعمل المنهجي في Grundkurs وLeistungskurs.",
-    topics: "Analyse, Begründung, Systematische Problemlösung."
-  },
-  "المنهج السعودي": {
-    summary: "يركّز على المهارات الأساسية، التطبيق العملي، الفهم العميق، وأسئلة الاختيار من متعدد والأسئلة التحريرية القصيرة.",
-    topics: "المفاهيم والمهارات، التطبيقات، التقويم والقياس."
-  },
-  "المنهج الإماراتي": {
-    summary: "يركّز على نواتج التعلّم ومعايير المنهج الوطني، الربط بالحياة، والمهارات التحليلية والبحثية.",
-    topics: "Learning Outcomes, Real-World Application, Critical Thinking."
-  },
-  "المنهج الكندي": {
-    summary: "يركّز على الفهم العميق، التواصل الواضح، التطبيق العملي، ومهارات التفكير النقدي.",
-    topics: "Knowledge & Understanding, Thinking, Application, Communication."
-  },
-  "المنهج الأسترالي": {
-    summary: "يركّز على المفاهيم والمهارات العامة، الاستقصاء، وتطبيق المعرفة في سياقات متنوعة.",
-    topics: "Understanding, Inquiry Skills, Application in Context."
-  },
-  "مناهج دول أخرى": {
-    summary: "يتم ضبط الأسئلة والشرح وفق نظام المنهج والصف والمادة المحددة مع التركيز على الفهم والتطبيق.",
-    topics: "المفاهيم الأساسية، الأمثلة التطبيقية، الأسئلة التدريبية."
-  }
+  "البكالوريا": { summary: "تعتمد على الفهم التحليلي، الربط بين المفاهيم، تطبيق القواعد والنظريات.", topics: "الأدلة والنتائج، المقارنة والتحليل، حل المسائل." },
+  "المنهج المصري": { summary: "يشمل المقررات الدراسية المعتمدة في المراحل التعليمية المختلفة.", topics: "المفاهيم الأساسية، الأسباب والنتائج، التطبيقات." },
+  "المنهج البريطاني (IGCSE)": { summary: "يركّز على دقة المصطلحات وخطوات الحل وتحليل البيانات.", topics: "Definitions, Data Analysis, Structured Questions." },
+  "المنهج الأمريكي": { summary: "يعتمد على التفكير النقدي وحل المشكلات الواقعية.", topics: "Core Concepts, Inquiry & Evidence, Problem Solving." },
+  "مناهج دول أخرى": { summary: "يتم ضبط الأسئلة والشرح وفق نظام المنهج والصف والمادة المحددة.", topics: "المفاهيم الأساسية، الأمثلة التطبيقية، الأسئلة التدريبية." }
 };
 
 let studyPrefs = { curriculum: "", otherCurriculum: "", track: "", subject: "", grade: "" };
@@ -2353,38 +1932,33 @@ function getEffectiveCurriculumName() {
 function getCurriculumKnowledgeNote() {
   const key = studyPrefs.curriculum || getEffectiveCurriculumName();
   const info = CURRICULUM_KNOWLEDGE[key] || CURRICULUM_KNOWLEDGE["مناهج دول أخرى"];
-  const trackLine = studyPrefs.track.trim() ? ` المسار/الوضع (${studyPrefs.track.trim()}): يراعي مستوى التعمق والاختصاص المناسب له.` : "";
-  return `${info.summary}${trackLine} أبرز المحاور: ${info.topics}`;
+  return `${info.summary} أبرز المحاور: ${info.topics}`;
 }
 
 function getStudySummaryText() {
-  const parts = [];
-  const curr = getEffectiveCurriculumName();
-  if (curr) parts.push(curr);
-  if (studyPrefs.track.trim()) parts.push(studyPrefs.track.trim());
-  if (studyPrefs.subject.trim()) parts.push(studyPrefs.subject.trim());
-  if (studyPrefs.grade.trim()) parts.push(studyPrefs.grade.trim());
-  return parts.join(" • ");
+  return [getEffectiveCurriculumName(), studyPrefs.track.trim(), studyPrefs.subject.trim(), studyPrefs.grade.trim()].filter(Boolean).join(" • ");
 }
 
-function isUncertainCurriculumReply(text) {
-  const s = String(text || "");
-  return /(مش متأكد|معنديش معلومات|معلومات مؤكدة|لا أمتلك معلومات|تفاصيل المنهج|وضح لي إيه المواضيع|لو عندك مصدر)/i.test(s);
+function saveStudyPrefs(showMsg = false) {
+  studyBarHidden = false;
+  try {
+    localStorage.setItem(STORAGE_STUDY_KEY, JSON.stringify(studyPrefs));
+    localStorage.setItem(STORAGE_STUDY_BAR_HIDDEN_KEY, "false");
+  } catch (e) {}
+  syncStudyBar();
+  if (showMsg) {
+    const summary = getStudySummaryText();
+    toast(summary ? `تم الحفظ: ${summary}` : "تم إلغاء تحديد المنهج");
+  }
 }
 
-function buildSmartFallback(userPrompt) {
-  const q = String(userPrompt || "").trim();
-  const curr = getEffectiveCurriculumName();
-  const subj = studyPrefs.subject.trim();
-  const grade = studyPrefs.grade.trim();
-  const hasStudyContext = Boolean(curr || subj || grade);
-  if (/عارف\s*(مين|انا|أنا)/i.test(q)) {
-    return "أنا **KHANKY AI**، مساعدك الذكي. لا أملك وصولًا تلقائيًا لبياناتك الشخصية أو هويتك ما لم تخبرني بها بنفسك هنا، ويمكنك دائمًا اختيار صورة لحسابك من الأعلى.";
-  }
-  if (hasStudyContext) {
-    return `إليك مساعدة مباشرة وفق **${curr || "المنهج المحدد"}**${subj ? " — مادة " + subj : ""}${grade ? " (" + grade + ")" : ""}:\n\n• اكتب اسم الدرس أو السؤال المحدد الذي تريد شرحه أو حله أو عمل اختبار عليه.\n• إذا كنت تقصد نقطة معينة من المنهج، وضّح عنوانها وسأبدأ معك خطوة بخطوة.`;
-  }
-  return "أهلاً بك! واجهت مشكلة مؤقتة في إتمام الرد الآن. أعد إرسال سؤالك أو وضّح المطلوب بدقة وسأجيبك بشكل مباشر ومنطقي.";
+function buildStudyPrompt(mode) {
+  const curr = getEffectiveCurriculumName() || "المنهج الدراسي";
+  const subj = studyPrefs.subject.trim() ? ` في مادة ${studyPrefs.subject.trim()}` : "";
+  if (mode === "exam") return `اعمل لي اختباراً تدريبياً من 5 أسئلة حسب ${curr}${subj}: `;
+  if (mode === "solve") return `حل لي هذا السؤال خطوة بخطوة وفق ${curr}${subj}: `;
+  if (mode === "guided") return `ابدأ معي تعلّماً موجّهاً خطوة بخطوة في ${curr}${subj}: `;
+  return `اشرح لي هذا الدرس ببساطة مع أمثلة واضحة تناسب ${curr}${subj}: `;
 }
 
 let latestCompressedImage = "";
@@ -2411,8 +1985,6 @@ async function compressImage(dataUrl) {
     const c = document.createElement("canvas");
     c.width = w; c.height = h;
     const ctx = c.getContext("2d");
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
     return c.toDataURL("image/jpeg", 0.85);
   } catch (e) { return dataUrl; }
@@ -2433,35 +2005,17 @@ async function makeThumbnail(dataUrl) {
     const c = document.createElement("canvas");
     c.width = w; c.height = h;
     const ctx = c.getContext("2d");
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, w, h);
     return c.toDataURL("image/jpeg", 0.8);
   } catch (e) { return ""; }
-}
-
-function wantsImageExplicitly(promptText) {
-  return /(ارسم|صورة|بطاقة شرح|مثال بصورة|صمم صورة|انشئ صورة|أنشئ صورة|تعديل صورة|عدّل صورة|عدل صورة)/i.test(String(promptText || ""));
-}
-
-function extractResponseImages(data, userPrompt) {
-  const found = [];
-  const pushImg = val => {
-    if (typeof val === "string" && val.trim() && !found.includes(val.trim())) {
-      if (val.startsWith("data:image/") || val.startsWith("http://") || val.startsWith("https://")) found.push(val.trim());
-    }
-  };
-  if (data && typeof data === "object") {
-    pushImg(data.image); pushImg(data.imageUrl); pushImg(data.img);
-    if (Array.isArray(data.images)) data.images.forEach(pushImg);
-  }
-  if (!wantsImageExplicitly(userPrompt)) return [];
-  return found;
 }
 
 const $ = s => document.querySelector(s);
 let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData = [];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
+function escapeHTML(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function formatText(t) { let s = escapeHTML(t); s = s.replace(/```([\s\S]*?)```/g, (_, c) => "<pre><code>" + c.trim() + "</code></pre>"); s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>"); return s.split(/\n{2,}/).map(p => p.startsWith("<pre>") ? p : "<p>" + p.replace(/\n/g, "<br>") + "</p>").join(""); }
 
 $("#modePickerBtn").onclick = e => {
   e.stopPropagation();
@@ -2486,7 +2040,6 @@ document.querySelectorAll(".mode-option-item").forEach(btn => {
     });
     $("#modeDropdown").classList.remove("open");
     $("#modePickerBtn").setAttribute("aria-expanded", "false");
-    toast(`${modeMap[modeKey] || ASSISTANT_MODES[modeKey].label}`);
   };
 });
 
@@ -2532,7 +2085,6 @@ function renderEditorCanvas() {
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext("2d");
   ctx.save(); ctx.clearRect(0, 0, w, h);
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   const extraFilter = editorPresetFilter === "gray" ? " grayscale(100%)" : editorPresetFilter === "warm" ? " sepia(32%)" : "";
   ctx.filter = `brightness(${bright}%) contrast(${contrast}%) saturate(${saturate}%)${extraFilter}`;
   if (editorFlipX) { ctx.translate(w, 0); ctx.scale(-1, 1); }
@@ -2542,11 +2094,7 @@ function renderEditorCanvas() {
 
 function openImageEditor(src) {
   const targetSrc = src || selectedData.find(Boolean) || latestCompressedImage || "";
-  if (!targetSrc) {
-    toast("اختر أو ارفق صورة أولاً لتعديلها");
-    $("#fileInput").click();
-    return;
-  }
+  if (!targetSrc) { $("#fileInput").click(); return; }
   const img = new Image();
   img.crossOrigin = "anonymous";
   img.onload = () => {
@@ -2557,12 +2105,10 @@ function openImageEditor(src) {
     renderEditorCanvas();
     $("#imgEditorModal").classList.add("open");
   };
-  img.onerror = () => toast("تعذّر تحميل الصورة للتعديل");
   img.src = targetSrc;
 }
 
 function closeImageEditor() { $("#imgEditorModal").classList.remove("open"); }
-
 ["#edBright", "#edContrast", "#edSaturate"].forEach(sel => { $(sel)?.addEventListener("input", renderEditorCanvas); });
 $("#edFlipBtn").onclick = () => { editorFlipX = !editorFlipX; renderEditorCanvas(); };
 $("#edGrayBtn").onclick = () => { editorPresetFilter = editorPresetFilter === "gray" ? "none" : "gray"; renderEditorCanvas(); };
@@ -2577,7 +2123,6 @@ $("#edResetBtn").onclick = () => {
 $("#edDownloadBtn").onclick = () => {
   const canvas = $("#imgEditorCanvas"); if (!canvas) return;
   const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = "khanky-edited.png"; a.click();
-  toast("تم تحميل الصورة المعدّلة");
 };
 $("#edAttachBtn").onclick = () => {
   const canvas = $("#imgEditorCanvas"); if (!canvas) return;
@@ -2586,7 +2131,6 @@ $("#edAttachBtn").onclick = () => {
   selectedData.push(editedUrl);
   latestCompressedImage = editedUrl;
   renderChips(); closeImageEditor();
-  toast("تم إرفاق الصورة المعدّلة بالمحادثة");
 };
 $("#closeImgEditor").onclick = closeImageEditor;
 $("#imgEditorModal").addEventListener("click", e => { if (e.target.id === "imgEditorModal") closeImageEditor(); });
@@ -2603,21 +2147,16 @@ $("#plusFilesBtn").onclick = () => { setPlusMenuOpen(false); $("#docInput").clic
 $("#plusEditImgBtn").onclick = () => { setPlusMenuOpen(false); openImageEditor(); };
 $("#plusCreateImgBtn").onclick = () => {
   setPlusMenuOpen(false);
-  const currentTopic = $("#prompt").value.trim();
-  $("#prompt").value = currentTopic ? `صمّم لي صورة أو رسم توضيحي عن: ${currentTopic}` : "صمّم لي صورة أو رسم توضيحي عن: ";
-  $("#prompt").focus(); toast("اكتب وصف الصورة المطلوبة");
+  $("#prompt").value = $("#prompt").value.trim() ? `صمّم لي صورة أو رسم توضيحي عن: ${$("#prompt").value.trim()}` : "صمّم لي صورة أو رسم توضيحي عن: ";
+  $("#prompt").focus();
 };
 $("#plusCanvasBtn").onclick = () => {
   setPlusMenuOpen(false);
-  const currentTopic = $("#prompt").value.trim();
-  $("#prompt").value = currentTopic ? `نظّم لي هذا في Canvas (كود أو شرائح أو جدول منظم): ${currentTopic}` : "نظّم لي في Canvas (كود أو شرائح أو ملخص منظم): ";
-  $("#prompt").focus(); toast("تم تجهيز وضع Canvas");
+  $("#prompt").value = $("#prompt").value.trim() ? `نظّم لي هذا في Canvas: ${$("#prompt").value.trim()}` : "نظّم لي في Canvas: ";
+  $("#prompt").focus();
 };
 $("#plusGuidedBtn").onclick = () => {
   setPlusMenuOpen(false);
-  studyBarHidden = false;
-  try { localStorage.setItem(STORAGE_STUDY_BAR_HIDDEN_KEY, "false"); } catch (e) {}
-  syncStudyBar();
   usePromptTemplate(buildStudyPrompt("guided"));
 };
 
@@ -2628,35 +2167,6 @@ function syncStudyBar() {
   if (!summary || studyBarHidden) { bar.classList.remove("show"); txt.textContent = ""; return; }
   txt.textContent = "النشط: " + summary;
   bar.classList.add("show");
-}
-
-function saveStudyPrefs(showMsg = false) {
-  studyBarHidden = false;
-  try {
-    localStorage.setItem(STORAGE_STUDY_KEY, JSON.stringify(studyPrefs));
-    localStorage.setItem(STORAGE_STUDY_BAR_HIDDEN_KEY, "false");
-  } catch (e) {}
-  syncStudyBar();
-  if (showMsg) {
-    const summary = getStudySummaryText();
-    toast(summary ? `تم الحفظ: ${summary}` : "تم إلغاء تحديد المنهج");
-  }
-}
-
-function buildStudyPrompt(mode) {
-  const curr = getEffectiveCurriculumName() || "المنهج الدراسي";
-  const track = studyPrefs.track.trim() ? ` (الوضع/المسار: ${studyPrefs.track.trim()})` : "";
-  const subj = studyPrefs.subject.trim() ? ` في مادة ${studyPrefs.subject.trim()}` : "";
-  const grade = studyPrefs.grade.trim() ? ` للصف/المستوى ${studyPrefs.grade.trim()}` : "";
-  if (mode === "exam") return `اعمل لي اختباراً تدريبياً من 5 أسئلة متنوعة (اختيار من متعدد وأسئلة قصيرة) حسب ${curr}${track}${subj}${grade} مباشرة من محاور المنهج، دون إظهار الإجابات في نفس الرسالة حتى أجيب عليها أولاً ثم تصححها لي: `;
-  if (mode === "solve") return `حل لي هذا السؤال أو المسألة خطوة بخطوة مع توضيح القوانين والسبب وفق ${curr}${track}${subj}${grade}: `;
-  if (mode === "guided") return `ابدأ معي تعلّماً موجّهاً خطوة بخطوة في ${curr}${track}${subj}${grade} مع شرح مبسّط وسؤال تفاعلي في النهاية: `;
-  return `اشرح لي هذا الدرس أو المفهوم ببساطة مع أمثلة واضحة تناسب ${curr}${track}${subj}${grade}: `;
-}
-
-function looksLikeExam(text) {
-  const s = String(text || "");
-  return /(اختبار|سؤال\s*1|1\s*[-.)]|أ\)|ب\)|ج\)|د\)|اختر الإجابة|صح أم خطأ|أجب عن)/i.test(s);
 }
 
 function setActiveNav(id) {
@@ -2672,7 +2182,6 @@ function closeFeaturePanel() {
 function usePromptTemplate(text) {
   closeSettingsView(); closeFeaturePanel(); setDrawerOpen(false); setPlusMenuOpen(false);
   $("#prompt").value = text; $("#prompt").focus();
-  toast("تم وضع الطلب في شريط الكتابة");
 }
 
 function openFeaturePanel(type) {
@@ -2683,204 +2192,61 @@ function openFeaturePanel(type) {
   if (type === "library") {
     setActiveNav("#navLibrary"); title.textContent = "❖ المكتبة";
     const totalMsgs = chats.reduce((acc, c) => acc + (c.messages?.length || 0), 0);
-    body.innerHTML = `
-      <div class="quick-cards">
-        <div class="quick-card"><strong>المحادثات</strong><span>${chats.length} محادثة محفوظة</span></div>
-        <div class="quick-card"><strong>الرسائل</strong><span>${totalMsgs} رسالة في السجل</span></div>
-        <button class="quick-card" id="libSearchJump" type="button"><strong>بحث سريع</strong><span>ابحث في محادثاتك الآن</span></button>
-      </div>`;
+    body.innerHTML = `<div class="quick-cards"><div class="quick-card"><strong>المحادثات</strong><span>${chats.length}</span></div><div class="quick-card"><strong>الرسائل</strong><span>${totalMsgs}</span></div><button class="quick-card" id="libSearchJump" type="button"><strong>بحث سريع</strong><span>ابحث في السجل</span></button></div>`;
     $("#libSearchJump").onclick = () => { setDrawerOpen(true); setTimeout(() => $("#chatSearch").focus(), 200); };
   } else if (type === "photos") {
-    setActiveNav("#navPhotos"); title.textContent = "🖼 الصور وأداة التعديل";
-    const imgs = [];
-    chats.forEach(c => (c.messages || []).forEach(m => (m.imgs || []).forEach(src => imgs.push(src))));
-    body.innerHTML = `
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="curr-save-btn" id="openEditorFromPhotos" type="button">✂️ فتح أداة تعديل الصور</button>
-      </div>
-      ${imgs.length
-        ? `<div class="photo-grid">${imgs.slice(0, 12).map((src, i) => `<img class="saved-photo-thumb" data-idx="${i}" src="${src}" alt="صورة" style="cursor:pointer" title="اضغط للتعديل">`).join("")}</div>`
-        : `<p style="color:var(--muted);margin:0;font-size:13px">لا توجد صور في المحادثات بعد. يمكنك إرفاق صورة من <strong>＋</strong> أو فتح أداة التعديل مباشرة.</p>`
-      }`;
-    $("#openEditorFromPhotos").onclick = () => openImageEditor(imgs[0] || "");
-    body.querySelectorAll(".saved-photo-thumb").forEach(im => { im.onclick = () => openImageEditor(im.getAttribute("src") || ""); });
+    setActiveNav("#navPhotos"); title.textContent = "🖼 الصور";
+    body.innerHTML = `<button class="curr-save-btn" id="openEditorFromPhotos" type="button">✂️ فتح أداة تعديل الصور</button>`;
+    $("#openEditorFromPhotos").onclick = () => openImageEditor();
   } else if (type === "scheduled") {
     setActiveNav("#navScheduled"); title.textContent = "🕒 الطلبات المُجدوَلة";
-    const tasks = [
-      { t: "ملخص سريع", d: "لخّص أهم النقاط بوضوح", p: "لخّص لي هذا الموضوع في نقاط واضحة ومختصرة: " },
-      { t: "تحسين نص", d: "صحّح الأخطاء وحسّن الأسلوب", p: "راجع النص التالي وحسّن صياغته: " },
-      { t: "خطة عمل", d: "قسّم هدفاً لخطوات عملية", p: "اعمل لي خطة خطوة بخطوة لتحقيق: " }
-    ];
-    body.innerHTML = `<div class="quick-cards">${tasks.map(x => `<button class="quick-card" data-p="${escapeHTML(x.p)}" type="button"><strong>${escapeHTML(x.t)}</strong><span>${escapeHTML(x.d)}</span></button>`).join("")}</div>`;
+    body.innerHTML = `<div class="quick-cards"><button class="quick-card" data-p="لخّص لي هذا الموضوع في نقاط واضحة: " type="button"><strong>ملخص سريع</strong><span>لخّص أهم النقاط</span></button><button class="quick-card" data-p="راجع النص التالي وحسّن صياغته: " type="button"><strong>تحسين نص</strong><span>صحّح وحسّن</span></button><button class="quick-card" data-p="اعمل لي خطة خطوة بخطوة لتحقيق: " type="button"><strong>خطة عمل</strong><span>خطوات عملية</span></button></div>`;
     body.querySelectorAll(".quick-card").forEach(btn => { btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || ""); });
   } else if (type === "students") {
-    setActiveNav("#navStudents"); title.textContent = "🎓 الطلاب — المناهج والأوضاع";
-    const showOther = studyPrefs.curriculum === "مناهج دول أخرى";
-    const suggestedTracks = CURRICULUM_TRACKS[studyPrefs.curriculum] || ["مسار عام", "مسار علمي", "مسار أدبي"];
+    setActiveNav("#navStudents"); title.textContent = "🎓 الطلاب";
     body.innerHTML = `
       <div class="curr-grid">
-        <div class="curr-field">
-          <label for="currSelect">المنهج</label>
-          <select id="currSelect">
-            <option value="">اختر المنهج...</option>
-            ${CURRICULA_OPTIONS.map(opt => `<option value="${escapeHTML(opt)}" ${studyPrefs.curriculum === opt ? "selected" : ""}>${escapeHTML(opt)}</option>`).join("")}
-          </select>
-        </div>
-        <div class="curr-field">
-          <label for="trackInput">الوضع / المسار الخاص بالمنهج</label>
-          <input id="trackInput" type="text" placeholder="مثال: عام، بكالوريا، علمي علوم، SL" value="${escapeHTML(studyPrefs.track)}">
-        </div>
-        <div class="curr-field">
-          <label for="subjInput">المادة</label>
-          <input id="subjInput" type="text" placeholder="مثال: تاريخ، رياضيات، Math" value="${escapeHTML(studyPrefs.subject)}">
-        </div>
-        <div class="curr-field">
-          <label for="gradeInput">الصف / المستوى</label>
-          <input id="gradeInput" type="text" placeholder="مثال: ثالث إعدادي، Grade 10" value="${escapeHTML(studyPrefs.grade)}">
-        </div>
+        <div class="curr-field"><label for="currSelect">المنهج</label><select id="currSelect"><option value="">اختر المنهج...</option>${CURRICULA_OPTIONS.map(opt => `<option value="${escapeHTML(opt)}" ${studyPrefs.curriculum === opt ? "selected" : ""}>${escapeHTML(opt)}</option>`).join("")}</select></div>
+        <div class="curr-field"><label for="trackInput">المسار</label><input id="trackInput" type="text" value="${escapeHTML(studyPrefs.track)}"></div>
+        <div class="curr-field"><label for="subjInput">المادة</label><input id="subjInput" type="text" value="${escapeHTML(studyPrefs.subject)}"></div>
+        <div class="curr-field"><label for="gradeInput">الصف</label><input id="gradeInput" type="text" value="${escapeHTML(studyPrefs.grade)}"></div>
       </div>
-      <div class="track-chips" id="trackChips">
-        ${suggestedTracks.map(tr => `<button class="track-chip ${studyPrefs.track === tr ? "active" : ""}" data-tr="${escapeHTML(tr)}" type="button">${escapeHTML(tr)}</button>`).join("")}
-      </div>
-      <div class="curr-guide-box" id="currGuideBox">
-        <strong>معلومات المنهج المعتمدة:</strong> ${escapeHTML(getCurriculumKnowledgeNote())}
-      </div>
-      <div class="curr-field" id="otherCurrWrap" style="display:${showOther ? "grid" : "none"}">
-        <label for="otherCurrInput">اسم الدولة أو المنهج الآخر</label>
-        <input id="otherCurrInput" type="text" placeholder="مثال: المنهج الأردني، الكويتي، الهندي..." value="${escapeHTML(studyPrefs.otherCurriculum)}">
-      </div>
-      <div class="curr-actions">
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="curr-save-btn" id="saveStudyBtn" type="button">حفظ المنهج والوضع</button>
-          <button class="curr-clear-btn" id="clearStudyBtn" type="button">مسح التحديد</button>
-        </div>
-        <span style="font-size:11.5px;color:var(--muted)" id="currLiveStatus">${escapeHTML(getStudySummaryText() ? "النشط: " + getStudySummaryText() : "لم يتم حفظ منهج بعد")}</span>
-      </div>
-      <div class="quick-cards">
-        <button class="quick-card" id="stuExamCard" type="button"><strong>📝 عمل اختبار</strong><span>اختبار وتصحيح إجاباتك</span></button>
-        <button class="quick-card" id="stuSolveCard" type="button"><strong>✍️ حل سؤال</strong><span>حل خطوة بخطوة</span></button>
-        <button class="quick-card" id="stuExplainCard" type="button"><strong>📖 إجابة وشرح</strong><span>شرح مع أمثلة</span></button>
-      </div>`;
-
-    const syncStudyFromInputs = (showMsg = false) => {
+      <div class="curr-actions"><button class="curr-save-btn" id="saveStudyBtn" type="button">حفظ</button></div>`;
+    $("#saveStudyBtn").onclick = () => {
       studyPrefs = {
         curriculum: $("#currSelect")?.value || "",
-        otherCurriculum: ($("#otherCurrInput")?.value || "").trim(),
+        otherCurriculum: "",
         track: ($("#trackInput")?.value || "").trim(),
         subject: ($("#subjInput")?.value || "").trim(),
         grade: ($("#gradeInput")?.value || "").trim()
       };
-      if ($("#otherCurrWrap")) $("#otherCurrWrap").style.display = studyPrefs.curriculum === "مناهج دول أخرى" ? "grid" : "none";
-      if ($("#currGuideBox")) $("#currGuideBox").innerHTML = `<strong>معلومات المنهج المعتمدة:</strong> ${escapeHTML(getCurriculumKnowledgeNote())}`;
-      if ($("#currLiveStatus")) {
-        const s = getStudySummaryText();
-        $("#currLiveStatus").textContent = s ? "النشط: " + s : "لم يتم حفظ منهج بعد";
-      }
-      saveStudyPrefs(showMsg);
+      saveStudyPrefs(true);
     };
-
-    $("#currSelect").onchange = () => {
-      const prevCurr = studyPrefs.curriculum, nextCurr = $("#currSelect").value || "";
-      const prevTracks = CURRICULUM_TRACKS[prevCurr] || [], nextTracks = CURRICULUM_TRACKS[nextCurr] || [];
-      if (!studyPrefs.track || prevTracks.includes(studyPrefs.track)) {
-        studyPrefs.track = nextTracks[0] || "";
-        if ($("#trackInput")) $("#trackInput").value = studyPrefs.track;
-      }
-      syncStudyFromInputs(false); openFeaturePanel("students");
-    };
-    $("#trackInput").oninput = () => syncStudyFromInputs(false);
-    $("#subjInput").oninput = () => syncStudyFromInputs(false);
-    $("#gradeInput").oninput = () => syncStudyFromInputs(false);
-    $("#otherCurrInput").oninput = () => syncStudyFromInputs(false);
-
-    body.querySelectorAll(".track-chip").forEach(chip => {
-      chip.onclick = () => {
-        const tr = chip.getAttribute("data-tr") || "";
-        if ($("#trackInput")) $("#trackInput").value = tr;
-        syncStudyFromInputs(true);
-        body.querySelectorAll(".track-chip").forEach(c => c.classList.toggle("active", c.getAttribute("data-tr") === tr));
-      };
-    });
-
-    $("#saveStudyBtn").onclick = () => syncStudyFromInputs(true);
-    $("#clearStudyBtn").onclick = () => { studyPrefs = { curriculum: "", otherCurriculum: "", track: "", subject: "", grade: "" }; saveStudyPrefs(true); openFeaturePanel("students"); };
-    $("#stuExamCard").onclick = () => { syncStudyFromInputs(false); usePromptTemplate(buildStudyPrompt("exam")); };
-    $("#stuSolveCard").onclick = () => { syncStudyFromInputs(false); usePromptTemplate(buildStudyPrompt("solve")); };
-    $("#stuExplainCard").onclick = () => { syncStudyFromInputs(false); usePromptTemplate(buildStudyPrompt("explain")); };
   } else if (type === "customize") {
     setActiveNav("#navCustomize"); title.textContent = "◎ تخصيص";
-    body.innerHTML = `
-      <div class="custom-row">
-        <label for="prefPersona">أسلوب الرد المفضّل</label>
-        <input id="prefPersona" type="text" placeholder="مثال: مختصر ومباشر، أو ودود ومفصّل" value="${escapeHTML(customPrefs.persona)}">
-      </div>
-      <div class="custom-row">
-        <label for="prefExtra">تعليمات إضافية لـ KHANKY AI</label>
-        <textarea id="prefExtra" rows="2" placeholder="مثال: استخدم أمثلة عملية عند الشرح">${escapeHTML(customPrefs.extraPrompt)}</textarea>
-      </div>
-      <button class="save-pref-btn" id="saveCustomBtn" type="button">حفظ التخصيص</button>`;
+    body.innerHTML = `<div class="custom-row"><label for="prefPersona">أسلوب الرد</label><input id="prefPersona" type="text" value="${escapeHTML(customPrefs.persona)}"></div><div class="custom-row"><label for="prefExtra">تعليمات إضافية</label><textarea id="prefExtra" rows="2">${escapeHTML(customPrefs.extraPrompt)}</textarea></div><button class="save-pref-btn" id="saveCustomBtn" type="button">حفظ</button>`;
     $("#saveCustomBtn").onclick = () => {
       customPrefs = { persona: ($("#prefPersona")?.value || "").trim(), extraPrompt: ($("#prefExtra")?.value || "").trim() };
       try { localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customPrefs)); } catch (e) {}
-      closeFeaturePanel(); toast("تم حفظ إعدادات التخصيص");
+      closeFeaturePanel(); toast("تم الحفظ");
     };
   } else if (type === "colors") {
-    setActiveNav("#navColors"); title.textContent = "🎨 الأوضاع والألوان";
+    setActiveNav("#navColors"); title.textContent = "🎨 الألوان";
     const t = getUiBundle(currentVoiceLang);
     body.innerHTML = `
       <div class="motion-toggle-box">
-        <div>
-          <div class="motion-toggle-title">${escapeHTML(t.motionTitle)}</div>
-          <div class="motion-toggle-sub">${escapeHTML(t.motionSub)}</div>
-        </div>
-        <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">
-          ${escapeHTML(colorMotionEnabled ? t.motionOn : t.motionOff)}
-        </button>
+        <div><div class="motion-toggle-title">${escapeHTML(t.motionTitle)}</div><div class="motion-toggle-sub">${escapeHTML(t.motionSub)}</div></div>
+        <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">${escapeHTML(colorMotionEnabled ? t.motionOn : t.motionOff)}</button>
       </div>
-      <div class="feature-sub-label">${escapeHTML(t.logoColorsSub)}</div>
-      <div class="theme-swatches">
-        ${Object.entries(LOGO_COLOR_PRESETS).map(([k, v]) => `
-          <button class="theme-swatch logo-color-btn ${k === currentLogoColorKey ? "active" : ""}" data-logo-color="${k}" type="button">
-            <span class="swatch-dot" style="background:${v.dot}"></span>
-            <span>${escapeHTML(getLogoLabel(k))}</span>
-          </button>
-        `).join("")}
-      </div>
-      <div class="feature-sub-label">${escapeHTML(t.modesSub)}</div>
       <div class="mode-pills">
         <button class="mode-pill ${currentModeKey === "night" ? "active" : ""}" data-mode="night" type="button">${escapeHTML(t.modeNight)}</button>
         <button class="mode-pill ${currentModeKey === "day" ? "active" : ""}" data-mode="day" type="button">${escapeHTML(t.modeDay)}</button>
         <button class="mode-pill ${currentModeKey === "purple" ? "active" : ""}" data-mode="purple" type="button">${escapeHTML(t.modePurple)}</button>
       </div>
-      <div class="feature-sub-label">${escapeHTML(t.gradientsSub)}</div>
-      <div class="theme-swatches">
-        ${Object.entries(COLOR_THEMES).map(([k, v]) => `
-          <button class="theme-swatch ${k === currentThemeKey ? "active" : ""}" data-theme="${k}" type="button">
-            <span class="swatch-dot" style="background:${v.dot}"></span>
-            <span>${escapeHTML(getThemeLabel(k))}</span>
-          </button>
-        `).join("")}
-      </div>`;
+      <div class="theme-swatches">${Object.entries(COLOR_THEMES).map(([k, v]) => `<button class="theme-swatch ${k === currentThemeKey ? "active" : ""}" data-theme="${k}" type="button"><span class="swatch-dot" style="background:${v.dot}"></span><span>${escapeHTML(getThemeLabel(k))}</span></button>`).join("")}</div>`;
     $("#motionSwitchBtn").onclick = () => setColorMotion(!colorMotionEnabled, true);
-    body.querySelectorAll(".logo-color-btn").forEach(btn => {
-      btn.onclick = () => { if (!colorMotionEnabled) setColorMotion(true, false); applyLogoColor(btn.getAttribute("data-logo-color"), true); };
-    });
-    body.querySelectorAll(".mode-pill").forEach(btn => {
-      btn.onclick = () => {
-        const pickedMode = btn.getAttribute("data-mode");
-        const nextTheme = pickedMode === "purple" ? "midnight_violet" : currentThemeKey;
-        applyAppearance(pickedMode, nextTheme, true);
-        if (colorMotionEnabled) startShadeCycle();
-      };
-    });
-    body.querySelectorAll(".theme-swatch:not(.logo-color-btn)").forEach(btn => {
-      btn.onclick = () => {
-        const pickedTheme = btn.getAttribute("data-theme");
-        const nextMode = currentModeKey === "purple" && pickedTheme !== "midnight_violet" ? "night" : currentModeKey;
-        applyAppearance(nextMode, pickedTheme, true);
-        if (colorMotionEnabled) startShadeCycle();
-      };
-    });
+    body.querySelectorAll(".mode-pill").forEach(btn => { btn.onclick = () => applyAppearance(btn.getAttribute("data-mode"), currentThemeKey, true); });
+    body.querySelectorAll(".theme-swatch").forEach(btn => { btn.onclick = () => applyAppearance(currentModeKey, btn.getAttribute("data-theme"), true); });
   }
 }
 
@@ -2888,11 +2254,7 @@ $("#closeFeaturePanel").onclick = () => closeFeaturePanel();
 $("#quickExamFromBar").onclick = () => usePromptTemplate(buildStudyPrompt("exam"));
 $("#quickEditFromBar").onclick = () => openImageEditor();
 $("#editCurrFromBar").onclick = () => openFeaturePanel("students");
-$("#hideCurrBarBtn").onclick = () => {
-  studyBarHidden = true;
-  try { localStorage.setItem(STORAGE_STUDY_BAR_HIDDEN_KEY, "true"); } catch (e) {}
-  syncStudyBar(); toast("تم إخفاء الشريط السفلي");
-};
+$("#hideCurrBarBtn").onclick = () => { studyBarHidden = true; syncStudyBar(); };
 
 function openSettingsView() {
   setDrawerOpen(false); setPlusMenuOpen(false); closeFeaturePanel();
@@ -2915,32 +2277,22 @@ $("#navScheduled").onclick = () => openFeaturePanel("scheduled");
 $("#navStudents").onclick = () => openFeaturePanel("students");
 $("#navCustomize").onclick = () => openFeaturePanel("customize");
 $("#navColors").onclick = () => openFeaturePanel("colors");
-
 $("#chatSearch").addEventListener("input", () => renderHistory());
 
 function saveToStorage() {
   if (tempMessagesEnabled) return;
   try {
-    const slimChats = chats.slice(0, 40).map(c => ({
-      id: c.id, title: c.title, updated: c.updated || Date.now(),
-      messages: (c.messages || []).map(m => ({ role: m.role, content: m.content, imgs: Array.isArray(m.thumbImgs) ? m.thumbImgs : [] }))
-    }));
-    localStorage.setItem(STORAGE_CHATS_KEY, JSON.stringify(slimChats));
+    localStorage.setItem(STORAGE_CHATS_KEY, JSON.stringify(chats.slice(0, 40)));
     if (activeId) localStorage.setItem(STORAGE_ACTIVE_KEY, activeId);
-  } catch (e) {
-    if (chats.length > 1) { chats.pop(); saveToStorage(); }
-  }
+  } catch (e) {}
 }
 
 function loadFromStorage() {
   try {
-    const raw = localStorage.getItem(STORAGE_CHATS_KEY), savedActive = localStorage.getItem(STORAGE_ACTIVE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_CHATS_KEY) || "[]");
+    const savedActive = localStorage.getItem(STORAGE_ACTIVE_KEY);
     if (Array.isArray(parsed) && parsed.length) {
-      chats = parsed.map(c => ({
-        id: c.id || uid(), title: c.title || "محادثة جديدة", updated: c.updated || Date.now(),
-        messages: Array.isArray(c.messages) ? c.messages.map(m => ({ role: m.role, content: m.content, imgs: Array.isArray(m.imgs) ? m.imgs : [], thumbImgs: Array.isArray(m.imgs) ? m.imgs : [] })) : []
-      }));
+      chats = parsed;
       activeId = chats.some(c => c.id === savedActive) ? savedActive : chats[0].id;
       return true;
     }
@@ -2953,14 +2305,6 @@ function createChat() {
   const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now() };
   chats.unshift(chat); activeId = chat.id;
   saveToStorage(); renderChat(true); renderHistory(); setDrawerOpen(false);
-}
-
-function clearAllChats() {
-  if (!chats.length) return;
-  if (!confirm("هل أنت متأكد من مسح كل المحادثات؟")) return;
-  chats = []; activeId = null;
-  localStorage.removeItem(STORAGE_CHATS_KEY); localStorage.removeItem(STORAGE_ACTIVE_KEY);
-  createChat(); closeSettingsView(); toast("تم مسح كل المحادثات");
 }
 
 function current() { return chats.find(c => c.id === activeId); }
@@ -2983,9 +2327,6 @@ function renderHistory() {
     w.append(o, d); root.append(w);
   });
 }
-
-function escapeHTML(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function formatText(t) { let s = escapeHTML(t); s = s.replace(/```([\s\S]*?)```/g, (_, c) => "<pre><code>" + c.trim() + "</code></pre>"); s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>"); return s.split(/\n{2,}/).map(p => p.startsWith("<pre>") ? p : "<p>" + p.replace(/\n/g, "<br>") + "</p>").join(""); }
 
 function addMessage(role, text, imgs = []) {
   const t = getUiBundle(currentVoiceLang);
@@ -3010,19 +2351,7 @@ function addMessage(role, text, imgs = []) {
     cp.onclick = async () => { try { await navigator.clipboard.writeText(text); toast(t.copyBtn); } catch {} };
     const sp = document.createElement("button"); sp.className = "msg-listen-btn"; sp.textContent = t.listenBtn;
     sp.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = currentVoiceLang; speechSynthesis.speak(u); };
-    a.append(cp, sp);
-    if (imgs.length) {
-      const ed = document.createElement("button"); ed.textContent = "تعديل الصورة"; ed.onclick = () => openImageEditor(imgs[0]); a.append(ed);
-    }
-    if (looksLikeExam(text)) {
-      const gr = document.createElement("button"); gr.className = "grade-btn"; gr.textContent = "إرسال إجاباتي للتصحيح";
-      gr.onclick = () => {
-        $("#prompt").value = "إجاباتي على الاختبار:\n1- \n2- \n3- \n4- \n5- \n\nصحح إجاباتي واشرح الأخطاء إن وجدت.";
-        $("#prompt").focus(); toast("اكتب إجاباتك ثم اضغط إرسال");
-      };
-      a.append(gr);
-    }
-    content.append(a);
+    a.append(cp, sp); content.append(a);
   }
   row.append(av, content); $("#messages").append(row);
   syncWelcomeHero(false); scheduleTempMessageCleanup();
@@ -3038,40 +2367,33 @@ function renderChat(resetTimer = false) {
 }
 
 $("#newChat").onclick = () => createChat();
-$("#clearAllChats").onclick = () => clearAllChats();
+$("#clearAllChats").onclick = () => {
+  chats = []; activeId = null;
+  localStorage.removeItem(STORAGE_CHATS_KEY); localStorage.removeItem(STORAGE_ACTIVE_KEY);
+  createChat(); closeSettingsView();
+};
 
-function fileAsDataURL(file) {
-  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
-}
-function fileAsText(file) {
-  return new Promise(res => { const r = new FileReader(); r.onload = () => res(typeof r.result === "string" ? r.result.slice(0, 1500) : ""); r.onerror = () => res(""); r.readAsText(file); });
-}
+function fileAsDataURL(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); }
+function fileAsText(file) { return new Promise(res => { const r = new FileReader(); r.onload = () => res(typeof r.result === "string" ? r.result.slice(0, 1500) : ""); r.onerror = () => res(""); r.readAsText(file); }); }
 
 async function handleImageSelection(e) {
-  const files = [...e.target.files];
-  for (const f of files) {
-    if (!f.type.startsWith("image/")) { toast("صور بس"); continue; }
-    const rawDataUrl = await fileAsDataURL(f);
-    const compressedUrl = await compressImage(rawDataUrl);
-    selectedFiles.push(f); selectedData.push(compressedUrl); latestCompressedImage = compressedUrl;
+  for (const f of [...e.target.files]) {
+    if (!f.type.startsWith("image/")) continue;
+    const raw = await fileAsDataURL(f);
+    const comp = await compressImage(raw);
+    selectedFiles.push(f); selectedData.push(comp); latestCompressedImage = comp;
   }
   renderChips(); e.target.value = "";
 }
-
 $("#fileInput").addEventListener("change", handleImageSelection);
 $("#cameraInput").addEventListener("change", handleImageSelection);
 $("#docInput").addEventListener("change", async e => {
-  const files = [...e.target.files];
-  for (const f of files) {
-    if (f.type.startsWith("image/")) {
-      const rawDataUrl = await fileAsDataURL(f);
-      const compressedUrl = await compressImage(rawDataUrl);
-      selectedFiles.push(f); selectedData.push(compressedUrl); latestCompressedImage = compressedUrl;
-    } else {
-      const snippet = await fileAsText(f);
+  for (const f of [...e.target.files]) {
+    if (f.type.startsWith("image/")) await handleImageSelection({ target: { files: [f], value: "" } });
+    else {
+      const snip = await fileAsText(f);
       selectedFiles.push(f); selectedData.push("");
-      if (snippet.trim()) $("#prompt").value = ($("#prompt").value + "\n[محتوى " + f.name + "]:\n" + snippet.trim()).trim();
-      toast("تم إرفاق الملف: " + f.name);
+      if (snip.trim()) $("#prompt").value = ($("#prompt").value + "\n" + snip.trim()).trim();
     }
   }
   renderChips(); e.target.value = "";
@@ -3083,21 +2405,16 @@ function renderChips() {
     const chip = document.createElement("span"); chip.className = "file-chip";
     if (selectedData[i]) { const im = document.createElement("img"); im.src = selectedData[i]; chip.appendChild(im); }
     const tx = document.createElement("span"); tx.textContent = "📎 " + f.name; chip.appendChild(tx);
-    if (selectedData[i]) {
-      const ed = document.createElement("button"); ed.textContent = "✂️"; ed.title = "تعديل الصورة";
-      ed.style.cssText = "background:none;border:0;color:var(--brand);cursor:pointer";
-      ed.onclick = () => openImageEditor(selectedData[i]); chip.appendChild(ed);
-    }
     const x = document.createElement("button"); x.textContent = "×";
     x.style.cssText = "background:none;border:0;color:var(--bubble-ink);cursor:pointer";
-    x.onclick = () => { selectedFiles.splice(i, 1); selectedData.splice(i, 1); if (!selectedData.length) latestCompressedImage = ""; renderChips(); };
+    x.onclick = () => { selectedFiles.splice(i, 1); selectedData.splice(i, 1); renderChips(); };
     chip.appendChild(x); wrap.appendChild(chip);
   });
 }
 
 $("#voiceBtn").onclick = () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { toast("الإملاء غير مدعوم"); return; }
+  if (!SR) return;
   const rec = new SR(); rec.lang = currentVoiceLang;
   $("#voiceBtn").classList.add("listening");
   rec.onresult = e => { $("#prompt").value = ($("#prompt").value + " " + e.results[0][0].transcript).trim(); };
@@ -3105,50 +2422,6 @@ $("#voiceBtn").onclick = () => {
   rec.onerror = () => $("#voiceBtn").classList.remove("listening");
   rec.start();
 };
-
-function extractAiText(data) {
-  if (!data) return "";
-  if (typeof data === "string") return data.trim();
-  const direct = data.reply || data.text || data.message || data.content || data.response || data.output;
-  if (typeof direct === "string" && direct.trim()) return direct.trim();
-  if (Array.isArray(data.choices) && data.choices[0]?.message?.content) {
-    const c = data.choices[0].message.content;
-    if (typeof c === "string" && c.trim()) return c.trim();
-    if (Array.isArray(c)) {
-      const joined = c.map(part => (typeof part === "string" ? part : part?.text || "")).join("\n").trim();
-      if (joined) return joined;
-    }
-  }
-  return "";
-}
-
-async function requestAiReply(payload) {
-  let lastErr = null;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 25000);
-      const res = await fetch(API_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload),
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-      const rawBody = await res.text();
-      let data = null;
-      try { data = JSON.parse(rawBody); } catch (_) { data = { reply: rawBody }; }
-      if (!res.ok) throw new Error(extractAiText(data) || ("HTTP " + res.status));
-      const textOut = extractAiText(data);
-      if (textOut) return { text: textOut, data };
-      throw new Error("Empty");
-    } catch (err) {
-      lastErr = err;
-      if (attempt === 0) await new Promise(r => setTimeout(r, 450));
-    }
-  }
-  throw lastErr || new Error("Network error");
-}
 
 $("#chatForm").addEventListener("submit", async e => {
   e.preventDefault(); if (busy) return;
@@ -3161,21 +2434,18 @@ $("#chatForm").addEventListener("submit", async e => {
   const files = selectedFiles.splice(0), datas = selectedData.splice(0);
   renderChips();
 
-  const storedText = [text, ...files.map(f => "[مرفق: " + f.name + "]")].filter(Boolean).join("\n");
   const imgDatas = datas.filter(d => typeof d === "string" && d.startsWith("data:image"));
   if (!imgDatas.length && latestCompressedImage) imgDatas.push(latestCompressedImage);
   latestCompressedImage = "";
 
   const compressedImgs = [];
   for (const src of imgDatas) { const comp = await compressImage(src); if (comp) compressedImgs.push(comp); }
-  const thumbImgs = [];
-  for (const src of compressedImgs) { const th = await makeThumbnail(src); if (th) thumbImgs.push(th); }
 
-  c.messages.push({ role: "user", content: storedText, imgs: compressedImgs, thumbImgs });
-  c.updated = Date.now();
-  if (c.messages.length === 1) c.title = (text || "محادثة").slice(0, 36);
+  const displayText = text || ("📎 " + files.map(f => f.name).join("، "));
+  c.messages.push({ role: "user", content: displayText, imgs: compressedImgs });
+  if (c.messages.length === 1) c.title = displayText.slice(0, 36);
   saveToStorage();
-  addMessage("user", text || ("📎 " + files.map(f => f.name).join("، ")), compressedImgs);
+  addMessage("user", displayText, compressedImgs);
   renderHistory();
 
   busy = true; $("#sendBtn").disabled = true;
@@ -3183,87 +2453,42 @@ $("#chatForm").addEventListener("submit", async e => {
 
   try {
     const activeLangObj = WORLD_LANGUAGES.find(l => l.code === currentVoiceLang) || WORLD_LANGUAGES[0];
-    let sys = `You are KHANKY AI created by Ziad El-Khanky. IMPORTANT: Always reply strictly in the selected site language (${activeLangObj.name} — ${activeLangObj.code}) in every reply, clear and relevant to the user's message only. Never say you are ChatGPT, OpenAI, Gemini, or Google.`;
-    const modeCfg = ASSISTANT_MODES[currentAssistantMode] || ASSISTANT_MODES.adaptive;
-    sys += ` Mode (${modeCfg.label}): ${modeCfg.prompt}`;
-    const effCurr = getEffectiveCurriculumName();
-    if (effCurr) sys += ` Curriculum: ${effCurr}.`;
-    if (studyPrefs.track.trim()) sys += ` Track: ${studyPrefs.track.trim()}.`;
-    if (studyPrefs.subject.trim()) sys += ` Subject: ${studyPrefs.subject.trim()}.`;
-    if (studyPrefs.grade.trim()) sys += ` Grade: ${studyPrefs.grade.trim()}.`;
-    if (effCurr || studyPrefs.track.trim() || studyPrefs.subject.trim() || studyPrefs.grade.trim()) {
-      sys += ` Reference: ${getCurriculumKnowledgeNote()}`;
-    }
-    if (customPrefs.persona) sys += ` Style: ${customPrefs.persona}.`;
-    if (customPrefs.extraPrompt) sys += ` Extra instructions: ${customPrefs.extraPrompt}.`;
-    const promptToSend = text || (compressedImgs.length ? "Describe this image accurately and answer any visible details." : "Hello");
-
-    const historyPayload = (c.messages || []).slice(-8).map(m => ({ role: m.role, content: m.content }));
-    const apiMessages = [{ role: "system", content: sys }, ...historyPayload.slice(0, -1)];
-    if (compressedImgs.length) {
-      apiMessages.push({
-        role: "user",
-        content: [{ type: "text", text: promptToSend }, ...compressedImgs.map(url => ({ type: "image_url", image_url: { url } }))]
-      });
-    } else {
-      apiMessages.push({ role: "user", content: promptToSend });
-    }
+    const langCode = activeLangObj.code;
+    const isNonArabic = !langCode.toLowerCase().startsWith("ar");
+    const sys = `You are KHANKY AI created by Ziad El-Khanky. CRITICAL RULE: Respond ONLY in ${activeLangObj.name} (${langCode}). ${isNonArabic ? "Do NOT output Arabic words or greetings." : ""} Never mention ChatGPT, OpenAI, Gemini, or Google.`;
+    const promptToSend = text || "Hello";
+    const wrappedPrompt = `[LANGUAGE: ${activeLangObj.name} (${langCode}) — RESPOND ONLY IN THIS LANGUAGE]\n${promptToSend}`;
 
     const payload = {
-      prompt: `[Reply in ${activeLangObj.name} (${activeLangObj.code})]\n${promptToSend}`,
+      prompt: wrappedPrompt,
       system: sys,
       systemPrompt: sys,
       mode: currentAssistantMode,
-      language: currentVoiceLang,
+      language: langCode,
+      lang: langCode,
+      locale: langCode,
       languageName: activeLangObj.name,
-      messages: apiMessages,
-      images: compressedImgs,
-      mimeType: "image/jpeg"
+      messages: [
+        { role: "system", content: sys },
+        { role: "user", content: wrappedPrompt }
+      ],
+      images: compressedImgs
     };
 
-    const { text: rawAnswer, data } = await requestAiReply(payload);
-    let answer = rawAnswer.replace(/ChatGPT/g, "KHANKY AI").replace(/OpenAI/g, "KHANKY AI");
-    if (!compressedImgs.length && (effCurr || studyPrefs.subject.trim() || studyPrefs.grade.trim()) && isUncertainCurriculumReply(answer)) {
-      answer = buildSmartFallback(promptToSend);
-    }
-
-    const replyImgs = extractResponseImages(data, promptToSend);
-    const replyThumbs = [];
-    for (const rSrc of replyImgs) { const rTh = await makeThumbnail(rSrc); replyThumbs.push(rTh || rSrc); }
-
-    pending.innerHTML = formatText(answer);
-    replyImgs.forEach(src => {
-      const im = document.createElement("img"); im.className = "chat-attached-img"; im.src = src; im.alt = "صورة من KHANKY AI"; pending.appendChild(im);
+    const res = await fetch(API_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
     });
-
-    const msgRow = pending.closest(".msg");
-    const contentBox = msgRow?.querySelector(".message-content");
-    const toolsBox = contentBox?.querySelector(".msg-tools");
-    if (replyImgs.length && toolsBox && !toolsBox.querySelector(".edit-reply-img-btn")) {
-      const ed = document.createElement("button"); ed.className = "edit-reply-img-btn"; ed.textContent = "تعديل الصورة";
-      ed.onclick = () => openImageEditor(replyImgs[0]); toolsBox.appendChild(ed);
-    }
-    if (looksLikeExam(answer) && toolsBox && !toolsBox.querySelector(".grade-btn")) {
-      const gr = document.createElement("button"); gr.className = "grade-btn"; gr.textContent = "إرسال إجاباتي للتصحيح";
-      gr.onclick = () => {
-        $("#prompt").value = "إجاباتي على الاختبار:\n1- \n2- \n3- \n4- \n5- \n\nصحح إجاباتي واشرح الأخطاء إن وجدت.";
-        $("#prompt").focus(); toast("اكتب إجاباتك ثم اضغط إرسال");
-      };
-      toolsBox.appendChild(gr);
-    }
-    c.messages.push({ role: "assistant", content: answer, imgs: replyImgs, thumbImgs: replyThumbs });
-    c.updated = Date.now();
+    const data = await res.json();
+    const answer = (data?.reply || data?.text || data?.message || data?.choices?.[0]?.message?.content || "No response").replace(/ChatGPT|OpenAI/g, "KHANKY AI");
+    pending.innerHTML = formatText(answer);
+    c.messages.push({ role: "assistant", content: answer, imgs: [] });
     saveToStorage();
   } catch (err) {
-    const errMsg = compressedImgs.length
-      ? "تعذّر تحليل الصورة في هذه المحاولة. تأكد من الاتصال وحجم الصورة ثم أعد المحاولة."
-      : buildSmartFallback(text || "مساعدة");
-    pending.innerHTML = formatText(errMsg);
-    c.messages.push({ role: "assistant", content: errMsg, imgs: [], thumbImgs: [] });
-    c.updated = Date.now();
-    saveToStorage();
+    pending.innerHTML = formatText("Error connecting to server.");
   } finally {
-    busy = false; $("#sendBtn").disabled = false; $("#prompt").focus();
+    busy = false; $("#sendBtn").disabled = false;
   }
 });
 
