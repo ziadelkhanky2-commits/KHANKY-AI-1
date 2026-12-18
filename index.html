@@ -82,7 +82,7 @@ button{cursor:pointer;color:inherit}
   border:0;
   display:grid;
   place-items:center;
-  overflow:hidden;
+  overflow:visible;
   flex-shrink:0;
   transition:filter .35s ease, transform .25s ease;
 }
@@ -91,24 +91,20 @@ button{cursor:pointer;color:inherit}
   height:34px;
   display:block;
   object-fit:contain;
-  border-radius:50%;
-  mix-blend-mode:lighten;
+  background:transparent !important;
   filter:grayscale(1) contrast(1.18);
   transition:filter .45s ease, transform .25s ease;
 }
 html.light-mode .mark img,
 html.light-mode .mark svg{
-  mix-blend-mode:multiply;
   filter:grayscale(1) contrast(1.25);
 }
 body.color-motion-active .mark img,
 body.color-motion-active .mark svg{
-  mix-blend-mode:screen;
   filter:grayscale(0) contrast(1.08) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.65)) hue-rotate(var(--motion-hue, 0deg));
 }
 html.light-mode body.color-motion-active .mark img,
 html.light-mode body.color-motion-active .mark svg{
-  mix-blend-mode:multiply;
   filter:grayscale(0) contrast(1.12) drop-shadow(0 0 8px rgba(var(--glow-rgb), 0.45)) hue-rotate(var(--motion-hue, 0deg));
 }
 
@@ -277,42 +273,35 @@ button.settings-row:hover{background:#ffffff07}
 .hero-logo-ring{
   width:184px;
   height:184px;
-  border-radius:50%;
-  background:transparent;
-  border:0;
-  box-shadow:none;
+  border-radius:0;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
   display:grid;
   place-items:center;
-  overflow:hidden;
+  overflow:visible;
   animation:heroFloat 5.5s ease-in-out infinite;
 }
 .hero-logo-ring img,.hero-logo-ring svg{
-  width:196px;
-  height:196px;
+  width:168px;
+  height:168px;
   display:block;
   object-fit:contain;
-  border-radius:50%;
-  mix-blend-mode:lighten;
-  -webkit-mask-image:radial-gradient(circle, #000 54%, rgba(0,0,0,0.45) 68%, transparent 80%);
-  mask-image:radial-gradient(circle, #000 54%, rgba(0,0,0,0.45) 68%, transparent 80%);
+  background:transparent !important;
+  border-radius:0 !important;
   filter:grayscale(1) contrast(1.22);
   transition:filter .45s ease;
 }
 html.light-mode .hero-logo-ring img,
 html.light-mode .hero-logo-ring svg{
-  mix-blend-mode:multiply;
-  -webkit-mask-image:radial-gradient(circle, #000 56%, rgba(0,0,0,0.45) 70%, transparent 82%);
-  mask-image:radial-gradient(circle, #000 56%, rgba(0,0,0,0.45) 70%, transparent 82%);
   filter:grayscale(1) contrast(1.28);
 }
 body.color-motion-active .hero-logo-ring img,
 body.color-motion-active .hero-logo-ring svg{
-  mix-blend-mode:screen;
   filter:grayscale(0) contrast(1.08) drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.5)) hue-rotate(var(--motion-hue, 0deg));
 }
 html.light-mode body.color-motion-active .hero-logo-ring img,
 html.light-mode body.color-motion-active .hero-logo-ring svg{
-  mix-blend-mode:multiply;
   filter:grayscale(0) contrast(1.12) drop-shadow(0 10px 24px rgba(var(--glow-rgb), 0.35)) hue-rotate(var(--motion-hue, 0deg));
 }
 
@@ -340,7 +329,7 @@ html.light-mode body.color-motion-active .hero-logo-ring svg{
   display:grid;
   place-items:center;
   font-weight:850;
-  overflow:hidden;
+  overflow:visible;
 }
 .msg.user .avatar{
   background:var(--soft);
@@ -352,24 +341,20 @@ html.light-mode body.color-motion-active .hero-logo-ring svg{
   height:30px;
   display:block;
   object-fit:contain;
-  border-radius:50%;
-  mix-blend-mode:lighten;
+  background:transparent !important;
   filter:grayscale(1) contrast(1.22);
   transition:filter .45s ease;
 }
 html.light-mode .avatar img,
 html.light-mode .avatar svg{
-  mix-blend-mode:multiply;
   filter:grayscale(1) contrast(1.28);
 }
 body.color-motion-active .avatar img,
 body.color-motion-active .avatar svg{
-  mix-blend-mode:screen;
   filter:grayscale(0) contrast(1.08) hue-rotate(var(--motion-hue, 0deg));
 }
 html.light-mode body.color-motion-active .avatar img,
 html.light-mode body.color-motion-active .avatar svg{
-  mix-blend-mode:multiply;
   filter:grayscale(0) contrast(1.12) hue-rotate(var(--motion-hue, 0deg));
 }
 
@@ -483,8 +468,8 @@ html.light-mode body.color-motion-active .avatar svg{
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
-  .hero-logo-ring{width:154px;height:154px;border-radius:50%}
-  .hero-logo-ring img,.hero-logo-ring svg{width:166px;height:166px;border-radius:50%}
+  .hero-logo-ring{width:154px;height:154px}
+  .hero-logo-ring img,.hero-logo-ring svg{width:146px;height:146px}
   .quick-cards,.quick-cards.four-col,.curr-grid{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
@@ -495,7 +480,7 @@ html.light-mode body.color-motion-active .avatar svg{
 </head>
 <body>
 <template id="khankyLogoSvgTpl">
-  <img src="./0055420dfc7a184045282417c9591088.jpg" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.outerHTML='<svg viewBox=&quot;0 0 120 120&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;44&quot; fill=&quot;var(--brand)&quot;/><text x=&quot;60&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-size=&quot;44&quot; font-weight=&quot;800&quot; font-family=&quot;sans-serif&quot;>K</text></svg>';">
+  <img src="./0055420dfc7a184045282417c9591088.jpg?v=2" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent;" onerror="this.outerHTML='<svg viewBox=&quot;0 0 120 120&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;44&quot; fill=&quot;var(--brand)&quot;/><text x=&quot;60&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-size=&quot;44&quot; font-weight=&quot;800&quot; font-family=&quot;sans-serif&quot;>K</text></svg>';">
 </template>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -844,22 +829,79 @@ function syncWelcomeHero(resetTimer = false) {
   }
 }
 
+let transparentLogoDataUrl = "";
+let logoProcessingPromise = null;
+
+function removeBlackBackgroundFromImage(src) {
+  if (transparentLogoDataUrl) return Promise.resolve(transparentLogoDataUrl);
+  if (logoProcessingPromise) return logoProcessingPromise;
+
+  logoProcessingPromise = new Promise(resolve => {
+    try {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth || img.width || 300;
+          const h = img.naturalHeight || img.height || 300;
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const imageData = ctx.getImageData(0, 0, w, h);
+          const data = imageData.data;
+
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            const maxCh = Math.max(r, g, b);
+            if (maxCh <= 28) {
+              data[i + 3] = 0;
+            } else if (maxCh < 85) {
+              const alphaRatio = (maxCh - 28) / (85 - 28);
+              data[i + 3] = Math.round(data[i + 3] * Math.min(1, Math.max(0, alphaRatio)));
+            }
+          }
+          ctx.putImageData(imageData, 0, 0);
+          transparentLogoDataUrl = c.toDataURL("image/png");
+          resolve(transparentLogoDataUrl);
+        } catch (err) {
+          resolve("");
+        }
+      };
+      img.onerror = () => resolve("");
+      img.src = src;
+    } catch (e) {
+      resolve("");
+    }
+  });
+
+  return logoProcessingPromise;
+}
+
 function createLogoElement() {
-  const tpl = document.querySelector("#khankyLogoSvgTpl");
-  if (tpl && tpl.content && tpl.content.firstElementChild) {
-    return tpl.content.firstElementChild.cloneNode(true);
-  }
-  const fallback = document.createElement("img");
-  fallback.src = "./0055420dfc7a184045282417c9591088.jpg";
-  fallback.alt = "KHANKY AI";
-  fallback.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;";
-  return fallback;
+  const img = document.createElement("img");
+  img.src = transparentLogoDataUrl || "./0055420dfc7a184045282417c9591088.jpg?v=2";
+  img.alt = "KHANKY AI";
+  img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;background:transparent;";
+  img.onerror = function () {
+    this.outerHTML = '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="var(--brand)"/><text x="60" y="74" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="800" font-family="sans-serif">K</text></svg>';
+  };
+  return img;
 }
 
 function hydrateLogoSlots() {
   document.querySelectorAll("[data-logo-slot]").forEach(slot => {
     slot.innerHTML = "";
     slot.appendChild(createLogoElement());
+  });
+  removeBlackBackgroundFromImage("./0055420dfc7a184045282417c9591088.jpg?v=2").then(cleanedUrl => {
+    if (!cleanedUrl) return;
+    document.querySelectorAll("[data-logo-slot] img").forEach(im => {
+      im.src = cleanedUrl;
+    });
   });
 }
 
