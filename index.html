@@ -17,9 +17,9 @@
   --soft:#292b4b;
   --bubble-bg:#232323;
   --bubble-ink:#ffffff;
-  --logo-hi:#f3f4f6;
-  --logo-mid:#9ca3af;
-  --logo-lo:#4b5563;
+  --logo-hi:#f8fafc;
+  --logo-mid:#94a3b8;
+  --logo-lo:#111827;
 }
 html.light-mode{
   color-scheme:light;
@@ -84,9 +84,34 @@ button{cursor:pointer;color:inherit}
   place-items:center;
   overflow:hidden;
   flex-shrink:0;
-  transition:filter .3s ease, transform .25s ease;
+  transition:filter .35s ease, transform .25s ease;
 }
-.mark img,.mark svg{width:34px;height:34px;display:block;object-fit:contain;border-radius:10px}
+.mark img,.mark svg{
+  width:34px;
+  height:34px;
+  display:block;
+  object-fit:contain;
+  border-radius:50%;
+  mix-blend-mode:lighten;
+  filter:grayscale(1) contrast(1.18);
+  transition:filter .45s ease, transform .25s ease;
+}
+html.light-mode .mark img,
+html.light-mode .mark svg{
+  mix-blend-mode:multiply;
+  filter:grayscale(1) contrast(1.25);
+}
+body.color-motion-active .mark img,
+body.color-motion-active .mark svg{
+  mix-blend-mode:screen;
+  filter:grayscale(0) contrast(1.08) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.65)) hue-rotate(var(--motion-hue, 0deg));
+}
+html.light-mode body.color-motion-active .mark img,
+html.light-mode body.color-motion-active .mark svg{
+  mix-blend-mode:multiply;
+  filter:grayscale(0) contrast(1.12) drop-shadow(0 0 8px rgba(var(--glow-rgb), 0.45)) hue-rotate(var(--motion-hue, 0deg));
+}
+
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
 
 .search-box{position:relative;display:flex;align-items:center}
@@ -252,7 +277,7 @@ button.settings-row:hover{background:#ffffff07}
 .hero-logo-ring{
   width:184px;
   height:184px;
-  border-radius:42px;
+  border-radius:50%;
   background:transparent;
   border:0;
   box-shadow:none;
@@ -266,9 +291,27 @@ button.settings-row:hover{background:#ffffff07}
   height:174px;
   display:block;
   object-fit:contain;
-  border-radius:36px;
-  filter:drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.35));
+  border-radius:50%;
+  mix-blend-mode:lighten;
+  filter:grayscale(1) contrast(1.22);
+  transition:filter .45s ease;
 }
+html.light-mode .hero-logo-ring img,
+html.light-mode .hero-logo-ring svg{
+  mix-blend-mode:multiply;
+  filter:grayscale(1) contrast(1.28);
+}
+body.color-motion-active .hero-logo-ring img,
+body.color-motion-active .hero-logo-ring svg{
+  mix-blend-mode:screen;
+  filter:grayscale(0) contrast(1.08) drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.5)) hue-rotate(var(--motion-hue, 0deg));
+}
+html.light-mode body.color-motion-active .hero-logo-ring img,
+html.light-mode body.color-motion-active .hero-logo-ring svg{
+  mix-blend-mode:multiply;
+  filter:grayscale(0) contrast(1.12) drop-shadow(0 10px 24px rgba(var(--glow-rgb), 0.35)) hue-rotate(var(--motion-hue, 0deg));
+}
+
 @keyframes heroFloat{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-6px)}
@@ -286,7 +329,7 @@ button.settings-row:hover{background:#ffffff07}
   width:34px;
   height:34px;
   flex:0 0 34px;
-  border-radius:10px;
+  border-radius:50%;
   background:transparent;
   border:0;
   color:var(--brand);
@@ -300,7 +343,32 @@ button.settings-row:hover{background:#ffffff07}
   color:var(--ink);
   font-size:12px;
 }
-.avatar img,.avatar svg{width:30px;height:30px;display:block;object-fit:contain;border-radius:8px}
+.avatar img,.avatar svg{
+  width:30px;
+  height:30px;
+  display:block;
+  object-fit:contain;
+  border-radius:50%;
+  mix-blend-mode:lighten;
+  filter:grayscale(1) contrast(1.22);
+  transition:filter .45s ease;
+}
+html.light-mode .avatar img,
+html.light-mode .avatar svg{
+  mix-blend-mode:multiply;
+  filter:grayscale(1) contrast(1.28);
+}
+body.color-motion-active .avatar img,
+body.color-motion-active .avatar svg{
+  mix-blend-mode:screen;
+  filter:grayscale(0) contrast(1.08) hue-rotate(var(--motion-hue, 0deg));
+}
+html.light-mode body.color-motion-active .avatar img,
+html.light-mode body.color-motion-active .avatar svg{
+  mix-blend-mode:multiply;
+  filter:grayscale(0) contrast(1.12) hue-rotate(var(--motion-hue, 0deg));
+}
+
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
 .msg img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
@@ -411,8 +479,8 @@ button.settings-row:hover{background:#ffffff07}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
-  .hero-logo-ring{width:154px;height:154px;border-radius:36px}
-  .hero-logo-ring img,.hero-logo-ring svg{width:144px;height:144px;border-radius:30px}
+  .hero-logo-ring{width:154px;height:154px;border-radius:50%}
+  .hero-logo-ring img,.hero-logo-ring svg{width:144px;height:144px;border-radius:50%}
   .quick-cards,.quick-cards.four-col,.curr-grid{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
@@ -504,7 +572,7 @@ button.settings-row:hover{background:#ffffff07}
 
     <section class="welcome-hero" id="welcomeHero">
       <div class="hero-logo-ring" data-logo-slot></div>
-      <h1 class="hero-greeting" id="heroGreeting">بماذا تفكر اليوم؟</h1>
+      <h1 class="hero-greeting" id="heroGreeting">مرحبًا بك في مستقبل الذكاء الاصطناعي.</h1>
     </section>
 
     <section class="messages" id="messages"></section>
@@ -682,7 +750,7 @@ const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
 const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
 
 const LOGO_COLOR_PRESETS = {
-  auto: { label: "متماشٍ مع الخلفية", dot: "var(--brand)", hi: null, mid: null, lo: null },
+  auto: { label: "أبيض وأسود ثابت", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#111827" },
   silver: { label: "فضي ناعم", dot: "#cbd5e1", hi: "#f8fafc", mid: "#94a3b8", lo: "#475569" },
   violet: { label: "بنفسجي", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95" },
   cyan: { label: "سماوي", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985" },
@@ -695,10 +763,33 @@ let currentLogoColorKey = localStorage.getItem(STORAGE_LOGO_COLOR_KEY) || "auto"
 if (!LOGO_COLOR_PRESETS[currentLogoColorKey]) currentLogoColorKey = "auto";
 
 const GREETING_PHRASES = [
-  "مرحبًا",
-  "أهلًا بك",
-  "مرحبًا بعودتك",
-  "بماذا تفكر اليوم؟"
+  "مرحبًا بك في مستقبل الذكاء الاصطناعي.",
+  "كيف يمكنني مساعدتك اليوم؟",
+  "أطلق العنان لأفكارك.",
+  "كل سؤال هو بداية لاكتشاف جديد.",
+  "هنا تبدأ الأفكار، وهنا تتحول إلى واقع.",
+  "مساعدك الذكي لكل ما يدور في ذهنك.",
+  "اكتشف إمكانيات بلا حدود.",
+  "فكّر أبعد، وأنجز أسرع.",
+  "المستقبل بين يديك.",
+  "ذكاؤك يستحق مساعدًا أذكى.",
+  "أفكارك ليس لها حدود.",
+  "اسأل، اكتشف، ابتكر.",
+  "عالم جديد من المعرفة يبدأ هنا.",
+  "حوّل فضولك إلى معرفة.",
+  "لا تتوقف عند السؤال، اكتشف الإجابة.",
+  "بماذا تفكر اليوم؟",
+  "ما الذي يدور في ذهنك؟",
+  "لنبدأ شيئًا مميزًا.",
+  "ما الذي تريد اكتشافه؟",
+  "أخبرني بفكرتك.",
+  "كل ما تحتاج معرفته يبدأ بسؤال.",
+  "فكّر بحرية، فالإمكانيات بلا حدود.",
+  "معًا نحو آفاق جديدة من الإبداع.",
+  "اجعل أفكارك واقعًا.",
+  "بوابتك إلى عالم من الذكاء والإبداع.",
+  "المعرفة أقرب إليك مما تتخيل.",
+  "اكتشف، تعلّم، وابتكر بلا قيود."
 ];
 let greetingIndex = Math.floor(Math.random() * GREETING_PHRASES.length);
 let heroAutoHideTimer = null;
@@ -772,26 +863,27 @@ function applyLogoColor(colorKey, showMsg = false) {
   currentLogoColorKey = colorKey in LOGO_COLOR_PRESETS ? colorKey : "auto";
   try { localStorage.setItem(STORAGE_LOGO_COLOR_KEY, currentLogoColorKey); } catch (e) {}
 
-  const preset = LOGO_COLOR_PRESETS[currentLogoColorKey];
   const rootStyle = document.documentElement.style;
-  const brandHex = (getComputedStyle(document.documentElement).getPropertyValue("--brand") || "#8586ff").trim();
-  const isLight = document.documentElement.classList.contains("light-mode");
-
-  if (!preset.hi) {
-    rootStyle.setProperty("--logo-hi", isLight ? "#1e293b" : "#f8fafc");
-    rootStyle.setProperty("--logo-mid", brandHex);
-    rootStyle.setProperty("--logo-lo", isLight ? "#334155" : "#312e81");
+  if (!colorMotionEnabled) {
+    rootStyle.setProperty("--logo-hi", "#f8fafc");
+    rootStyle.setProperty("--logo-mid", "#94a3b8");
+    rootStyle.setProperty("--logo-lo", "#111827");
+    rootStyle.setProperty("--motion-hue", "0deg");
   } else {
-    rootStyle.setProperty("--logo-hi", preset.hi);
-    rootStyle.setProperty("--logo-mid", preset.mid);
-    rootStyle.setProperty("--logo-lo", preset.lo);
+    const preset = LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.violet;
+    rootStyle.setProperty("--logo-hi", preset.hi || "#f8fafc");
+    rootStyle.setProperty("--logo-mid", preset.mid || "#8586ff");
+    rootStyle.setProperty("--logo-lo", preset.lo || "#312e81");
   }
 
   document.querySelectorAll(".logo-color-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-logo-color") === currentLogoColorKey);
   });
 
-  if (showMsg) toast(`تم تغيير لون الشعار إلى: ${preset.label}`);
+  if (showMsg) {
+    const presetLabel = LOGO_COLOR_PRESETS[currentLogoColorKey]?.label || "أبيض وأسود ثابت";
+    toast(`تم ضبط الشعار على: ${presetLabel}`);
+  }
 }
 
 const CURRICULA_OPTIONS = [
@@ -1061,7 +1153,10 @@ function startShadeCycle() {
   stopShadeCycle();
   const list = MODE_SHADES[currentModeKey] || MODE_SHADES.night;
   shadeCycleIdx = Math.max(0, list.indexOf(currentThemeKey));
+  let hueStep = 0;
   shadeCycleTimer = setInterval(() => {
+    hueStep = (hueStep + 45) % 360;
+    document.documentElement.style.setProperty("--motion-hue", `${hueStep}deg`);
     const activeList = MODE_SHADES[currentModeKey] || MODE_SHADES.night;
     shadeCycleIdx = (shadeCycleIdx + 1) % activeList.length;
     applyAppearance(currentModeKey, activeList[shadeCycleIdx], false, true);
@@ -1070,6 +1165,7 @@ function startShadeCycle() {
 
 function syncMotionUI() {
   document.body.classList.toggle("color-motion-active", colorMotionEnabled);
+  applyLogoColor(currentLogoColorKey, false);
   const panelBtn = document.querySelector("#motionSwitchBtn");
   if (panelBtn) {
     panelBtn.classList.toggle("on", colorMotionEnabled);
@@ -1077,8 +1173,8 @@ function syncMotionUI() {
   }
   if (document.querySelector("#settingsMotionSub")) {
     document.querySelector("#settingsMotionSub").textContent = colorMotionEnabled
-      ? "مفعّلة (تحريك متناسق داخل النمط الحالي)"
-      : "متوقفة (حركة خفيفة مستمرة داخل النمط الحالي)";
+      ? "مفعّلة (تحريك الألوان والشعار نشط)"
+      : "متوقفة (الشعار أبيض وأسود ثابت)";
   }
   if (document.querySelector("#settingsMotionStatus")) {
     document.querySelector("#settingsMotionStatus").textContent = colorMotionEnabled ? "تشغيل" : "إيقاف";
@@ -1087,6 +1183,7 @@ function syncMotionUI() {
     startShadeCycle();
   } else {
     stopShadeCycle();
+    document.documentElement.style.setProperty("--motion-hue", "0deg");
   }
 }
 
@@ -1098,8 +1195,8 @@ function setColorMotion(enabled, showMsg = false) {
   syncMotionUI();
   if (showMsg) {
     toast(colorMotionEnabled
-      ? "تم تشغيل تحريك الألوان المتناسق داخل النمط الحالي"
-      : "تم إيقاف تحريك الألوان المتنقل مع بقاء النمط ثابتاً");
+      ? "تم تشغيل تحريك الألوان وتفعيل ألوان الشعار"
+      : "تم إيقاف تحريك الألوان وعاد الشعار للأبيض والأسود");
   }
 }
 
@@ -1681,13 +1778,13 @@ function openFeaturePanel(type) {
       <div class="motion-toggle-box">
         <div>
           <div class="motion-toggle-title">ميزة تحريك الألوان</div>
-          <div class="motion-toggle-sub">تحريك متناسق داخل النمط الذي تختاره فقط دون تغيير نمط آخر</div>
+          <div class="motion-toggle-sub">الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة</div>
         </div>
         <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">
           ${colorMotionEnabled ? "مفعّلة" : "متوقفة"}
         </button>
       </div>
-      <div class="feature-sub-label">لون الشعار الشفاف</div>
+      <div class="feature-sub-label">لون الشعار عند تفعيل التحريك</div>
       <div class="theme-swatches">
         ${Object.entries(LOGO_COLOR_PRESETS).map(([k, v]) => `
           <button class="theme-swatch logo-color-btn ${k === currentLogoColorKey ? "active" : ""}" data-logo-color="${k}" type="button">
@@ -1713,7 +1810,12 @@ function openFeaturePanel(type) {
       </div>`;
     $("#motionSwitchBtn").onclick = () => setColorMotion(!colorMotionEnabled, true);
     body.querySelectorAll(".logo-color-btn").forEach(btn => {
-      btn.onclick = () => applyLogoColor(btn.getAttribute("data-logo-color"), true);
+      btn.onclick = () => {
+        if (!colorMotionEnabled) {
+          setColorMotion(true, false);
+        }
+        applyLogoColor(btn.getAttribute("data-logo-color"), true);
+      };
     });
     body.querySelectorAll(".mode-pill").forEach(btn => {
       btn.onclick = () => {
