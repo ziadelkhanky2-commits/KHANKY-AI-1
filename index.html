@@ -95,20 +95,20 @@ button{cursor:pointer;color:inherit}
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
-  filter:grayscale(1) contrast(1.28) brightness(1.04);
+  filter:grayscale(1) contrast(1.32) brightness(1.05);
   transition:filter .45s ease, transform .25s ease;
 }
 html.light-mode .mark img,
 html.light-mode .mark svg{
-  filter:grayscale(1) contrast(1.34);
+  filter:grayscale(1) contrast(1.38);
 }
 body.color-motion-active .mark img,
 body.color-motion-active .mark svg{
-  filter:grayscale(0) contrast(1.16) saturate(1.14) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.65)) hue-rotate(var(--motion-hue, 0deg));
+  filter:grayscale(0) contrast(1.18) saturate(1.16) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.65)) hue-rotate(var(--motion-hue, 0deg));
 }
 html.light-mode body.color-motion-active .mark img,
 html.light-mode body.color-motion-active .mark svg{
-  filter:grayscale(0) contrast(1.2) saturate(1.14) drop-shadow(0 0 8px rgba(var(--glow-rgb), 0.45)) hue-rotate(var(--motion-hue, 0deg));
+  filter:grayscale(0) contrast(1.22) saturate(1.16) drop-shadow(0 0 8px rgba(var(--glow-rgb), 0.45)) hue-rotate(var(--motion-hue, 0deg));
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -315,10 +315,11 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي أسود داكن عند التمرير والصعود */
+/* الشريط العلوي المتطابق عند التمرير والصعود بالمحادثة */
 .topbar{
   min-height:68px;
-  border-bottom:1px solid rgba(255,255,255,0.06);
+  border-bottom:1px solid rgba(255,255,255,0.14);
+  box-shadow:0 8px 24px rgba(0,0,0,0.55);
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -511,20 +512,20 @@ button.settings-row:hover{background:#ffffff07}
   border:0 !important;
   box-shadow:none !important;
   border-radius:0 !important;
-  filter:grayscale(1) contrast(1.3) brightness(1.05);
+  filter:grayscale(1) contrast(1.34) brightness(1.06);
   transition:filter .45s ease;
 }
 html.light-mode .hero-logo-ring img,
 html.light-mode .hero-logo-ring svg{
-  filter:grayscale(1) contrast(1.36);
+  filter:grayscale(1) contrast(1.4);
 }
 body.color-motion-active .hero-logo-ring img,
 body.color-motion-active .hero-logo-ring svg{
-  filter:grayscale(0) contrast(1.16) saturate(1.14) drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.5)) hue-rotate(var(--motion-hue, 0deg));
+  filter:grayscale(0) contrast(1.18) saturate(1.16) drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.5)) hue-rotate(var(--motion-hue, 0deg));
 }
 html.light-mode body.color-motion-active .hero-logo-ring img,
 html.light-mode body.color-motion-active .hero-logo-ring svg{
-  filter:grayscale(0) contrast(1.2) saturate(1.14) drop-shadow(0 10px 24px rgba(var(--glow-rgb), 0.35)) hue-rotate(var(--motion-hue, 0deg));
+  filter:grayscale(0) contrast(1.22) saturate(1.16) drop-shadow(0 10px 24px rgba(var(--glow-rgb), 0.35)) hue-rotate(var(--motion-hue, 0deg));
 }
 
 @keyframes heroFloat{
@@ -580,20 +581,20 @@ html.light-mode body.color-motion-active .hero-logo-ring svg{
   border:0 !important;
   box-shadow:none !important;
   border-radius:0 !important;
-  filter:grayscale(1) contrast(1.3) brightness(1.05);
+  filter:grayscale(1) contrast(1.34) brightness(1.06);
   transition:filter .45s ease;
 }
 html.light-mode .avatar img,
 html.light-mode .avatar svg{
-  filter:grayscale(1) contrast(1.36);
+  filter:grayscale(1) contrast(1.4);
 }
 body.color-motion-active .avatar img,
 body.color-motion-active .avatar svg{
-  filter:grayscale(0) contrast(1.16) saturate(1.14) hue-rotate(var(--motion-hue, 0deg));
+  filter:grayscale(0) contrast(1.18) saturate(1.16) hue-rotate(var(--motion-hue, 0deg));
 }
 html.light-mode body.color-motion-active .avatar img,
 html.light-mode body.color-motion-active .avatar svg{
-  filter:grayscale(0) contrast(1.2) saturate(1.14) hue-rotate(var(--motion-hue, 0deg));
+  filter:grayscale(0) contrast(1.22) saturate(1.16) hue-rotate(var(--motion-hue, 0deg));
 }
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
@@ -773,10 +774,6 @@ html.light-mode body.color-motion-active .avatar svg{
 </script>
 </head>
 <body>
-<template id="khankyLogoSvgTpl">
-  <img src="./0055420dfc7a184045282417c9591088.jpg?v=5" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent;" onerror="this.outerHTML='<svg viewBox=&quot;0 0 120 120&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;44&quot; fill=&quot;var(--brand)&quot;/><text x=&quot;60&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-size=&quot;44&quot; font-weight=&quot;800&quot; font-family=&quot;sans-serif&quot;>K</text></svg>';">
-</template>
-
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <div class="plus-backdrop" id="plusBackdrop"></div>
 <div class="app">
@@ -806,9 +803,6 @@ html.light-mode body.color-motion-active .avatar svg{
     </button>
     <button class="nav-item" id="navCustomize" type="button">
       <span class="nav-item-main"><span class="nav-ico">◎</span><span id="lblNavCustomize">تخصيص</span></span>
-    </button>
-    <button class="nav-item" id="navColors" type="button">
-      <span class="nav-item-main"><span class="nav-ico">🎨</span><span id="lblNavColors">الألوان</span></span>
     </button>
   </div>
 
@@ -1025,7 +1019,7 @@ html.light-mode body.color-motion-active .avatar svg{
             <span class="settings-row-ico">🌐</span>
             <div>
               <div class="settings-row-label" id="lblLangRow">اللغة</div>
-              <div class="settings-row-sub" id="currentLangSub">العربية — ar-EG</div>
+              <div class="settings-row-sub" id="currentLangSub">العربية (مصر) — ar-EG</div>
             </div>
           </div>
           <select class="settings-select" id="worldLangSelect" aria-label="اختر لغة العالم"></select>
@@ -1235,7 +1229,6 @@ const UI_TRANSLATIONS = {
     navScheduled: "الطلبات المُجدوَلة",
     navStudents: "الطلاب",
     navCustomize: "تخصيص",
-    navColors: "الألوان",
     historySection: "المحادثات",
     newChatBtn: "محادثة",
     modeAdaptive: "المتكيّف",
@@ -1295,7 +1288,6 @@ const UI_TRANSLATIONS = {
     navScheduled: "Scheduled",
     navStudents: "Students",
     navCustomize: "Customize",
-    navColors: "Colors",
     historySection: "Chats",
     newChatBtn: "New Chat",
     modeAdaptive: "Adaptive",
@@ -1424,7 +1416,6 @@ function translateInterfaceToLanguage(langObj) {
   setTxt("#lblNavScheduled", t.navScheduled);
   setTxt("#lblNavStudents", t.navStudents);
   setTxt("#lblNavCustomize", t.navCustomize);
-  setTxt("#lblNavColors", t.navColors);
   setTxt("#lblHistorySection", t.historySection);
   setTxt("#lblNewChatBtn", t.newChatBtn);
 
@@ -1626,6 +1617,10 @@ function syncWelcomeHero(resetTimer = false) {
 let transparentLogoDataUrl = "";
 let logoProcessingPromise = null;
 
+function buildHighResLogoSvg() {
+  return `<svg viewBox="0 0 120 120" width="120" height="120" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-label="KHANKY AI"><defs><linearGradient id="kLogoGrad" x1="18" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="var(--logo-hi)"/><stop offset="55%" stop-color="var(--logo-mid)"/><stop offset="100%" stop-color="var(--logo-lo)"/></linearGradient></defs><path d="M60 14C34.595 14 14 34.595 14 60c0 11.44 4.175 21.91 11.09 29.97l16.45-16.45A24 24 0 0 1 60 36c6.63 0 12.63 2.69 16.97 7.03l16.97-16.97A45.84 45.84 0 0 0 60 14Z" fill="url(#kLogoGrad)"/><path d="M94.91 30.03 78.46 46.48A24 24 0 0 1 60 84c-6.63 0-12.63-2.69-16.97-7.03L26.06 93.94A45.84 45.84 0 0 0 60 106c25.405 0 46-20.595 46-46 0-11.44-4.175-21.91-11.09-29.97Z" fill="url(#kLogoGrad)" opacity="0.88"/><circle cx="60" cy="60" r="10" fill="var(--logo-hi)"/></svg>`;
+}
+
 function removeBlackBackgroundFromImage(src) {
   if (transparentLogoDataUrl) return Promise.resolve(transparentLogoDataUrl);
   if (logoProcessingPromise) return logoProcessingPromise;
@@ -1637,16 +1632,21 @@ function removeBlackBackgroundFromImage(src) {
         try {
           const origW = img.naturalWidth || img.width || 512;
           const origH = img.naturalHeight || img.height || 512;
+          const scale = Math.max(3, 1024 / Math.max(origW, origH));
+          const w = Math.round(origW * scale);
+          const h = Math.round(origH * scale);
           const c = document.createElement("canvas");
-          c.width = origW; c.height = origH;
+          c.width = w; c.height = h;
           const ctx = c.getContext("2d");
-          ctx.drawImage(img, 0, 0, origW, origH);
-          const imageData = ctx.getImageData(0, 0, origW, origH);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, w, h);
+          const imageData = ctx.getImageData(0, 0, w, h);
           const data = imageData.data;
           for (let i = 0; i < data.length; i += 4) {
             const maxCh = Math.max(data[i], data[i + 1], data[i + 2]);
-            if (maxCh <= 22) data[i + 3] = 0;
-            else if (maxCh < 72) data[i + 3] = Math.round(data[i + 3] * ((maxCh - 22) / 50));
+            if (maxCh <= 24) data[i + 3] = 0;
+            else if (maxCh < 75) data[i + 3] = Math.round(data[i + 3] * ((maxCh - 24) / 51));
           }
           ctx.putImageData(imageData, 0, 0);
           transparentLogoDataUrl = c.toDataURL("image/png");
@@ -1661,14 +1661,14 @@ function removeBlackBackgroundFromImage(src) {
 }
 
 function createLogoElement() {
-  const img = document.createElement("img");
-  img.src = transparentLogoDataUrl || "./0055420dfc7a184045282417c9591088.jpg?v=5";
-  img.alt = "KHANKY AI";
-  img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;background:transparent;";
-  img.onerror = function () {
-    this.outerHTML = '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="var(--brand)"/><text x="60" y="74" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="800" font-family="sans-serif">K</text></svg>';
-  };
-  return img;
+  const wrap = document.createElement("div");
+  wrap.style.cssText = "width:100%;height:100%;display:grid;place-items:center;background:transparent;";
+  if (transparentLogoDataUrl) {
+    wrap.innerHTML = `<img src="${transparentLogoDataUrl}" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent;">`;
+  } else {
+    wrap.innerHTML = buildHighResLogoSvg();
+  }
+  return wrap;
 }
 
 function hydrateLogoSlots() {
@@ -1678,7 +1678,9 @@ function hydrateLogoSlots() {
   });
   removeBlackBackgroundFromImage("./0055420dfc7a184045282417c9591088.jpg?v=5").then(cleanedUrl => {
     if (!cleanedUrl) return;
-    document.querySelectorAll("[data-logo-slot] img").forEach(im => { im.src = cleanedUrl; });
+    document.querySelectorAll("[data-logo-slot]").forEach(slot => {
+      slot.innerHTML = `<img src="${cleanedUrl}" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent;">`;
+    });
   });
 }
 
@@ -1729,11 +1731,6 @@ function syncMotionUI() {
   document.body.classList.toggle("color-motion-active", colorMotionEnabled);
   applyLogoColor(currentLogoColorKey, false);
   const t = getUiBundle(currentVoiceLang);
-  const panelBtn = document.querySelector("#motionSwitchBtn");
-  if (panelBtn) {
-    panelBtn.classList.toggle("on", colorMotionEnabled);
-    panelBtn.textContent = colorMotionEnabled ? t.motionOn : t.motionOff;
-  }
   const sBtn = document.querySelector("#settingsMotionSwitchBtn");
   if (sBtn) {
     sBtn.classList.toggle("on", colorMotionEnabled);
@@ -1885,29 +1882,6 @@ const CURRICULA_OPTIONS = [
   "مناهج دول أخرى"
 ];
 
-const CURRICULUM_TRACKS = {
-  "البكالوريا": ["شعبة علمية", "شعبة أدبية", "مسار عام", "مسار متقدم"],
-  "المنهج المصري": ["عام", "بكالوريا", "علمي علوم", "علمي رياضة", "أدبي"],
-  "المنهج البريطاني (IGCSE)": ["Core", "Extended", "AS Level", "A Level", "O-Level"],
-  "المنهج الأمريكي": ["Standard", "Honors", "AP", "SAT"],
-  "البكالوريا الدولية (IB)": ["SL", "HL", "MYP", "PYP"],
-  "المنهج الفرنسي": ["Tronc Commun", "Spécialités Scientifiques", "Humanités"],
-  "المنهج الألماني": ["Grundkurs", "Leistungskurs", "Abitur"],
-  "المنهج السعودي": ["المسار العام", "مسار علوم الحاسب والهندسة", "مسار الصحة والحياة", "مسار إدارة الأعمال"],
-  "المنهج الإماراتي": ["المسار العام", "المسار المتقدم", "المسار النخبوي"],
-  "المنهج الكندي": ["Academic", "Applied", "University Prep"],
-  "المنهج الأسترالي": ["Foundation", "General", "ATAR"],
-  "مناهج دول أخرى": ["مسار علمي", "مسار أدبي", "مسار عام"]
-};
-
-const CURRICULUM_KNOWLEDGE = {
-  "البكالوريا": { summary: "تعتمد على الفهم التحليلي، الربط بين المفاهيم، تطبيق القواعد والنظريات.", topics: "الأدلة والنتائج، المقارنة والتحليل، حل المسائل." },
-  "المنهج المصري": { summary: "يشمل المقررات الدراسية المعتمدة في المراحل التعليمية المختلفة.", topics: "المفاهيم الأساسية، الأسباب والنتائج، التطبيقات." },
-  "المنهج البريطاني (IGCSE)": { summary: "يركّز على دقة المصطلحات وخطوات الحل وتحليل البيانات.", topics: "Definitions, Data Analysis, Structured Questions." },
-  "المنهج الأمريكي": { summary: "يعتمد على التفكير النقدي وحل المشكلات الواقعية.", topics: "Core Concepts, Inquiry & Evidence, Problem Solving." },
-  "مناهج دول أخرى": { summary: "يتم ضبط الأسئلة والشرح وفق نظام المنهج والصف والمادة المحددة.", topics: "المفاهيم الأساسية، الأمثلة التطبيقية، الأسئلة التدريبية." }
-};
-
 let studyPrefs = { curriculum: "", otherCurriculum: "", track: "", subject: "", grade: "" };
 let studyBarHidden = localStorage.getItem(STORAGE_STUDY_BAR_HIDDEN_KEY) === "true";
 try {
@@ -1927,12 +1901,6 @@ function getEffectiveCurriculumName() {
   if (!studyPrefs.curriculum) return "";
   if (studyPrefs.curriculum === "مناهج دول أخرى") return studyPrefs.otherCurriculum.trim() || "مناهج دول أخرى";
   return studyPrefs.curriculum;
-}
-
-function getCurriculumKnowledgeNote() {
-  const key = studyPrefs.curriculum || getEffectiveCurriculumName();
-  const info = CURRICULUM_KNOWLEDGE[key] || CURRICULUM_KNOWLEDGE["مناهج دول أخرى"];
-  return `${info.summary} أبرز المحاور: ${info.topics}`;
 }
 
 function getStudySummaryText() {
@@ -2230,23 +2198,6 @@ function openFeaturePanel(type) {
       try { localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customPrefs)); } catch (e) {}
       closeFeaturePanel(); toast("تم الحفظ");
     };
-  } else if (type === "colors") {
-    setActiveNav("#navColors"); title.textContent = "🎨 الألوان";
-    const t = getUiBundle(currentVoiceLang);
-    body.innerHTML = `
-      <div class="motion-toggle-box">
-        <div><div class="motion-toggle-title">${escapeHTML(t.motionTitle)}</div><div class="motion-toggle-sub">${escapeHTML(t.motionSub)}</div></div>
-        <button class="motion-switch-btn ${colorMotionEnabled ? "on" : ""}" id="motionSwitchBtn" type="button">${escapeHTML(colorMotionEnabled ? t.motionOn : t.motionOff)}</button>
-      </div>
-      <div class="mode-pills">
-        <button class="mode-pill ${currentModeKey === "night" ? "active" : ""}" data-mode="night" type="button">${escapeHTML(t.modeNight)}</button>
-        <button class="mode-pill ${currentModeKey === "day" ? "active" : ""}" data-mode="day" type="button">${escapeHTML(t.modeDay)}</button>
-        <button class="mode-pill ${currentModeKey === "purple" ? "active" : ""}" data-mode="purple" type="button">${escapeHTML(t.modePurple)}</button>
-      </div>
-      <div class="theme-swatches">${Object.entries(COLOR_THEMES).map(([k, v]) => `<button class="theme-swatch ${k === currentThemeKey ? "active" : ""}" data-theme="${k}" type="button"><span class="swatch-dot" style="background:${v.dot}"></span><span>${escapeHTML(getThemeLabel(k))}</span></button>`).join("")}</div>`;
-    $("#motionSwitchBtn").onclick = () => setColorMotion(!colorMotionEnabled, true);
-    body.querySelectorAll(".mode-pill").forEach(btn => { btn.onclick = () => applyAppearance(btn.getAttribute("data-mode"), currentThemeKey, true); });
-    body.querySelectorAll(".theme-swatch").forEach(btn => { btn.onclick = () => applyAppearance(currentModeKey, btn.getAttribute("data-theme"), true); });
   }
 }
 
@@ -2276,7 +2227,6 @@ $("#navPhotos").onclick = () => openFeaturePanel("photos");
 $("#navScheduled").onclick = () => openFeaturePanel("scheduled");
 $("#navStudents").onclick = () => openFeaturePanel("students");
 $("#navCustomize").onclick = () => openFeaturePanel("customize");
-$("#navColors").onclick = () => openFeaturePanel("colors");
 $("#chatSearch").addEventListener("input", () => renderHistory());
 
 function saveToStorage() {
