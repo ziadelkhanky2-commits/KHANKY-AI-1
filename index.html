@@ -306,12 +306,12 @@ button.settings-row:hover{background:#ffffff07}
 .settings-row-label{font-size:14.5px;font-weight:700;color:var(--ink)}
 .settings-row-sub{font-size:12px;color:var(--muted);margin-top:2px}
 .settings-row-action{color:var(--muted);font-size:14px;font-weight:700}
-.settings-select{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:13px;outline:0}
+.settings-select{max-width:250px;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:13px;outline:0}
 .danger-text{color:#ff9aa6}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي الشفاف + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب */
+/* الشريط العلوي الشفاف + قائمة الأوضاع + الرسائل المؤقتة + صورة الحساب + الشرطتان في الناحية الأخرى */
 .topbar{
   min-height:68px;
   border-bottom:0;
@@ -333,7 +333,7 @@ button.settings-row:hover{background:#ffffff07}
 .topbar-start{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:8px;
   min-width:0;
   position:relative;
 }
@@ -831,9 +831,6 @@ html.light-mode body.color-motion-active .avatar svg{
   <header class="topbar">
     <div class="topbar-start">
       <div class="brand"><div class="mark" data-logo-slot></div><span>KHANKY AI</span></div>
-      <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
-        <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
-      </button>
       <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false">
         <span id="currentModeLabel">المتكيّف</span>
         <span>▾</span>
@@ -870,7 +867,7 @@ html.light-mode body.color-motion-active .avatar svg{
       </div>
     </div>
 
-    <div class="topbar-end">
+    <div class="topbar-end" id="topbarEnd">
       <button class="temp-chat-btn" id="tempChatBtn" type="button" title="الرسائل المؤقتة" aria-label="الرسائل المؤقتة">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3a7 7 0 0 0-7 7c0 5-2 7-2 7h18s-2-2-2-7a7 7 0 0 0-7-7z"></path>
@@ -879,6 +876,9 @@ html.light-mode body.color-motion-active .avatar svg{
       </button>
       <button class="profile-avatar-btn" id="profileAvatarBtn" type="button" title="صورة الحساب" aria-label="صورة الحساب">
         <span id="profileFallbackText">أنت</span>
+      </button>
+      <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
+        <span class="two-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
   </header>
@@ -989,9 +989,9 @@ html.light-mode body.color-motion-active .avatar svg{
           </svg>
         </button>
         <button class="send" id="sendBtn" type="submit" title="إرسال" aria-label="إرسال">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            <line x1="22" y1="2" x2="11" y2="13"></line>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5l18 7-18 7 4.5-7L3 5z"></path>
+            <path d="M7.5 12H16"></path>
           </svg>
         </button>
       </div>
@@ -1006,8 +1006,18 @@ html.light-mode body.color-motion-active .avatar svg{
   </header>
   <div class="settings-body">
     <div>
-      <div class="settings-group-title">المظهر والألوان</div>
+      <div class="settings-group-title">اللغة والمظهر</div>
       <div class="settings-card">
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-ico">🌐</span>
+            <div>
+              <div class="settings-row-label">اللغة</div>
+              <div class="settings-row-sub" id="currentLangSub">العربية (مصر) — ar-EG</div>
+            </div>
+          </div>
+          <select class="settings-select" id="worldLangSelect" aria-label="اختر لغة العالم"></select>
+        </div>
         <div class="settings-color-box" id="settingsColorControls">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
             <div>
@@ -1044,14 +1054,10 @@ html.light-mode body.color-motion-active .avatar svg{
             <span class="settings-row-ico">🎙</span>
             <div>
               <div class="settings-row-label">لغة الصوت والإملاء</div>
-              <div class="settings-row-sub">تحديد لغة التعرف على الصوت والقراءة</div>
+              <div class="settings-row-sub">تتبع اللغة المختارة أعلاه أو يمكنك تخصيصها</div>
             </div>
           </div>
-          <select class="settings-select" id="voiceLangSelect">
-            <option value="ar-EG">العربية (مصر)</option>
-            <option value="ar-SA">العربية (السعودية)</option>
-            <option value="en-US">English</option>
-          </select>
+          <span class="settings-row-action" id="voiceLangBadge">ar-EG</span>
         </div>
         <button class="settings-row" id="settingsNewChat" type="button">
           <div class="settings-row-info">
@@ -1134,6 +1140,88 @@ const STORAGE_LOGO_COLOR_KEY = "khanky_ai_logo_color_v1";
 const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
 const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
 const STORAGE_AVATAR_KEY = "khanky_ai_avatar_v1";
+const STORAGE_LANG_KEY = "khanky_ai_lang_v1";
+
+const WORLD_LANGUAGES = [
+  { code: "ar-EG", name: "العربية (مصر)", rtl: true },
+  { code: "ar-SA", name: "العربية (السعودية)", rtl: true },
+  { code: "ar-AE", name: "العربية (الإمارات)", rtl: true },
+  { code: "ar-MA", name: "العربية (المغرب)", rtl: true },
+  { code: "ar-DZ", name: "العربية (الجزائر)", rtl: true },
+  { code: "ar-TN", name: "العربية (تونس)", rtl: true },
+  { code: "ar-IQ", name: "العربية (العراق)", rtl: true },
+  { code: "ar-JO", name: "العربية (الأردن)", rtl: true },
+  { code: "ar-LB", name: "العربية (لبنان)", rtl: true },
+  { code: "ar-KW", name: "العربية (الكويت)", rtl: true },
+  { code: "ar-QA", name: "العربية (قطر)", rtl: true },
+  { code: "en-US", name: "English (United States)", rtl: false },
+  { code: "en-GB", name: "English (United Kingdom)", rtl: false },
+  { code: "en-CA", name: "English (Canada)", rtl: false },
+  { code: "en-AU", name: "English (Australia)", rtl: false },
+  { code: "fr-FR", name: "Français (France)", rtl: false },
+  { code: "fr-CA", name: "Français (Canada)", rtl: false },
+  { code: "es-ES", name: "Español (España)", rtl: false },
+  { code: "es-MX", name: "Español (México)", rtl: false },
+  { code: "es-AR", name: "Español (Argentina)", rtl: false },
+  { code: "de-DE", name: "Deutsch (Deutschland)", rtl: false },
+  { code: "it-IT", name: "Italiano (Italia)", rtl: false },
+  { code: "pt-PT", name: "Português (Portugal)", rtl: false },
+  { code: "pt-BR", name: "Português (Brasil)", rtl: false },
+  { code: "ru-RU", name: "Русский (Россия)", rtl: false },
+  { code: "tr-TR", name: "Türkçe (Türkiye)", rtl: false },
+  { code: "fa-IR", name: "فارسی (ایران)", rtl: true },
+  { code: "ur-PK", name: "اردو (پاکستان)", rtl: true },
+  { code: "hi-IN", name: "हिन्दी (भारत)", rtl: false },
+  { code: "bn-BD", name: "বাংলা (বাংলাদেশ)", rtl: false },
+  { code: "zh-CN", name: "中文 (简体)", rtl: false },
+  { code: "zh-TW", name: "中文 (繁體)", rtl: false },
+  { code: "ja-JP", name: "日本語 (日本)", rtl: false },
+  { code: "ko-KR", name: "한국어 (대한민국)", rtl: false },
+  { code: "nl-NL", name: "Nederlands (Nederland)", rtl: false },
+  { code: "sv-SE", name: "Svenska (Sverige)", rtl: false },
+  { code: "no-NO", name: "Norsk (Norge)", rtl: false },
+  { code: "da-DK", name: "Dansk (Danmark)", rtl: false },
+  { code: "fi-FI", name: "Suomi (Suomi)", rtl: false },
+  { code: "pl-PL", name: "Polski (Polska)", rtl: false },
+  { code: "cs-CZ", name: "Čeština (Česko)", rtl: false },
+  { code: "el-GR", name: "Ελληνικά (Ελλάδα)", rtl: false },
+  { code: "he-IL", name: "עברית", rtl: true },
+  { code: "uk-UA", name: "Українська (Україна)", rtl: false },
+  { code: "ro-RO", name: "Română (România)", rtl: false },
+  { code: "hu-HU", name: "Magyar (Magyarország)", rtl: false },
+  { code: "th-TH", name: "ไทย (ประเทศไทย)", rtl: false },
+  { code: "vi-VN", name: "Tiếng Việt (Việt Nam)", rtl: false },
+  { code: "id-ID", name: "Bahasa Indonesia", rtl: false },
+  { code: "ms-MY", name: "Bahasa Melayu", rtl: false },
+  { code: "sw-KE", name: "Kiswahili (Kenya)", rtl: false },
+  { code: "am-ET", name: "አማርኛ (ኢትዮጵያ)", rtl: false }
+];
+
+let currentVoiceLang = localStorage.getItem(STORAGE_LANG_KEY) || "ar-EG";
+if (!WORLD_LANGUAGES.some(l => l.code === currentVoiceLang)) currentVoiceLang = "ar-EG";
+
+function applyWorldLanguage(langCode, showMsg = false) {
+  const found = WORLD_LANGUAGES.find(l => l.code === langCode) || WORLD_LANGUAGES[0];
+  currentVoiceLang = found.code;
+  try { localStorage.setItem(STORAGE_LANG_KEY, currentVoiceLang); } catch (e) {}
+  document.documentElement.lang = found.code.split("-")[0] || "ar";
+  document.documentElement.dir = found.rtl ? "rtl" : "ltr";
+  const subEl = document.querySelector("#currentLangSub");
+  if (subEl) subEl.textContent = `${found.name} — ${found.code}`;
+  const badgeEl = document.querySelector("#voiceLangBadge");
+  if (badgeEl) badgeEl.textContent = found.code;
+  const selEl = document.querySelector("#worldLangSelect");
+  if (selEl && selEl.value !== found.code) selEl.value = found.code;
+  if (showMsg) toast(`تم ضبط اللغة على: ${found.name}`);
+}
+
+function populateWorldLanguageSelect() {
+  const sel = document.querySelector("#worldLangSelect");
+  if (!sel) return;
+  sel.innerHTML = WORLD_LANGUAGES.map(l => `<option value="${l.code}">${l.name}</option>`).join("");
+  sel.value = currentVoiceLang;
+  sel.onchange = e => applyWorldLanguage(e.target.value, true);
+}
 
 const ASSISTANT_MODES = {
   adaptive: { label: "المتكيّف", prompt: "أجب بأسلوب متكيّف وواضح حسب طبيعة السؤال أو الصورة." },
@@ -1786,7 +1874,7 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
-    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.48) 0%, rgba(var(--glow-rgb), 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", th.brand);
@@ -1830,11 +1918,12 @@ hydrateLogoSlots();
 hydrateProfileAvatar();
 pickGreetingPhrase(false);
 applyAppearance(currentModeKey, currentThemeKey, false);
+populateWorldLanguageSelect();
+applyWorldLanguage(currentVoiceLang, false);
 renderSettingsColorControls();
 syncMotionUI();
 
 let latestCompressedImage = "";
-let currentVoiceLang = "ar-EG";
 let customPrefs = { persona: "", extraPrompt: "" };
 
 try {
@@ -2483,6 +2572,8 @@ function openSettingsView() {
   setDrawerOpen(false);
   setPlusMenuOpen(false);
   closeFeaturePanel();
+  populateWorldLanguageSelect();
+  applyWorldLanguage(currentVoiceLang, false);
   renderSettingsColorControls();
   syncMotionUI();
   $("#chatMain").style.display = "none";
@@ -2509,11 +2600,6 @@ $("#drawerBackdrop").onclick = () => setDrawerOpen(false);
 
 $("#settingsBtn").onclick = () => openSettingsView();
 $("#backFromSettings").onclick = () => closeSettingsView();
-
-$("#voiceLangSelect").onchange = e => {
-  currentVoiceLang = e.target.value;
-  toast("تم تحديث لغة الصوت");
-};
 
 $("#settingsNewChat").onclick = () => {
   closeSettingsView();
@@ -2840,7 +2926,8 @@ $("#chatForm").addEventListener("submit", async e => {
   const pending = addMessage("assistant", "يفكر KHANKY AI…", []);
 
   try {
-    let sys = "أنت KHANKY AI من إنشاء زياد الخانكي. أجب دائماً بالعربية المصرية وبمنطق مباشر مرتبط بسؤال المستخدم فقط. لا تقحم مواضيع دراسية أو دروساً لم يطلبها المستخدم. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.";
+    const activeLangObj = WORLD_LANGUAGES.find(l => l.code === currentVoiceLang) || WORLD_LANGUAGES[0];
+    let sys = `أنت KHANKY AI من إنشاء زياد الخانكي. أجب بلغة المستخدم أو باللغة المختارة (${activeLangObj.name}) وبمنطق مباشر مرتبط بسؤال المستخدم فقط. لا تقحم مواضيع دراسية أو دروساً لم يطلبها المستخدم. لا تقل أبداً أنك ChatGPT أو OpenAI أو Gemini أو Google.`;
     const modeCfg = ASSISTANT_MODES[currentAssistantMode] || ASSISTANT_MODES.adaptive;
     sys += ` وضع المساعد الحالي (${modeCfg.label}): ${modeCfg.prompt}`;
     const effCurr = getEffectiveCurriculumName();
@@ -2879,6 +2966,7 @@ $("#chatForm").addEventListener("submit", async e => {
 
     const payload = {
       mode: currentAssistantMode,
+      language: currentVoiceLang,
       messages: apiMessages,
       images: compressedImgs,
       mimeType: "image/jpeg"
