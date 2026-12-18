@@ -77,16 +77,16 @@ button{cursor:pointer;color:inherit}
 .mark{
   width:38px;
   height:38px;
-  border-radius:10px;
+  border-radius:12px;
   background:transparent;
   border:0;
   display:grid;
   place-items:center;
-  overflow:visible;
+  overflow:hidden;
   flex-shrink:0;
   transition:filter .3s ease, transform .25s ease;
 }
-.mark svg{width:34px;height:34px;display:block}
+.mark img,.mark svg{width:34px;height:34px;display:block;object-fit:contain;border-radius:10px}
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
 
 .search-box{position:relative;display:flex;align-items:center}
@@ -252,17 +252,21 @@ button.settings-row:hover{background:#ffffff07}
 .hero-logo-ring{
   width:184px;
   height:184px;
+  border-radius:42px;
   background:transparent;
   border:0;
   box-shadow:none;
   display:grid;
   place-items:center;
+  overflow:hidden;
   animation:heroFloat 5.5s ease-in-out infinite;
 }
-.hero-logo-ring svg{
+.hero-logo-ring img,.hero-logo-ring svg{
   width:174px;
   height:174px;
   display:block;
+  object-fit:contain;
+  border-radius:36px;
   filter:drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.35));
 }
 @keyframes heroFloat{
@@ -289,14 +293,14 @@ button.settings-row:hover{background:#ffffff07}
   display:grid;
   place-items:center;
   font-weight:850;
-  overflow:visible;
+  overflow:hidden;
 }
 .msg.user .avatar{
   background:var(--soft);
   color:var(--ink);
   font-size:12px;
 }
-.avatar svg{width:30px;height:30px;display:block}
+.avatar img,.avatar svg{width:30px;height:30px;display:block;object-fit:contain;border-radius:8px}
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
 .msg img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
@@ -407,8 +411,8 @@ button.settings-row:hover{background:#ffffff07}
   .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:20px 14px}
-  .hero-logo-ring{width:154px;height:154px}
-  .hero-logo-ring svg{width:144px;height:144px}
+  .hero-logo-ring{width:154px;height:154px;border-radius:36px}
+  .hero-logo-ring img,.hero-logo-ring svg{width:144px;height:144px;border-radius:30px}
   .quick-cards,.quick-cards.four-col,.curr-grid{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
@@ -419,38 +423,7 @@ button.settings-row:hover{background:#ffffff07}
 </head>
 <body>
 <template id="khankyLogoSvgTpl">
-  <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="kPadGradA" x1="18" y1="18" x2="72" y2="74" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="52%" stop-color="var(--logo-mid)"/>
-        <stop offset="100%" stop-color="var(--logo-lo)"/>
-      </linearGradient>
-      <linearGradient id="kPadGradB" x1="98" y1="24" x2="48" y2="76" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="52%" stop-color="var(--logo-mid)"/>
-        <stop offset="100%" stop-color="var(--logo-lo)"/>
-      </linearGradient>
-      <linearGradient id="kPadGradC" x1="100" y1="100" x2="46" y2="48" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="52%" stop-color="var(--logo-mid)"/>
-        <stop offset="100%" stop-color="var(--logo-lo)"/>
-      </linearGradient>
-      <linearGradient id="kPadGradD" x1="22" y1="98" x2="72" y2="44" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--logo-hi)"/>
-        <stop offset="52%" stop-color="var(--logo-mid)"/>
-        <stop offset="100%" stop-color="var(--logo-lo)"/>
-      </linearGradient>
-    </defs>
-    <path d="M58 14C28 14 14 28 14 58C24 44 40 38 56 36C60 28 60 20 58 14Z" fill="url(#kPadGradA)"/>
-    <path d="M106 58C106 28 92 14 62 14C76 24 82 40 84 56C92 60 100 60 106 58Z" fill="url(#kPadGradB)"/>
-    <path d="M62 106C92 106 106 92 106 62C96 76 80 82 64 84C60 92 60 100 62 106Z" fill="url(#kPadGradC)"/>
-    <path d="M14 62C14 92 28 106 58 106C44 96 38 80 36 64C28 60 20 60 14 62Z" fill="url(#kPadGradD)"/>
-    <path d="M22 24C44 14 72 18 86 38C68 34 50 40 38 54C26 46 20 35 22 24Z" fill="url(#kPadGradA)"/>
-    <path d="M96 22C106 44 102 72 82 86C86 68 80 50 66 38C74 26 85 20 96 22Z" fill="url(#kPadGradB)"/>
-    <path d="M98 96C76 106 48 102 34 82C52 86 70 80 82 66C94 74 100 85 98 96Z" fill="url(#kPadGradC)"/>
-    <path d="M24 98C14 76 18 48 38 34C34 52 40 70 54 82C46 94 35 100 24 98Z" fill="url(#kPadGradD)"/>
-  </svg>
+  <img src="./logo.png" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.outerHTML='<svg viewBox=&quot;0 0 120 120&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;><circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;44&quot; fill=&quot;var(--brand)&quot;/><text x=&quot;60&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-size=&quot;44&quot; font-weight=&quot;800&quot; font-family=&quot;sans-serif&quot;>K</text></svg>';">
 </template>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -781,8 +754,10 @@ function createLogoElement() {
   if (tpl && tpl.content && tpl.content.firstElementChild) {
     return tpl.content.firstElementChild.cloneNode(true);
   }
-  const fallback = document.createElement("span");
-  fallback.textContent = "K";
+  const fallback = document.createElement("img");
+  fallback.src = "./logo.png";
+  fallback.alt = "KHANKY AI";
+  fallback.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;";
   return fallback;
 }
 
@@ -1214,7 +1189,7 @@ async function compressImage(dataUrl) {
       img.onload = res;
       img.onerror = rej;
     });
-    const max = 768;
+    const max = 900;
     let w = img.width || max;
     let h = img.height || max;
     if (w > max || h > max) {
@@ -1229,7 +1204,7 @@ async function compressImage(dataUrl) {
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, w, h);
     ctx.drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/jpeg", 0.78);
+    return c.toDataURL("image/jpeg", 0.84);
   } catch (e) {
     return dataUrl;
   }
@@ -1244,7 +1219,7 @@ async function makeThumbnail(dataUrl) {
       img.onload = res;
       img.onerror = rej;
     });
-    const max = 240;
+    const max = 420;
     let w = img.width || max;
     let h = img.height || max;
     if (w > max || h > max) {
@@ -1257,7 +1232,7 @@ async function makeThumbnail(dataUrl) {
     c.height = h;
     const ctx = c.getContext("2d");
     ctx.drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/jpeg", 0.65);
+    return c.toDataURL("image/jpeg", 0.78);
   } catch (e) {
     return "";
   }
