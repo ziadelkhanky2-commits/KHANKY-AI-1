@@ -1518,8 +1518,7 @@ button.settings-row:hover{background:#ffffff07}
 
 <div class="toast" id="toast"></div>
 <script>
-// ضع هنا اسم ملف الشعار الكامل في المستودع مع الامتداد، مثلاً: "./0055420dfc7a184045282417c9xxxx.png"
-const LOGO_FILE_URL = "";
+const LOGO_FILE_URL = "./0055420dfc7a184045282417c9591088.jpg";
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
@@ -1852,7 +1851,6 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-/* رسم احتياطي إذا لم يُحدَّد LOGO_FILE_URL أو فشل تحميل الملف */
 function drawBrandMarkCanvas(canvas) {
   if (!canvas) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
