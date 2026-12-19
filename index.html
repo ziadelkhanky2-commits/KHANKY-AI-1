@@ -19,10 +19,7 @@
   --bubble-ink:#ffffff;
   --bar-glass:rgba(16, 20, 34, 0.58);
   --bar-border:rgba(255, 255, 255, 0.10);
-  --topbar-grad:linear-gradient(180deg, rgba(var(--glow-rgb), 0.24) 0%, color-mix(in srgb, var(--panel) 84%, transparent) 100%);
-  --logo-hi:#f8fafc;
-  --logo-mid:#94a3b8;
-  --logo-lo:#1e293b;
+  --topbar-grad:linear-gradient(180deg, rgba(var(--glow-rgb), 0.26) 0%, var(--panel) 100%);
 }
 html.light-mode{
   color-scheme:light;
@@ -34,7 +31,7 @@ html.light-mode{
   --bubble-ink:#141824;
   --bar-glass:rgba(255, 255, 255, 0.68);
   --bar-border:rgba(20, 24, 36, 0.10);
-  --topbar-grad:linear-gradient(180deg, rgba(var(--glow-rgb), 0.14) 0%, color-mix(in srgb, var(--panel) 88%, transparent) 100%);
+  --topbar-grad:linear-gradient(180deg, rgba(var(--glow-rgb), 0.14) 0%, var(--panel) 100%);
 }
 *{box-sizing:border-box}
 body{
@@ -86,24 +83,57 @@ button{cursor:pointer;color:inherit}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;white-space:nowrap}
 
-.mark{
-  width:30px;
-  height:30px;
-  border-radius:50%;
+/* حاويات الشعار الواضحة والشفافة */
+.mark,
+.hero-logo-ring,
+.msg.assistant .avatar{
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  overflow:visible;
+  display:inline-grid;
+  place-items:center;
   flex-shrink:0;
+  overflow:visible;
 }
-.mark svg{
+.mark{
+  width:30px;
+  height:30px;
+  min-width:30px;
+  min-height:30px;
+}
+.msg.assistant .avatar{
+  width:30px;
+  height:30px;
+  min-width:30px;
+  min-height:30px;
+  color:var(--brand);
+  font-weight:850;
+}
+.msg.user .avatar{
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+  border-radius:50%;
+  background:var(--soft);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:850;
+}
+.hero-logo-ring{
+  width:120px;
+  height:120px;
+  min-width:120px;
+  min-height:120px;
+  animation:heroFloat 5.5s ease-in-out infinite;
+}
+.mark svg,
+.hero-logo-ring svg,
+.msg.assistant .avatar svg{
   width:100%;
   height:100%;
   display:block;
-  overflow:visible;
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -747,23 +777,21 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:10}
 
-/* شريط علوي زجاجي متدرج منسجم مع ألوان الوضع والتوهج */
+/* شريط علوي متدرج ومتماسك لمنع تداخل النصوص خلفه */
 .topbar{
+  position:sticky;
+  top:0;
+  z-index:45;
   min-height:64px;
-  border-bottom:1px solid color-mix(in srgb, var(--line) 65%, transparent);
-  box-shadow:0 8px 26px rgba(0, 0, 0, 0.14);
+  padding:12px 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  padding:12px 18px;
-  background-color:color-mix(in srgb, var(--panel) 78%, transparent);
+  background-color:var(--panel);
   background-image:var(--topbar-grad);
-  backdrop-filter:blur(18px) saturate(145%);
-  -webkit-backdrop-filter:blur(18px) saturate(145%);
-  position:sticky;
-  top:0;
-  z-index:30;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 24px rgba(0, 0, 0, 0.28);
   transition:background-color .35s ease, background-image .35s ease, border-color .35s ease;
 }
 .topbar-start{
@@ -900,24 +928,6 @@ button.settings-row:hover{background:#ffffff07}
   pointer-events:none;
 }
 .welcome-hero.hidden{display:none}
-.hero-logo-ring{
-  width:124px;
-  height:124px;
-  border-radius:50%;
-  background:transparent;
-  border:0;
-  box-shadow:none;
-  display:grid;
-  place-items:center;
-  overflow:visible;
-  animation:heroFloat 5.5s ease-in-out infinite;
-}
-.hero-logo-ring svg{
-  width:100%;
-  height:100%;
-  display:block;
-  overflow:visible;
-}
 
 @keyframes heroFloat{
   0%,100%{transform:translateY(0)}
@@ -932,31 +942,6 @@ button.settings-row:hover{background:#ffffff07}
 }
 
 .messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}
-.avatar{
-  width:30px;
-  height:30px;
-  flex:0 0 30px;
-  border-radius:50%;
-  background:transparent;
-  border:0;
-  box-shadow:none;
-  color:var(--brand);
-  display:grid;
-  place-items:center;
-  font-weight:850;
-  overflow:visible;
-}
-.msg.user .avatar{
-  background:var(--soft);
-  color:var(--ink);
-  font-size:12px;
-}
-.avatar svg{
-  width:100%;
-  height:100%;
-  display:block;
-  overflow:visible;
-}
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg);border:1px solid var(--line);color:var(--bubble-ink);line-height:1.85;word-break:break-word}
@@ -1152,11 +1137,11 @@ button.settings-row:hover{background:#ffffff07}
   .chat-wrap{padding:16px 12px}
   .topbar{padding:12px 12px;gap:6px}
   .brand{font-size:15px;gap:7px}
-  .mark{width:28px;height:28px}
+  .mark{width:28px;height:28px;min-width:28px;min-height:28px}
   .mode-picker-btn{padding:5px 6px;font-size:12px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.topbar-more-btn{width:32px;height:32px}
-  .hero-logo-ring{width:112px;height:112px}
+  .hero-logo-ring{width:112px;height:112px;min-width:112px;min-height:112px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 16px}
   .composer{padding:6px 8px;gap:5px;border-radius:26px}
@@ -1194,18 +1179,21 @@ button.settings-row:hover{background:#ffffff07}
       root.style.setProperty("--panel", "#19142b");
       root.style.setProperty("--soft", "#31254d");
       root.style.setProperty("--brand", th.brand);
+      root.style.setProperty("--topbar-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.28) 0%, #19142b 100%)");
     } else if (mode === "day") {
       root.style.setProperty("--bg", th.lightBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.22) 0%, rgba(" + th.rgb + ", 0.08) 50%, " + th.lightBg + "00 80%)");
       root.style.setProperty("--panel", th.lightPanel);
       root.style.setProperty("--soft", "#e7ecf6");
       root.style.setProperty("--brand", th.brand);
+      root.style.setProperty("--topbar-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.14) 0%, " + th.lightPanel + " 100%)");
     } else {
       root.style.setProperty("--bg", th.darkBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.44) 0%, rgba(" + th.rgb + ", 0.16) 45%, " + th.darkBg + "00 78%)");
       root.style.setProperty("--panel", th.darkPanel);
       root.style.setProperty("--soft", th.darkSoft);
       root.style.setProperty("--brand", th.brand);
+      root.style.setProperty("--topbar-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.26) 0%, " + th.darkPanel + " 100%)");
     }
   } catch (e) {}
 })();
@@ -1787,7 +1775,6 @@ button.settings-row:hover{background:#ffffff07}
 <div class="toast" id="toast"></div>
 <script>
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
-const LOGO_REPO_URL = "https://raw.githubusercontent.com/ziadelkhanky2-commits/KHANKY-AI-1/main/0055420dfc7a184045282417c9591088.jpg";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
 const STORAGE_CUSTOM_KEY = "khanky_ai_custom_v1";
@@ -2140,7 +2127,7 @@ const UI_TRANSLATIONS = {
     plusCreateImg: "Pedir imagen",
     plusCreateImgSub: "Descripción visual o código de dibujo limpio cuando haga falta",
     plusCanvas: "Canvas",
-    plusCanvasSub: "Programar, redactar o crear diapositives organizadas",
+    plusCanvasSub: "Programar, redactar o crear diapositivas organizadas",
     plusGuided: "Aprendizaje guiado",
     plusGuidedSub: "Lecciones paso a paso y pruebas según tu temario",
     promptPlaceholder: "Pregunta a KHANKY AI",
@@ -2558,7 +2545,7 @@ function getLogoPalette() {
     return {
       hi: isLight ? "#1e293b" : "#f8fafc",
       mid: th.brand,
-      lo: `rgba(${th.rgb}, ${isLight ? "0.78" : "0.65"})`,
+      lo: isLight ? "#3b429f" : "#6366f1",
       core: isLight ? th.brand : "#f8fafc",
       hue: preset.hue || 0
     };
@@ -2567,7 +2554,7 @@ function getLogoPalette() {
   return {
     hi: isLight ? "#0f172a" : "#ffffff",
     mid: th.brand,
-    lo: `rgba(${th.rgb}, ${isLight ? "0.76" : "0.62"})`,
+    lo: isLight ? "#334155" : "#4f46e5",
     core: isLight ? th.brand : "#f8fafc",
     hue: 0
   };
@@ -2576,50 +2563,28 @@ function getLogoPalette() {
 function createBrandMarkElement() {
   const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
   const pal = getLogoPalette();
-  const gid = "khankySwirlGrad_" + uid();
 
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("viewBox", "0 0 200 200");
+  svg.setAttribute("width", "200");
+  svg.setAttribute("height", "200");
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "KHANKY AI");
   if (pal.hue > 0) {
     svg.style.filter = `hue-rotate(${pal.hue}deg) saturate(1.22)`;
   }
 
-  const defs = document.createElementNS(svgNS, "defs");
-  const grad = document.createElementNS(svgNS, "linearGradient");
-  grad.setAttribute("id", gid);
-  grad.setAttribute("x1", "18%");
-  grad.setAttribute("y1", "12%");
-  grad.setAttribute("x2", "85%");
-  grad.setAttribute("y2", "88%");
-
-  const s1 = document.createElementNS(svgNS, "stop");
-  s1.setAttribute("offset", "0%");
-  s1.setAttribute("stop-color", pal.hi);
-
-  const s2 = document.createElementNS(svgNS, "stop");
-  s2.setAttribute("offset", "52%");
-  s2.setAttribute("stop-color", pal.mid);
-
-  const s3 = document.createElementNS(svgNS, "stop");
-  s3.setAttribute("offset", "100%");
-  s3.setAttribute("stop-color", pal.lo);
-
-  grad.append(s1, s2, s3);
-  defs.append(grad);
-  svg.append(defs);
-
   const g = document.createElementNS(svgNS, "g");
   g.setAttribute("transform", "translate(100, 100)");
 
   const dPath = "M 0 -80 C 44 -80, 80 -44, 80 0 C 80 25, 55 36, 40 21 C 25 6, 30 -19, 13 -34 C -2 -48, -28 -32, -28 -50 C -28 -67, -15 -80, 0 -80 Z";
-  const opacities = ["1", "0.86", "0.72", "0.86"];
+  const bladeColors = [pal.hi, pal.mid, pal.lo, pal.mid];
+  const opacities = ["0.98", "0.90", "0.85", "0.90"];
 
   for (let i = 0; i < 4; i++) {
     const p = document.createElementNS(svgNS, "path");
     p.setAttribute("d", dPath);
-    p.setAttribute("fill", `url(#${gid})`);
+    p.setAttribute("fill", bladeColors[i]);
     p.setAttribute("fill-opacity", opacities[i]);
     if (i > 0) p.setAttribute("transform", `rotate(${i * 90})`);
     g.append(p);
@@ -3235,18 +3200,21 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", th.brand);
+    style.setProperty("--topbar-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.28) 0%, #19142b 100%)");
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
     style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 50%, ${th.lightBg}00 80%)`);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
+    style.setProperty("--topbar-grad", `linear-gradient(180deg, rgba(var(--glow-rgb), 0.14) 0%, ${th.lightPanel} 100%)`);
   } else {
     style.setProperty("--bg", th.darkBg);
     style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, ${th.darkBg}00 78%)`);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
+    style.setProperty("--topbar-grad", `linear-gradient(180deg, rgba(var(--glow-rgb), 0.26) 0%, ${th.darkPanel} 100%)`);
   }
 
   if (!fromCycle) {
