@@ -17,9 +17,9 @@
   --soft:#292b4b;
   --bubble-bg:#232323;
   --bubble-ink:#ffffff;
-  --logo-hi:#f8fafc;
+  --logo-hi:#f1f5f9;
   --logo-mid:#94a3b8;
-  --logo-lo:#111827;
+  --logo-lo:#1e293b;
 }
 html.light-mode{
   color-scheme:light;
@@ -1108,7 +1108,7 @@ button.settings-row:hover{background:#ffffff07}
     <button class="settings-btn" id="settingsBtn" type="button" title="الإعدادات" aria-label="الإعدادات">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"></circle>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
       </svg>
     </button>
   </div>
@@ -1741,7 +1741,7 @@ const COLOR_THEMES = {
 };
 
 const LOGO_COLOR_PRESETS = {
-  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#1e293b" },
+  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f1f5f9", mid: "#94a3b8", lo: "#1e293b" },
   silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#f8fafc", mid: "#94a3b8", lo: "#475569" },
   violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95" },
   cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985" },
@@ -1759,27 +1759,23 @@ function escapeHTML(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&":
 function formatText(t) {
   let raw = String(t || "");
 
-  // تنظيف الشرطات المزدوجة داخل تعليقات HTML/SVG حتى لا تنكسر أو تقتطع
   raw = raw.replace(/<!--([\s\S]*?)-->/g, (_, inner) => {
     const cleanInner = inner.replace(/--+/g, "-").trim();
     return `<!-- ${cleanInner} -->`;
   });
 
-  // تغليف كود SVG الخام داخل كتلة كود إذا لم يكن داخل ```
   if (/<svg[\s\S]*?<\/svg>/i.test(raw) && !/```/.test(raw)) {
     raw = raw.replace(/(<svg[\s\S]*?<\/svg>)/gi, "```svg\n$1\n```");
   }
 
   let s = escapeHTML(raw);
 
-  // تحويل كتل الكود ```lang ... ```
   s = s.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
     const cleanCode = code.trim();
     const label = lang ? `<div style="font-size:11px;opacity:.75;margin-bottom:6px">${escapeHTML(lang)}</div>` : "";
     return `<pre style="direction:ltr;text-align:left;overflow-x:auto;background:rgba(0,0,0,.38);padding:12px;border-radius:12px;border:1px solid var(--line);margin:8px 0">${label}<code>${cleanCode}</code></pre>`;
   });
 
-  // تحويل عناوين الماركدون ### و ## و #
   s = s
     .replace(/^###\s+(.+)$/gm, "<h4 style='margin:10px 0 6px;font-size:15px;font-weight:800'>$1</h4>")
     .replace(/^##\s+(.+)$/gm, "<h3 style='margin:12px 0 6px;font-size:17px;font-weight:850'>$1</h3>")
@@ -1851,7 +1847,7 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-/* رسم شعار KHANKY AI القديم مباشرة على Canvas بوضوح وثبات */
+/* رسم شعار KHANKY AI (الدوامة الرباعية المتداخلة) مباشرة على Canvas */
 function drawBrandMarkCanvas(canvas) {
   if (!canvas) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1866,39 +1862,34 @@ function drawBrandMarkCanvas(canvas) {
   ctx.clearRect(0, 0, logicalSize, logicalSize);
 
   const rootStyle = getComputedStyle(document.documentElement);
-  const hi = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-hi").trim() || "#f8fafc") : "#f8fafc";
-  const mid = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-mid").trim() || "#cbd5e1") : "#cbd5e1";
-  const lo = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-lo").trim() || "#334155") : "#334155";
+  const hi = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-hi").trim() || "#f1f5f9") : "#f1f5f9";
+  const mid = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-mid").trim() || "#94a3b8") : "#94a3b8";
+  const lo = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-lo").trim() || "#1e293b") : "#1e293b";
 
   ctx.translate(logicalSize / 2, logicalSize / 2);
 
-  const grad = ctx.createLinearGradient(-70, -70, 70, 70);
-  grad.addColorStop(0, hi);
-  grad.addColorStop(0.55, mid);
-  grad.addColorStop(1, lo);
+  for (let i = 0; i < 4; i++) {
+    ctx.save();
+    ctx.rotate((i * Math.PI) / 2);
 
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.arc(0, 0, 68, 0, Math.PI * 2);
-  ctx.arc(0, 0, 34, 0, Math.PI * 2, true);
-  ctx.fill();
+    const wingGrad = ctx.createLinearGradient(0, -68, 68, 0);
+    wingGrad.addColorStop(0, lo);
+    wingGrad.addColorStop(0.45, mid);
+    wingGrad.addColorStop(1, hi);
 
-  ctx.strokeStyle = hi;
-  ctx.lineWidth = 10;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.arc(0, 0, 51, -Math.PI * 0.78, Math.PI * 0.22);
-  ctx.stroke();
+    ctx.fillStyle = wingGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, -68);
+    ctx.bezierCurveTo(38, -68, 68, -38, 68, 0);
+    ctx.bezierCurveTo(68, 22, 46, 30, 34, 18);
+    ctx.bezierCurveTo(22, 6, 26, -16, 12, -28);
+    ctx.bezierCurveTo(-2, -40, -24, -26, -24, -44);
+    ctx.bezierCurveTo(-24, -58, -12, -68, 0, -68);
+    ctx.closePath();
+    ctx.fill();
 
-  ctx.strokeStyle = mid;
-  ctx.beginPath();
-  ctx.arc(0, 0, 51, Math.PI * 0.22, Math.PI * 1.22);
-  ctx.stroke();
-
-  ctx.fillStyle = hi;
-  ctx.beginPath();
-  ctx.arc(0, 0, 14, 0, Math.PI * 2);
-  ctx.fill();
+    ctx.restore();
+  }
 
   ctx.restore();
 }
@@ -2201,7 +2192,6 @@ function drawAddonBooks() {
   ctx.fillRect(w / 2 - 60, h / 2 - 60, 120, 120);
 }
 
-/* إدارة دفاتر الملاحظات في القائمة الجانبية وقسم الطلاب */
 function openNotebookModal(nb = null) {
   editingNotebookId = nb ? nb.id : null;
   $("#khankyNbTitle").value = nb ? nb.title : "";
@@ -2286,7 +2276,6 @@ $("#khankyNbInsertBtn").onclick = () => {
   usePromptTemplate(`اعتمد على دفتر الملاحظات «${title}»:\n${body}\n\nاشرح ونظّم النقاط بأسلوب احترافي واضح.`);
 };
 
-/* تسمية وتصنيف وفلترة المحادثات */
 function detectSmartCategory(title) {
   const s = (title || "").toLowerCase();
   if (/كود|html|css|js|javascript|python|برمج|دالة|api/.test(s)) return "code";
@@ -2342,9 +2331,9 @@ function applyLogoColor(colorKey, showMsg = false) {
   try { localStorage.setItem(STORAGE_LOGO_COLOR_KEY, currentLogoColorKey); } catch (e) {}
   const rootStyle = document.documentElement.style;
   if (!colorMotionEnabled) {
-    rootStyle.setProperty("--logo-hi", "#f8fafc");
-    rootStyle.setProperty("--logo-mid", "#cbd5e1");
-    rootStyle.setProperty("--logo-lo", "#334155");
+    rootStyle.setProperty("--logo-hi", "#f1f5f9");
+    rootStyle.setProperty("--logo-mid", "#94a3b8");
+    rootStyle.setProperty("--logo-lo", "#1e293b");
     rootStyle.setProperty("--motion-hue", "0deg");
   } else {
     const preset = LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.violet;
@@ -2670,7 +2659,6 @@ $("#avatarInput").addEventListener("change", async e => {
   e.target.value = "";
 });
 
-/* أداة تعديل الصور المتكاملة */
 let editorSourceImg = null, editorFlipX = false, editorRotation = 0, editorPresetFilter = "none";
 
 function syncEditorPresetButtons() {
@@ -3198,7 +3186,6 @@ $("#chatForm").addEventListener("submit", async e => {
   }
 });
 
-/* تهيئة الواجهة والشعار بعد تعريف جميع الدوال والمتغيرات */
 hydrateProfileAvatar();
 renderNotebooksList();
 pickGreetingPhrase(false);
