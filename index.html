@@ -9,7 +9,6 @@
   --bg:#06070c;
   --glow-rgb:26, 58, 168;
   --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, rgba(6, 7, 12, 0) 78%);
-  --top-grad:transparent;
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -66,11 +65,6 @@ body.color-motion-active{
   100%{background-position:80% 98%;background-size:158% 156%}
 }
 
-body.color-motion-active .topbar .mark{
-  filter:drop-shadow(0 0 12px rgba(var(--glow-rgb), 0.55));
-  transform:scale(1.04);
-}
-
 button,textarea,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
@@ -88,27 +82,27 @@ button{cursor:pointer;color:inherit}
   overflow-y:auto;
 }
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;white-space:nowrap}
 
 .mark{
-  width:32px;
-  height:32px;
-  border-radius:10px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  overflow:visible;
+  overflow:hidden;
   flex-shrink:0;
-  transition:filter .35s ease, transform .25s ease;
 }
-.mark svg{
-  width:30px;
-  height:30px;
+.mark img, .mark svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
   display:block;
-  shape-rendering:geometricPrecision;
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -752,59 +746,49 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:10}
 
-/* الشريط العلوي شفاف ناعم مثل جيميناي بدون حواف أو إخفاء */
+/* شريط علوي شفاف ناعم ومباشر بدون حواف أو صناديق */
 .topbar{
-  min-height:68px;
-  border:0 !important;
-  box-shadow:none !important;
+  min-height:64px;
+  border:0;
+  box-shadow:none;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  padding:12px 16px;
-  background:transparent !important;
-  background-image:none !important;
-  -webkit-mask-image:none !important;
-  mask-image:none !important;
+  gap:10px;
+  padding:12px 18px;
+  background:transparent;
+  background-image:none;
   position:sticky;
   top:0;
   z-index:30;
-  overflow:visible;
-  transition:color .25s ease;
 }
 .topbar-start{
   display:flex;
   flex-direction:row;
   align-items:center;
-  gap:8px;
+  gap:10px;
   min-width:0;
-  position:relative;
-  z-index:35;
 }
 .topbar-end{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:4px;
   flex-shrink:0;
-  position:relative;
-  z-index:35;
 }
 .mode-picker-btn{
-  border:1px solid var(--bar-border);
-  background:var(--bar-glass);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  color:var(--ink);
-  border-radius:999px;
-  padding:6px 12px;
-  font-size:12px;
-  font-weight:750;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  border-radius:10px;
+  padding:5px 8px;
+  font-size:12.5px;
+  font-weight:700;
   display:inline-flex;
   align-items:center;
-  gap:6px;
+  gap:4px;
   white-space:nowrap;
 }
-.mode-picker-btn:hover,.mode-picker-btn[aria-expanded="true"]{border-color:var(--brand);background:var(--soft)}
+.mode-picker-btn:hover,.mode-picker-btn[aria-expanded="true"]{color:var(--ink)}
 .mode-dropdown{
   display:none;
   position:fixed;
@@ -836,44 +820,22 @@ button.settings-row:hover{background:#ffffff07}
 .mode-option-title{font-size:13px;font-weight:800;display:block}
 .mode-option-sub{font-size:11px;color:var(--muted);display:block;margin-top:2px}
 
-.temp-chat-btn{
-  width:36px;
-  height:36px;
+.temp-chat-btn,.topbar-more-btn{
+  width:34px;
+  height:34px;
   border-radius:999px;
-  border:1px solid var(--bar-border);
-  background:var(--bar-glass);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  border:0;
+  background:transparent;
   color:var(--ink);
-  display:grid;
-  place-items:center;
-  transition:all .18s ease;
-}
-.temp-chat-btn.active{
-  border-color:var(--brand);
-  background:var(--brand);
-  color:#fff;
-  box-shadow:0 0 14px rgba(133,134,255,.35);
-}
-
-.topbar-more-btn{
-  width:36px;
-  height:36px;
-  border-radius:999px;
-  border:1px solid var(--bar-border);
-  background:var(--bar-glass);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  color:var(--ink);
-  padding:0;
   display:grid;
   place-items:center;
   flex-shrink:0;
-  transition:all .18s ease;
+  transition:color .16s ease, opacity .16s ease;
 }
-.topbar-more-btn:hover,.topbar-more-btn.open{
-  border-color:var(--brand);
-  background:var(--soft);
+.temp-chat-btn:hover,.topbar-more-btn:hover,.topbar-more-btn.open{
+  color:var(--brand);
+}
+.temp-chat-btn.active{
   color:var(--brand);
 }
 
@@ -894,23 +856,20 @@ button.settings-row:hover{background:#ffffff07}
 .temp-banner.show{display:flex}
 
 .two-line-btn{
-  width:34px;
-  height:34px;
-  border:1px solid var(--bar-border);
-  background:var(--bar-glass);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  width:32px;
+  height:32px;
+  border:0;
+  background:transparent;
   color:var(--ink);
-  border-radius:999px;
+  border-radius:8px;
   padding:0;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   flex-shrink:0;
-  transition:all .18s ease;
 }
-.two-line-btn:hover{border-color:var(--brand)}
-.two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:15px}
+.two-line-btn:hover{opacity:.8}
+.two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:16px;height:16px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:55}.drawer-backdrop.open{display:block}
@@ -918,15 +877,15 @@ button.settings-row:hover{background:#ffffff07}
 
 .welcome-hero{
   flex:1;
-  min-height:60vh;
+  min-height:58vh;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   text-align:center;
-  gap:22px;
+  gap:20px;
   padding:28px 14px;
-  background:transparent !important;
+  background:transparent;
   opacity:1;
   transform:translateY(0) scale(1);
   transition:opacity .9s ease, transform .9s ease;
@@ -938,22 +897,23 @@ button.settings-row:hover{background:#ffffff07}
 }
 .welcome-hero.hidden{display:none}
 .hero-logo-ring{
-  width:188px;
-  height:188px;
-  border-radius:36px;
-  background:transparent !important;
-  border:0 !important;
-  box-shadow:none !important;
+  width:116px;
+  height:116px;
+  border-radius:50%;
+  background:transparent;
+  border:0;
+  box-shadow:none;
   display:grid;
   place-items:center;
-  overflow:visible;
+  overflow:hidden;
   animation:heroFloat 5.5s ease-in-out infinite;
 }
-.hero-logo-ring svg{
-  width:176px;
-  height:176px;
+.hero-logo-ring img, .hero-logo-ring svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
   display:block;
-  shape-rendering:geometricPrecision;
 }
 
 @keyframes heroFloat{
@@ -962,55 +922,51 @@ button.settings-row:hover{background:#ffffff07}
 }
 .hero-greeting{
   margin:0;
-  font-size:clamp(26px,4.5vw,38px);
-  font-weight:850;
+  font-size:clamp(24px,4.2vw,34px);
+  font-weight:800;
   letter-spacing:-0.3px;
   color:var(--ink);
 }
 
 .messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}
 .avatar{
-  width:32px;
-  height:32px;
-  flex:0 0 32px;
-  border-radius:8px;
-  background:transparent !important;
-  border:0 !important;
-  box-shadow:none !important;
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+  border-radius:50%;
+  background:transparent;
+  border:0;
+  box-shadow:none;
   color:var(--brand);
   display:grid;
   place-items:center;
   font-weight:850;
-  overflow:visible;
-}
-.msg.user .avatar{
-  width:32px;
-  height:32px;
-  flex:0 0 32px;
-  border-radius:50%;
-  background:var(--soft) !important;
-  color:var(--ink);
-  font-size:12px;
   overflow:hidden;
 }
-.avatar svg{
-  width:30px;
-  height:30px;
+.msg.user .avatar{
+  background:var(--soft);
+  color:var(--ink);
+  font-size:12px;
+}
+.avatar img, .avatar svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
   display:block;
-  shape-rendering:geometricPrecision;
 }
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
-.bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85;word-break:break-word}
+.bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg);border:1px solid var(--line);color:var(--bubble-ink);line-height:1.85;word-break:break-word}
 .msg.assistant .bubble{
-  background:transparent !important;
-  border:0 !important;
-  box-shadow:none !important;
-  padding:4px 2px !important;
-  line-height:1.9 !important;
-  color:var(--ink) !important;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding:4px 2px;
+  line-height:1.9;
+  color:var(--ink);
 }
-.msg img.chat-attached-img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.msg img.chat-attached-img{width:340px;max-width:100%;height:auto;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
 
 .thinking-dots{
@@ -1098,18 +1054,15 @@ button.settings-row:hover{background:#ffffff07}
   position:sticky;
   bottom:0;
   padding:10px 14px 18px;
-  background:transparent !important;
-  background-image:none !important;
-  border:0 !important;
-  box-shadow:none !important;
+  background:transparent;
+  border:0;
   z-index:20;
 }
 .composer{
   width:min(760px,100%);
   margin:0 auto;
-  background-color:var(--bar-glass) !important;
-  background-image:none !important;
-  border:1px solid var(--bar-border) !important;
+  background-color:var(--bar-glass);
+  border:1px solid var(--bar-border);
   border-radius:28px;
   padding:7px 10px;
   display:flex;
@@ -1117,7 +1070,7 @@ button.settings-row:hover{background:#ffffff07}
   gap:8px;
   backdrop-filter:blur(18px) saturate(140%);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
-  box-shadow:0 8px 28px rgba(0,0,0,.14) !important;
+  box-shadow:0 8px 28px rgba(0,0,0,.14);
 }
 .plus-attach{
   width:40px;
@@ -1182,8 +1135,8 @@ button.settings-row:hover{background:#ffffff07}
 }
 .send:hover{filter:brightness(1.07);transform:scale(1.04)}
 .composer-files{width:min(760px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-.file-chip{max-width:240px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
-.file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
+.file-chip{max-width:240px;background:var(--bubble-bg);color:var(--bubble-ink);border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
+.file-chip img{width:48px;height:48px;object-fit:cover;margin:0}
 .toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:100;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 
@@ -1195,15 +1148,13 @@ button.settings-row:hover{background:#ffffff07}
   html[dir="ltr"] .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:16px 12px}
-  .topbar{padding:12px 10px;gap:5px}
-  .brand{font-size:15px;gap:5px}
+  .topbar{padding:12px 12px;gap:6px}
+  .brand{font-size:15px;gap:7px}
   .mark{width:28px;height:28px}
-  .mark svg{width:26px;height:26px}
-  .mode-picker-btn{padding:6px 8px;font-size:11.5px}
+  .mode-picker-btn{padding:5px 6px;font-size:12px}
   .two-line-btn{width:30px;height:30px}
-  .temp-chat-btn,.topbar-more-btn{width:34px;height:34px}
-  .hero-logo-ring{width:168px;height:168px}
-  .hero-logo-ring svg{width:156px;height:156px}
+  .temp-chat-btn,.topbar-more-btn{width:32px;height:32px}
+  .hero-logo-ring{width:104px;height:104px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 16px}
   .composer{padding:6px 8px;gap:5px;border-radius:26px}
@@ -1238,21 +1189,18 @@ button.settings-row:hover{background:#ffffff07}
     if (mode === "purple") {
       root.style.setProperty("--bg", "#090712");
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
-      root.style.setProperty("--top-grad", "transparent");
       root.style.setProperty("--panel", "#19142b");
       root.style.setProperty("--soft", "#31254d");
       root.style.setProperty("--brand", th.brand);
     } else if (mode === "day") {
       root.style.setProperty("--bg", th.lightBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.22) 0%, rgba(" + th.rgb + ", 0.08) 50%, " + th.lightBg + "00 80%)");
-      root.style.setProperty("--top-grad", "transparent");
       root.style.setProperty("--panel", th.lightPanel);
       root.style.setProperty("--soft", "#e7ecf6");
       root.style.setProperty("--brand", th.brand);
     } else {
       root.style.setProperty("--bg", th.darkBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.44) 0%, rgba(" + th.rgb + ", 0.16) 45%, " + th.darkBg + "00 78%)");
-      root.style.setProperty("--top-grad", "transparent");
       root.style.setProperty("--panel", th.darkPanel);
       root.style.setProperty("--soft", th.darkSoft);
       root.style.setProperty("--brand", th.brand);
@@ -1837,6 +1785,7 @@ button.settings-row:hover{background:#ffffff07}
 <div class="toast" id="toast"></div>
 <script>
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
+const LOGO_REPO_URL = "https://raw.githubusercontent.com/ziadelkhanky2-commits/KHANKY-AI-1/main/0055420dfc7a184045282417c9591088.jpg";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
 const STORAGE_CUSTOM_KEY = "khanky_ai_custom_v1";
@@ -1934,8 +1883,8 @@ const UI_TRANSLATIONS = {
     tempEnabledToast: "تم تفعيل الرسائل المؤقتة (تُحذف بعد 60 ثانية)",
     tempDisabledToast: "تم إيقاف وضع الرسائل المؤقتة",
     greetings: [
-      "مرحبًا بك في مستقبل الذكاء الاصطناعي.",
       "كيف يمكنني مساعدتك اليوم؟",
+      "مرحبًا بك في مستقبل الذكاء الاصطناعي.",
       "أطلق العنان لأفكارك.",
       "كل سؤال هو بداية لاكتشاف جديد.",
       "لنحوّل فكرتك إلى خطوة واضحة."
@@ -2011,8 +1960,8 @@ const UI_TRANSLATIONS = {
     tempEnabledToast: "Temporary messages enabled (auto-delete after 60s)",
     tempDisabledToast: "Temporary message mode turned off",
     greetings: [
-      "Welcome to the future of AI.",
       "How can I help you today?",
+      "Welcome to the future of AI.",
       "Unleash your ideas.",
       "Every question is a new discovery.",
       "Let's turn your idea into clarity."
@@ -2088,8 +2037,8 @@ const UI_TRANSLATIONS = {
     tempEnabledToast: "Messages temporaires activés (suppression après 60 s)",
     tempDisabledToast: "Mode messages temporaires désactivé",
     greetings: [
-      "Bienvenue dans le futur de l’IA.",
       "Comment puis-je vous aider aujourd’hui ?",
+      "Bienvenue dans le futur de l’IA.",
       "Libérez vos idées.",
       "Chaque question ouvre une nouvelle découverte.",
       "Donnons forme à votre prochaine idée."
@@ -2165,8 +2114,8 @@ const UI_TRANSLATIONS = {
     tempEnabledToast: "Mensajes temporales activados (se borran en 60 s)",
     tempDisabledToast: "Modo de mensajes temporales desactivado",
     greetings: [
-      "Bienvenido al futuro de la IA.",
       "¿En qué puedo ayudarte hoy?",
+      "Bienvenido al futuro de la IA.",
       "Da rienda suelta a tus ideas.",
       "Cada pregunta es un nuevo descubrimiento.",
       "Convirtamos tu idea en algo claro."
@@ -2189,7 +2138,7 @@ const UI_TRANSLATIONS = {
     plusCreateImg: "Pedir imagen",
     plusCreateImgSub: "Descripción visual o código de dibujo limpio cuando haga falta",
     plusCanvas: "Canvas",
-    plusCanvasSub: "Programar, redactar o crear diapositivas organizadas",
+    plusCanvasSub: "Programar, redactar o crear diapositives organizadas",
     plusGuided: "Aprendizaje guiado",
     plusGuidedSub: "Lecciones paso a paso y pruebas según tu temario",
     promptPlaceholder: "Pregunta a KHANKY AI",
@@ -2242,8 +2191,8 @@ const UI_TRANSLATIONS = {
     tempEnabledToast: "Temporäre Nachrichten aktiviert (Löschung nach 60 Sek.)",
     tempDisabledToast: "Temporärer Chat-Modus deaktiviert",
     greetings: [
-      "Willkommen in der Zukunft der KI.",
       "Wie kann ich dir heute helfen?",
+      "Willkommen in der Zukunft der KI.",
       "Entfalte deine Ideen.",
       "Jede Frage ist eine neue Entdeckung.",
       "Bringen wir deine Idee auf den Punkt."
@@ -2319,8 +2268,8 @@ const UI_TRANSLATIONS = {
     tempEnabledToast: "Geçici mesajlar açıldı (60 sn sonra silinir)",
     tempDisabledToast: "Geçici sohbet modu kapatıldı",
     greetings: [
-      "Yapay zekânın geleceğine hoş geldiniz.",
       "Bugün size nasıl yardımcı olabilirim?",
+      "Yapay zekânın geleceğine hoş geldiniz.",
       "Fikirlerinizi ortaya çıkarın.",
       "Her soru yeni bir keşfin başlangıcıdır.",
       "Fikrinizi net bir adıma dönüştürelim."
@@ -2396,8 +2345,8 @@ const UI_TRANSLATIONS = {
     tempEnabledToast: "Временные сообщения включены (удаление через 60 с)",
     tempDisabledToast: "Режим временных сообщений выключен",
     greetings: [
-      "Добро пожаловать в будущее ИИ.",
       "Чем я могу помочь вам сегодня?",
+      "Добро пожаловать в будущее ИИ.",
       "Воплотите свои идеи.",
       "Каждый вопрос — шаг к новому открытию.",
       "Превратим идею в чёткий план."
@@ -2481,13 +2430,13 @@ const COLOR_THEMES = {
 };
 
 const LOGO_COLOR_PRESETS = {
-  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#334155" },
-  silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#ffffff", mid: "#cbd5e1", lo: "#475569" },
-  violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95" },
-  cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985" },
-  emerald: { label: "زمردي", labelEn: "Emerald", dot: "#34d399", hi: "#d1fae5", mid: "#10b981", lo: "#065f46" },
-  rose: { label: "وردي", labelEn: "Rose", dot: "#f472b6", hi: "#fce7f3", mid: "#ec4899", lo: "#831843" },
-  amber: { label: "كهرماني", labelEn: "Amber", dot: "#fbbf24", hi: "#fef3c7", mid: "#f59e0b", lo: "#78350f" }
+  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#cbd5e1", lo: "#475569", hue: 0 },
+  silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#ffffff", mid: "#cbd5e1", lo: "#475569", hue: 0 },
+  violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95", hue: 255 },
+  cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985", hue: 195 },
+  emerald: { label: "زمردي", labelEn: "Emerald", dot: "#34d399", hi: "#d1fae5", mid: "#10b981", lo: "#065f46", hue: 150 },
+  rose: { label: "وردي", labelEn: "Rose", dot: "#f472b6", hi: "#fce7f3", mid: "#ec4899", lo: "#831843", hue: 330 },
+  amber: { label: "كهرماني", labelEn: "Amber", dot: "#fbbf24", hi: "#fef3c7", mid: "#f59e0b", lo: "#78350f", hue: 38 }
 };
 
 const $ = s => document.querySelector(s);
@@ -2588,57 +2537,59 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-function getActiveLogoPalette() {
-  if (!colorMotionEnabled) {
-    return { hi: "#f8fafc", mid: "#cbd5e1", lo: "#475569" };
-  }
-  return LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.violet;
-}
+function createBrandMarkElement() {
+  const img = document.createElement("img");
+  img.src = LOGO_REPO_URL;
+  img.alt = "KHANKY AI";
+  img.loading = "eager";
 
-function createBrandMarkSVG() {
-  const pal = getActiveLogoPalette();
-  const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
-  const svg = document.createElementNS(svgNS, "svg");
-  svg.setAttribute("viewBox", "0 0 200 200");
-  svg.setAttribute("width", "100%");
-  svg.setAttribute("height", "100%");
-  svg.setAttribute("aria-label", "KHANKY AI");
-
-  const rootG = document.createElementNS(svgNS, "g");
-  rootG.setAttribute("transform", "translate(100, 100)");
-
-  const shades = [pal.hi, pal.mid, pal.lo, pal.mid];
-  const dPath = "M 0 -76 C 42 -76, 76 -42, 76 0 C 76 24, 52 34, 38 20 C 24 6, 28 -18, 12 -32 C -2 -46, -26 -30, -26 -48 C -26 -64, -14 -76, 0 -76 Z";
-
-  for (let i = 0; i < 4; i++) {
-    const wing = document.createElementNS(svgNS, "path");
-    wing.setAttribute("d", dPath);
-    wing.setAttribute("fill", shades[i]);
-    if (i > 0) {
-      wing.setAttribute("transform", `rotate(${i * 90})`);
+  if (colorMotionEnabled && currentLogoColorKey !== "auto") {
+    const preset = LOGO_COLOR_PRESETS[currentLogoColorKey];
+    if (preset && preset.hue > 0) {
+      img.style.filter = `hue-rotate(${preset.hue}deg) saturate(1.25)`;
     }
-    rootG.append(wing);
+  } else {
+    img.style.filter = "grayscale(100%) contrast(1.06)";
   }
 
-  const core = document.createElementNS(svgNS, "circle");
-  core.setAttribute("cx", "0");
-  core.setAttribute("cy", "0");
-  core.setAttribute("r", "12");
-  core.setAttribute("fill", pal.hi);
-  rootG.append(core);
+  img.onerror = function () {
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = "1";
+    const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 200 200");
+    const g = document.createElementNS(svgNS, "g");
+    g.setAttribute("transform", "translate(100, 100)");
+    const shades = ["#f8fafc", "#cbd5e1", "#64748b", "#cbd5e1"];
+    const dPath = "M 0 -76 C 42 -76, 76 -42, 76 0 C 76 24, 52 34, 38 20 C 24 6, 28 -18, 12 -32 C -2 -46, -26 -30, -26 -48 C -26 -64, -14 -76, 0 -76 Z";
+    for (let i = 0; i < 4; i++) {
+      const p = document.createElementNS(svgNS, "path");
+      p.setAttribute("d", dPath);
+      p.setAttribute("fill", shades[i]);
+      if (i > 0) p.setAttribute("transform", `rotate(${i * 90})`);
+      g.append(p);
+    }
+    const core = document.createElementNS(svgNS, "circle");
+    core.setAttribute("cx", "0");
+    core.setAttribute("cy", "0");
+    core.setAttribute("r", "12");
+    core.setAttribute("fill", "#f8fafc");
+    g.append(core);
+    svg.append(g);
+    img.replaceWith(svg);
+  };
 
-  svg.append(rootG);
-  return svg;
+  return img;
 }
 
 function hydrateLogoSlots() {
   document.querySelectorAll("[data-logo-slot]").forEach(slot => {
     slot.innerHTML = "";
-    slot.appendChild(createBrandMarkSVG());
+    slot.appendChild(createBrandMarkElement());
   });
   document.querySelectorAll(".msg.assistant .avatar").forEach(av => {
     av.innerHTML = "";
-    av.appendChild(createBrandMarkSVG());
+    av.appendChild(createBrandMarkElement());
   });
 }
 
@@ -3127,11 +3078,6 @@ function triggerFollowup(text) {
 function applyLogoColor(colorKey, showMsg = false) {
   currentLogoColorKey = colorKey in LOGO_COLOR_PRESETS ? colorKey : "auto";
   try { localStorage.setItem(STORAGE_LOGO_COLOR_KEY, currentLogoColorKey); } catch (e) {}
-  const pal = getActiveLogoPalette();
-  const rootStyle = document.documentElement.style;
-  rootStyle.setProperty("--logo-hi", pal.hi);
-  rootStyle.setProperty("--logo-mid", pal.mid);
-  rootStyle.setProperty("--logo-lo", pal.lo);
   hydrateLogoSlots();
   document.querySelectorAll(".logo-color-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-logo-color") === currentLogoColorKey);
@@ -3228,7 +3174,6 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
 
   rootEl.classList.toggle("light-mode", mode.light);
   style.setProperty("--glow-rgb", th.rgb);
-  style.setProperty("--top-grad", "transparent");
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
@@ -3470,7 +3415,7 @@ function downloadChatAsPdfOrPrint(chatObj) {
 
   const win = window.open("", "_blank", "width=820,height=700");
   if (!win) {
-    toast("يرجى السماح بالنوافذ المنبثقة لحفظ PDF");
+    toast("يرجى السماح بالنوافث المنبثقة لحفظ PDF");
     return;
   }
   win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${escapeHTML(chatObj.title || "محادثة")}</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#111827;line-height:1.7}h1{font-size:20px;border-bottom:1px solid #e5e7eb;padding-bottom:10px}pre{white-pre-wrap;background:#f3f4f6;padding:10px;border-radius:6px}</style></head><body><h1>${escapeHTML(chatObj.title || "محادثة")}</h1>${htmlRows || "<p>لا توجد رسائل بعد.</p>"}<script>window.onload=function(){window.print();};<\/script></body></html>`);
@@ -4055,7 +4000,7 @@ function addMessage(role, text, imgs = [], isThinking = false) {
   if (role === "user") {
     av.textContent = t.userLabel;
   } else {
-    av.appendChild(createBrandMarkSVG());
+    av.appendChild(createBrandMarkElement());
   }
   const content = document.createElement("div"); content.className = "message-content";
   const bubble = document.createElement("div"); bubble.className = "bubble";
