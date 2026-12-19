@@ -16,9 +16,15 @@ export default async function handler(req, res) {
       });
     }
 
-    const body = typeof req.body === "string"
-      ? JSON.parse(req.body)
-      : (req.body || {});
+    let body = {};
+    if (typeof req.body === "string") {
+      body = req.body.trim() ? JSON.parse(req.body) : {};
+    } else if (Buffer.isBuffer(req.body)) {
+      const raw = req.body.toString("utf8");
+      body = raw.trim() ? JSON.parse(raw) : {};
+    } else if (req.body && typeof req.body === "object") {
+      body = req.body;
+    }
 
     const incoming = Array.isArray(body.messages) ? body.messages : [];
     const systemMessage = incoming.find(m => m && m.role === "system");
@@ -53,7 +59,6 @@ export default async function handler(req, res) {
       if (parts.length) contents.push({ role, parts });
     }
 
-    // لو مفيش صور جوه messages، شوف body.image أو body.images مرة واحدة بس
     if (totalImagesFound === 0) {
       const extraList = [];
       if (body.image) extraList.push(body.image);
@@ -76,14 +81,22 @@ export default async function handler(req, res) {
       }
     }
 
+    if (!contents.length && typeof body.prompt === "string" && body.prompt.trim()) {
+      contents.push({
+        role: "user",
+        parts: [{ text: body.prompt.trim() }]
+      });
+    }
+
     if (!contents.length) {
       return res.status(400).json({
         reply: "اكتب رسالة أو أرفق صورة أولا."
       });
     }
 
+    const modelName = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const endpoint =
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+      `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
 
     const geminiResponse = await fetch(endpoint, {
       method: "POST",
@@ -98,9 +111,16 @@ export default async function handler(req, res) {
       })
     });
 
-    const result = await geminiResponse.json();
+    const rawText = await geminiResponse.text();
+    let result = {};
+    try {
+      result = rawText ? JSON.parse(rawText) : {};
+    } catch (_) {
+      result = {};
+    }
+
     if (!geminiResponse.ok) {
-      const detail = result?.error?.message || "تعذر الاتصال بنموذج Gemini.";
+      const detail = result?.error?.message || rawText || "تعذر الاتصال بنموذج Gemini.";
       return res.status(geminiResponse.status).json({
         reply: `خطأ من Gemini (${geminiResponse.status}): ${detail}`
       });
