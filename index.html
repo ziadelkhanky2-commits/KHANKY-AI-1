@@ -88,8 +88,9 @@ button{cursor:pointer;color:inherit}
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
-  display:inline-grid !important;
-  place-items:center;
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
   flex-shrink:0;
   overflow:visible;
   opacity:1 !important;
@@ -780,6 +781,7 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:10}
 
+/* الشريط العلوي */
 .topbar{
   position:sticky;
   top:0;
@@ -790,7 +792,8 @@ button.settings-row:hover{background:#ffffff07}
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  background:var(--panel);
+  background:color-mix(in srgb, var(--panel) 94%, transparent);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
 .topbar-start{
@@ -1373,7 +1376,7 @@ button.settings-row:hover{background:#ffffff07}
 </aside>
 
 <section class="main" id="chatMain">
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="topbar-start">
       <div class="brand">
         <button class="two-line-btn" id="twoLineBtn" type="button" title="القائمة" aria-label="القائمة">
