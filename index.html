@@ -117,7 +117,8 @@ html.light-mode body.color-motion-active .mark svg{
 .search-box input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 36px 9px 12px;color:var(--ink);font-size:13px;outline:0}
 html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .search-box input:focus{border-color:var(--brand)}
-.search-ico{position:absolute;inset-inline-end:11px;color:var(--muted);font-size:14px;pointer-events:none}
+.search-ico{position:absolute;inset-inline-end:11px;color:var(--muted);display:inline-flex;align-items:center;pointer-events:none}
+.search-ico svg{width:15px;height:15px}
 
 .nav-group{display:grid;gap:4px}
 .nav-item{border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:11px;font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:space-between;text-align:start;width:100%;transition:background .15s ease, color .15s ease}
@@ -133,10 +134,9 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
   color:var(--muted);
   transition:color .15s ease, transform .2s ease;
 }
-.nav-ico svg{width:18px;height:18px;display:block}
+.nav-ico svg{width:19px;height:19px;display:block}
 .nav-item:hover .nav-ico,.nav-item.active-nav .nav-ico{color:var(--brand);transform:scale(1.06)}
 
-/* فلاتر المحادثات المدمجة */
 .khanky-filter-bar{
   display:flex;
   flex-wrap:wrap;
@@ -174,11 +174,11 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .settings-btn svg{transition:transform .35s ease}
 .settings-btn:hover svg{transform:rotate(65deg)}
 
-/* لوحات المميزات الفرعية */
 .feature-panel{display:none;background:color-mix(in srgb, var(--panel) 92%, transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;gap:12px;flex-direction:column}
 .feature-panel.open{display:flex}
 .feature-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.feature-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.feature-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.feature-title svg{width:18px;height:18px;color:var(--brand);flex-shrink:0}
 .feature-close{border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:8px;padding:3px 9px;font-size:11.5px;font-weight:700}
 .feature-close:hover{color:var(--ink)}
 .feature-sub-label{font-size:12px;font-weight:750;color:var(--muted)}
@@ -188,16 +188,14 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .quick-card strong{font-size:12.5px;color:var(--ink);line-height:1.35}
 .quick-card span{font-size:11px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* عناصر لوحة الطلاب */
 .curr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .curr-field{display:grid;gap:5px}
 .curr-field label{font-size:11.5px;font-weight:700;color:var(--muted)}
 .curr-field select,.curr-field input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:12.5px;outline:0}
 .curr-field select:focus,.curr-field input:focus{border-color:var(--brand)}
 .curr-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.curr-save-btn{border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:750}
+.curr-save-btn{border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:6px}
 
-/* بطاقات ودفاتر التفوق الدراسي داخل قسم الطلاب فقط */
 .khanky-study-showcase{
   width:100%;
   display:grid;
@@ -273,6 +271,9 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
   padding:7px 14px;
   font-size:12.5px;
   font-weight:750;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
 }
 .khanky-nb-list{
   display:grid;
@@ -300,6 +301,9 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
+  display:flex;
+  align-items:center;
+  gap:7px;
 }
 .khanky-nb-del{
   border:0;
@@ -441,6 +445,9 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
   padding:8px 12px;
   font-size:12px;
   font-weight:750;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
 }
 .editor-btn.active-preset{
   border-color:var(--brand);
@@ -470,7 +477,8 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
 .settings-row:last-child{border-bottom:0}
 button.settings-row:hover{background:#ffffff07}
 .settings-row-info{display:flex;align-items:center;gap:12px}
-.settings-row-ico{font-size:18px;width:24px;text-align:center}
+.settings-row-ico{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.settings-row-ico svg{width:19px;height:19px}
 .settings-row-label{font-size:14.5px;font-weight:700;color:var(--ink)}
 .settings-row-sub{font-size:12px;color:var(--muted);margin-top:2px}
 .settings-row-action{color:var(--muted);font-size:14px;font-weight:700}
@@ -763,7 +771,6 @@ html.light-mode body.color-motion-active .avatar svg{
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
 .bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
-/* دمج خلفية رد المساعد لتكون شفافة ومنسقة مع الصفحة */
 .msg.assistant .bubble{
   background:transparent !important;
   border:0 !important;
@@ -812,7 +819,8 @@ html.light-mode body.color-motion-active .avatar svg{
   transition:all .16s ease;
 }
 .plus-tile:hover{border-color:var(--brand);transform:translateY(-1px)}
-.plus-tile-ico{font-size:20px}
+.plus-tile-ico{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.plus-tile-ico svg{width:20px;height:20px}
 .plus-list-row{display:grid;gap:6px}
 .plus-action-item{
   border:1px solid transparent;
@@ -830,7 +838,8 @@ html.light-mode body.color-motion-active .avatar svg{
 }
 .plus-action-item:hover{background:var(--soft);border-color:var(--line)}
 .plus-action-main{display:flex;align-items:center;gap:11px}
-.plus-action-ico{font-size:18px;width:24px;text-align:center;color:var(--brand)}
+.plus-action-ico{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);flex-shrink:0}
+.plus-action-ico svg{width:19px;height:19px}
 .plus-action-title{font-size:13.5px;font-weight:800;color:var(--ink)}
 .plus-action-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 
@@ -957,7 +966,12 @@ html.light-mode body.color-motion-active .avatar svg{
   </div>
 
   <div class="search-box">
-    <span class="search-ico">🔍</span>
+    <span class="search-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <path d="M20 20l-3.6-3.6"></path>
+      </svg>
+    </span>
     <input id="chatSearch" type="search" placeholder="ابحث في المحادثات...">
   </div>
 
@@ -966,9 +980,9 @@ html.light-mode body.color-motion-active .avatar svg{
       <span class="nav-item-main">
         <span class="nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="3" width="7" height="7" rx="1.6"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.6"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.6"></rect>
             <circle cx="17.5" cy="17.5" r="3.5"></circle>
           </svg>
         </span>
@@ -1037,18 +1051,17 @@ html.light-mode body.color-motion-active .avatar svg{
   <div class="history" id="history"></div>
 
   <div class="side-footer">
-    <button class="fab-new-chat" id="newChat" type="button">✎ <span id="lblNewChatBtn">محادثة</span></button>
+    <button class="fab-new-chat" id="newChat" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"></path>
+      </svg>
+      <span id="lblNewChatBtn">محادثة</span>
+    </button>
     <button class="settings-btn" id="settingsBtn" type="button" title="الإعدادات" aria-label="الإعدادات">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" y1="21" x2="4" y2="14"></line>
-        <line x1="4" y1="10" x2="4" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="12"></line>
-        <line x1="12" y1="8" x2="12" y2="3"></line>
-        <line x1="20" y1="21" x2="20" y2="16"></line>
-        <line x1="20" y1="12" x2="20" y2="3"></line>
-        <line x1="1" y1="14" x2="7" y2="14"></line>
-        <line x1="9" y1="8" x2="15" y2="8"></line>
-        <line x1="17" y1="16" x2="23" y2="16"></line>
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
       </svg>
     </button>
   </div>
@@ -1120,7 +1133,7 @@ html.light-mode body.color-motion-active .avatar svg{
 
     <section class="feature-panel" id="featurePanel">
       <div class="feature-head">
-        <div class="feature-title" id="featureTitle">❖ المكتبة</div>
+        <div class="feature-title" id="featureTitle">المكتبة</div>
         <button class="feature-close" id="closeFeaturePanel" type="button">إغلاق</button>
       </div>
       <div id="featureBody"></div>
@@ -1138,22 +1151,44 @@ html.light-mode body.color-motion-active .avatar svg{
     <div class="plus-handle"></div>
     <div class="plus-top-row">
       <button class="plus-tile" id="plusPhotosBtn" type="button">
-        <span class="plus-tile-ico">🖼+</span>
+        <span class="plus-tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <circle cx="9" cy="10" r="1.5"></circle>
+            <path d="M21 16l-5-5L8 19"></path>
+            <path d="M18 3v4M16 5h4"></path>
+          </svg>
+        </span>
         <span id="lblPlusPhotos">الصور</span>
       </button>
       <button class="plus-tile" id="plusCameraBtn" type="button">
-        <span class="plus-tile-ico">📷</span>
+        <span class="plus-tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8h3l1.5-2.5h7L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"></path>
+            <circle cx="12" cy="14" r="3.5"></circle>
+          </svg>
+        </span>
         <span id="lblPlusCamera">الكاميرا</span>
       </button>
       <button class="plus-tile" id="plusFilesBtn" type="button">
-        <span class="plus-tile-ico">📎</span>
+        <span class="plus-tile-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+          </svg>
+        </span>
         <span id="lblPlusFiles">الملفات</span>
       </button>
     </div>
     <div class="plus-list-row">
       <button class="plus-action-item" id="plusEditImgBtn" type="button">
         <span class="plus-action-main">
-          <span class="plus-action-ico">✂️</span>
+          <span class="plus-action-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="2.5"></circle>
+              <circle cx="6" cy="18" r="2.5"></circle>
+              <path d="M8.2 7.8L20 19.5M20 4.5L8.2 16.2"></path>
+            </svg>
+          </span>
           <span>
             <span class="plus-action-title" id="lblPlusEditImg">تعديل الصور</span>
             <span class="plus-action-sub" id="lblPlusEditImgSub">ضبط السطوع والتباين والتشبع والقلب وتدوير وحفظ الصورة</span>
@@ -1162,7 +1197,14 @@ html.light-mode body.color-motion-active .avatar svg{
       </button>
       <button class="plus-action-item" id="plusCreateImgBtn" type="button">
         <span class="plus-action-main">
-          <span class="plus-action-ico">🎨</span>
+          <span class="plus-action-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H12a2 2 0 0 1-2-2v-1.5a2 2 0 0 1 2-2h6a4 4 0 0 0 0-8H12Z"></path>
+              <circle cx="8.5" cy="9.5" r="1"></circle>
+              <circle cx="7.5" cy="13.5" r="1"></circle>
+              <circle cx="11.5" cy="7.5" r="1"></circle>
+            </svg>
+          </span>
           <span>
             <span class="plus-action-title" id="lblPlusCreateImg">طلب رسم / صورة</span>
             <span class="plus-action-sub" id="lblPlusCreateImgSub">إرسال طلب صورة أو وصف مرئي عند الحاجة فقط</span>
@@ -1171,7 +1213,12 @@ html.light-mode body.color-motion-active .avatar svg{
       </button>
       <button class="plus-action-item" id="plusCanvasBtn" type="button">
         <span class="plus-action-main">
-          <span class="plus-action-ico">⊞+</span>
+          <span class="plus-action-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <path d="M12 8v8M8 12h8"></path>
+            </svg>
+          </span>
           <span>
             <span class="plus-action-title" id="lblPlusCanvas">Canvas</span>
             <span class="plus-action-sub" id="lblPlusCanvasSub">الترميز أو الكتابة أو إنشاء الشرائح المنظمة</span>
@@ -1180,7 +1227,12 @@ html.light-mode body.color-motion-active .avatar svg{
       </button>
       <button class="plus-action-item" id="plusGuidedBtn" type="button">
         <span class="plus-action-main">
-          <span class="plus-action-ico">📖</span>
+          <span class="plus-action-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 6.5C9.5 4.8 6.2 4.5 3 5.5v13c3.2-1 6.5-.7 9 1 2.5-1.7 5.8-2 9-1v-13c-3.2-1-6.5-.7-9 1Z"></path>
+              <path d="M12 6.5v13"></path>
+            </svg>
+          </span>
           <span>
             <span class="plus-action-title" id="lblPlusGuided">التعلّم الموجّه</span>
             <span class="plus-action-sub" id="lblPlusGuidedSub">شرح خطوة بخطوة واختبارات حسب المنهج المختار</span>
@@ -1238,7 +1290,12 @@ html.light-mode body.color-motion-active .avatar svg{
       <div class="settings-card">
         <div class="settings-row">
           <div class="settings-row-info">
-            <span class="settings-row-ico">🌐</span>
+            <span class="settings-row-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+            </span>
             <div>
               <div class="settings-row-label" id="lblLangRow">اللغة</div>
               <div class="settings-row-sub" id="currentLangSub">العربية (مصر) — ar-EG</div>
@@ -1249,7 +1306,11 @@ html.light-mode body.color-motion-active .avatar svg{
 
         <button class="settings-row" id="toggleColorsAccordion" type="button" aria-expanded="false">
           <div class="settings-row-info">
-            <span class="settings-row-ico">🎨</span>
+            <span class="settings-row-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H12a2 2 0 0 1-2-2v-1.5a2 2 0 0 1 2-2h6a4 4 0 0 0 0-8H12Z"></path>
+              </svg>
+            </span>
             <div>
               <div class="settings-row-label" id="lblColorsRow">الأوضاع والألوان</div>
               <div class="settings-row-sub" id="currentThemeSub">الوضع الليلي • النيلي الليلي</div>
@@ -1268,9 +1329,9 @@ html.light-mode body.color-motion-active .avatar svg{
           </div>
           <div class="feature-sub-label" id="lblModesSub">الأوضاع</div>
           <div class="mode-pills" id="settingsModePills">
-            <button class="mode-pill" data-mode="night" type="button" id="pillModeNight">🌙 الليلي</button>
-            <button class="mode-pill" data-mode="day" type="button" id="pillModeDay">☀️ النهار</button>
-            <button class="mode-pill" data-mode="purple" type="button" id="pillModePurple">💜 البنفسجي</button>
+            <button class="mode-pill" data-mode="night" type="button" id="pillModeNight">الليلي</button>
+            <button class="mode-pill" data-mode="day" type="button" id="pillModeDay">النهار</button>
+            <button class="mode-pill" data-mode="purple" type="button" id="pillModePurple">البنفسجي</button>
           </div>
           <div class="feature-sub-label" id="lblGradientsSub">التدرجات والألوان</div>
           <div class="theme-swatches" id="settingsThemeSwatches"></div>
@@ -1285,7 +1346,13 @@ html.light-mode body.color-motion-active .avatar svg{
       <div class="settings-card">
         <div class="settings-row">
           <div class="settings-row-info">
-            <span class="settings-row-ico">🎙</span>
+            <span class="settings-row-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+                <path d="M12 19v3M8 22h8"></path>
+              </svg>
+            </span>
             <div>
               <div class="settings-row-label" id="lblVoiceLangRow">لغة الصوت والإملاء</div>
               <div class="settings-row-sub" id="lblVoiceLangSub">تتبع اللغة المختارة أعلاه وتحدّث لغة واجهة الموقع</div>
@@ -1295,7 +1362,12 @@ html.light-mode body.color-motion-active .avatar svg{
         </div>
         <button class="settings-row" id="settingsNewChat" type="button">
           <div class="settings-row-info">
-            <span class="settings-row-ico">✎</span>
+            <span class="settings-row-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"></path>
+              </svg>
+            </span>
             <div>
               <div class="settings-row-label" id="lblSettingsNewChat">محادثة جديدة</div>
               <div class="settings-row-sub" id="lblSettingsNewChatSub">بدء جلسة محادثة جديدة الآن</div>
@@ -1311,7 +1383,11 @@ html.light-mode body.color-motion-active .avatar svg{
       <div class="settings-card">
         <button class="settings-row" id="clearAllChats" type="button">
           <div class="settings-row-info">
-            <span class="settings-row-ico">🗑</span>
+            <span class="settings-row-ico danger-text" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path>
+              </svg>
+            </span>
             <div>
               <div class="settings-row-label danger-text" id="lblClearAllChats">مسح كل المحادثات</div>
               <div class="settings-row-sub" id="lblClearAllChatsSub">حذف جميع المحادثات المحفوظة من المتصفح</div>
@@ -1328,7 +1404,14 @@ html.light-mode body.color-motion-active .avatar svg{
 <div class="img-editor-modal" id="imgEditorModal" role="dialog" aria-label="أداة تعديل الصور">
   <div class="img-editor-card">
     <div class="feature-head" style="padding-bottom:8px;border-bottom:1px solid var(--line)">
-      <div class="feature-title">✂️ أداة تعديل الصور</div>
+      <div class="feature-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="2.5"></circle>
+          <circle cx="6" cy="18" r="2.5"></circle>
+          <path d="M8.2 7.8L20 19.5M20 4.5L8.2 16.2"></path>
+        </svg>
+        <span>أداة تعديل الصور</span>
+      </div>
       <button class="feature-close" id="closeImgEditor" type="button">إغلاق</button>
     </div>
     <div class="img-editor-preview-wrap">
@@ -1349,14 +1432,14 @@ html.light-mode body.color-motion-active .avatar svg{
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:6px">
-      <button class="editor-btn" id="edRotateBtn" type="button">↻ تدوير 90°</button>
-      <button class="editor-btn" id="edFlipBtn" type="button">↔ قلب أفقي</button>
+      <button class="editor-btn" id="edRotateBtn" type="button">تدوير 90°</button>
+      <button class="editor-btn" id="edFlipBtn" type="button">قلب أفقي</button>
       <button class="editor-btn" id="edGrayBtn" type="button">أبيض وأسود</button>
       <button class="editor-btn" id="edWarmBtn" type="button">دافئ</button>
       <button class="editor-btn" id="edResetBtn" type="button">إعادة ضبط</button>
     </div>
     <div class="img-editor-actions">
-      <button class="editor-btn" id="edDownloadBtn" type="button">⬇ تحميل الصورة</button>
+      <button class="editor-btn" id="edDownloadBtn" type="button">تحميل الصورة</button>
       <button class="editor-btn primary" id="edAttachBtn" type="button">إرفاق بالمحادثة</button>
     </div>
   </div>
@@ -1365,7 +1448,13 @@ html.light-mode body.color-motion-active .avatar svg{
 <div class="khanky-nb-modal" id="khankyAddonNbModal" role="dialog" aria-label="دفتر ملاحظات">
   <div class="khanky-nb-card">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <strong>📓 دفتر ملاحظات</strong>
+      <strong style="display:inline-flex;align-items:center;gap:7px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path>
+          <path d="M8 9h8M8 13h8M8 17h5"></path>
+        </svg>
+        <span>دفتر ملاحظات</span>
+      </strong>
       <button class="khanky-nb-btn-sm" id="khankyNbCloseBtn" type="button">إغلاق</button>
     </div>
     <input id="khankyNbTitle" type="text" placeholder="عنوان الدفتر (مثال: إعداد دفتر دراسي)">
@@ -1502,9 +1591,9 @@ const UI_TRANSLATIONS = {
     motionOn: "مفعّلة",
     motionOff: "متوقفة",
     modesSub: "الأوضاع",
-    modeNight: "🌙 الليلي",
-    modeDay: "☀️ النهار",
-    modePurple: "💜 البنفسجي",
+    modeNight: "الليلي",
+    modeDay: "النهار",
+    modePurple: "البنفسجي",
     gradientsSub: "التدرجات والألوان",
     logoColorsSub: "لون الشعار",
     groupAssistantVoice: "المساعد والصوت",
@@ -1561,9 +1650,9 @@ const UI_TRANSLATIONS = {
     motionOn: "On",
     motionOff: "Off",
     modesSub: "Modes",
-    modeNight: "🌙 Night",
-    modeDay: "☀️ Day",
-    modePurple: "💜 Purple",
+    modeNight: "Night",
+    modeDay: "Day",
+    modePurple: "Purple",
     gradientsSub: "Gradients & Themes",
     logoColorsSub: "Logo Color",
     groupAssistantVoice: "Assistant & Voice",
@@ -1962,7 +2051,7 @@ function renderNotebooksList() {
     row.className = "khanky-nb-row";
     const openBtn = document.createElement("button");
     openBtn.type = "button";
-    openBtn.textContent = "📓 " + nb.title;
+    openBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M8 9h8M8 13h6"></path></svg><span>${escapeHTML(nb.title)}</span>`;
     openBtn.onclick = () => openNotebookModal(nb);
 
     const delBtn = document.createElement("button");
@@ -2622,21 +2711,21 @@ function openFeaturePanel(type) {
   panel.classList.add("open");
 
   if (type === "library") {
-    setActiveNav("#navLibrary"); title.textContent = "❖ المكتبة";
+    setActiveNav("#navLibrary"); title.textContent = "المكتبة";
     const totalMsgs = chats.reduce((acc, c) => acc + (c.messages?.length || 0), 0);
     body.innerHTML = `<div class="quick-cards"><div class="quick-card"><strong>المحادثات</strong><span>${chats.length}</span></div><div class="quick-card"><strong>الرسائل</strong><span>${totalMsgs}</span></div><button class="quick-card" id="libSearchJump" type="button"><strong>بحث سريع</strong><span>ابحث في السجل</span></button></div>`;
     $("#libSearchJump").onclick = () => { setDrawerOpen(true); setTimeout(() => $("#chatSearch").focus(), 200); };
   } else if (type === "photos") {
-    setActiveNav("#navPhotos"); title.textContent = "🖼 الصور";
-    body.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="curr-save-btn" id="openEditorFromPhotos" type="button">✂️ تعديل صورة</button><button class="editor-btn" id="pickPhotoFromPanel" type="button">🖼 اختيار صورة جديدة</button></div>`;
+    setActiveNav("#navPhotos"); title.textContent = "الصور";
+    body.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="curr-save-btn" id="openEditorFromPhotos" type="button">تعديل صورة</button><button class="editor-btn" id="pickPhotoFromPanel" type="button">اختيار صورة جديدة</button></div>`;
     $("#openEditorFromPhotos").onclick = () => openImageEditor();
     $("#pickPhotoFromPanel").onclick = () => $("#fileInput").click();
   } else if (type === "scheduled") {
-    setActiveNav("#navScheduled"); title.textContent = "🕒 الطلبات المُجدوَلة";
+    setActiveNav("#navScheduled"); title.textContent = "الطلبات المُجدوَلة";
     body.innerHTML = `<div class="quick-cards"><button class="quick-card" data-p="لخّص لي هذا الموضوع في نقاط واضحة: " type="button"><strong>ملخص سريع</strong><span>لخّص أهم النقاط</span></button><button class="quick-card" data-p="راجع النص التالي وحسّن صياغته: " type="button"><strong>تحسين نص</strong><span>صحّح وحسّن</span></button><button class="quick-card" data-p="اعمل لي خطة خطوة بخطوة لتحقيق: " type="button"><strong>خطة عمل</strong><span>خطوات عملية</span></button></div>`;
     body.querySelectorAll(".quick-card").forEach(btn => { btn.onclick = () => usePromptTemplate(btn.getAttribute("data-p") || ""); });
   } else if (type === "students") {
-    setActiveNav("#navStudents"); title.textContent = "🎓 الطلاب";
+    setActiveNav("#navStudents"); title.textContent = "الطلاب";
     body.innerHTML = `
       <div class="curr-grid">
         <div class="curr-field"><label for="currSelect">المنهج</label><select id="currSelect"><option value="">اختر المنهج...</option>${CURRICULA_OPTIONS.map(opt => `<option value="${escapeHTML(opt)}" ${studyPrefs.curriculum === opt ? "selected" : ""}>${escapeHTML(opt)}</option>`).join("")}</select></div>
@@ -2690,7 +2779,7 @@ function openFeaturePanel(type) {
     };
     $("#khankyAddonHeroNbBtn").onclick = () => openNotebookModal();
   } else if (type === "customize") {
-    setActiveNav("#navCustomize"); title.textContent = "◎ تخصيص";
+    setActiveNav("#navCustomize"); title.textContent = "تخصيص";
     body.innerHTML = `<div class="custom-row"><label for="prefPersona">أسلوب الرد</label><input id="prefPersona" type="text" value="${escapeHTML(customPrefs.persona)}"></div><div class="custom-row"><label for="prefExtra">تعليمات إضافية</label><textarea id="prefExtra" rows="2">${escapeHTML(customPrefs.extraPrompt)}</textarea></div><button class="save-pref-btn" id="saveCustomBtn" type="button">حفظ</button>`;
     $("#saveCustomBtn").onclick = () => {
       customPrefs = { persona: ($("#prefPersona")?.value || "").trim(), extraPrompt: ($("#prefExtra")?.value || "").trim() };
@@ -2881,10 +2970,10 @@ function renderChips() {
   selectedFiles.forEach((f, i) => {
     const chip = document.createElement("span"); chip.className = "file-chip";
     if (selectedData[i]) { const im = document.createElement("img"); im.src = selectedData[i]; chip.appendChild(im); }
-    const tx = document.createElement("span"); tx.textContent = "📎 " + f.name; chip.appendChild(tx);
+    const tx = document.createElement("span"); tx.textContent = f.name; chip.appendChild(tx);
     if (selectedData[i]) {
-      const ed = document.createElement("button"); ed.textContent = "✂️"; ed.type = "button";
-      ed.style.cssText = "background:none;border:0;color:var(--bubble-ink);cursor:pointer;padding:0 2px";
+      const ed = document.createElement("button"); ed.textContent = "تعديل"; ed.type = "button";
+      ed.style.cssText = "background:none;border:0;color:var(--brand);font-weight:750;cursor:pointer;padding:0 2px";
       ed.onclick = () => openImageEditor(selectedData[i]);
       chip.appendChild(ed);
     }
@@ -2924,7 +3013,7 @@ $("#chatForm").addEventListener("submit", async e => {
   const compressedImgs = [];
   for (const src of imgDatas) { const comp = await compressImage(src); if (comp) compressedImgs.push(comp); }
 
-  const displayText = text || ("📎 " + files.map(f => f.name).join("، "));
+  const displayText = text || files.map(f => f.name).join("، ");
   c.messages.push({ role: "user", content: displayText, imgs: compressedImgs });
   if (c.messages.length === 1) c.title = displayText.slice(0, 36);
   saveToStorage();
