@@ -19,6 +19,7 @@
   --bubble-ink:#ffffff;
   --bar-glass:rgba(16, 20, 34, 0.58);
   --bar-border:rgba(255, 255, 255, 0.10);
+  --topbar-grad:linear-gradient(180deg, rgba(var(--glow-rgb), 0.24) 0%, color-mix(in srgb, var(--panel) 84%, transparent) 100%);
   --logo-hi:#f8fafc;
   --logo-mid:#94a3b8;
   --logo-lo:#1e293b;
@@ -33,6 +34,7 @@ html.light-mode{
   --bubble-ink:#141824;
   --bar-glass:rgba(255, 255, 255, 0.68);
   --bar-border:rgba(20, 24, 36, 0.10);
+  --topbar-grad:linear-gradient(180deg, rgba(var(--glow-rgb), 0.14) 0%, color-mix(in srgb, var(--panel) 88%, transparent) 100%);
 }
 *{box-sizing:border-box}
 body{
@@ -94,15 +96,14 @@ button{cursor:pointer;color:inherit}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  overflow:hidden;
+  overflow:visible;
   flex-shrink:0;
 }
-.mark img, .mark svg{
+.mark svg{
   width:100%;
   height:100%;
-  object-fit:cover;
-  border-radius:50%;
   display:block;
+  overflow:visible;
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -746,21 +747,24 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:10}
 
-/* شريط علوي شفاف ناعم ومباشر بدون حواف أو صناديق */
+/* شريط علوي زجاجي متدرج منسجم مع ألوان الوضع والتوهج */
 .topbar{
   min-height:64px;
-  border:0;
-  box-shadow:none;
+  border-bottom:1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  box-shadow:0 8px 26px rgba(0, 0, 0, 0.14);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
   padding:12px 18px;
-  background:transparent;
-  background-image:none;
+  background-color:color-mix(in srgb, var(--panel) 78%, transparent);
+  background-image:var(--topbar-grad);
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
   position:sticky;
   top:0;
   z-index:30;
+  transition:background-color .35s ease, background-image .35s ease, border-color .35s ease;
 }
 .topbar-start{
   display:flex;
@@ -897,23 +901,22 @@ button.settings-row:hover{background:#ffffff07}
 }
 .welcome-hero.hidden{display:none}
 .hero-logo-ring{
-  width:116px;
-  height:116px;
+  width:124px;
+  height:124px;
   border-radius:50%;
   background:transparent;
   border:0;
   box-shadow:none;
   display:grid;
   place-items:center;
-  overflow:hidden;
+  overflow:visible;
   animation:heroFloat 5.5s ease-in-out infinite;
 }
-.hero-logo-ring img, .hero-logo-ring svg{
+.hero-logo-ring svg{
   width:100%;
   height:100%;
-  object-fit:cover;
-  border-radius:50%;
   display:block;
+  overflow:visible;
 }
 
 @keyframes heroFloat{
@@ -941,19 +944,18 @@ button.settings-row:hover{background:#ffffff07}
   display:grid;
   place-items:center;
   font-weight:850;
-  overflow:hidden;
+  overflow:visible;
 }
 .msg.user .avatar{
   background:var(--soft);
   color:var(--ink);
   font-size:12px;
 }
-.avatar img, .avatar svg{
+.avatar svg{
   width:100%;
   height:100%;
-  object-fit:cover;
-  border-radius:50%;
   display:block;
+  overflow:visible;
 }
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
@@ -1154,7 +1156,7 @@ button.settings-row:hover{background:#ffffff07}
   .mode-picker-btn{padding:5px 6px;font-size:12px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.topbar-more-btn{width:32px;height:32px}
-  .hero-logo-ring{width:104px;height:104px}
+  .hero-logo-ring{width:112px;height:112px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 16px}
   .composer{padding:6px 8px;gap:5px;border-radius:26px}
@@ -1631,7 +1633,7 @@ button.settings-row:hover{background:#ffffff07}
           <div class="motion-toggle-box">
             <div>
               <div class="motion-toggle-title" id="lblMotionTitle">ميزة تحريك الألوان</div>
-              <div class="motion-toggle-sub" id="lblMotionSub">الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة</div>
+              <div class="motion-toggle-sub" id="lblMotionSub">الشعار ينسجم مع ألوان التدرج تلقائيًا ويبدّل ظلاله عند تفعيل هذه الميزة</div>
             </div>
             <button class="motion-switch-btn" id="settingsMotionSwitchBtn" type="button">متوقفة</button>
           </div>
@@ -1916,7 +1918,7 @@ const UI_TRANSLATIONS = {
     langRow: "اللغة",
     colorsRow: "الأوضاع والألوان",
     motionTitle: "ميزة تحريك الألوان",
-    motionSub: "الشعار أبيض وأسود ثابت افتراضيًا، ويغيّر لونه عند تفعيل هذه الميزة",
+    motionSub: "الشعار ينسجم مع ألوان التدرج تلقائيًا ويبدّل ظلاله عند تفعيل هذه الميزة",
     motionOn: "مفعّلة",
     motionOff: "متوقفة",
     modesSub: "الأوضاع",
@@ -1993,7 +1995,7 @@ const UI_TRANSLATIONS = {
     langRow: "Language",
     colorsRow: "Modes & Colors",
     motionTitle: "Color Motion",
-    motionSub: "Logo stays black & white by default and shifts colors when enabled",
+    motionSub: "Logo blends with your gradient theme and shifts shades when enabled",
     motionOn: "On",
     motionOff: "Off",
     modesSub: "Modes",
@@ -2070,7 +2072,7 @@ const UI_TRANSLATIONS = {
     langRow: "Langue",
     colorsRow: "Modes et couleurs",
     motionTitle: "Mouvement des couleurs",
-    motionSub: "Le logo reste en noir et blanc par défaut et change de teinte si activé",
+    motionSub: "Le logo s’harmonise avec le thème et change de teinte si activé",
     motionOn: "Activé",
     motionOff: "Désactivé",
     modesSub: "Modes",
@@ -2147,7 +2149,7 @@ const UI_TRANSLATIONS = {
     langRow: "Idioma",
     colorsRow: "Modos y colores",
     motionTitle: "Movimiento de color",
-    motionSub: "El logotipo es blanco y negro por defecto y cambia al activarlo",
+    motionSub: "El logotipo combina con el tema y cambia al activarlo",
     motionOn: "Activado",
     motionOff: "Desactivado",
     modesSub: "Modos",
@@ -2224,7 +2226,7 @@ const UI_TRANSLATIONS = {
     langRow: "Sprache",
     colorsRow: "Modi & Farben",
     motionTitle: "Farbbewegung",
-    motionSub: "Logo ist standardmäßig schwarz-weiß und wechselt Farben bei Aktivierung",
+    motionSub: "Logo passt sich dem Farbverlauf an und wechselt bei Aktivierung",
     motionOn: "An",
     motionOff: "Aus",
     modesSub: "Modi",
@@ -2301,7 +2303,7 @@ const UI_TRANSLATIONS = {
     langRow: "Dil",
     colorsRow: "Modlar ve Renkler",
     motionTitle: "Renk Hareketi",
-    motionSub: "Logo varsayılan olarak siyah-beyazdır, etkinleştirilince renk değiştirir",
+    motionSub: "Logo temayla uyumlu çalışır, etkinleştirilince renk değiştirir",
     motionOn: "Açık",
     motionOff: "Kapalı",
     modesSub: "Modlar",
@@ -2378,7 +2380,7 @@ const UI_TRANSLATIONS = {
     langRow: "Язык",
     colorsRow: "Режимы и цвета",
     motionTitle: "Движение цвета",
-    motionSub: "Логотип по умолчанию чёрно-белый и меняет цвет при включении",
+    motionSub: "Логотип гармонирует с градиентом и меняет оттенки при включении",
     motionOn: "Вкл",
     motionOff: "Выкл",
     modesSub: "Режимы",
@@ -2430,13 +2432,13 @@ const COLOR_THEMES = {
 };
 
 const LOGO_COLOR_PRESETS = {
-  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#cbd5e1", lo: "#475569", hue: 0 },
-  silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#ffffff", mid: "#cbd5e1", lo: "#475569", hue: 0 },
-  violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95", hue: 255 },
-  cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985", hue: 195 },
-  emerald: { label: "زمردي", labelEn: "Emerald", dot: "#34d399", hi: "#d1fae5", mid: "#10b981", lo: "#065f46", hue: 150 },
-  rose: { label: "وردي", labelEn: "Rose", dot: "#f472b6", hi: "#fce7f3", mid: "#ec4899", lo: "#831843", hue: 330 },
-  amber: { label: "كهرماني", labelEn: "Amber", dot: "#fbbf24", hi: "#fef3c7", mid: "#f59e0b", lo: "#78350f", hue: 38 }
+  auto: { label: "متناسق مع التدرج", labelEn: "Theme Matched", dot: "#8586ff", hue: 0 },
+  silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hue: 0 },
+  violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hue: 255 },
+  cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hue: 195 },
+  emerald: { label: "زمردي", labelEn: "Emerald", dot: "#34d399", hue: 150 },
+  rose: { label: "وردي", labelEn: "Rose", dot: "#f472b6", hue: 330 },
+  amber: { label: "كهرماني", labelEn: "Amber", dot: "#fbbf24", hue: 38 }
 };
 
 const $ = s => document.querySelector(s);
@@ -2537,49 +2539,101 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-function createBrandMarkElement() {
-  const img = document.createElement("img");
-  img.src = LOGO_REPO_URL;
-  img.alt = "KHANKY AI";
-  img.loading = "eager";
+function getLogoPalette() {
+  const th = COLOR_THEMES[currentThemeKey] || COLOR_THEMES.gemini_blue;
+  const isLight = currentModeKey === "day";
 
-  if (colorMotionEnabled && currentLogoColorKey !== "auto") {
-    const preset = LOGO_COLOR_PRESETS[currentLogoColorKey];
-    if (preset && preset.hue > 0) {
-      img.style.filter = `hue-rotate(${preset.hue}deg) saturate(1.25)`;
-    }
-  } else {
-    img.style.filter = "grayscale(100%) contrast(1.06)";
+  if (currentLogoColorKey === "silver") {
+    return {
+      hi: "#ffffff",
+      mid: isLight ? "#64748b" : "#cbd5e1",
+      lo: isLight ? "#334155" : "#475569",
+      core: isLight ? "#475569" : "#f8fafc",
+      hue: 0
+    };
   }
 
-  img.onerror = function () {
-    if (img.dataset.fallbackApplied) return;
-    img.dataset.fallbackApplied = "1";
-    const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("viewBox", "0 0 200 200");
-    const g = document.createElementNS(svgNS, "g");
-    g.setAttribute("transform", "translate(100, 100)");
-    const shades = ["#f8fafc", "#cbd5e1", "#64748b", "#cbd5e1"];
-    const dPath = "M 0 -76 C 42 -76, 76 -42, 76 0 C 76 24, 52 34, 38 20 C 24 6, 28 -18, 12 -32 C -2 -46, -26 -30, -26 -48 C -26 -64, -14 -76, 0 -76 Z";
-    for (let i = 0; i < 4; i++) {
-      const p = document.createElementNS(svgNS, "path");
-      p.setAttribute("d", dPath);
-      p.setAttribute("fill", shades[i]);
-      if (i > 0) p.setAttribute("transform", `rotate(${i * 90})`);
-      g.append(p);
-    }
-    const core = document.createElementNS(svgNS, "circle");
-    core.setAttribute("cx", "0");
-    core.setAttribute("cy", "0");
-    core.setAttribute("r", "12");
-    core.setAttribute("fill", "#f8fafc");
-    g.append(core);
-    svg.append(g);
-    img.replaceWith(svg);
-  };
+  if (currentLogoColorKey !== "auto") {
+    const preset = LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.auto;
+    return {
+      hi: isLight ? "#1e293b" : "#f8fafc",
+      mid: th.brand,
+      lo: `rgba(${th.rgb}, ${isLight ? "0.78" : "0.65"})`,
+      core: isLight ? th.brand : "#f8fafc",
+      hue: preset.hue || 0
+    };
+  }
 
-  return img;
+  return {
+    hi: isLight ? "#0f172a" : "#ffffff",
+    mid: th.brand,
+    lo: `rgba(${th.rgb}, ${isLight ? "0.76" : "0.62"})`,
+    core: isLight ? th.brand : "#f8fafc",
+    hue: 0
+  };
+}
+
+function createBrandMarkElement() {
+  const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
+  const pal = getLogoPalette();
+  const gid = "khankySwirlGrad_" + uid();
+
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 200 200");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "KHANKY AI");
+  if (pal.hue > 0) {
+    svg.style.filter = `hue-rotate(${pal.hue}deg) saturate(1.22)`;
+  }
+
+  const defs = document.createElementNS(svgNS, "defs");
+  const grad = document.createElementNS(svgNS, "linearGradient");
+  grad.setAttribute("id", gid);
+  grad.setAttribute("x1", "18%");
+  grad.setAttribute("y1", "12%");
+  grad.setAttribute("x2", "85%");
+  grad.setAttribute("y2", "88%");
+
+  const s1 = document.createElementNS(svgNS, "stop");
+  s1.setAttribute("offset", "0%");
+  s1.setAttribute("stop-color", pal.hi);
+
+  const s2 = document.createElementNS(svgNS, "stop");
+  s2.setAttribute("offset", "52%");
+  s2.setAttribute("stop-color", pal.mid);
+
+  const s3 = document.createElementNS(svgNS, "stop");
+  s3.setAttribute("offset", "100%");
+  s3.setAttribute("stop-color", pal.lo);
+
+  grad.append(s1, s2, s3);
+  defs.append(grad);
+  svg.append(defs);
+
+  const g = document.createElementNS(svgNS, "g");
+  g.setAttribute("transform", "translate(100, 100)");
+
+  const dPath = "M 0 -80 C 44 -80, 80 -44, 80 0 C 80 25, 55 36, 40 21 C 25 6, 30 -19, 13 -34 C -2 -48, -28 -32, -28 -50 C -28 -67, -15 -80, 0 -80 Z";
+  const opacities = ["1", "0.86", "0.72", "0.86"];
+
+  for (let i = 0; i < 4; i++) {
+    const p = document.createElementNS(svgNS, "path");
+    p.setAttribute("d", dPath);
+    p.setAttribute("fill", `url(#${gid})`);
+    p.setAttribute("fill-opacity", opacities[i]);
+    if (i > 0) p.setAttribute("transform", `rotate(${i * 90})`);
+    g.append(p);
+  }
+
+  const core = document.createElementNS(svgNS, "circle");
+  core.setAttribute("cx", "0");
+  core.setAttribute("cy", "0");
+  core.setAttribute("r", "12");
+  core.setAttribute("fill", pal.core);
+  g.append(core);
+
+  svg.append(g);
+  return svg;
 }
 
 function hydrateLogoSlots() {
