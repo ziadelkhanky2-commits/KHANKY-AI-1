@@ -75,8 +75,8 @@ button{cursor:pointer;color:inherit}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
 .mark{
-  width:36px;
-  height:36px;
+  width:34px;
+  height:34px;
   border-radius:0;
   background:transparent !important;
   border:0 !important;
@@ -87,28 +87,13 @@ button{cursor:pointer;color:inherit}
   flex-shrink:0;
   transition:filter .35s ease, transform .25s ease;
 }
-.mark img,.mark svg{
-  width:34px;
-  height:34px;
+.mark canvas{
+  width:32px;
+  height:32px;
   display:block;
-  object-fit:contain;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
-  filter:grayscale(1) contrast(1.32) brightness(1.05);
-  transition:filter .45s ease, transform .25s ease;
-}
-html.light-mode .mark img,
-html.light-mode .mark svg{
-  filter:grayscale(1) contrast(1.38);
-}
-body.color-motion-active .mark img,
-body.color-motion-active .mark svg{
-  filter:grayscale(0) contrast(1.18) saturate(1.16) drop-shadow(0 0 10px rgba(var(--glow-rgb), 0.65)) hue-rotate(var(--motion-hue, 0deg));
-}
-html.light-mode body.color-motion-active .mark img,
-html.light-mode body.color-motion-active .mark svg{
-  filter:grayscale(0) contrast(1.22) saturate(1.16) drop-shadow(0 0 8px rgba(var(--glow-rgb), 0.45)) hue-rotate(var(--motion-hue, 0deg));
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -137,6 +122,63 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .nav-ico svg{width:19px;height:19px;display:block}
 .nav-item:hover .nav-ico,.nav-item.active-nav .nav-ico{color:var(--brand);transform:scale(1.06)}
 
+.side-nb-section{
+  display:grid;
+  gap:6px;
+  padding-top:4px;
+  border-top:1px solid var(--line);
+}
+.side-nb-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:750;
+  color:var(--muted);
+  padding:2px 4px;
+}
+.side-nb-add{
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12.5px;
+  font-weight:700;
+  padding:5px 8px;
+  border-radius:9px;
+  text-align:start;
+}
+.side-nb-add:hover{background:var(--soft);color:var(--brand)}
+.side-nb-items{
+  display:grid;
+  gap:4px;
+  max-height:110px;
+  overflow:auto;
+}
+.side-nb-chip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:5px 8px;
+  font-size:12px;
+}
+.side-nb-chip button:first-child{
+  flex:1;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  text-align:start;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
 .khanky-filter-bar{
   display:flex;
   flex-wrap:wrap;
@@ -159,7 +201,7 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 }
 
 .section-label{font-size:12px;font-weight:750;color:var(--muted);padding:4px 6px 0;display:flex;align-items:center;justify-content:space-between}
-.history{display:grid;gap:5px;overflow:auto;max-height:26vh;padding-inline-end:2px}
+.history{display:grid;gap:5px;overflow:auto;max-height:24vh;padding-inline-end:2px}
 .history-item{display:flex;gap:5px}
 .history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:start;padding:8px 10px;border-radius:10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .history-item.active button:first-child{background:var(--soft);color:var(--brand);font-weight:700}
@@ -664,8 +706,8 @@ button.settings-row:hover{background:#ffffff07}
 }
 .welcome-hero.hidden{display:none}
 .hero-logo-ring{
-  width:192px;
-  height:192px;
+  width:184px;
+  height:184px;
   border-radius:0;
   background:transparent !important;
   border:0 !important;
@@ -675,29 +717,13 @@ button.settings-row:hover{background:#ffffff07}
   overflow:visible;
   animation:heroFloat 5.5s ease-in-out infinite;
 }
-.hero-logo-ring img,.hero-logo-ring svg{
-  width:176px;
-  height:176px;
+.hero-logo-ring canvas{
+  width:172px;
+  height:172px;
   display:block;
-  object-fit:contain;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
-  border-radius:0 !important;
-  filter:grayscale(1) contrast(1.34) brightness(1.06);
-  transition:filter .45s ease;
-}
-html.light-mode .hero-logo-ring img,
-html.light-mode .hero-logo-ring svg{
-  filter:grayscale(1) contrast(1.4);
-}
-body.color-motion-active .hero-logo-ring img,
-body.color-motion-active .hero-logo-ring svg{
-  filter:grayscale(0) contrast(1.18) saturate(1.16) drop-shadow(0 12px 30px rgba(var(--glow-rgb), 0.5)) hue-rotate(var(--motion-hue, 0deg));
-}
-html.light-mode body.color-motion-active .hero-logo-ring img,
-html.light-mode body.color-motion-active .hero-logo-ring svg{
-  filter:grayscale(0) contrast(1.22) saturate(1.16) drop-shadow(0 10px 24px rgba(var(--glow-rgb), 0.35)) hue-rotate(var(--motion-hue, 0deg));
 }
 
 @keyframes heroFloat{
@@ -714,9 +740,9 @@ html.light-mode body.color-motion-active .hero-logo-ring svg{
 
 .messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}
 .avatar{
-  width:36px;
-  height:36px;
-  flex:0 0 36px;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
   border-radius:0;
   background:transparent !important;
   border:0 !important;
@@ -742,31 +768,14 @@ html.light-mode body.color-motion-active .hero-logo-ring svg{
   height:100%;
   object-fit:cover;
   border-radius:50% !important;
-  filter:none !important;
 }
-.avatar img,.avatar svg{
-  width:34px;
-  height:34px;
+.avatar canvas{
+  width:32px;
+  height:32px;
   display:block;
-  object-fit:contain;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
-  border-radius:0 !important;
-  filter:grayscale(1) contrast(1.34) brightness(1.06);
-  transition:filter .45s ease;
-}
-html.light-mode .avatar img,
-html.light-mode .avatar svg{
-  filter:grayscale(1) contrast(1.4);
-}
-body.color-motion-active .avatar img,
-body.color-motion-active .avatar svg{
-  filter:grayscale(0) contrast(1.18) saturate(1.16) hue-rotate(var(--motion-hue, 0deg));
-}
-html.light-mode body.color-motion-active .avatar img,
-html.light-mode body.color-motion-active .avatar svg{
-  filter:grayscale(0) contrast(1.22) saturate(1.16) hue-rotate(var(--motion-hue, 0deg));
 }
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
@@ -781,6 +790,28 @@ html.light-mode body.color-motion-active .avatar svg{
 }
 .msg img.chat-attached-img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
+
+/* تحريك النقاط الثلاث عند التفكير */
+.thinking-dots{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 2px;
+}
+.thinking-dots span{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--brand);
+  display:inline-block;
+  animation:thinkingBounce 1.15s ease-in-out infinite;
+}
+.thinking-dots span:nth-child(2){animation-delay:.18s}
+.thinking-dots span:nth-child(3){animation-delay:.36s}
+@keyframes thinkingBounce{
+  0%,80%,100%{transform:translateY(0) scale(.85);opacity:.45}
+  40%{transform:translateY(-6px) scale(1.1);opacity:1}
+}
 
 /* قائمة الزر (+) المنبثقة */
 .plus-backdrop{display:none;position:fixed;inset:0;background:rgba(4,6,12,.52);z-index:34}
@@ -895,12 +926,12 @@ html.light-mode body.color-motion-active .avatar svg{
   .topbar{padding:8px 8px;gap:5px}
   .brand{font-size:15px;gap:5px}
   .mark{width:30px;height:30px}
-  .mark img,.mark svg{width:28px;height:28px}
+  .mark canvas{width:28px;height:28px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
   .hero-logo-ring{width:158px;height:158px}
-  .hero-logo-ring img,.hero-logo-ring svg{width:150px;height:150px}
+  .hero-logo-ring canvas{width:148px;height:148px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
@@ -1034,6 +1065,20 @@ html.light-mode body.color-motion-active .avatar svg{
         <span id="lblNavCustomize">تخصيص</span>
       </span>
     </button>
+  </div>
+
+  <div class="side-nb-section">
+    <div class="side-nb-head">
+      <span>دفاتر الملاحظات</span>
+      <span id="sideNbCount">0</span>
+    </div>
+    <button class="side-nb-add" id="sideNewNbBtn" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"></path>
+      </svg>
+      <span>دفتر ملاحظات جديد</span>
+    </button>
+    <div class="side-nb-items" id="sideNbList"></div>
   </div>
 
   <div class="khanky-filter-bar" id="khankyAddonFilterBar">
@@ -1207,7 +1252,7 @@ html.light-mode body.color-motion-active .avatar svg{
           </span>
           <span>
             <span class="plus-action-title" id="lblPlusCreateImg">طلب رسم / صورة</span>
-            <span class="plus-action-sub" id="lblPlusCreateImgSub">إرسال طلب صورة أو وصف مرئي عند الحاجة فقط</span>
+            <span class="plus-action-sub" id="lblPlusCreateImgSub">إرسال طلب صورة أو وصف مرئي أو كود رسم عند الحاجة</span>
           </span>
         </span>
       </button>
@@ -1483,7 +1528,6 @@ const STORAGE_LANG_KEY = "khanky_ai_lang_v1";
 const ADDON_NB_KEY = "khanky_addon_notebooks_v1";
 const ADDON_CAT_KEY = "khanky_addon_categories_v1";
 
-/* خيار واحد فقط لكل دولة / لغة دون تكرار */
 const WORLD_LANGUAGES = [
   { code: "ar-EG", name: "العربية (مصر)", rtl: true },
   { code: "en-US", name: "English (United States)", rtl: false },
@@ -1576,7 +1620,7 @@ const UI_TRANSLATIONS = {
     plusEditImg: "تعديل الصور",
     plusEditImgSub: "ضبط السطوع والتباين والتشبع والقلب وتدوير وحفظ الصورة",
     plusCreateImg: "طلب رسم / صورة",
-    plusCreateImgSub: "إرسال طلب صورة أو وصف مرئي عند الحاجة فقط",
+    plusCreateImgSub: "إرسال طلب صورة أو وصف مرئي أو كود رسم عند الحاجة",
     plusCanvas: "Canvas",
     plusCanvasSub: "الترميز أو الكتابة أو إنشاء الشرائح المنظمة",
     plusGuided: "التعلّم الموجّه",
@@ -1635,7 +1679,7 @@ const UI_TRANSLATIONS = {
     plusEditImg: "Edit Images",
     plusEditImgSub: "Adjust brightness, contrast, saturation, flip, rotate & save",
     plusCreateImg: "Generate Image",
-    plusCreateImgSub: "Request an illustration or visual description when needed",
+    plusCreateImgSub: "Request a visual description or clean drawing code when needed",
     plusCanvas: "Canvas",
     plusCanvasSub: "Write code, documents, or structured slides",
     plusGuided: "Guided Learning",
@@ -1695,7 +1739,7 @@ const COLOR_THEMES = {
 };
 
 const LOGO_COLOR_PRESETS = {
-  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#111827" },
+  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#1e293b" },
   silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#f8fafc", mid: "#94a3b8", lo: "#475569" },
   violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95" },
   cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985" },
@@ -1963,7 +2007,72 @@ function syncWelcomeHero(resetTimer = false) {
   }
 }
 
-/* رسم المجرة والكتب المتطايرة داخل قسم الطلاب فقط */
+/* رسم شعار KHANKY AI مباشرة على Canvas بدون وميض أو صورة بيضاء خارجية */
+function drawBrandMarkCanvas(canvas) {
+  if (!canvas) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const size = 180;
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, size, size);
+
+  const styles = getComputedStyle(document.documentElement);
+  const hi = colorMotionEnabled ? (styles.getPropertyValue("--logo-hi").trim() || "#f8fafc") : "#f8fafc";
+  const mid = colorMotionEnabled ? (styles.getPropertyValue("--logo-mid").trim() || "#94a3b8") : "#94a3b8";
+  const lo = colorMotionEnabled ? (styles.getPropertyValue("--logo-lo").trim() || "#1e293b") : "#1e293b";
+
+  const grad = ctx.createLinearGradient(24, 24, 156, 156);
+  grad.addColorStop(0, hi);
+  grad.addColorStop(0.55, mid);
+  grad.addColorStop(1, lo);
+
+  ctx.translate(size / 2, size / 2);
+  ctx.fillStyle = grad;
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 68, Math.PI * 0.65, Math.PI * 1.85, false);
+  ctx.arc(0, 0, 34, Math.PI * 1.85, Math.PI * 0.65, true);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 68, -Math.PI * 0.35, Math.PI * 0.85, false);
+  ctx.arc(0, 0, 34, Math.PI * 0.85, -Math.PI * 0.35, true);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = hi;
+  ctx.beginPath();
+  ctx.arc(0, 0, 14, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function createLogoElement() {
+  const wrap = document.createElement("div");
+  wrap.style.cssText = "width:100%;height:100%;display:grid;place-items:center;background:transparent;";
+  const c = document.createElement("canvas");
+  c.setAttribute("aria-label", "KHANKY AI");
+  drawBrandMarkCanvas(c);
+  wrap.appendChild(c);
+  return wrap;
+}
+
+function hydrateLogoSlots() {
+  document.querySelectorAll("[data-logo-slot]").forEach(slot => {
+    slot.innerHTML = "";
+    slot.appendChild(createLogoElement());
+  });
+  document.querySelectorAll(".msg.assistant .avatar").forEach(av => {
+    av.innerHTML = "";
+    av.appendChild(createLogoElement());
+  });
+}
+
 function drawAddonGalaxy() {
   const c = $("#khankyAddonGalaxyCanvas");
   if (!c) return;
@@ -2034,7 +2143,7 @@ function drawAddonBooks() {
   ctx.fillRect(w / 2 - 60, h / 2 - 60, 120, 120);
 }
 
-/* إدارة دفاتر الملاحظات */
+/* إدارة دفاتر الملاحظات في القائمة الجانبية وقسم الطلاب */
 function openNotebookModal(nb = null) {
   editingNotebookId = nb ? nb.id : null;
   $("#khankyNbTitle").value = nb ? nb.title : "";
@@ -2044,30 +2153,59 @@ function openNotebookModal(nb = null) {
 
 function renderNotebooksList() {
   const list = $("#khankyAddonNbList");
-  if (!list) return;
-  list.innerHTML = "";
-  notebooks.forEach(nb => {
-    const row = document.createElement("div");
-    row.className = "khanky-nb-row";
-    const openBtn = document.createElement("button");
-    openBtn.type = "button";
-    openBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M8 9h8M8 13h6"></path></svg><span>${escapeHTML(nb.title)}</span>`;
-    openBtn.onclick = () => openNotebookModal(nb);
+  const sideList = $("#sideNbList");
+  const sideCount = $("#sideNbCount");
+  if (sideCount) sideCount.textContent = String(notebooks.length);
 
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "khanky-nb-del";
-    delBtn.textContent = "×";
-    delBtn.onclick = () => {
-      notebooks = notebooks.filter(x => x.id !== nb.id);
-      saveJson(ADDON_NB_KEY, notebooks);
-      renderNotebooksList();
-    };
-    row.append(openBtn, delBtn);
-    list.append(row);
-  });
+  if (sideList) {
+    sideList.innerHTML = "";
+    notebooks.forEach(nb => {
+      const chip = document.createElement("div");
+      chip.className = "side-nb-chip";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = nb.title;
+      btn.onclick = () => { setDrawerOpen(false); openNotebookModal(nb); };
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "khanky-nb-del";
+      del.textContent = "×";
+      del.onclick = () => {
+        notebooks = notebooks.filter(x => x.id !== nb.id);
+        saveJson(ADDON_NB_KEY, notebooks);
+        renderNotebooksList();
+      };
+      chip.append(btn, del);
+      sideList.append(chip);
+    });
+  }
+
+  if (list) {
+    list.innerHTML = "";
+    notebooks.forEach(nb => {
+      const row = document.createElement("div");
+      row.className = "khanky-nb-row";
+      const openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path><path d="M8 9h8M8 13h6"></path></svg><span>${escapeHTML(nb.title)}</span>`;
+      openBtn.onclick = () => openNotebookModal(nb);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "khanky-nb-del";
+      delBtn.textContent = "×";
+      delBtn.onclick = () => {
+        notebooks = notebooks.filter(x => x.id !== nb.id);
+        saveJson(ADDON_NB_KEY, notebooks);
+        renderNotebooksList();
+      };
+      row.append(openBtn, delBtn);
+      list.append(row);
+    });
+  }
 }
 
+$("#sideNewNbBtn").onclick = () => { setDrawerOpen(false); openNotebookModal(); };
 $("#khankyNbCloseBtn").onclick = () => $("#khankyAddonNbModal").classList.remove("open");
 $("#khankyNbSaveBtn").onclick = () => {
   const title = $("#khankyNbTitle").value.trim() || "دفتر ملاحظات جديد";
@@ -2141,76 +2279,6 @@ function triggerFollowup(text) {
   form.dispatchEvent(new Event("submit", { cancelable: true }));
 }
 
-let transparentLogoDataUrl = "";
-let logoProcessingPromise = null;
-
-function buildHighResLogoSvg() {
-  return `<svg viewBox="0 0 120 120" width="120" height="120" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-label="KHANKY AI"><defs><linearGradient id="kLogoGrad" x1="18" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="var(--logo-hi)"/><stop offset="55%" stop-color="var(--logo-mid)"/><stop offset="100%" stop-color="var(--logo-lo)"/></linearGradient></defs><path d="M60 14C34.595 14 14 34.595 14 60c0 11.44 4.175 21.91 11.09 29.97l16.45-16.45A24 24 0 0 1 60 36c6.63 0 12.63 2.69 16.97 7.03l16.97-16.97A45.84 45.84 0 0 0 60 14Z" fill="url(#kLogoGrad)"/><path d="M94.91 30.03 78.46 46.48A24 24 0 0 1 60 84c-6.63 0-12.63-2.69-16.97-7.03L26.06 93.94A45.84 45.84 0 0 0 60 106c25.405 0 46-20.595 46-46 0-11.44-4.175-21.91-11.09-29.97Z" fill="url(#kLogoGrad)" opacity="0.88"/><circle cx="60" cy="60" r="10" fill="var(--logo-hi)"/></svg>`;
-}
-
-function removeBlackBackgroundFromImage(src) {
-  if (transparentLogoDataUrl) return Promise.resolve(transparentLogoDataUrl);
-  if (logoProcessingPromise) return logoProcessingPromise;
-  logoProcessingPromise = new Promise(resolve => {
-    try {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        try {
-          const origW = img.naturalWidth || img.width || 512;
-          const origH = img.naturalHeight || img.height || 512;
-          const scale = Math.max(3, 1024 / Math.max(origW, origH));
-          const w = Math.round(origW * scale);
-          const h = Math.round(origH * scale);
-          const c = document.createElement("canvas");
-          c.width = w; c.height = h;
-          const ctx = c.getContext("2d");
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
-          ctx.drawImage(img, 0, 0, w, h);
-          const imageData = ctx.getImageData(0, 0, w, h);
-          const data = imageData.data;
-          for (let i = 0; i < data.length; i += 4) {
-            const maxCh = Math.max(data[i], data[i + 1], data[i + 2]);
-            if (maxCh <= 24) data[i + 3] = 0;
-            else if (maxCh < 75) data[i + 3] = Math.round(data[i + 3] * ((maxCh - 24) / 51));
-          }
-          ctx.putImageData(imageData, 0, 0);
-          transparentLogoDataUrl = c.toDataURL("image/png");
-          resolve(transparentLogoDataUrl);
-        } catch (err) { resolve(""); }
-      };
-      img.onerror = () => resolve("");
-      img.src = src;
-    } catch (e) { resolve(""); }
-  });
-  return logoProcessingPromise;
-}
-
-function createLogoElement() {
-  const wrap = document.createElement("div");
-  wrap.style.cssText = "width:100%;height:100%;display:grid;place-items:center;background:transparent;";
-  if (transparentLogoDataUrl) {
-    wrap.innerHTML = `<img src="${transparentLogoDataUrl}" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent;">`;
-  } else {
-    wrap.innerHTML = buildHighResLogoSvg();
-  }
-  return wrap;
-}
-
-function hydrateLogoSlots() {
-  document.querySelectorAll("[data-logo-slot]").forEach(slot => {
-    slot.innerHTML = "";
-    slot.appendChild(createLogoElement());
-  });
-  removeBlackBackgroundFromImage("./0055420dfc7a184045282417c9591088.jpg?v=5").then(cleanedUrl => {
-    if (!cleanedUrl) return;
-    document.querySelectorAll("[data-logo-slot]").forEach(slot => {
-      slot.innerHTML = `<img src="${cleanedUrl}" alt="KHANKY AI" style="width:100%;height:100%;object-fit:contain;display:block;background:transparent;">`;
-    });
-  });
-}
-
 let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
 if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
 let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
@@ -2226,7 +2294,7 @@ function applyLogoColor(colorKey, showMsg = false) {
   if (!colorMotionEnabled) {
     rootStyle.setProperty("--logo-hi", "#f8fafc");
     rootStyle.setProperty("--logo-mid", "#94a3b8");
-    rootStyle.setProperty("--logo-lo", "#111827");
+    rootStyle.setProperty("--logo-lo", "#1e293b");
     rootStyle.setProperty("--motion-hue", "0deg");
   } else {
     const preset = LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.violet;
@@ -2234,6 +2302,7 @@ function applyLogoColor(colorKey, showMsg = false) {
     rootStyle.setProperty("--logo-mid", preset.mid);
     rootStyle.setProperty("--logo-lo", preset.lo);
   }
+  hydrateLogoSlots();
   document.querySelectorAll(".logo-color-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-logo-color") === currentLogoColorKey);
   });
@@ -2388,6 +2457,7 @@ document.querySelector("#toggleColorsAccordion")?.addEventListener("click", () =
 
 hydrateLogoSlots();
 hydrateProfileAvatar();
+renderNotebooksList();
 pickGreetingPhrase(false);
 applyAppearance(currentModeKey, currentThemeKey, false);
 populateWorldLanguageSelect();
@@ -2668,7 +2738,10 @@ $("#plusFilesBtn").onclick = () => { setPlusMenuOpen(false); $("#docInput").clic
 $("#plusEditImgBtn").onclick = () => { setPlusMenuOpen(false); openImageEditor(); };
 $("#plusCreateImgBtn").onclick = () => {
   setPlusMenuOpen(false);
-  $("#prompt").value = $("#prompt").value.trim() ? `صمّم لي صورة أو رسم توضيحي عن: ${$("#prompt").value.trim()}` : "صمّم لي صورة أو رسم توضيحي عن: ";
+  const raw = $("#prompt").value.trim();
+  $("#prompt").value = raw
+    ? `صمّم لي وصفاً بصرياً واضحاً أو كود رسم برمجي نظيف (SVG/Canvas) بدون رموز ASCII عن: ${raw}`
+    : "صمّم لي وصفاً بصرياً واضحاً أو كود رسم برمجي نظيف (SVG/Canvas) بدون رموز ASCII عن: ";
   $("#prompt").focus();
 };
 $("#plusCanvasBtn").onclick = () => {
@@ -2867,7 +2940,15 @@ function renderHistory() {
   applyFiltersAndTitles();
 }
 
-function addMessage(role, text, imgs = []) {
+function createThinkingDotsElement() {
+  const wrap = document.createElement("span");
+  wrap.className = "thinking-dots";
+  wrap.setAttribute("aria-label", "جاري التفكير");
+  wrap.innerHTML = "<span></span><span></span><span></span>";
+  return wrap;
+}
+
+function addMessage(role, text, imgs = [], isThinking = false) {
   const t = getUiBundle(currentVoiceLang);
   const row = document.createElement("div"); row.className = "msg " + role;
   const av = document.createElement("div"); av.className = "avatar";
@@ -2879,12 +2960,18 @@ function addMessage(role, text, imgs = []) {
   }
   const content = document.createElement("div"); content.className = "message-content";
   const bubble = document.createElement("div"); bubble.className = "bubble";
-  if (role === "assistant") bubble.innerHTML = formatText(text); else bubble.textContent = text;
+  if (isThinking) {
+    bubble.appendChild(createThinkingDotsElement());
+  } else if (role === "assistant") {
+    bubble.innerHTML = formatText(text);
+  } else {
+    bubble.textContent = text;
+  }
   imgs.forEach(src => {
     const im = document.createElement("img"); im.className = "chat-attached-img"; im.src = src; im.alt = "صورة"; bubble.appendChild(im);
   });
   content.append(bubble);
-  if (role === "assistant") {
+  if (role === "assistant" && !isThinking) {
     const a = document.createElement("div"); a.className = "msg-tools";
     const cp = document.createElement("button"); cp.className = "msg-copy-btn"; cp.textContent = t.copyBtn;
     cp.onclick = async () => { try { await navigator.clipboard.writeText(text); toast(t.copyBtn); } catch {} };
@@ -2903,7 +2990,7 @@ function addMessage(role, text, imgs = []) {
     }
 
     const rawSnippet = (text || "").trim().slice(0, 600);
-    if (rawSnippet && rawSnippet !== "…") {
+    if (rawSnippet) {
       const extraActions = [
         ["بسّط", `بسّط الشرح السابق واجعله واضحاً ومباشراً بأسلوب احترافي:\n${rawSnippet}`],
         ["لخّص", `لخّص الرد السابق في نقاط منظمة ومختصرة:\n${rawSnippet}`],
@@ -2922,13 +3009,13 @@ function addMessage(role, text, imgs = []) {
   row.append(av, content); $("#messages").append(row);
   syncWelcomeHero(false); scheduleTempMessageCleanup();
   row.scrollIntoView({ behavior: "smooth" });
-  return bubble;
+  return row;
 }
 
 function renderChat(resetTimer = false) {
   const c = current();
   $("#messages").innerHTML = "";
-  (c?.messages || []).forEach(m => addMessage(m.role, m.content, m.imgs || []));
+  (c?.messages || []).forEach(m => addMessage(m.role, m.content, m.imgs || [], false));
   syncWelcomeHero(resetTimer);
 }
 
@@ -3017,17 +3104,21 @@ $("#chatForm").addEventListener("submit", async e => {
   c.messages.push({ role: "user", content: displayText, imgs: compressedImgs });
   if (c.messages.length === 1) c.title = displayText.slice(0, 36);
   saveToStorage();
-  addMessage("user", displayText, compressedImgs);
+  addMessage("user", displayText, compressedImgs, false);
   renderHistory();
 
   busy = true; $("#sendBtn").disabled = true;
-  const pending = addMessage("assistant", "…", []);
+  const pendingRow = addMessage("assistant", "", [], true);
 
   try {
     const activeLangObj = WORLD_LANGUAGES.find(l => l.code === currentVoiceLang) || WORLD_LANGUAGES[0];
     const langCode = activeLangObj.code;
     const isNonArabic = !langCode.toLowerCase().startsWith("ar");
-    const sys = `You are KHANKY AI created by Ziad El-Khanky. CRITICAL RULE: Respond ONLY in ${activeLangObj.name} (${langCode}). ${isNonArabic ? "Do NOT output Arabic words or greetings." : ""} Never mention ChatGPT, OpenAI, Gemini, or Google.`;
+    const isImageRequest = /صورة|رسم|توضيح|draw|image|illustrat/i.test(text);
+    const visualRule = isImageRequest
+      ? "Never output ASCII art or text-symbol drawings; instead provide a clear visual description or clean SVG/Canvas code if requested."
+      : "";
+    const sys = `You are KHANKY AI created by Ziad El-Khanky. CRITICAL RULE: Respond ONLY in ${activeLangObj.name} (${langCode}). ${isNonArabic ? "Do NOT output Arabic words or greetings." : ""} ${visualRule} Never mention ChatGPT, OpenAI, Gemini, or Google.`;
     const promptToSend = text || "Hello";
     const wrappedPrompt = `[LANGUAGE: ${activeLangObj.name} (${langCode}) — RESPOND ONLY IN THIS LANGUAGE]\n${promptToSend}`;
 
@@ -3054,11 +3145,13 @@ $("#chatForm").addEventListener("submit", async e => {
     });
     const data = await res.json();
     const answer = (data?.reply || data?.text || data?.message || data?.choices?.[0]?.message?.content || "No response").replace(/ChatGPT|OpenAI/g, "KHANKY AI");
-    pending.innerHTML = formatText(answer);
+    pendingRow.remove();
+    addMessage("assistant", answer, [], false);
     c.messages.push({ role: "assistant", content: answer, imgs: [] });
     saveToStorage();
   } catch (err) {
-    pending.innerHTML = formatText("Error connecting to server.");
+    pendingRow.remove();
+    addMessage("assistant", "Error connecting to server.", [], false);
   } finally {
     busy = false; $("#sendBtn").disabled = false;
   }
