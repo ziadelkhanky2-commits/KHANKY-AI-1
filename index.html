@@ -3865,5 +3865,41 @@ syncStudyBar();
 if (!loadFromStorage()) createChat();
 else { renderHistory(); renderChat(true); }
 </script>
+  <style>
+.khanky-logo-img{width:100%;height:100%;object-fit:contain;display:block;background:transparent;border:0;box-shadow:none;pointer-events:none}
+html.light-mode .khanky-logo-img{filter:invert(1)}
+</style>
+<script>
+(function(){
+  function makeLogo(){
+    var img=document.createElement("img");
+    img.src="logo.png?v=1";
+    img.alt="KHANKY AI";
+    img.className="khanky-logo-img";
+    return img;
+  }
+  function fillAllLogos(){
+    document.querySelectorAll("[data-logo-slot], .msg.assistant .avatar").forEach(function(slot){
+      slot.innerHTML="";
+      slot.style.background="transparent";
+      slot.style.border="0";
+      slot.style.boxShadow="none";
+      slot.appendChild(makeLogo());
+    });
+  }
+  window.hydrateLogoSlots=fillAllLogos;
+  try{hydrateLogoSlots=fillAllLogos;}catch(e){}
+  fillAllLogos();
+  new MutationObserver(function(){
+    document.querySelectorAll(".msg.assistant .avatar").forEach(function(av){
+      if(!av.querySelector("img")){
+        av.innerHTML="";
+        av.style.background="transparent";
+        av.appendChild(makeLogo());
+      }
+    });
+  }).observe(document.getElementById("messages"),{childList:true});
+})();
+</script>
 </body>
 </html>
