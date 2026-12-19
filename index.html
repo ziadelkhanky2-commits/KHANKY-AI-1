@@ -17,7 +17,7 @@
   --soft:#292b4b;
   --bubble-bg:#232323;
   --bubble-ink:#ffffff;
-  --logo-hi:#f1f5f9;
+  --logo-hi:#f8fafc;
   --logo-mid:#94a3b8;
   --logo-lo:#1e293b;
 }
@@ -74,10 +74,12 @@ button{cursor:pointer;color:inherit}
 .sidebar{background:var(--panel);border-inline-end:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
+
+/* الشعار شفاف وعالي الدقة */
 .mark{
-  width:32px;
-  height:32px;
-  border-radius:8px;
+  width:34px;
+  height:34px;
+  border-radius:10px;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
@@ -86,16 +88,33 @@ button{cursor:pointer;color:inherit}
   justify-content:center;
   overflow:hidden;
   flex-shrink:0;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 68%, transparent 98%);
+  mask-image:radial-gradient(circle at 50% 50%, #000 68%, transparent 98%);
   transition:filter .35s ease, transform .25s ease;
 }
 .mark img,.mark canvas{
-  width:30px;
-  height:30px;
+  width:32px;
+  height:32px;
   object-fit:contain;
   display:block;
+}
+.mark img,.mark canvas,
+.hero-logo-ring img,.hero-logo-ring canvas,
+.avatar img,.avatar canvas{
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
+  mix-blend-mode:lighten;
+  image-rendering:-webkit-optimize-contrast;
+  image-rendering:high-quality;
+}
+html.light-mode .mark img,
+html.light-mode .mark canvas,
+html.light-mode .hero-logo-ring img,
+html.light-mode .hero-logo-ring canvas,
+html.light-mode .avatar img,
+html.light-mode .avatar canvas{
+  mix-blend-mode:multiply;
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -532,18 +551,21 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي المتطابق عند التمرير والصعود بالمحادثة */
+/* الشريط العلوي الشفاف */
 .topbar{
   min-height:68px;
-  border-bottom:1px solid rgba(255,255,255,0.14);
-  box-shadow:0 8px 24px rgba(0,0,0,0.55);
+  border-bottom:0 !important;
+  box-shadow:none !important;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
   padding:8px 14px;
-  background-color:var(--bg) !important;
+  background:transparent !important;
+  background-color:transparent !important;
   background-image:none !important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   position:sticky;
   top:0;
   z-index:20;
@@ -565,7 +587,7 @@ button.settings-row:hover{background:#ffffff07}
 }
 .mode-picker-btn{
   border:1px solid var(--line);
-  background:color-mix(in srgb, var(--panel) 75%, transparent);
+  background:color-mix(in srgb, var(--panel) 55%, transparent);
   color:var(--ink);
   border-radius:12px;
   padding:6px 10px;
@@ -614,7 +636,7 @@ button.settings-row:hover{background:#ffffff07}
   height:36px;
   border-radius:12px;
   border:1px solid var(--line);
-  background:color-mix(in srgb, var(--soft) 72%, transparent);
+  background:color-mix(in srgb, var(--soft) 55%, transparent);
   color:var(--ink);
   display:grid;
   place-items:center;
@@ -669,7 +691,7 @@ button.settings-row:hover{background:#ffffff07}
   width:32px;
   height:32px;
   border:1px solid var(--line);
-  background:color-mix(in srgb, var(--soft) 72%, transparent);
+  background:color-mix(in srgb, var(--soft) 55%, transparent);
   color:var(--ink);
   border-radius:10px;
   padding:0;
@@ -709,25 +731,24 @@ button.settings-row:hover{background:#ffffff07}
 }
 .welcome-hero.hidden{display:none}
 .hero-logo-ring{
-  width:184px;
-  height:184px;
-  border-radius:28px;
+  width:192px;
+  height:192px;
+  border-radius:36px;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
   display:grid;
   place-items:center;
   overflow:hidden;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 66%, rgba(0,0,0,0.72) 82%, transparent 98%);
+  mask-image:radial-gradient(circle at 50% 50%, #000 66%, rgba(0,0,0,0.72) 82%, transparent 98%);
   animation:heroFloat 5.5s ease-in-out infinite;
 }
 .hero-logo-ring img,.hero-logo-ring canvas{
-  width:172px;
-  height:172px;
+  width:184px;
+  height:184px;
   object-fit:contain;
   display:block;
-  background:transparent !important;
-  border:0 !important;
-  box-shadow:none !important;
 }
 
 @keyframes heroFloat{
@@ -778,9 +799,6 @@ button.settings-row:hover{background:#ffffff07}
   height:32px;
   object-fit:contain;
   display:block;
-  background:transparent !important;
-  border:0 !important;
-  box-shadow:none !important;
 }
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
@@ -930,13 +948,13 @@ button.settings-row:hover{background:#ffffff07}
   .chat-wrap{padding:16px 12px}
   .topbar{padding:8px 8px;gap:5px}
   .brand{font-size:15px;gap:5px}
-  .mark{width:28px;height:28px}
-  .mark img,.mark canvas{width:26px;height:26px}
+  .mark{width:30px;height:30px}
+  .mark img,.mark canvas{width:28px;height:28px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
-  .hero-logo-ring{width:158px;height:158px}
-  .hero-logo-ring img,.hero-logo-ring canvas{width:148px;height:148px}
+  .hero-logo-ring{width:168px;height:168px}
+  .hero-logo-ring img,.hero-logo-ring canvas{width:160px;height:160px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
@@ -1745,7 +1763,7 @@ const COLOR_THEMES = {
 };
 
 const LOGO_COLOR_PRESETS = {
-  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f1f5f9", mid: "#94a3b8", lo: "#1e293b" },
+  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#1e293b" },
   silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#f8fafc", mid: "#94a3b8", lo: "#475569" },
   violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95" },
   cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985" },
@@ -1853,23 +1871,25 @@ function getLogoLabel(key) {
 
 function drawBrandMarkCanvas(canvas) {
   if (!canvas) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const logicalSize = 180;
-  canvas.width = logicalSize * dpr;
-  canvas.height = logicalSize * dpr;
+  const dpr = Math.max(window.devicePixelRatio || 1, 2.5);
+  const logicalSize = 360;
+  canvas.width = Math.round(logicalSize * dpr);
+  canvas.height = Math.round(logicalSize * dpr);
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
   ctx.save();
-  ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, logicalSize, logicalSize);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.scale(dpr * (logicalSize / 180), dpr * (logicalSize / 180));
+  ctx.clearRect(0, 0, 180, 180);
 
   const rootStyle = getComputedStyle(document.documentElement);
-  const hi = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-hi").trim() || "#f1f5f9") : "#f1f5f9";
+  const hi = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-hi").trim() || "#f8fafc") : "#f8fafc";
   const mid = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-mid").trim() || "#94a3b8") : "#94a3b8";
   const lo = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-lo").trim() || "#1e293b") : "#1e293b";
 
-  ctx.translate(logicalSize / 2, logicalSize / 2);
+  ctx.translate(90, 90);
 
   for (let i = 0; i < 4; i++) {
     ctx.save();
@@ -2348,7 +2368,7 @@ function applyLogoColor(colorKey, showMsg = false) {
   try { localStorage.setItem(STORAGE_LOGO_COLOR_KEY, currentLogoColorKey); } catch (e) {}
   const rootStyle = document.documentElement.style;
   if (!colorMotionEnabled) {
-    rootStyle.setProperty("--logo-hi", "#f1f5f9");
+    rootStyle.setProperty("--logo-hi", "#f8fafc");
     rootStyle.setProperty("--logo-mid", "#94a3b8");
     rootStyle.setProperty("--logo-lo", "#1e293b");
     rootStyle.setProperty("--motion-hue", "0deg");
