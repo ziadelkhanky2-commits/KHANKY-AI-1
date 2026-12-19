@@ -9,7 +9,7 @@
   --bg:#06070c;
   --glow-rgb:26, 58, 168;
   --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, rgba(6, 7, 12, 0) 78%);
-  --top-grad:linear-gradient(180deg, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 58%, transparent 100%);
+  --top-grad:transparent;
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -91,8 +91,8 @@ button{cursor:pointer;color:inherit}
 .brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
 
 .mark{
-  width:34px;
-  height:34px;
+  width:32px;
+  height:32px;
   border-radius:10px;
   background:transparent !important;
   border:0 !important;
@@ -105,8 +105,8 @@ button{cursor:pointer;color:inherit}
   transition:filter .35s ease, transform .25s ease;
 }
 .mark svg{
-  width:32px;
-  height:32px;
+  width:30px;
+  height:30px;
   display:block;
   shape-rendering:geometricPrecision;
 }
@@ -137,7 +137,6 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .nav-ico svg{width:19px;height:19px;display:block}
 .nav-item:hover .nav-ico,.nav-item.active-nav .nav-ico{color:var(--brand);transform:scale(1.06)}
 
-/* سهم أنيق */
 .sleek-chevron{
   width:14px;
   height:14px;
@@ -159,7 +158,6 @@ html[dir="ltr"] .sleek-chevron.collapsed{
   transform:rotate(90deg);
 }
 
-/* قسم دفاتر الملاحظات مع سهم يفتح ويقفل القسم بالكامل */
 .side-nb-section{
   display:grid;
   gap:6px;
@@ -239,7 +237,6 @@ html[dir="ltr"] .sleek-chevron.collapsed{
   text-overflow:ellipsis;
 }
 
-/* شريط "الكل" مع سهم أنيق وزر التصفية فوق المحادثات */
 .chats-toolbar{
   position:relative;
   display:flex;
@@ -385,7 +382,6 @@ html[dir="ltr"] .sleek-chevron.collapsed{
   color:var(--ink);
 }
 
-/* قائمة ثلاث نقاط منبثقة */
 .context-menu-popover{
   display:none;
   position:fixed;
@@ -731,7 +727,6 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
   color:#fff;
 }
 
-/* صفحة الإعدادات */
 .settings-view{display:none;flex-direction:column;flex:1;background:transparent}
 .settings-view.open{display:flex}
 .settings-topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--panel)}
@@ -757,25 +752,25 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:10}
 
-/* الشريط العلوي متدرج ناعم بدون حواف مستطيلة */
+/* الشريط العلوي شفاف ناعم مثل جيميناي بدون حواف أو إخفاء */
 .topbar{
-  min-height:76px;
-  border-bottom:0 !important;
+  min-height:68px;
+  border:0 !important;
   box-shadow:none !important;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:12px 16px 22px;
-  background-color:transparent !important;
-  background-image:var(--top-grad) !important;
-  -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0) 100%);
+  padding:12px 16px;
+  background:transparent !important;
+  background-image:none !important;
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
   position:sticky;
   top:0;
   z-index:30;
   overflow:visible;
-  transition:background-image .4s ease, color .25s ease;
+  transition:color .25s ease;
 }
 .topbar-start{
   display:flex;
@@ -796,7 +791,9 @@ button.settings-row:hover{background:#ffffff07}
 }
 .mode-picker-btn{
   border:1px solid var(--bar-border);
-  background:color-mix(in srgb, var(--panel) 78%, transparent);
+  background:var(--bar-glass);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   color:var(--ink);
   border-radius:999px;
   padding:6px 12px;
@@ -844,7 +841,9 @@ button.settings-row:hover{background:#ffffff07}
   height:36px;
   border-radius:999px;
   border:1px solid var(--bar-border);
-  background:color-mix(in srgb, var(--panel) 78%, transparent);
+  background:var(--bar-glass);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   color:var(--ink);
   display:grid;
   place-items:center;
@@ -862,7 +861,9 @@ button.settings-row:hover{background:#ffffff07}
   height:36px;
   border-radius:999px;
   border:1px solid var(--bar-border);
-  background:color-mix(in srgb, var(--panel) 78%, transparent);
+  background:var(--bar-glass);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   color:var(--ink);
   padding:0;
   display:grid;
@@ -896,7 +897,9 @@ button.settings-row:hover{background:#ffffff07}
   width:34px;
   height:34px;
   border:1px solid var(--bar-border);
-  background:color-mix(in srgb, var(--panel) 78%, transparent);
+  background:var(--bar-glass);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
   color:var(--ink);
   border-radius:999px;
   padding:0;
@@ -935,8 +938,8 @@ button.settings-row:hover{background:#ffffff07}
 }
 .welcome-hero.hidden{display:none}
 .hero-logo-ring{
-  width:196px;
-  height:196px;
+  width:188px;
+  height:188px;
   border-radius:36px;
   background:transparent !important;
   border:0 !important;
@@ -947,8 +950,8 @@ button.settings-row:hover{background:#ffffff07}
   animation:heroFloat 5.5s ease-in-out infinite;
 }
 .hero-logo-ring svg{
-  width:184px;
-  height:184px;
+  width:176px;
+  height:176px;
   display:block;
   shape-rendering:geometricPrecision;
 }
@@ -967,9 +970,9 @@ button.settings-row:hover{background:#ffffff07}
 
 .messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}
 .avatar{
-  width:34px;
-  height:34px;
-  flex:0 0 34px;
+  width:32px;
+  height:32px;
+  flex:0 0 32px;
   border-radius:8px;
   background:transparent !important;
   border:0 !important;
@@ -981,9 +984,9 @@ button.settings-row:hover{background:#ffffff07}
   overflow:visible;
 }
 .msg.user .avatar{
-  width:34px;
-  height:34px;
-  flex:0 0 34px;
+  width:32px;
+  height:32px;
+  flex:0 0 32px;
   border-radius:50%;
   background:var(--soft) !important;
   color:var(--ink);
@@ -991,8 +994,8 @@ button.settings-row:hover{background:#ffffff07}
   overflow:hidden;
 }
 .avatar svg{
-  width:32px;
-  height:32px;
+  width:30px;
+  height:30px;
   display:block;
   shape-rendering:geometricPrecision;
 }
@@ -1192,15 +1195,15 @@ button.settings-row:hover{background:#ffffff07}
   html[dir="ltr"] .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:16px 12px}
-  .topbar{padding:12px 10px 20px;gap:5px}
+  .topbar{padding:12px 10px;gap:5px}
   .brand{font-size:15px;gap:5px}
-  .mark{width:30px;height:30px}
-  .mark svg{width:28px;height:28px}
+  .mark{width:28px;height:28px}
+  .mark svg{width:26px;height:26px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.topbar-more-btn{width:34px;height:34px}
-  .hero-logo-ring{width:172px;height:172px}
-  .hero-logo-ring svg{width:160px;height:160px}
+  .hero-logo-ring{width:168px;height:168px}
+  .hero-logo-ring svg{width:156px;height:156px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 16px}
   .composer{padding:6px 8px;gap:5px;border-radius:26px}
@@ -1235,21 +1238,21 @@ button.settings-row:hover{background:#ffffff07}
     if (mode === "purple") {
       root.style.setProperty("--bg", "#090712");
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
-      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.28) 0%, rgba(" + th.rgb + ", 0.11) 56%, transparent 100%)");
+      root.style.setProperty("--top-grad", "transparent");
       root.style.setProperty("--panel", "#19142b");
       root.style.setProperty("--soft", "#31254d");
       root.style.setProperty("--brand", th.brand);
     } else if (mode === "day") {
       root.style.setProperty("--bg", th.lightBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.22) 0%, rgba(" + th.rgb + ", 0.08) 50%, " + th.lightBg + "00 80%)");
-      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.16) 0%, rgba(" + th.rgb + ", 0.05) 60%, transparent 100%)");
+      root.style.setProperty("--top-grad", "transparent");
       root.style.setProperty("--panel", th.lightPanel);
       root.style.setProperty("--soft", "#e7ecf6");
       root.style.setProperty("--brand", th.brand);
     } else {
       root.style.setProperty("--bg", th.darkBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.44) 0%, rgba(" + th.rgb + ", 0.16) 45%, " + th.darkBg + "00 78%)");
-      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.24) 0%, rgba(" + th.rgb + ", 0.09) 58%, transparent 100%)");
+      root.style.setProperty("--top-grad", "transparent");
       root.style.setProperty("--panel", th.darkPanel);
       root.style.setProperty("--soft", th.darkSoft);
       root.style.setProperty("--brand", th.brand);
@@ -1373,7 +1376,6 @@ button.settings-row:hover{background:#ffffff07}
     </button>
   </div>
 
-  <!-- دفاتر الملاحظات مع سهم يفتح ويقفل القسم بالكامل -->
   <div class="side-nb-section">
     <div class="side-nb-head">
       <button class="side-nb-toggle" id="toggleNbSectionBtn" type="button" aria-expanded="true" title="فتح أو إغلاق دفاتر الملاحظات">
@@ -1397,7 +1399,6 @@ button.settings-row:hover{background:#ffffff07}
     </div>
   </div>
 
-  <!-- شريط "الكل" مع سهم أنيق وزر التصفية -->
   <div class="chats-toolbar">
     <button class="all-chats-toggle" id="toggleAllChatsBtn" type="button" aria-expanded="true" title="فتح أو إغلاق كل المحادثات">
       <span id="allChatsToggleLabel">الكل</span>
@@ -1936,7 +1937,8 @@ const UI_TRANSLATIONS = {
       "مرحبًا بك في مستقبل الذكاء الاصطناعي.",
       "كيف يمكنني مساعدتك اليوم؟",
       "أطلق العنان لأفكارك.",
-      "كل سؤال هو بداية لاكتشاف جديد."
+      "كل سؤال هو بداية لاكتشاف جديد.",
+      "لنحوّل فكرتك إلى خطوة واضحة."
     ],
     modeAdaptive: "المتكيّف",
     modeAdaptiveSub: "يتكيّف مع سؤالك والصور والمنهج",
@@ -2012,7 +2014,8 @@ const UI_TRANSLATIONS = {
       "Welcome to the future of AI.",
       "How can I help you today?",
       "Unleash your ideas.",
-      "Every question is a new discovery."
+      "Every question is a new discovery.",
+      "Let's turn your idea into clarity."
     ],
     modeAdaptive: "Adaptive",
     modeAdaptiveSub: "Adapts to your prompt, images, and curriculum",
@@ -2088,7 +2091,8 @@ const UI_TRANSLATIONS = {
       "Bienvenue dans le futur de l’IA.",
       "Comment puis-je vous aider aujourd’hui ?",
       "Libérez vos idées.",
-      "Chaque question ouvre une nouvelle découverte."
+      "Chaque question ouvre une nouvelle découverte.",
+      "Donnons forme à votre prochaine idée."
     ],
     modeAdaptive: "Adaptatif",
     modeAdaptiveSub: "S’adapte à votre question, aux images et au programme",
@@ -2164,7 +2168,8 @@ const UI_TRANSLATIONS = {
       "Bienvenido al futuro de la IA.",
       "¿En qué puedo ayudarte hoy?",
       "Da rienda suelta a tus ideas.",
-      "Cada pregunta es un nuevo descubrimiento."
+      "Cada pregunta es un nuevo descubrimiento.",
+      "Convirtamos tu idea en algo claro."
     ],
     modeAdaptive: "Adaptativo",
     modeAdaptiveSub: "Se adapta a tu consulta, imágenes y temario",
@@ -2240,7 +2245,8 @@ const UI_TRANSLATIONS = {
       "Willkommen in der Zukunft der KI.",
       "Wie kann ich dir heute helfen?",
       "Entfalte deine Ideen.",
-      "Jede Frage ist eine neue Entdeckung."
+      "Jede Frage ist eine neue Entdeckung.",
+      "Bringen wir deine Idee auf den Punkt."
     ],
     modeAdaptive: "Adaptiv",
     modeAdaptiveSub: "Passt sich Frage, Bildern und Lehrplan an",
@@ -2316,7 +2322,8 @@ const UI_TRANSLATIONS = {
       "Yapay zekânın geleceğine hoş geldiniz.",
       "Bugün size nasıl yardımcı olabilirim?",
       "Fikirlerinizi ortaya çıkarın.",
-      "Her soru yeni bir keşfin başlangıcıdır."
+      "Her soru yeni bir keşfin başlangıcıdır.",
+      "Fikrinizi net bir adıma dönüştürelim."
     ],
     modeAdaptive: "Uyarlanabilir",
     modeAdaptiveSub: "Sorunuza, görsellere ve müfredata uyum sağlar",
@@ -2392,7 +2399,8 @@ const UI_TRANSLATIONS = {
       "Добро пожаловать в будущее ИИ.",
       "Чем я могу помочь вам сегодня?",
       "Воплотите свои идеи.",
-      "Каждый вопрос — шаг к новому открытию."
+      "Каждый вопрос — шаг к новому открытию.",
+      "Превратим идею в чёткий план."
     ],
     modeAdaptive: "Адаптивный",
     modeAdaptiveSub: "Подстраивается под вопрос, изображения и программу",
@@ -2473,8 +2481,8 @@ const COLOR_THEMES = {
 };
 
 const LOGO_COLOR_PRESETS = {
-  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#1e293b" },
-  silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#f8fafc", mid: "#94a3b8", lo: "#475569" },
+  auto: { label: "أبيض وأسود ثابت", labelEn: "Fixed B&W", dot: "#e2e8f0", hi: "#f8fafc", mid: "#94a3b8", lo: "#334155" },
+  silver: { label: "فضي ناعم", labelEn: "Soft Silver", dot: "#cbd5e1", hi: "#ffffff", mid: "#cbd5e1", lo: "#475569" },
   violet: { label: "بنفسجي", labelEn: "Violet", dot: "#a78bfa", hi: "#ede9fe", mid: "#8b5cf6", lo: "#4c1d95" },
   cyan: { label: "سماوي", labelEn: "Cyan", dot: "#38bdf8", hi: "#e0f2fe", mid: "#0ea5e9", lo: "#075985" },
   emerald: { label: "زمردي", labelEn: "Emerald", dot: "#34d399", hi: "#d1fae5", mid: "#10b981", lo: "#065f46" },
@@ -2580,11 +2588,15 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-/* شعار متجهي SVG عالي الجودة بدون حواف مشوشة */
-let logoSvgInstanceCounter = 0;
+function getActiveLogoPalette() {
+  if (!colorMotionEnabled) {
+    return { hi: "#f8fafc", mid: "#cbd5e1", lo: "#475569" };
+  }
+  return LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.violet;
+}
 
 function createBrandMarkSVG() {
-  const uidGrad = "khankyLogoGrad_" + (++logoSvgInstanceCounter);
+  const pal = getActiveLogoPalette();
   const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("viewBox", "0 0 200 200");
@@ -2592,42 +2604,28 @@ function createBrandMarkSVG() {
   svg.setAttribute("height", "100%");
   svg.setAttribute("aria-label", "KHANKY AI");
 
-  const defs = document.createElementNS(svgNS, "defs");
-  const grad = document.createElementNS(svgNS, "linearGradient");
-  grad.setAttribute("id", uidGrad);
-  grad.setAttribute("x1", "15%");
-  grad.setAttribute("y1", "15%");
-  grad.setAttribute("x2", "85%");
-  grad.setAttribute("y2", "85%");
-
-  const stop1 = document.createElementNS(svgNS, "stop");
-  stop1.setAttribute("offset", "0%");
-  stop1.setAttribute("stop-color", "var(--logo-hi)");
-
-  const stop2 = document.createElementNS(svgNS, "stop");
-  stop2.setAttribute("offset", "52%");
-  stop2.setAttribute("stop-color", "var(--logo-mid)");
-
-  const stop3 = document.createElementNS(svgNS, "stop");
-  stop3.setAttribute("offset", "100%");
-  stop3.setAttribute("stop-color", "var(--logo-lo)");
-
-  grad.append(stop1, stop2, stop3);
-  defs.append(grad);
-  svg.append(defs);
-
   const rootG = document.createElementNS(svgNS, "g");
   rootG.setAttribute("transform", "translate(100, 100)");
 
+  const shades = [pal.hi, pal.mid, pal.lo, pal.mid];
+  const dPath = "M 0 -76 C 42 -76, 76 -42, 76 0 C 76 24, 52 34, 38 20 C 24 6, 28 -18, 12 -32 C -2 -46, -26 -30, -26 -48 C -26 -64, -14 -76, 0 -76 Z";
+
   for (let i = 0; i < 4; i++) {
     const wing = document.createElementNS(svgNS, "path");
-    wing.setAttribute("d", "M 0 -76 C 42 -76, 76 -42, 76 0 C 76 24, 52 34, 38 20 C 24 6, 28 -18, 12 -32 C -2 -46, -26 -30, -26 -48 C -26 -64, -14 -76, 0 -76 Z");
-    wing.setAttribute("fill", `url(#${uidGrad})`);
+    wing.setAttribute("d", dPath);
+    wing.setAttribute("fill", shades[i]);
     if (i > 0) {
       wing.setAttribute("transform", `rotate(${i * 90})`);
     }
     rootG.append(wing);
   }
+
+  const core = document.createElementNS(svgNS, "circle");
+  core.setAttribute("cx", "0");
+  core.setAttribute("cy", "0");
+  core.setAttribute("r", "12");
+  core.setAttribute("fill", pal.hi);
+  rootG.append(core);
 
   svg.append(rootG);
   return svg;
@@ -2658,9 +2656,12 @@ let heroFadeTimer = null;
 
 function pickGreetingPhrase(advance = false) {
   const t = getUiBundle(currentVoiceLang);
-  const phrases = t.greetings || UI_TRANSLATIONS.ar.greetings;
-  if (advance) greetingIndex = (greetingIndex + 1) % phrases.length;
-  else greetingIndex = greetingIndex % phrases.length;
+  const phrases = (t.greetings && t.greetings.length) ? t.greetings : UI_TRANSLATIONS.ar.greetings;
+  if (advance) {
+    greetingIndex = (greetingIndex + 1) % phrases.length;
+  } else {
+    greetingIndex = greetingIndex % phrases.length;
+  }
   const el = document.querySelector("#heroGreeting");
   if (el) el.textContent = phrases[greetingIndex];
 }
@@ -2682,7 +2683,7 @@ function translateInterfaceToLanguage(langObj) {
   setTxt("#lblHistorySection", t.historySection);
   setTxt("#lblNewChatBtn", t.newChatBtn);
 
-  pickGreetingPhrase(false);
+  pickGreetingPhrase(true);
 
   setTxt("#modeTitleAdaptive", t.modeAdaptive);
   setTxt("#modeSubAdaptive", t.modeAdaptiveSub);
@@ -2974,7 +2975,6 @@ function renderNotebooksList() {
   }
 }
 
-/* فتح أو إغلاق قسم دفاتر الملاحظات بالكامل بالسهم */
 function setNbSectionCollapsed(collapsed) {
   nbSectionCollapsed = Boolean(collapsed);
   const contentEl = $("#sideNbContent");
@@ -3024,7 +3024,6 @@ function formatSmartTitle(raw) {
   return s.length > 34 ? s.slice(0, 34) : s;
 }
 
-/* فتح أو إغلاق قائمة كل المحادثات بسهم "الكل" */
 function setChatsCollapsed(collapsed) {
   chatsCollapsed = Boolean(collapsed);
   const histEl = $("#history");
@@ -3039,7 +3038,6 @@ $("#toggleAllChatsBtn").onclick = () => {
   setChatsCollapsed(!chatsCollapsed);
 };
 
-/* قائمة التصفية (الكل، جاهزة، تستدعي الانتباه، قيد التقدم) */
 const statusFilterMenuEl = $("#statusFilterMenu");
 const STATUS_FILTER_OPTIONS = [
   { key: "all", label: "الكل", dot: "#94a3b8" },
@@ -3129,18 +3127,11 @@ function triggerFollowup(text) {
 function applyLogoColor(colorKey, showMsg = false) {
   currentLogoColorKey = colorKey in LOGO_COLOR_PRESETS ? colorKey : "auto";
   try { localStorage.setItem(STORAGE_LOGO_COLOR_KEY, currentLogoColorKey); } catch (e) {}
+  const pal = getActiveLogoPalette();
   const rootStyle = document.documentElement.style;
-  if (!colorMotionEnabled) {
-    rootStyle.setProperty("--logo-hi", "#f8fafc");
-    rootStyle.setProperty("--logo-mid", "#94a3b8");
-    rootStyle.setProperty("--logo-lo", "#1e293b");
-    rootStyle.setProperty("--motion-hue", "0deg");
-  } else {
-    const preset = LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.violet;
-    rootStyle.setProperty("--logo-hi", preset.hi);
-    rootStyle.setProperty("--logo-mid", preset.mid);
-    rootStyle.setProperty("--logo-lo", preset.lo);
-  }
+  rootStyle.setProperty("--logo-hi", pal.hi);
+  rootStyle.setProperty("--logo-mid", pal.mid);
+  rootStyle.setProperty("--logo-lo", pal.lo);
   hydrateLogoSlots();
   document.querySelectorAll(".logo-color-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-logo-color") === currentLogoColorKey);
@@ -3153,10 +3144,7 @@ function startShadeCycle() {
   stopShadeCycle();
   const list = ["amber_glow", "gemini_blue", "emerald_night", "rose_dusk", "crimson_red", "classic_slate"];
   shadeCycleIdx = Math.max(0, list.indexOf(currentThemeKey));
-  let hueStep = 0;
   shadeCycleTimer = setInterval(() => {
-    hueStep = (hueStep + 45) % 360;
-    document.documentElement.style.setProperty("--motion-hue", `${hueStep}deg`);
     shadeCycleIdx = (shadeCycleIdx + 1) % list.length;
     applyAppearance(currentModeKey, list[shadeCycleIdx], false, true);
   }, 3800);
@@ -3172,7 +3160,7 @@ function syncMotionUI() {
     sBtn.textContent = colorMotionEnabled ? t.motionOn : t.motionOff;
   }
   if (colorMotionEnabled) startShadeCycle();
-  else { stopShadeCycle(); document.documentElement.style.setProperty("--motion-hue", "0deg"); }
+  else stopShadeCycle();
 }
 
 function setColorMotion(enabled, showMsg = false) {
@@ -3240,25 +3228,23 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
 
   rootEl.classList.toggle("light-mode", mode.light);
   style.setProperty("--glow-rgb", th.rgb);
+  style.setProperty("--top-grad", "transparent");
 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
     style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
-    style.setProperty("--top-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.28) 0%, rgba(" + th.rgb + ", 0.11) 56%, transparent 100%)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", th.brand);
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
     style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 50%, ${th.lightBg}00 80%)`);
-    style.setProperty("--top-grad", `linear-gradient(180deg, rgba(var(--glow-rgb), 0.16) 0%, rgba(var(--glow-rgb), 0.05) 60%, transparent 100%)`);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
   } else {
     style.setProperty("--bg", th.darkBg);
     style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, ${th.darkBg}00 78%)`);
-    style.setProperty("--top-grad", `linear-gradient(180deg, rgba(var(--glow-rgb), 0.24) 0%, rgba(var(--glow-rgb), 0.09) 58%, transparent 100%)`);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
@@ -3450,7 +3436,6 @@ document.querySelectorAll(".mode-option-item").forEach(btn => {
   };
 });
 
-/* قائمة ثلاث نقاط للمحادثات والشريط العلوي */
 const contextMenuEl = $("#chatContextMenu");
 let activeMenuAnchor = null;
 
