@@ -80,7 +80,6 @@ button{cursor:pointer;color:inherit}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
 
-/* الشعار شفاف نقي بدون أي صندوق أو دمج مشوّه */
 .mark{
   width:34px;
   height:34px;
@@ -213,12 +212,124 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 }
 
 .section-label{font-size:12px;font-weight:750;color:var(--muted);padding:4px 6px 0;display:flex;align-items:center;justify-content:space-between}
-.history{display:grid;gap:5px;overflow:auto;max-height:24vh;padding-inline-end:2px}
-.history-item{display:flex;gap:5px}
-.history-item button:first-child{flex:1;border:0;background:transparent;color:var(--muted);text-align:start;padding:8px 10px;border-radius:10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.history-item.active button:first-child{background:var(--soft);color:var(--brand);font-weight:700}
-.delete-chat{border:0;background:transparent;color:var(--muted);padding:0 7px;border-radius:8px}
-.delete-chat:hover{color:#ff7b8a;background:#ffffff0d}
+.history{display:grid;gap:5px;overflow:auto;max-height:26vh;padding-inline-end:2px}
+.history-item{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  border-radius:10px;
+}
+.history-item button.chat-title-btn{
+  flex:1;
+  min-width:0;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  text-align:start;
+  padding:8px 10px;
+  border-radius:10px;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.history-item.active button.chat-title-btn{
+  background:var(--soft);
+  color:var(--brand);
+  font-weight:700;
+}
+.history-item.unread button.chat-title-btn{
+  color:var(--ink);
+  font-weight:800;
+}
+.unread-dot{
+  width:7px;
+  height:7px;
+  border-radius:999px;
+  background:var(--brand);
+  flex-shrink:0;
+}
+.pin-badge{
+  font-size:11px;
+  opacity:.85;
+  flex-shrink:0;
+}
+.chat-more-btn{
+  width:28px;
+  height:30px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:16px;
+  line-height:1;
+}
+.chat-more-btn:hover,.chat-more-btn.open{
+  background:var(--soft);
+  color:var(--ink);
+}
+
+/* قائمة ثلاث نقاط منبثقة (للمحادثات وللشريط العلوي) */
+.context-menu-popover{
+  display:none;
+  position:fixed;
+  min-width:215px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:6px;
+  box-shadow:0 18px 44px rgba(0,0,0,.48);
+  z-index:70;
+  flex-direction:column;
+  gap:2px;
+}
+.context-menu-popover.open{display:flex}
+.ctx-menu-item{
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  border-radius:11px;
+  padding:9px 12px;
+  font-size:13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-align:start;
+  width:100%;
+  transition:background .14s ease, color .14s ease;
+}
+.ctx-menu-item:hover{
+  background:var(--soft);
+  color:var(--brand);
+}
+.ctx-menu-item svg{
+  width:16px;
+  height:16px;
+  flex-shrink:0;
+  color:var(--muted);
+}
+.ctx-menu-item:hover svg{
+  color:var(--brand);
+}
+.ctx-menu-item.danger{
+  color:#ff9aa6;
+}
+.ctx-menu-item.danger svg{
+  color:#ff9aa6;
+}
+.ctx-menu-item.danger:hover{
+  background:rgba(255,123,138,.12);
+  color:#ff7b8a;
+}
 
 .side-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fab-new-chat{border:0;background:var(--brand);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:750;display:inline-flex;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(133,134,255,.28)}
@@ -399,7 +510,6 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
 .swatch-dot{width:22px;height:22px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,.22)}
 .theme-swatch span{font-size:12px;font-weight:700;color:var(--ink)}
 
-/* أداة تعديل الصور ونافذة دفاتر الملاحظات */
 .img-editor-modal,.khanky-nb-modal{
   display:none;
   position:fixed;
@@ -643,26 +753,25 @@ button.settings-row:hover{background:#ffffff07}
   box-shadow:0 0 14px rgba(133,134,255,.35);
 }
 
-.profile-avatar-btn{
+/* زر ثلاث نقاط رأسية في الشريط العلوي بدلاً من صورة الحساب */
+.topbar-more-btn{
   width:36px;
   height:36px;
-  border-radius:50%;
-  border:1.5px solid var(--bar-border);
+  border-radius:999px;
+  border:1px solid var(--bar-border);
   background:var(--bar-glass);
   color:var(--ink);
   padding:0;
-  overflow:hidden;
   display:grid;
   place-items:center;
-  font-size:11.5px;
-  font-weight:800;
   flex-shrink:0;
+  transition:all .18s ease;
+  backdrop-filter:blur(10px);
 }
-.profile-avatar-btn img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+.topbar-more-btn:hover,.topbar-more-btn.open{
+  border-color:var(--brand);
+  background:var(--soft);
+  color:var(--brand);
 }
 
 .temp-banner{
@@ -703,7 +812,6 @@ button.settings-row:hover{background:#ffffff07}
 .drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:18px 22px 18px;flex:1;display:flex;flex-direction:column}
 
-/* واجهة البداية الترحيبية الشفافة الكبيرة وتختفي بعد 20 ثانية */
 .welcome-hero{
   flex:1;
   min-height:60vh;
@@ -784,12 +892,6 @@ button.settings-row:hover{background:#ffffff07}
   font-size:12px;
   overflow:hidden;
 }
-.msg.user .avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50% !important;
-}
 .avatar img,.avatar canvas{
   width:32px;
   height:32px;
@@ -813,7 +915,6 @@ button.settings-row:hover{background:#ffffff07}
 .msg img.chat-attached-img{width:340px !important;max-width:100% !important;height:auto !important;display:block;margin-top:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .msg-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.msg-tools button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 4px;border-radius:6px}.msg-tools button:hover{color:var(--brand);background:var(--soft)}
 
-/* تحريك النقاط الثلاث عند التفكير */
 .thinking-dots{
   display:inline-flex;
   align-items:center;
@@ -835,7 +936,6 @@ button.settings-row:hover{background:#ffffff07}
   40%{transform:translateY(-6px) scale(1.1);opacity:1}
 }
 
-/* قائمة الزر (+) المنبثقة */
 .plus-backdrop{display:none;position:fixed;inset:0;background:rgba(4,6,12,.52);z-index:34}
 .plus-backdrop.open{display:block}
 .plus-menu{
@@ -896,7 +996,6 @@ button.settings-row:hover{background:#ffffff07}
 .plus-action-title{font-size:13.5px;font-weight:800;color:var(--ink)}
 .plus-action-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 
-/* شريط إدخال عائم شفاف بأسلوب Gemini */
 .composer-area{
   position:sticky;
   bottom:0;
@@ -987,7 +1086,7 @@ button.settings-row:hover{background:#ffffff07}
 .composer-files{width:min(760px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:240px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:50;transition:opacity .2s}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:80;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 
 @media(max-width:760px){
@@ -1004,7 +1103,7 @@ button.settings-row:hover{background:#ffffff07}
   .mark img,.mark canvas{width:28px;height:28px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
   .two-line-btn{width:30px;height:30px}
-  .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
+  .temp-chat-btn,.topbar-more-btn{width:34px;height:34px}
   .hero-logo-ring{width:168px;height:168px}
   .hero-logo-ring img,.hero-logo-ring canvas{width:156px;height:156px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
@@ -1067,6 +1166,8 @@ button.settings-row:hover{background:#ffffff07}
 <body>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <div class="plus-backdrop" id="plusBackdrop"></div>
+<div class="context-menu-popover" id="chatContextMenu" role="menu"></div>
+
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="side-head">
@@ -1243,10 +1344,15 @@ button.settings-row:hover{background:#ffffff07}
           <path d="M10 20a2 2 0 0 0 4 0"></path>
         </svg>
       </button>
-      <button class="profile-avatar-btn" id="profileAvatarBtn" type="button" title="صورة الحساب" aria-label="صورة الحساب"></button>
+      <button class="topbar-more-btn" id="topbarMoreBtn" type="button" title="خيارات المحادثة" aria-label="خيارات المحادثة" aria-haspopup="menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="5" r="2"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+          <circle cx="12" cy="19" r="2"></circle>
+        </svg>
+      </button>
     </div>
   </header>
-  <input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
 
   <main class="chat-wrap">
     <div class="temp-banner" id="tempBanner">
@@ -1602,7 +1708,6 @@ const STORAGE_MOTION_KEY = "khanky_ai_motion_v1";
 const STORAGE_LOGO_COLOR_KEY = "khanky_ai_logo_color_v1";
 const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
 const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
-const STORAGE_AVATAR_KEY = "khanky_ai_avatar_v1";
 const STORAGE_LANG_KEY = "khanky_ai_lang_v1";
 const ADDON_NB_KEY = "khanky_addon_notebooks_v1";
 const ADDON_CAT_KEY = "khanky_addon_categories_v1";
@@ -2166,7 +2271,6 @@ function applyWorldLanguage(langCode, showMsg = false) {
 
   translateInterfaceToLanguage(found);
   renderSettingsColorControls();
-  hydrateProfileAvatar();
 
   const subEl = document.querySelector("#currentLangSub");
   if (subEl) subEl.textContent = `${found.name} — ${found.code}`;
@@ -2191,21 +2295,6 @@ function populateWorldLanguageSelect() {
 
 let tempMessagesEnabled = false;
 let tempExpiryTimer = null;
-let userProfileAvatar = "";
-
-try { userProfileAvatar = localStorage.getItem(STORAGE_AVATAR_KEY) || ""; } catch (e) {}
-
-function hydrateProfileAvatar() {
-  const btn = document.querySelector("#profileAvatarBtn");
-  if (btn) {
-    if (userProfileAvatar) btn.innerHTML = `<img src="${userProfileAvatar}" alt="صورة الحساب">`;
-    else btn.innerHTML = "";
-  }
-  document.querySelectorAll(".msg.user .avatar").forEach(av => {
-    if (userProfileAvatar) av.innerHTML = `<img src="${userProfileAvatar}" alt="">`;
-    else av.textContent = "";
-  });
-}
 
 function scheduleTempMessageCleanup() {
   if (tempExpiryTimer) { clearTimeout(tempExpiryTimer); tempExpiryTimer = null; }
@@ -2459,12 +2548,10 @@ function formatSmartTitle(raw) {
 
 function applyFiltersAndTitles() {
   $$("#history .history-item").forEach((item, idx) => {
-    const mainBtn = item.querySelector("button:first-child");
+    const mainBtn = item.querySelector("button.chat-title-btn");
     if (!mainBtn) return;
     const key = item.dataset.chatId || `idx_${idx}`;
-    const formatted = formatSmartTitle(mainBtn.textContent);
-    if (mainBtn.textContent !== formatted) mainBtn.textContent = formatted;
-    const cat = chatCategories[key] || detectSmartCategory(formatted);
+    const cat = chatCategories[key] || detectSmartCategory(mainBtn.dataset.rawTitle || mainBtn.textContent);
     chatCategories[key] = cat;
     item.style.display = activeFilter === "all" || cat === activeFilter ? "" : "none";
   });
@@ -2750,32 +2837,12 @@ async function compressImage(dataUrl) {
   } catch (e) { return dataUrl; }
 }
 
-async function makeThumbnail(dataUrl) {
-  try {
-    if (!dataUrl || typeof dataUrl !== "string") return "";
-    const img = new Image();
-    img.src = dataUrl;
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
-    const max = 480;
-    let w = img.width || max, h = img.height || max;
-    if (w > max || h > max) {
-      const r = Math.min(max / w, max / h);
-      w = Math.round(w * r); h = Math.round(h * r);
-    }
-    const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
-    const ctx = c.getContext("2d");
-    ctx.drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/jpeg", 0.8);
-  } catch (e) { return ""; }
-}
-
 let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData = [];
 function current() { return chats.find(c => c.id === activeId); }
 
 $("#modePickerBtn").onclick = e => {
   e.stopPropagation();
+  closeContextMenu();
   const dd = $("#modeDropdown");
   const isOpen = dd.classList.toggle("open");
   $("#modePickerBtn").setAttribute("aria-expanded", String(isOpen));
@@ -2800,6 +2867,217 @@ document.querySelectorAll(".mode-option-item").forEach(btn => {
   };
 });
 
+/* قائمة ثلاث نقاط للمحادثات والشريط العلوي */
+const contextMenuEl = $("#chatContextMenu");
+let activeMenuAnchor = null;
+
+function closeContextMenu() {
+  contextMenuEl.classList.remove("open");
+  contextMenuEl.innerHTML = "";
+  if (activeMenuAnchor) {
+    activeMenuAnchor.classList.remove("open");
+    activeMenuAnchor.setAttribute("aria-expanded", "false");
+    activeMenuAnchor = null;
+  }
+}
+
+function buildChatTranscriptText(chatObj) {
+  if (!chatObj) return "";
+  const lines = [`العنوان: ${chatObj.title || "محادثة"}`, ""];
+  (chatObj.messages || []).forEach(m => {
+    const who = m.role === "user" ? "المستخدم" : "KHANKY AI";
+    lines.push(`${who}: ${m.content || ""}`);
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function downloadChatAsPdfOrPrint(chatObj) {
+  if (!chatObj) return;
+  const htmlRows = (chatObj.messages || []).map(m => {
+    const who = m.role === "user" ? "المستخدم" : "KHANKY AI";
+    const bodyHtml = m.role === "assistant" ? formatText(m.content || "") : `<p>${escapeHTML(m.content || "")}</p>`;
+    return `<div style="margin-bottom:14px;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;"><strong>${who}</strong><div style="margin-top:6px;">${bodyHtml}</div></div>`;
+  }).join("");
+
+  const win = window.open("", "_blank", "width=820,height=700");
+  if (!win) {
+    toast("يرجى السماح بالنوافذ المنبثقة لحفظ PDF");
+    return;
+  }
+  win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${escapeHTML(chatObj.title || "محادثة")}</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#111827;line-height:1.7}h1{font-size:20px;border-bottom:1px solid #e5e7eb;padding-bottom:10px}pre{white-space:pre-wrap;background:#f3f4f6;padding:10px;border-radius:6px}</style></head><body><h1>${escapeHTML(chatObj.title || "محادثة")}</h1>${htmlRows || "<p>لا توجد رسائل بعد.</p>"}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+  win.document.close();
+}
+
+function exportChatToDocs(chatObj) {
+  if (!chatObj) return;
+  const content = buildChatTranscriptText(chatObj);
+  const blob = new Blob(["\ufeff" + content], { type: "application/msword;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const safeName = (chatObj.title || "محادثة").replace(/[\\/:*?"<>|]/g, "_");
+  a.href = url;
+  a.download = `${safeName}.doc`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("تم تصدير المحادثة إلى مستند");
+}
+
+async function shareChatItem(chatObj) {
+  if (!chatObj) return;
+  const summary = buildChatTranscriptText(chatObj).slice(0, 1200);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: chatObj.title || "محادثة KHANKY AI", text: summary });
+      toast("تمت مشاركة المحادثة");
+      return;
+    } catch (_) {}
+  }
+  try {
+    await navigator.clipboard.writeText(summary);
+    toast("تم نسخ ملخص المحادثة للمشاركة");
+  } catch (_) {
+    toast("تعذرت المشاركة");
+  }
+}
+
+function renameChatItem(chatObj) {
+  if (!chatObj) return;
+  const nextTitle = prompt("اكتب الاسم الجديد للمحادثة:", chatObj.title || "");
+  if (nextTitle === null) return;
+  const trimmed = nextTitle.trim();
+  if (!trimmed) return;
+  chatObj.title = trimmed;
+  saveToStorage();
+  renderHistory();
+  toast("تمت إعادة تسمية المحادثة");
+}
+
+function togglePinChatItem(chatObj) {
+  if (!chatObj) return;
+  chatObj.pinned = !chatObj.pinned;
+  saveToStorage();
+  renderHistory();
+  toast(chatObj.pinned ? "تم تثبيت المحادثة" : "تم إلغاء تثبيت المحادثة");
+}
+
+function toggleUnreadChatItem(chatObj) {
+  if (!chatObj) return;
+  chatObj.unread = !chatObj.unread;
+  saveToStorage();
+  renderHistory();
+  toast(chatObj.unread ? "تم وضع علامة كغير مقروءة" : "تم وضع علامة كمقروءة");
+}
+
+function deleteChatItem(chatId) {
+  chats = chats.filter(x => x.id !== chatId);
+  if (!chats.length) {
+    createChat();
+  } else {
+    if (activeId === chatId) activeId = chats[0].id;
+    saveToStorage();
+    renderChat(true);
+    renderHistory();
+  }
+  toast("تم حذف المحادثة");
+}
+
+function openChatContextMenu(anchorBtn, chatId, menuKind = "sidebar") {
+  const chatObj = chats.find(c => c.id === chatId);
+  if (!chatObj || !anchorBtn) return;
+
+  if (activeMenuAnchor === anchorBtn && contextMenuEl.classList.contains("open")) {
+    closeContextMenu();
+    return;
+  }
+
+  closeContextMenu();
+  activeMenuAnchor = anchorBtn;
+  anchorBtn.classList.add("open");
+  anchorBtn.setAttribute("aria-expanded", "true");
+
+  const items = [];
+
+  items.push({
+    label: "مشاركة المحادثة",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`,
+    action: () => shareChatItem(chatObj)
+  });
+
+  items.push({
+    label: chatObj.pinned ? "إلغاء التثبيت" : "تثبيت",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>`,
+    action: () => togglePinChatItem(chatObj)
+  });
+
+  items.push({
+    label: "إعادة التسمية",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"></path></svg>`,
+    action: () => renameChatItem(chatObj)
+  });
+
+  if (menuKind === "topbar") {
+    items.push({
+      label: "تنزيل ملف PDF",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
+      action: () => downloadChatAsPdfOrPrint(chatObj)
+    });
+    items.push({
+      label: "التصدير إلى \"مستندات\"",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg>`,
+      action: () => exportChatToDocs(chatObj)
+    });
+  } else {
+    items.push({
+      label: chatObj.unread ? "وضع علامة كمقروءة" : "Mark as unread",
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
+      action: () => toggleUnreadChatItem(chatObj)
+    });
+  }
+
+  items.push({
+    label: "حذف",
+    danger: true,
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg>`,
+    action: () => deleteChatItem(chatObj.id)
+  });
+
+  contextMenuEl.innerHTML = "";
+  items.forEach(it => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ctx-menu-item" + (it.danger ? " danger" : "");
+    btn.innerHTML = `${it.icon}<span>${escapeHTML(it.label)}</span>`;
+    btn.onclick = e => {
+      e.stopPropagation();
+      closeContextMenu();
+      it.action();
+    };
+    contextMenuEl.append(btn);
+  });
+
+  contextMenuEl.classList.add("open");
+  const rect = anchorBtn.getBoundingClientRect();
+  const menuW = Math.max(220, contextMenuEl.offsetWidth || 220);
+  const menuH = contextMenuEl.offsetHeight || 240;
+  let left = rect.left;
+  if (left + menuW > window.innerWidth - 12) left = window.innerWidth - menuW - 12;
+  if (left < 12) left = 12;
+  let top = rect.bottom + 6;
+  if (top + menuH > window.innerHeight - 12) top = Math.max(12, rect.top - menuH - 6);
+
+  contextMenuEl.style.left = `${left}px`;
+  contextMenuEl.style.top = `${top}px`;
+}
+
+$("#topbarMoreBtn").onclick = e => {
+  e.stopPropagation();
+  $("#modeDropdown").classList.remove("open");
+  $("#modePickerBtn")?.setAttribute("aria-expanded", "false");
+  const c = current() || chats[0];
+  if (c) openChatContextMenu(e.currentTarget, c.id, "topbar");
+};
+
 document.addEventListener("click", e => {
   const dd = $("#modeDropdown");
   const btn = $("#modePickerBtn");
@@ -2807,23 +3085,18 @@ document.addEventListener("click", e => {
     dd.classList.remove("open");
     btn?.setAttribute("aria-expanded", "false");
   }
+  if (
+    contextMenuEl.classList.contains("open") &&
+    !contextMenuEl.contains(e.target) &&
+    !e.target.closest(".chat-more-btn") &&
+    !e.target.closest("#topbarMoreBtn")
+  ) {
+    closeContextMenu();
+  }
 });
 
 $("#tempChatBtn").onclick = () => setTempMessagesMode(!tempMessagesEnabled, true);
 $("#disableTempBtn").onclick = () => setTempMessagesMode(false, true);
-
-$("#profileAvatarBtn").onclick = () => $("#avatarInput").click();
-$("#avatarInput").addEventListener("change", async e => {
-  const f = e.target.files?.[0];
-  if (!f || !f.type.startsWith("image/")) return;
-  const raw = await fileAsDataURL(f);
-  const comp = await makeThumbnail(raw);
-  userProfileAvatar = comp || raw;
-  try { localStorage.setItem(STORAGE_AVATAR_KEY, userProfileAvatar); } catch (err) {}
-  hydrateProfileAvatar();
-  toast("تم تحديث صورة الحساب");
-  e.target.value = "";
-});
 
 let editorSourceImg = null, editorFlipX = false, editorRotation = 0, editorPresetFilter = "none";
 
@@ -2925,7 +3198,7 @@ function setPlusMenuOpen(open) {
   $("#plusMenu").classList.toggle("open", open);
   $("#plusBackdrop").classList.toggle("open", open);
 }
-$("#plusMenuBtn").onclick = e => { e.preventDefault(); setPlusMenuOpen(!$("#plusMenu").classList.contains("open")); };
+$("#plusMenuBtn").onclick = e => { e.preventDefault(); closeContextMenu(); setPlusMenuOpen(!$("#plusMenu").classList.contains("open")); };
 $("#plusBackdrop").onclick = () => setPlusMenuOpen(false);
 $("#plusPhotosBtn").onclick = () => { setPlusMenuOpen(false); $("#fileInput").click(); };
 $("#plusCameraBtn").onclick = () => { setPlusMenuOpen(false); $("#cameraInput").click(); };
@@ -2974,7 +3247,7 @@ function usePromptTemplate(text) {
 }
 
 function openFeaturePanel(type) {
-  closeSettingsView(); setDrawerOpen(false); setPlusMenuOpen(false);
+  closeSettingsView(); closeContextMenu(); setDrawerOpen(false); setPlusMenuOpen(false);
   const panel = $("#featurePanel"), title = $("#featureTitle"), body = $("#featureBody");
   panel.classList.add("open");
 
@@ -3064,14 +3337,18 @@ $("#editCurrFromBar").onclick = () => openFeaturePanel("students");
 $("#hideCurrBarBtn").onclick = () => { studyBarHidden = true; syncStudyBar(); };
 
 function openSettingsView() {
-  setDrawerOpen(false); setPlusMenuOpen(false); closeFeaturePanel();
+  closeContextMenu(); setDrawerOpen(false); setPlusMenuOpen(false); closeFeaturePanel();
   populateWorldLanguageSelect(); applyWorldLanguage(currentVoiceLang, false); syncMotionUI();
   $("#chatMain").style.display = "none"; $("#settingsView").classList.add("open");
 }
 function closeSettingsView() { $("#settingsView").classList.remove("open"); $("#chatMain").style.display = ""; }
-function setDrawerOpen(open) { $("#sidebar").classList.toggle("open", open); $("#drawerBackdrop").classList.toggle("open", open); }
+function setDrawerOpen(open) {
+  if (!open) closeContextMenu();
+  $("#sidebar").classList.toggle("open", open);
+  $("#drawerBackdrop").classList.toggle("open", open);
+}
 
-$("#twoLineBtn").onclick = () => { closeSettingsView(); setPlusMenuOpen(false); setDrawerOpen(!$("#sidebar").classList.contains("open")); };
+$("#twoLineBtn").onclick = () => { closeSettingsView(); closeContextMenu(); setPlusMenuOpen(false); setDrawerOpen(!$("#sidebar").classList.contains("open")); };
 $("#closeSideBtn").onclick = () => setDrawerOpen(false);
 $("#drawerBackdrop").onclick = () => setDrawerOpen(false);
 $("#settingsBtn").onclick = () => openSettingsView();
@@ -3107,30 +3384,64 @@ function loadFromStorage() {
 }
 
 function createChat() {
-  closeFeaturePanel(); setPlusMenuOpen(false); pickGreetingPhrase(true);
-  const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now() };
+  closeFeaturePanel(); closeContextMenu(); setPlusMenuOpen(false); pickGreetingPhrase(true);
+  const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now(), pinned: false, unread: false };
   chats.unshift(chat); activeId = chat.id;
   saveToStorage(); renderChat(true); renderHistory(); setDrawerOpen(false);
 }
 
 function renderHistory() {
   const root = $("#history"), q = ($("#chatSearch")?.value || "").trim().toLowerCase();
-  const filtered = q ? chats.filter(c => (c.title || "").toLowerCase().includes(q)) : chats;
+  const sortedChats = [...chats].sort((a, b) => {
+    const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+    if (pinDiff !== 0) return pinDiff;
+    return (b.updated || 0) - (a.updated || 0);
+  });
+  const filtered = q ? sortedChats.filter(c => (c.title || "").toLowerCase().includes(q)) : sortedChats;
   $("#chatCountBadge").textContent = String(filtered.length);
   root.innerHTML = "";
   filtered.forEach(c => {
     const w = document.createElement("div");
-    w.className = "history-item" + (c.id === activeId ? " active" : "");
+    w.className = "history-item" + (c.id === activeId ? " active" : "") + (c.unread ? " unread" : "");
     w.dataset.chatId = c.id;
-    const o = document.createElement("button"); o.textContent = formatSmartTitle(c.title);
-    o.onclick = () => { activeId = c.id; saveToStorage(); closeSettingsView(); closeFeaturePanel(); renderChat(true); renderHistory(); setDrawerOpen(false); };
-    const d = document.createElement("button"); d.className = "delete-chat"; d.textContent = "×";
-    d.onclick = () => {
-      chats = chats.filter(x => x.id !== c.id);
-      if (!chats.length) createChat();
-      else { activeId = chats[0].id; saveToStorage(); renderChat(true); renderHistory(); }
+
+    const o = document.createElement("button");
+    o.type = "button";
+    o.className = "chat-title-btn";
+    const formattedTitle = formatSmartTitle(c.title);
+    o.dataset.rawTitle = c.title || "";
+    o.innerHTML = `
+      ${c.unread ? '<span class="unread-dot" title="غير مقروءة"></span>' : ""}
+      <span>${escapeHTML(formattedTitle)}</span>
+      ${c.pinned ? '<span class="pin-badge" title="مثبتة">📌</span>' : ""}
+    `;
+    o.onclick = () => {
+      closeContextMenu();
+      c.unread = false;
+      activeId = c.id;
+      saveToStorage();
+      closeSettingsView();
+      closeFeaturePanel();
+      renderChat(true);
+      renderHistory();
+      setDrawerOpen(false);
     };
-    w.append(o, d); root.append(w);
+
+    const moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "chat-more-btn";
+    moreBtn.title = "خيارات المحادثة";
+    moreBtn.setAttribute("aria-label", "خيارات المحادثة");
+    moreBtn.setAttribute("aria-haspopup", "menu");
+    moreBtn.setAttribute("aria-expanded", "false");
+    moreBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>`;
+    moreBtn.onclick = e => {
+      e.stopPropagation();
+      openChatContextMenu(moreBtn, c.id, "sidebar");
+    };
+
+    w.append(o, moreBtn);
+    root.append(w);
   });
   applyFiltersAndTitles();
 }
@@ -3148,8 +3459,7 @@ function addMessage(role, text, imgs = [], isThinking = false) {
   const row = document.createElement("div"); row.className = "msg " + role;
   const av = document.createElement("div"); av.className = "avatar";
   if (role === "user") {
-    if (userProfileAvatar) av.innerHTML = `<img src="${userProfileAvatar}" alt="">`;
-    else av.textContent = "";
+    av.textContent = "أنت";
   } else {
     av.appendChild(createLogoElement());
   }
@@ -3281,7 +3591,7 @@ $("#chatForm").addEventListener("submit", async e => {
   e.preventDefault(); if (busy) return;
   const text = $("#prompt").value.trim();
   if (!text && !selectedFiles.length && !latestCompressedImage) return;
-  closeFeaturePanel(); setPlusMenuOpen(false);
+  closeFeaturePanel(); closeContextMenu(); setPlusMenuOpen(false);
   let c = current(); if (!c) { createChat(); c = current(); }
   $("#prompt").value = "";
 
@@ -3297,6 +3607,8 @@ $("#chatForm").addEventListener("submit", async e => {
 
   const displayText = text || files.map(f => f.name).join("، ");
   c.messages.push({ role: "user", content: displayText, imgs: compressedImgs });
+  c.updated = Date.now();
+  c.unread = false;
   if (c.messages.length === 1) c.title = displayText.slice(0, 36);
   saveToStorage();
   addMessage("user", displayText, compressedImgs, false);
@@ -3343,6 +3655,7 @@ $("#chatForm").addEventListener("submit", async e => {
     pendingRow.remove();
     addMessage("assistant", answer, [], false);
     c.messages.push({ role: "assistant", content: answer, imgs: [] });
+    c.updated = Date.now();
     saveToStorage();
   } catch (err) {
     pendingRow.remove();
@@ -3352,7 +3665,6 @@ $("#chatForm").addEventListener("submit", async e => {
   }
 });
 
-hydrateProfileAvatar();
 renderNotebooksList();
 pickGreetingPhrase(false);
 applyAppearance(currentModeKey, currentThemeKey, false);
