@@ -75,21 +75,22 @@ button{cursor:pointer;color:inherit}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
 .mark{
-  width:34px;
-  height:34px;
+  width:32px;
+  height:32px;
   border-radius:0;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
-  display:grid;
-  place-items:center;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   overflow:visible;
   flex-shrink:0;
   transition:filter .35s ease, transform .25s ease;
 }
 .mark canvas{
-  width:32px;
-  height:32px;
+  width:30px;
+  height:30px;
   display:block;
   background:transparent !important;
   border:0 !important;
@@ -125,7 +126,7 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .side-nb-section{
   display:grid;
   gap:6px;
-  padding-top:4px;
+  padding-top:6px;
   border-top:1px solid var(--line);
 }
 .side-nb-head{
@@ -143,12 +144,13 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
   color:var(--ink);
   display:inline-flex;
   align-items:center;
-  gap:6px;
+  gap:7px;
   font-size:12.5px;
   font-weight:700;
-  padding:5px 8px;
+  padding:6px 8px;
   border-radius:9px;
   text-align:start;
+  width:100%;
 }
 .side-nb-add:hover{background:var(--soft);color:var(--brand)}
 .side-nb-items{
@@ -779,7 +781,7 @@ button.settings-row:hover{background:#ffffff07}
 }
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
-.bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85}
+.bubble{padding:13px 16px;border-radius:16px;background:var(--bubble-bg) !important;border:1px solid var(--line) !important;color:var(--bubble-ink) !important;line-height:1.85;word-break:break-word}
 .msg.assistant .bubble{
   background:transparent !important;
   border:0 !important;
@@ -925,8 +927,8 @@ button.settings-row:hover{background:#ffffff07}
   .chat-wrap{padding:16px 12px}
   .topbar{padding:8px 8px;gap:5px}
   .brand{font-size:15px;gap:5px}
-  .mark{width:30px;height:30px}
-  .mark canvas{width:28px;height:28px}
+  .mark{width:28px;height:28px}
+  .mark canvas{width:26px;height:26px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
@@ -1106,7 +1108,7 @@ button.settings-row:hover{background:#ffffff07}
     <button class="settings-btn" id="settingsBtn" type="button" title="الإعدادات" aria-label="الإعدادات">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"></circle>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
       </svg>
     </button>
   </div>
@@ -1753,7 +1755,23 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1900); }
 function escapeHTML(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function formatText(t) { let s = escapeHTML(t); s = s.replace(/```([\s\S]*?)```/g, (_, c) => "<pre><code>" + c.trim() + "</code></pre>"); s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>"); return s.split(/\n{2,}/).map(p => p.startsWith("<pre>") ? p : "<p>" + p.replace(/\n/g, "<br>") + "</p>").join(""); }
+
+function formatText(t) {
+  let raw = String(t || "");
+
+  // إذا كان الرد يحتوي على كود SVG خام بدون علامات ``` نغلّفه داخل كتلة كود لكي لا يتبعثر في الفقاعة
+  if (/<svg[\s\S]*?<\/svg>/i.test(raw) && !/```/.test(raw)) {
+    raw = raw.replace(/(<svg[\s\S]*?<\/svg>)/gi, "```html\n$1\n```");
+  }
+
+  let s = escapeHTML(raw);
+  s = s.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+    const label = lang ? `<div style="font-size:11px;opacity:.75;margin-bottom:6px">${escapeHTML(lang)}</div>` : "";
+    return `<pre style="direction:ltr;text-align:left;overflow-x:auto;background:rgba(0,0,0,.35);padding:12px;border-radius:12px;border:1px solid var(--line)">${label}<code>${code.trim()}</code></pre>`;
+  });
+  s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+  return s.split(/\n{2,}/).map(p => p.startsWith("<pre>") ? p : "<p>" + p.replace(/\n/g, "<br>") + "</p>").join("");
+}
 
 function loadJson(key, fallback) {
   try {
@@ -1775,6 +1793,20 @@ let chatCategories = loadJson(ADDON_CAT_KEY, {});
 let activeFilter = "all";
 let editingNotebookId = null;
 
+let currentVoiceLang = localStorage.getItem(STORAGE_LANG_KEY) || "ar-EG";
+if (!WORLD_LANGUAGES.some(l => l.code === currentVoiceLang)) currentVoiceLang = "ar-EG";
+
+let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
+if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
+let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
+if (!COLOR_THEMES[currentThemeKey]) currentThemeKey = "gemini_blue";
+let colorMotionEnabled = localStorage.getItem(STORAGE_MOTION_KEY) === "true";
+let shadeCycleTimer = null;
+let shadeCycleIdx = 0;
+
+let currentLogoColorKey = localStorage.getItem(STORAGE_LOGO_COLOR_KEY) || "auto";
+if (!LOGO_COLOR_PRESETS[currentLogoColorKey]) currentLogoColorKey = "auto";
+
 function isArabicLang() {
   return (currentVoiceLang || "ar-EG").startsWith("ar");
 }
@@ -1794,8 +1826,78 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-let currentVoiceLang = localStorage.getItem(STORAGE_LANG_KEY) || "ar-EG";
-if (!WORLD_LANGUAGES.some(l => l.code === currentVoiceLang)) currentVoiceLang = "ar-EG";
+/* رسم شعار KHANKY AI مباشرة على Canvas بوضوح وثبات */
+function drawBrandMarkCanvas(canvas) {
+  if (!canvas) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const logicalSize = 180;
+  canvas.width = logicalSize * dpr;
+  canvas.height = logicalSize * dpr;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, logicalSize, logicalSize);
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  const hi = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-hi").trim() || "#f8fafc") : "#f8fafc";
+  const mid = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-mid").trim() || "#cbd5e1") : "#cbd5e1";
+  const lo = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-lo").trim() || "#334155") : "#334155";
+
+  ctx.translate(logicalSize / 2, logicalSize / 2);
+
+  const grad = ctx.createLinearGradient(-70, -70, 70, 70);
+  grad.addColorStop(0, hi);
+  grad.addColorStop(0.55, mid);
+  grad.addColorStop(1, lo);
+
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(0, 0, 68, 0, Math.PI * 2);
+  ctx.arc(0, 0, 34, 0, Math.PI * 2, true);
+  ctx.fill();
+
+  ctx.strokeStyle = hi;
+  ctx.lineWidth = 10;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(0, 0, 51, -Math.PI * 0.78, Math.PI * 0.22);
+  ctx.stroke();
+
+  ctx.strokeStyle = mid;
+  ctx.beginPath();
+  ctx.arc(0, 0, 51, Math.PI * 0.22, Math.PI * 1.22);
+  ctx.stroke();
+
+  ctx.fillStyle = hi;
+  ctx.beginPath();
+  ctx.arc(0, 0, 14, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function createLogoElement() {
+  const wrap = document.createElement("div");
+  wrap.style.cssText = "width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:transparent;";
+  const c = document.createElement("canvas");
+  c.setAttribute("aria-label", "KHANKY AI");
+  drawBrandMarkCanvas(c);
+  wrap.appendChild(c);
+  return wrap;
+}
+
+function hydrateLogoSlots() {
+  document.querySelectorAll("[data-logo-slot]").forEach(slot => {
+    slot.innerHTML = "";
+    slot.appendChild(createLogoElement());
+  });
+  document.querySelectorAll(".msg.assistant .avatar").forEach(av => {
+    av.innerHTML = "";
+    av.appendChild(createLogoElement());
+  });
+}
 
 let currentAssistantMode = "adaptive";
 const ASSISTANT_MODES = {
@@ -1956,9 +2058,6 @@ function setTempMessagesMode(enabled, showMsg = false) {
   }
 }
 
-let currentLogoColorKey = localStorage.getItem(STORAGE_LOGO_COLOR_KEY) || "auto";
-if (!LOGO_COLOR_PRESETS[currentLogoColorKey]) currentLogoColorKey = "auto";
-
 const GREETING_PHRASES = [
   "مرحبًا بك في مستقبل الذكاء الاصطناعي.",
   "كيف يمكنني مساعدتك اليوم؟",
@@ -2005,72 +2104,6 @@ function syncWelcomeHero(resetTimer = false) {
   } else if (resetTimer || (!hero.classList.contains("hidden") && !heroAutoHideTimer)) {
     scheduleHeroAutoHide();
   }
-}
-
-/* رسم شعار KHANKY AI مباشرة على Canvas بدون وميض أو صورة بيضاء خارجية */
-function drawBrandMarkCanvas(canvas) {
-  if (!canvas) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const size = 180;
-  canvas.width = size * dpr;
-  canvas.height = size * dpr;
-  const ctx = canvas.getContext("2d");
-  ctx.save();
-  ctx.scale(dpr, dpr);
-  ctx.clearRect(0, 0, size, size);
-
-  const styles = getComputedStyle(document.documentElement);
-  const hi = colorMotionEnabled ? (styles.getPropertyValue("--logo-hi").trim() || "#f8fafc") : "#f8fafc";
-  const mid = colorMotionEnabled ? (styles.getPropertyValue("--logo-mid").trim() || "#94a3b8") : "#94a3b8";
-  const lo = colorMotionEnabled ? (styles.getPropertyValue("--logo-lo").trim() || "#1e293b") : "#1e293b";
-
-  const grad = ctx.createLinearGradient(24, 24, 156, 156);
-  grad.addColorStop(0, hi);
-  grad.addColorStop(0.55, mid);
-  grad.addColorStop(1, lo);
-
-  ctx.translate(size / 2, size / 2);
-  ctx.fillStyle = grad;
-
-  ctx.beginPath();
-  ctx.arc(0, 0, 68, Math.PI * 0.65, Math.PI * 1.85, false);
-  ctx.arc(0, 0, 34, Math.PI * 1.85, Math.PI * 0.65, true);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.arc(0, 0, 68, -Math.PI * 0.35, Math.PI * 0.85, false);
-  ctx.arc(0, 0, 34, Math.PI * 0.85, -Math.PI * 0.35, true);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = hi;
-  ctx.beginPath();
-  ctx.arc(0, 0, 14, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.restore();
-}
-
-function createLogoElement() {
-  const wrap = document.createElement("div");
-  wrap.style.cssText = "width:100%;height:100%;display:grid;place-items:center;background:transparent;";
-  const c = document.createElement("canvas");
-  c.setAttribute("aria-label", "KHANKY AI");
-  drawBrandMarkCanvas(c);
-  wrap.appendChild(c);
-  return wrap;
-}
-
-function hydrateLogoSlots() {
-  document.querySelectorAll("[data-logo-slot]").forEach(slot => {
-    slot.innerHTML = "";
-    slot.appendChild(createLogoElement());
-  });
-  document.querySelectorAll(".msg.assistant .avatar").forEach(av => {
-    av.innerHTML = "";
-    av.appendChild(createLogoElement());
-  });
 }
 
 function drawAddonGalaxy() {
@@ -2279,22 +2312,14 @@ function triggerFollowup(text) {
   form.dispatchEvent(new Event("submit", { cancelable: true }));
 }
 
-let currentModeKey = localStorage.getItem(STORAGE_MODE_KEY) || "night";
-if (!DISPLAY_MODES[currentModeKey]) currentModeKey = "night";
-let currentThemeKey = localStorage.getItem(STORAGE_THEME_KEY) || "gemini_blue";
-if (!COLOR_THEMES[currentThemeKey]) currentThemeKey = "gemini_blue";
-let colorMotionEnabled = localStorage.getItem(STORAGE_MOTION_KEY) === "true";
-let shadeCycleTimer = null;
-let shadeCycleIdx = 0;
-
 function applyLogoColor(colorKey, showMsg = false) {
   currentLogoColorKey = colorKey in LOGO_COLOR_PRESETS ? colorKey : "auto";
   try { localStorage.setItem(STORAGE_LOGO_COLOR_KEY, currentLogoColorKey); } catch (e) {}
   const rootStyle = document.documentElement.style;
   if (!colorMotionEnabled) {
     rootStyle.setProperty("--logo-hi", "#f8fafc");
-    rootStyle.setProperty("--logo-mid", "#94a3b8");
-    rootStyle.setProperty("--logo-lo", "#1e293b");
+    rootStyle.setProperty("--logo-mid", "#cbd5e1");
+    rootStyle.setProperty("--logo-lo", "#334155");
     rootStyle.setProperty("--motion-hue", "0deg");
   } else {
     const preset = LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.violet;
@@ -2454,15 +2479,6 @@ document.querySelector("#toggleColorsAccordion")?.addEventListener("click", () =
   arrow?.classList.toggle("open", isOpen);
   btn?.setAttribute("aria-expanded", String(isOpen));
 });
-
-hydrateLogoSlots();
-hydrateProfileAvatar();
-renderNotebooksList();
-pickGreetingPhrase(false);
-applyAppearance(currentModeKey, currentThemeKey, false);
-populateWorldLanguageSelect();
-applyWorldLanguage(currentVoiceLang, false);
-syncMotionUI();
 
 const CURRICULA_OPTIONS = [
   "البكالوريا",
@@ -3157,6 +3173,15 @@ $("#chatForm").addEventListener("submit", async e => {
   }
 });
 
+/* تهيئة الواجهة والشعار بعد تعريف جميع الدوال والمتغيرات */
+hydrateProfileAvatar();
+renderNotebooksList();
+pickGreetingPhrase(false);
+applyAppearance(currentModeKey, currentThemeKey, false);
+populateWorldLanguageSelect();
+applyWorldLanguage(currentVoiceLang, false);
+syncMotionUI();
+hydrateLogoSlots();
 syncStudyBar();
 if (!loadFromStorage()) createChat();
 else { renderHistory(); renderChat(true); }
