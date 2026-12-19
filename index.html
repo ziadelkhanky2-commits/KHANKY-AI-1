@@ -1759,18 +1759,43 @@ function escapeHTML(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&":
 function formatText(t) {
   let raw = String(t || "");
 
-  // إذا كان الرد يحتوي على كود SVG خام بدون علامات ``` نغلّفه داخل كتلة كود لكي لا يتبعثر في الفقاعة
+  // تنظيف الشرطات المزدوجة داخل تعليقات HTML/SVG حتى لا تنكسر أو تقتطع
+  raw = raw.replace(/<!--([\s\S]*?)-->/g, (_, inner) => {
+    const cleanInner = inner.replace(/--+/g, "-").trim();
+    return `<!-- ${cleanInner} -->`;
+  });
+
+  // تغليف كود SVG الخام داخل كتلة كود إذا لم يكن داخل ```
   if (/<svg[\s\S]*?<\/svg>/i.test(raw) && !/```/.test(raw)) {
-    raw = raw.replace(/(<svg[\s\S]*?<\/svg>)/gi, "```html\n$1\n```");
+    raw = raw.replace(/(<svg[\s\S]*?<\/svg>)/gi, "```svg\n$1\n```");
   }
 
   let s = escapeHTML(raw);
+
+  // تحويل كتل الكود ```lang ... ```
   s = s.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+    const cleanCode = code.trim();
     const label = lang ? `<div style="font-size:11px;opacity:.75;margin-bottom:6px">${escapeHTML(lang)}</div>` : "";
-    return `<pre style="direction:ltr;text-align:left;overflow-x:auto;background:rgba(0,0,0,.35);padding:12px;border-radius:12px;border:1px solid var(--line)">${label}<code>${code.trim()}</code></pre>`;
+    return `<pre style="direction:ltr;text-align:left;overflow-x:auto;background:rgba(0,0,0,.38);padding:12px;border-radius:12px;border:1px solid var(--line);margin:8px 0">${label}<code>${cleanCode}</code></pre>`;
   });
+
+  // تحويل عناوين الماركدون ### و ## و #
+  s = s
+    .replace(/^###\s+(.+)$/gm, "<h4 style='margin:10px 0 6px;font-size:15px;font-weight:800'>$1</h4>")
+    .replace(/^##\s+(.+)$/gm, "<h3 style='margin:12px 0 6px;font-size:17px;font-weight:850'>$1</h3>")
+    .replace(/^#\s+(.+)$/gm, "<h2 style='margin:14px 0 8px;font-size:19px;font-weight:900'>$1</h2>");
+
   s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-  return s.split(/\n{2,}/).map(p => p.startsWith("<pre>") ? p : "<p>" + p.replace(/\n/g, "<br>") + "</p>").join("");
+
+  return s
+    .split(/\n{2,}/)
+    .map(block => {
+      const trimmed = block.trim();
+      if (!trimmed) return "";
+      if (/^<(pre|h2|h3|h4)/.test(trimmed)) return trimmed;
+      return "<p style='margin:0 0 8px'>" + trimmed.replace(/\n/g, "<br>") + "</p>";
+    })
+    .join("");
 }
 
 function loadJson(key, fallback) {
@@ -1826,7 +1851,7 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-/* رسم شعار KHANKY AI مباشرة على Canvas بوضوح وثبات */
+/* رسم شعار KHANKY AI القديم مباشرة على Canvas بوضوح وثبات */
 function drawBrandMarkCanvas(canvas) {
   if (!canvas) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
