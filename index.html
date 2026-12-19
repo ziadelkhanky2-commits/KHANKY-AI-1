@@ -81,7 +81,7 @@ button{cursor:pointer;color:inherit}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;white-space:nowrap}
 
-/* إظهار الشعار بوضوح في كل المواضع */
+/* شعار شفاف عالي الدقة بدون خلفية مربعة */
 .mark,
 .hero-logo-ring,
 .msg.assistant .avatar{
@@ -91,7 +91,7 @@ button{cursor:pointer;color:inherit}
   display:inline-grid !important;
   place-items:center;
   flex-shrink:0;
-  overflow:hidden;
+  overflow:visible;
   opacity:1 !important;
   visibility:visible !important;
 }
@@ -100,14 +100,12 @@ button{cursor:pointer;color:inherit}
   height:28px;
   min-width:28px;
   min-height:28px;
-  border-radius:8px;
 }
 .msg.assistant .avatar{
   width:30px;
   height:30px;
   min-width:30px;
   min-height:30px;
-  border-radius:9px;
   color:var(--brand);
   font-weight:850;
 }
@@ -124,21 +122,21 @@ button{cursor:pointer;color:inherit}
   font-weight:850;
 }
 .hero-logo-ring{
-  width:124px;
-  height:124px;
-  min-width:124px;
-  min-height:124px;
-  border-radius:26px;
+  width:136px;
+  height:136px;
+  min-width:136px;
+  min-height:136px;
   animation:heroFloat 5.5s ease-in-out infinite;
-  filter:drop-shadow(0 8px 22px rgba(0, 0, 0, 0.45));
+  filter:drop-shadow(0 12px 28px rgba(0, 0, 0, 0.52));
 }
-.mark img, .mark svg,
-.hero-logo-ring img, .hero-logo-ring svg,
-.msg.assistant .avatar img, .msg.assistant .avatar svg{
+.mark svg,
+.hero-logo-ring svg,
+.msg.assistant .avatar svg{
   width:100%;
   height:100%;
-  object-fit:cover;
   display:block;
+  shape-rendering:geometricPrecision;
+  filter:drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -916,7 +914,7 @@ button.settings-row:hover{background:#ffffff07}
   align-items:center;
   justify-content:center;
   text-align:center;
-  gap:20px;
+  gap:22px;
   padding:28px 14px;
   background:transparent;
   opacity:1;
@@ -1142,7 +1140,7 @@ button.settings-row:hover{background:#ffffff07}
   .mode-picker-btn{padding:5px 6px;font-size:12px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.topbar-more-btn{width:32px;height:32px}
-  .hero-logo-ring{width:116px;height:116px;min-width:116px;min-height:116px}
+  .hero-logo-ring{width:126px;height:126px;min-width:126px;min-height:126px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 16px}
   .composer{padding:6px 8px;gap:5px;border-radius:26px}
@@ -1773,7 +1771,6 @@ button.settings-row:hover{background:#ffffff07}
 <div class="toast" id="toast"></div>
 <script>
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
-const LOGO_IMAGE_SRC = "0055420dfc7a184045282417c9591088.jpg";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
 const STORAGE_CUSTOM_KEY = "khanky_ai_custom_v1";
@@ -2133,74 +2130,102 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-function buildFallbackSvgElement(hue = 0) {
-  const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
-  const isLight = currentModeKey === "day";
-  const darkWing = isLight ? "#334155" : "#4b5563";
-  const lightWing = isLight ? "#0f172a" : "#f3f4f6";
-  const centerDot = isLight ? "#1e293b" : "#111827";
-
-  const svg = document.createElementNS(svgNS, "svg");
-  svg.setAttribute("viewBox", "0 0 200 200");
-  svg.setAttribute("width", "200");
-  svg.setAttribute("height", "200");
-  if (hue > 0) svg.style.filter = `hue-rotate(${hue}deg) saturate(1.25)`;
-
-  const defs = document.createElementNS(svgNS, "defs");
-  const g1 = document.createElementNS(svgNS, "linearGradient");
-  g1.setAttribute("id", "swA_" + uid());
-  g1.setAttribute("x1", "0%"); g1.setAttribute("y1", "0%"); g1.setAttribute("x2", "100%"); g1.setAttribute("y2", "100%");
-  const s1a = document.createElementNS(svgNS, "stop"); s1a.setAttribute("offset", "0%"); s1a.setAttribute("stop-color", lightWing);
-  const s1b = document.createElementNS(svgNS, "stop"); s1b.setAttribute("offset", "100%"); s1b.setAttribute("stop-color", darkWing);
-  g1.append(s1a, s1b);
-
-  const g2 = document.createElementNS(svgNS, "linearGradient");
-  g2.setAttribute("id", "swB_" + uid());
-  g2.setAttribute("x1", "100%"); g2.setAttribute("y1", "0%"); g2.setAttribute("x2", "0%"); g2.setAttribute("y2", "100%");
-  const s2a = document.createElementNS(svgNS, "stop"); s2a.setAttribute("offset", "0%"); s2a.setAttribute("stop-color", darkWing);
-  const s2b = document.createElementNS(svgNS, "stop"); s2b.setAttribute("offset", "100%"); s2b.setAttribute("stop-color", lightWing);
-  g2.append(s2a, s2b);
-  defs.append(g1, g2);
-  svg.append(defs);
-
-  const group = document.createElementNS(svgNS, "g");
-  group.setAttribute("transform", "translate(100, 100)");
-  const bladeD = "M -12 -18 C -48 -18, -78 -48, -78 -78 C -42 -78, -8 -54, -8 -18 Z";
-  const fills = [g1.id, g2.id, g1.id, g2.id];
-  for (let i = 0; i < 4; i++) {
-    const path = document.createElementNS(svgNS, "path");
-    path.setAttribute("d", bladeD);
-    path.setAttribute("fill", `url(#${fills[i]})`);
-    if (i > 0) path.setAttribute("transform", `rotate(${i * 90})`);
-    group.append(path);
-  }
-  const center = document.createElementNS(svgNS, "circle");
-  center.setAttribute("cx", "0"); center.setAttribute("cy", "0"); center.setAttribute("r", "12");
-  center.setAttribute("fill", centerDot);
-  group.append(center);
-  svg.append(group);
-  return svg;
-}
-
+/* شعار شفاف عالي الدقة (512x512 متجهي نقي بدون أي خلفية مربعة) */
 function createBrandMarkElement() {
+  const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
   const preset = LOGO_COLOR_PRESETS[currentLogoColorKey] || LOGO_COLOR_PRESETS.auto;
   const hue = preset.hue || 0;
-  const img = document.createElement("img");
-  img.src = LOGO_IMAGE_SRC;
-  img.alt = "KHANKY AI";
-  img.decoding = "sync";
-  img.loading = "eager";
+  const isLight = currentModeKey === "day";
+
+  const brightTop = isLight ? "#1e293b" : "#f8fafc";
+  const midTone = isLight ? "#475569" : "#94a3b8";
+  const deepTone = isLight ? "#0f172a" : "#334155";
+  const coreFill = isLight ? "#0f172a" : "#0b0f19";
+  const coreRing = isLight ? "rgba(15,23,42,0.18)" : "rgba(255,255,255,0.22)";
+
+  const idSuffix = uid();
+  const gradAId = `khankyWingA_${idSuffix}`;
+  const gradBId = `khankyWingB_${idSuffix}`;
+
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 512 512");
+  svg.setAttribute("width", "512");
+  svg.setAttribute("height", "512");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "KHANKY AI");
+  svg.style.background = "transparent";
   if (hue > 0) {
-    img.style.filter = `hue-rotate(${hue}deg) saturate(1.25)`;
+    svg.style.filter = `hue-rotate(${hue}deg) saturate(1.25) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35))`;
   }
-  img.onerror = function () {
-    const parent = img.parentNode;
-    if (parent) {
-      parent.innerHTML = "";
-      parent.appendChild(buildFallbackSvgElement(hue));
+
+  const defs = document.createElementNS(svgNS, "defs");
+
+  const gradA = document.createElementNS(svgNS, "linearGradient");
+  gradA.setAttribute("id", gradAId);
+  gradA.setAttribute("x1", "15%");
+  gradA.setAttribute("y1", "15%");
+  gradA.setAttribute("x2", "85%");
+  gradA.setAttribute("y2", "85%");
+
+  const a1 = document.createElementNS(svgNS, "stop");
+  a1.setAttribute("offset", "0%");
+  a1.setAttribute("stop-color", brightTop);
+  const a2 = document.createElementNS(svgNS, "stop");
+  a2.setAttribute("offset", "55%");
+  a2.setAttribute("stop-color", midTone);
+  const a3 = document.createElementNS(svgNS, "stop");
+  a3.setAttribute("offset", "100%");
+  a3.setAttribute("stop-color", deepTone);
+  gradA.append(a1, a2, a3);
+
+  const gradB = document.createElementNS(svgNS, "linearGradient");
+  gradB.setAttribute("id", gradBId);
+  gradB.setAttribute("x1", "85%");
+  gradB.setAttribute("y1", "15%");
+  gradB.setAttribute("x2", "15%");
+  gradB.setAttribute("y2", "85%");
+
+  const b1 = document.createElementNS(svgNS, "stop");
+  b1.setAttribute("offset", "0%");
+  b1.setAttribute("stop-color", deepTone);
+  const b2 = document.createElementNS(svgNS, "stop");
+  b2.setAttribute("offset", "48%");
+  b2.setAttribute("stop-color", midTone);
+  const b3 = document.createElementNS(svgNS, "stop");
+  b3.setAttribute("offset", "100%");
+  b3.setAttribute("stop-color", brightTop);
+  gradB.append(b1, b2, b3);
+
+  defs.append(gradA, gradB);
+  svg.append(defs);
+
+  const rootGroup = document.createElementNS(svgNS, "g");
+  rootGroup.setAttribute("transform", "translate(256, 256)");
+
+  const bladePathData = "M -26 -42 C -122 -42, -202 -118, -202 -198 C -106 -198, -16 -136, -16 -42 Z";
+  const wingFills = [gradAId, gradBId, gradAId, gradBId];
+
+  for (let i = 0; i < 4; i++) {
+    const blade = document.createElementNS(svgNS, "path");
+    blade.setAttribute("d", bladePathData);
+    blade.setAttribute("fill", `url(#${wingFills[i]})`);
+    if (i > 0) {
+      blade.setAttribute("transform", `rotate(${i * 90})`);
     }
-  };
-  return img;
+    rootGroup.append(blade);
+  }
+
+  const hubCircle = document.createElementNS(svgNS, "circle");
+  hubCircle.setAttribute("cx", "0");
+  hubCircle.setAttribute("cy", "0");
+  hubCircle.setAttribute("r", "32");
+  hubCircle.setAttribute("fill", coreFill);
+  hubCircle.setAttribute("stroke", coreRing);
+  hubCircle.setAttribute("stroke-width", "3");
+  rootGroup.append(hubCircle);
+
+  svg.append(rootGroup);
+  return svg;
 }
 
 function hydrateLogoSlots() {
