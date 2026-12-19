@@ -104,16 +104,11 @@ button{cursor:pointer;color:inherit}
   flex-shrink:0;
   transition:filter .35s ease, transform .25s ease;
 }
-.mark img,.mark canvas{
+.mark svg{
   width:32px;
   height:32px;
-  object-fit:contain;
   display:block;
-  background:transparent !important;
-  border:0 !important;
-  box-shadow:none !important;
-  image-rendering:-webkit-optimize-contrast;
-  image-rendering:high-quality;
+  shape-rendering:geometricPrecision;
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -164,7 +159,7 @@ html[dir="ltr"] .sleek-chevron.collapsed{
   transform:rotate(90deg);
 }
 
-/* قسم دفاتر الملاحظات مع سهم فتح وقفل القسم بالكامل */
+/* قسم دفاتر الملاحظات مع سهم يفتح ويقفل القسم بالكامل */
 .side-nb-section{
   display:grid;
   gap:6px;
@@ -762,20 +757,20 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:10}
 
-/* الشريط العلوي متدرج مع الألوان وشفاف لعدم حجب القائمة الجانبية */
+/* الشريط العلوي متدرج ناعم بدون حواف مستطيلة */
 .topbar{
-  min-height:72px;
+  min-height:76px;
   border-bottom:0 !important;
   box-shadow:none !important;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:10px 16px 14px;
+  padding:12px 16px 22px;
   background-color:transparent !important;
   background-image:var(--top-grad) !important;
-  backdrop-filter:blur(12px) saturate(130%);
-  -webkit-backdrop-filter:blur(12px) saturate(130%);
+  -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0) 100%);
   position:sticky;
   top:0;
   z-index:30;
@@ -801,7 +796,7 @@ button.settings-row:hover{background:#ffffff07}
 }
 .mode-picker-btn{
   border:1px solid var(--bar-border);
-  background:var(--bar-glass);
+  background:color-mix(in srgb, var(--panel) 78%, transparent);
   color:var(--ink);
   border-radius:999px;
   padding:6px 12px;
@@ -811,7 +806,6 @@ button.settings-row:hover{background:#ffffff07}
   align-items:center;
   gap:6px;
   white-space:nowrap;
-  backdrop-filter:blur(10px);
 }
 .mode-picker-btn:hover,.mode-picker-btn[aria-expanded="true"]{border-color:var(--brand);background:var(--soft)}
 .mode-dropdown{
@@ -850,12 +844,11 @@ button.settings-row:hover{background:#ffffff07}
   height:36px;
   border-radius:999px;
   border:1px solid var(--bar-border);
-  background:var(--bar-glass);
+  background:color-mix(in srgb, var(--panel) 78%, transparent);
   color:var(--ink);
   display:grid;
   place-items:center;
   transition:all .18s ease;
-  backdrop-filter:blur(10px);
 }
 .temp-chat-btn.active{
   border-color:var(--brand);
@@ -869,14 +862,13 @@ button.settings-row:hover{background:#ffffff07}
   height:36px;
   border-radius:999px;
   border:1px solid var(--bar-border);
-  background:var(--bar-glass);
+  background:color-mix(in srgb, var(--panel) 78%, transparent);
   color:var(--ink);
   padding:0;
   display:grid;
   place-items:center;
   flex-shrink:0;
   transition:all .18s ease;
-  backdrop-filter:blur(10px);
 }
 .topbar-more-btn:hover,.topbar-more-btn.open{
   border-color:var(--brand);
@@ -904,7 +896,7 @@ button.settings-row:hover{background:#ffffff07}
   width:34px;
   height:34px;
   border:1px solid var(--bar-border);
-  background:var(--bar-glass);
+  background:color-mix(in srgb, var(--panel) 78%, transparent);
   color:var(--ink);
   border-radius:999px;
   padding:0;
@@ -913,7 +905,6 @@ button.settings-row:hover{background:#ffffff07}
   justify-content:center;
   flex-shrink:0;
   transition:all .18s ease;
-  backdrop-filter:blur(10px);
 }
 .two-line-btn:hover{border-color:var(--brand)}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:15px}
@@ -944,8 +935,8 @@ button.settings-row:hover{background:#ffffff07}
 }
 .welcome-hero.hidden{display:none}
 .hero-logo-ring{
-  width:192px;
-  height:192px;
+  width:196px;
+  height:196px;
   border-radius:36px;
   background:transparent !important;
   border:0 !important;
@@ -955,14 +946,11 @@ button.settings-row:hover{background:#ffffff07}
   overflow:visible;
   animation:heroFloat 5.5s ease-in-out infinite;
 }
-.hero-logo-ring img,.hero-logo-ring canvas{
-  width:176px;
-  height:176px;
-  object-fit:contain;
+.hero-logo-ring svg{
+  width:184px;
+  height:184px;
   display:block;
-  background:transparent !important;
-  border:0 !important;
-  box-shadow:none !important;
+  shape-rendering:geometricPrecision;
 }
 
 @keyframes heroFloat{
@@ -1002,14 +990,11 @@ button.settings-row:hover{background:#ffffff07}
   font-size:12px;
   overflow:hidden;
 }
-.avatar img,.avatar canvas{
+.avatar svg{
   width:32px;
   height:32px;
-  object-fit:contain;
   display:block;
-  background:transparent !important;
-  border:0 !important;
-  box-shadow:none !important;
+  shape-rendering:geometricPrecision;
 }
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
@@ -1207,15 +1192,15 @@ button.settings-row:hover{background:#ffffff07}
   html[dir="ltr"] .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:16px 12px}
-  .topbar{padding:10px 10px 14px;gap:5px}
+  .topbar{padding:12px 10px 20px;gap:5px}
   .brand{font-size:15px;gap:5px}
   .mark{width:30px;height:30px}
-  .mark img,.mark canvas{width:28px;height:28px}
+  .mark svg{width:28px;height:28px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.topbar-more-btn{width:34px;height:34px}
-  .hero-logo-ring{width:168px;height:168px}
-  .hero-logo-ring img,.hero-logo-ring canvas{width:156px;height:156px}
+  .hero-logo-ring{width:172px;height:172px}
+  .hero-logo-ring svg{width:160px;height:160px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 16px}
   .composer{padding:6px 8px;gap:5px;border-radius:26px}
@@ -1392,7 +1377,7 @@ button.settings-row:hover{background:#ffffff07}
   <div class="side-nb-section">
     <div class="side-nb-head">
       <button class="side-nb-toggle" id="toggleNbSectionBtn" type="button" aria-expanded="true" title="فتح أو إغلاق دفاتر الملاحظات">
-        <span>دفاتر الملاحظات</span>
+        <span id="lblNbSection">دفاتر الملاحظات</span>
         <span class="sleek-chevron" id="nbSectionChevron" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -1406,7 +1391,7 @@ button.settings-row:hover{background:#ffffff07}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M5 12h14"></path>
         </svg>
-        <span>دفتر ملاحظات جديد</span>
+        <span id="lblSideNewNb">دفتر ملاحظات جديد</span>
       </button>
       <div class="side-nb-items" id="sideNbList"></div>
     </div>
@@ -1850,7 +1835,6 @@ button.settings-row:hover{background:#ffffff07}
 
 <div class="toast" id="toast"></div>
 <script>
-const LOGO_FILE_URL = "./0055420dfc7a184045282417c9591088.jpg";
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
@@ -1938,8 +1922,22 @@ const UI_TRANSLATIONS = {
     navScheduled: "الطلبات المُجدوَلة",
     navStudents: "الطلاب",
     navCustomize: "تخصيص",
+    nbSection: "دفاتر الملاحظات",
+    sideNewNb: "دفتر ملاحظات جديد",
+    allLabel: "الكل",
     historySection: "المحادثات",
     newChatBtn: "محادثة",
+    userLabel: "أنت",
+    defaultChatTitle: "محادثة جديدة",
+    tempDeletedToast: "تم حذف الرسائل المؤقتة تلقائيًا",
+    tempEnabledToast: "تم تفعيل الرسائل المؤقتة (تُحذف بعد 60 ثانية)",
+    tempDisabledToast: "تم إيقاف وضع الرسائل المؤقتة",
+    greetings: [
+      "مرحبًا بك في مستقبل الذكاء الاصطناعي.",
+      "كيف يمكنني مساعدتك اليوم؟",
+      "أطلق العنان لأفكارك.",
+      "كل سؤال هو بداية لاكتشاف جديد."
+    ],
     modeAdaptive: "المتكيّف",
     modeAdaptiveSub: "يتكيّف مع سؤالك والصور والمنهج",
     modeStudy: "شرح ومذاكرة",
@@ -1987,6 +1985,9 @@ const UI_TRANSLATIONS = {
     copyBtn: "نسخ",
     listenBtn: "استمع",
     editImgBtn: "تعديل",
+    simplifyBtn: "بسّط",
+    summarizeBtn: "لخّص",
+    rephraseBtn: "أعد الصياغة",
     langAppliedToast: "تم تحويل لغة الموقع إلى",
     modePrefix: "الوضع"
   },
@@ -1997,8 +1998,22 @@ const UI_TRANSLATIONS = {
     navScheduled: "Scheduled",
     navStudents: "Students",
     navCustomize: "Customize",
+    nbSection: "Notebooks",
+    sideNewNb: "New Notebook",
+    allLabel: "All",
     historySection: "Chats",
     newChatBtn: "New Chat",
+    userLabel: "You",
+    defaultChatTitle: "New Chat",
+    tempDeletedToast: "Temporary messages auto-deleted",
+    tempEnabledToast: "Temporary messages enabled (auto-delete after 60s)",
+    tempDisabledToast: "Temporary message mode turned off",
+    greetings: [
+      "Welcome to the future of AI.",
+      "How can I help you today?",
+      "Unleash your ideas.",
+      "Every question is a new discovery."
+    ],
     modeAdaptive: "Adaptive",
     modeAdaptiveSub: "Adapts to your prompt, images, and curriculum",
     modeStudy: "Study & Explain",
@@ -2046,8 +2061,391 @@ const UI_TRANSLATIONS = {
     copyBtn: "Copy",
     listenBtn: "Listen",
     editImgBtn: "Edit",
+    simplifyBtn: "Simplify",
+    summarizeBtn: "Summarize",
+    rephraseBtn: "Rephrase",
     langAppliedToast: "Site language switched to",
     modePrefix: "Mode"
+  },
+  fr: {
+    searchPlaceholder: "Rechercher dans les discussions...",
+    navLibrary: "Bibliothèque",
+    navPhotos: "Photos",
+    navScheduled: "Planifiées",
+    navStudents: "Étudiants",
+    navCustomize: "Personnaliser",
+    nbSection: "Carnets de notes",
+    sideNewNb: "Nouveau carnet",
+    allLabel: "Tout",
+    historySection: "Discussions",
+    newChatBtn: "Nouveau chat",
+    userLabel: "Vous",
+    defaultChatTitle: "Nouvelle discussion",
+    tempDeletedToast: "Messages temporaires supprimés automatiquement",
+    tempEnabledToast: "Messages temporaires activés (suppression après 60 s)",
+    tempDisabledToast: "Mode messages temporaires désactivé",
+    greetings: [
+      "Bienvenue dans le futur de l’IA.",
+      "Comment puis-je vous aider aujourd’hui ?",
+      "Libérez vos idées.",
+      "Chaque question ouvre une nouvelle découverte."
+    ],
+    modeAdaptive: "Adaptatif",
+    modeAdaptiveSub: "S’adapte à votre question, aux images et au programme",
+    modeStudy: "Étude et explication",
+    modeStudySub: "Explication simple étape par étape et questions",
+    modeAnalysis: "Analyse approfondie",
+    modeAnalysisSub: "Examen détaillé des images, faits et comparaisons",
+    modeCode: "Code et scripts",
+    modeCodeSub: "Code structuré et explications techniques",
+    tempBannerText: "Le mode éphémère est actif — les messages sont supprimés après 60 s et non enregistrés.",
+    disableTempBtn: "Désactiver",
+    plusPhotos: "Photos",
+    plusCamera: "Caméra",
+    plusFiles: "Fichiers",
+    plusEditImg: "Modifier l’image",
+    plusEditImgSub: "Luminosité, contraste, saturation, retournement, rotation et sauvegarde",
+    plusCreateImg: "Demander une image",
+    plusCreateImgSub: "Description visuelle ou code de dessin propre si besoin",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Coder, rédiger ou créer des diapositives structurées",
+    plusGuided: "Apprentissage guidé",
+    plusGuidedSub: "Leçons pas à pas et quiz selon votre programme",
+    promptPlaceholder: "Demandez à KHANKY AI",
+    settingsTitle: "Paramètres",
+    groupLangTheme: "Langue et apparence",
+    langRow: "Langue",
+    colorsRow: "Modes et couleurs",
+    motionTitle: "Mouvement des couleurs",
+    motionSub: "Le logo reste en noir et blanc par défaut et change de teinte si activé",
+    motionOn: "Activé",
+    motionOff: "Désactivé",
+    modesSub: "Modes",
+    modeNight: "Nuit",
+    modeDay: "Jour",
+    modePurple: "Violet",
+    gradientsSub: "Dégradés et thèmes",
+    logoColorsSub: "Couleur du logo",
+    groupAssistantVoice: "Assistant et voix",
+    voiceLangRow: "Langue vocale et dictée",
+    voiceLangSub: "Suit la langue choisie et met à jour l’interface",
+    settingsNewChat: "Nouvelle discussion",
+    settingsNewChatSub: "Démarrer une nouvelle session maintenant",
+    groupChatsManage: "Gestion des discussions",
+    clearAllChats: "Effacer toutes les discussions",
+    clearAllChatsSub: "Supprimer toutes les discussions enregistrées",
+    copyBtn: "Copier",
+    listenBtn: "Écouter",
+    editImgBtn: "Modifier",
+    simplifyBtn: "Simplifier",
+    summarizeBtn: "Résumer",
+    rephraseBtn: "Reformuler",
+    langAppliedToast: "Langue du site changée vers",
+    modePrefix: "Mode"
+  },
+  es: {
+    searchPlaceholder: "Buscar en los chats...",
+    navLibrary: "Biblioteca",
+    navPhotos: "Fotos",
+    navScheduled: "Programados",
+    navStudents: "Estudiantes",
+    navCustomize: "Personalizar",
+    nbSection: "Cuadernos",
+    sideNewNb: "Nuevo cuaderno",
+    allLabel: "Todo",
+    historySection: "Chats",
+    newChatBtn: "Nuevo chat",
+    userLabel: "Tú",
+    defaultChatTitle: "Nuevo chat",
+    tempDeletedToast: "Mensajes temporales eliminados automáticamente",
+    tempEnabledToast: "Mensajes temporales activados (se borran en 60 s)",
+    tempDisabledToast: "Modo de mensajes temporales desactivado",
+    greetings: [
+      "Bienvenido al futuro de la IA.",
+      "¿En qué puedo ayudarte hoy?",
+      "Da rienda suelta a tus ideas.",
+      "Cada pregunta es un nuevo descubrimiento."
+    ],
+    modeAdaptive: "Adaptativo",
+    modeAdaptiveSub: "Se adapta a tu consulta, imágenes y temario",
+    modeStudy: "Estudio y explicación",
+    modeStudySub: "Explicación sencilla paso a paso y preguntas",
+    modeAnalysis: "Análisis profundo",
+    modeAnalysisSub: "Revisión detallada de imágenes, datos y comparaciones",
+    modeCode: "Código y scripts",
+    modeCodeSub: "Código ordenado y explicaciones técnicas",
+    tempBannerText: "El chat temporal está activo: los mensajes se borran en 60 s y no se guardan.",
+    disableTempBtn: "Desactivar",
+    plusPhotos: "Fotos",
+    plusCamera: "Cámara",
+    plusFiles: "Archivos",
+    plusEditImg: "Editar imagen",
+    plusEditImgSub: "Ajustar brillo, contraste, saturación, volteo, rotación y guardar",
+    plusCreateImg: "Pedir imagen",
+    plusCreateImgSub: "Descripción visual o código de dibujo limpio cuando haga falta",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Programar, redactar o crear diapositivas organizadas",
+    plusGuided: "Aprendizaje guiado",
+    plusGuidedSub: "Lecciones paso a paso y pruebas según tu temario",
+    promptPlaceholder: "Pregunta a KHANKY AI",
+    settingsTitle: "Ajustes",
+    groupLangTheme: "Idioma y apariencia",
+    langRow: "Idioma",
+    colorsRow: "Modos y colores",
+    motionTitle: "Movimiento de color",
+    motionSub: "El logotipo es blanco y negro por defecto y cambia al activarlo",
+    motionOn: "Activado",
+    motionOff: "Desactivado",
+    modesSub: "Modos",
+    modeNight: "Noche",
+    modeDay: "Día",
+    modePurple: "Morado",
+    gradientsSub: "Degradados y temas",
+    logoColorsSub: "Color del logo",
+    groupAssistantVoice: "Asistente y voz",
+    voiceLangRow: "Idioma de voz y dictado",
+    voiceLangSub: "Sigue el idioma elegido y actualiza la interfaz",
+    settingsNewChat: "Nuevo chat",
+    settingsNewChatSub: "Iniciar una nueva conversación ahora",
+    groupChatsManage: "Gestión de chats",
+    clearAllChats: "Borrar todos los chats",
+    clearAllChatsSub: "Eliminar todos los chats guardados en el navegador",
+    copyBtn: "Copiar",
+    listenBtn: "Escuchar",
+    editImgBtn: "Editar",
+    simplifyBtn: "Simplificar",
+    summarizeBtn: "Resumir",
+    rephraseBtn: "Reformular",
+    langAppliedToast: "Idioma del sitio cambiado a",
+    modePrefix: "Modo"
+  },
+  de: {
+    searchPlaceholder: "Chats durchsuchen...",
+    navLibrary: "Bibliothek",
+    navPhotos: "Fotos",
+    navScheduled: "Geplant",
+    navStudents: "Lernende",
+    navCustomize: "Anpassen",
+    nbSection: "Notizbücher",
+    sideNewNb: "Neues Notizbuch",
+    allLabel: "Alle",
+    historySection: "Chats",
+    newChatBtn: "Neuer Chat",
+    userLabel: "Du",
+    defaultChatTitle: "Neuer Chat",
+    tempDeletedToast: "Temporäre Nachrichten automatisch gelöscht",
+    tempEnabledToast: "Temporäre Nachrichten aktiviert (Löschung nach 60 Sek.)",
+    tempDisabledToast: "Temporärer Chat-Modus deaktiviert",
+    greetings: [
+      "Willkommen in der Zukunft der KI.",
+      "Wie kann ich dir heute helfen?",
+      "Entfalte deine Ideen.",
+      "Jede Frage ist eine neue Entdeckung."
+    ],
+    modeAdaptive: "Adaptiv",
+    modeAdaptiveSub: "Passt sich Frage, Bildern und Lehrplan an",
+    modeStudy: "Lernen & Erklären",
+    modeStudySub: "Schrittweise einfache Erklärung und Fragen",
+    modeAnalysis: "Tiefe Analyse",
+    modeAnalysisSub: "Genaue Prüfung von Bildern, Details und Vergleichen",
+    modeCode: "Code & Skripte",
+    modeCodeSub: "Strukturierter Code und technische Erklärungen",
+    tempBannerText: "Temporärer Chat aktiv — Nachrichten werden nach 60 Sek. gelöscht und nicht gespeichert.",
+    disableTempBtn: "Aus",
+    plusPhotos: "Fotos",
+    plusCamera: "Kamera",
+    plusFiles: "Dateien",
+    plusEditImg: "Bild bearbeiten",
+    plusEditImgSub: "Helligkeit, Kontrast, Sättigung, Spiegeln, Drehen & Speichern",
+    plusCreateImg: "Bild anfordern",
+    plusCreateImgSub: "Visuelle Beschreibung oder sauberer Zeichencode bei Bedarf",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Programmieren, Schreiben oder strukturierte Folien erstellen",
+    plusGuided: "Geführtes Lernen",
+    plusGuidedSub: "Schrittweise Lektionen und Quiz passend zum Lehrplan",
+    promptPlaceholder: "Frag KHANKY AI",
+    settingsTitle: "Einstellungen",
+    groupLangTheme: "Sprache & Design",
+    langRow: "Sprache",
+    colorsRow: "Modi & Farben",
+    motionTitle: "Farbbewegung",
+    motionSub: "Logo ist standardmäßig schwarz-weiß und wechselt Farben bei Aktivierung",
+    motionOn: "An",
+    motionOff: "Aus",
+    modesSub: "Modi",
+    modeNight: "Nacht",
+    modeDay: "Tag",
+    modePurple: "Violett",
+    gradientsSub: "Verläufe & Themen",
+    logoColorsSub: "Logofarbe",
+    groupAssistantVoice: "Assistent & Stimme",
+    voiceLangRow: "Sprach- & Diktatsprache",
+    voiceLangSub: "Folgt der gewählten Sprache und aktualisiert die Oberfläche",
+    settingsNewChat: "Neuer Chat",
+    settingsNewChatSub: "Jetzt eine neue Unterhaltung starten",
+    groupChatsManage: "Chat-Verwaltung",
+    clearAllChats: "Alle Chats löschen",
+    clearAllChatsSub: "Alle gespeicherten Chats im Browser entfernen",
+    copyBtn: "Kopieren",
+    listenBtn: "Anhören",
+    editImgBtn: "Bearbeiten",
+    simplifyBtn: "Vereinfachen",
+    summarizeBtn: "Zusammenfassen",
+    rephraseBtn: "Umformulieren",
+    langAppliedToast: "Seitensprache geändert zu",
+    modePrefix: "Modus"
+  },
+  tr: {
+    searchPlaceholder: "Sohbetlerde ara...",
+    navLibrary: "Kitaplık",
+    navPhotos: "Fotoğraflar",
+    navScheduled: "Zamanlanmış",
+    navStudents: "Öğrenciler",
+    navCustomize: "Özelleştir",
+    nbSection: "Defterler",
+    sideNewNb: "Yeni Defter",
+    allLabel: "Tümü",
+    historySection: "Sohbetler",
+    newChatBtn: "Yeni Sohbet",
+    userLabel: "Sen",
+    defaultChatTitle: "Yeni Sohbet",
+    tempDeletedToast: "Geçici mesajlar otomatik silindi",
+    tempEnabledToast: "Geçici mesajlar açıldı (60 sn sonra silinir)",
+    tempDisabledToast: "Geçici sohbet modu kapatıldı",
+    greetings: [
+      "Yapay zekânın geleceğine hoş geldiniz.",
+      "Bugün size nasıl yardımcı olabilirim?",
+      "Fikirlerinizi ortaya çıkarın.",
+      "Her soru yeni bir keşfin başlangıcıdır."
+    ],
+    modeAdaptive: "Uyarlanabilir",
+    modeAdaptiveSub: "Sorunuza, görsellere ve müfredata uyum sağlar",
+    modeStudy: "Çalışma ve Anlatım",
+    modeStudySub: "Adım adım sade anlatım ve sorular",
+    modeAnalysis: "Derin Analiz",
+    modeAnalysisSub: "Görsellerin, ayrıntıların ve karşılaştırmaların incelenmesi",
+    modeCode: "Kod ve Betikler",
+    modeCodeSub: "Düzenli kod ve teknik açıklamalar",
+    tempBannerText: "Geçici sohbet modu açık — mesajlar 60 sn sonra silinir ve kaydedilmez.",
+    disableTempBtn: "Kapat",
+    plusPhotos: "Fotoğraflar",
+    plusCamera: "Kamera",
+    plusFiles: "Dosyalar",
+    plusEditImg: "Görsel Düzenle",
+    plusEditImgSub: "Parlaklık, kontrast, doygunluk, çevirme, döndürme ve kaydetme",
+    plusCreateImg: "Görsel İste",
+    plusCreateImgSub: "Gerektiğinde görsel betimleme veya temiz çizim kodu",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Kod yazın, metin oluşturun veya düzenli slaytlar hazırlayın",
+    plusGuided: "Rehberli Öğrenme",
+    plusGuidedSub: "Müfredatınıza uygun adım adım dersler ve testler",
+    promptPlaceholder: "KHANKY AI’ye sor",
+    settingsTitle: "Ayarlar",
+    groupLangTheme: "Dil ve Görünüm",
+    langRow: "Dil",
+    colorsRow: "Modlar ve Renkler",
+    motionTitle: "Renk Hareketi",
+    motionSub: "Logo varsayılan olarak siyah-beyazdır, etkinleştirilince renk değiştirir",
+    motionOn: "Açık",
+    motionOff: "Kapalı",
+    modesSub: "Modlar",
+    modeNight: "Gece",
+    modeDay: "Gündüz",
+    modePurple: "Mor",
+    gradientsSub: "Geçişler ve Temalar",
+    logoColorsSub: "Logo Rengi",
+    groupAssistantVoice: "Asistan ve Ses",
+    voiceLangRow: "Ses ve Yazdırma Dili",
+    voiceLangSub: "Seçilen dili izler ve site arayüzünü günceller",
+    settingsNewChat: "Yeni Sohbet",
+    settingsNewChatSub: "Şimdi yeni bir sohbet başlat",
+    groupChatsManage: "Sohbet Yönetimi",
+    clearAllChats: "Tüm Sohbetleri Sil",
+    clearAllChatsSub: "Tarayıcıdaki tüm kayıtlı sohbetleri sil",
+    copyBtn: "Kopyala",
+    listenBtn: "Dinle",
+    editImgBtn: "Düzenle",
+    simplifyBtn: "Sadeleştir",
+    summarizeBtn: "Özetle",
+    rephraseBtn: "Yeniden Yaz",
+    langAppliedToast: "Site dili şu dile çevrildi:",
+    modePrefix: "Mod"
+  },
+  ru: {
+    searchPlaceholder: "Поиск в чатах...",
+    navLibrary: "Библиотека",
+    navPhotos: "Фото",
+    navScheduled: "Запланированные",
+    navStudents: "Ученики",
+    navCustomize: "Настройка",
+    nbSection: "Блокноты",
+    sideNewNb: "Новый блокнот",
+    allLabel: "Все",
+    historySection: "Чаты",
+    newChatBtn: "Новый чат",
+    userLabel: "Вы",
+    defaultChatTitle: "Новый чат",
+    tempDeletedToast: "Временные сообщения удалены автоматически",
+    tempEnabledToast: "Временные сообщения включены (удаление через 60 с)",
+    tempDisabledToast: "Режим временных сообщений выключен",
+    greetings: [
+      "Добро пожаловать в будущее ИИ.",
+      "Чем я могу помочь вам сегодня?",
+      "Воплотите свои идеи.",
+      "Каждый вопрос — шаг к новому открытию."
+    ],
+    modeAdaptive: "Адаптивный",
+    modeAdaptiveSub: "Подстраивается под вопрос, изображения и программу",
+    modeStudy: "Учёба и разбор",
+    modeStudySub: "Понятное пошаговое объяснение и вопросы",
+    modeAnalysis: "Глубокий анализ",
+    modeAnalysisSub: "Детальный разбор изображений, фактов и сравнений",
+    modeCode: "Код и скрипты",
+    modeCodeSub: "Аккуратный код и технические пояснения",
+    tempBannerText: "Временный чат активен — сообщения удаляются через 60 с и не сохраняются.",
+    disableTempBtn: "Выкл",
+    plusPhotos: "Фото",
+    plusCamera: "Камера",
+    plusFiles: "Файлы",
+    plusEditImg: "Редактировать фото",
+    plusEditImgSub: "Яркость, контраст, насыщенность, отражение, поворот и сохранение",
+    plusCreateImg: "Запросить рисунок",
+    plusCreateImgSub: "Визуальное описание или аккуратный код графики при необходимости",
+    plusCanvas: "Canvas",
+    plusCanvasSub: "Пишите код, тексты или структурированные слайды",
+    plusGuided: "Управляемое обучение",
+    plusGuidedSub: "Пошаговые уроки и тесты по выбранной программе",
+    promptPlaceholder: "Спросите KHANKY AI",
+    settingsTitle: "Настройки",
+    groupLangTheme: "Язык и оформление",
+    langRow: "Язык",
+    colorsRow: "Режимы и цвета",
+    motionTitle: "Движение цвета",
+    motionSub: "Логотип по умолчанию чёрно-белый и меняет цвет при включении",
+    motionOn: "Вкл",
+    motionOff: "Выкл",
+    modesSub: "Режимы",
+    modeNight: "Ночной",
+    modeDay: "Дневной",
+    modePurple: "Фиолетовый",
+    gradientsSub: "Градиенты и темы",
+    logoColorsSub: "Цвет логотипа",
+    groupAssistantVoice: "Ассистент и голос",
+    voiceLangRow: "Язык голоса и диктовки",
+    voiceLangSub: "Следует выбранному языку и обновляет интерфейс",
+    settingsNewChat: "Новый чат",
+    settingsNewChatSub: "Начать новый диалог сейчас",
+    groupChatsManage: "Управление чатами",
+    clearAllChats: "Очистить все чаты",
+    clearAllChatsSub: "Удалить все сохранённые чаты из браузера",
+    copyBtn: "Копировать",
+    listenBtn: "Озвучить",
+    editImgBtn: "Правка",
+    simplifyBtn: "Упростить",
+    summarizeBtn: "Кратко",
+    rephraseBtn: "Перефразировать",
+    langAppliedToast: "Язык интерфейса изменён на",
+    modePrefix: "Режим"
   }
 };
 
@@ -2163,69 +2561,6 @@ let shadeCycleIdx = 0;
 let currentLogoColorKey = localStorage.getItem(STORAGE_LOGO_COLOR_KEY) || "auto";
 if (!LOGO_COLOR_PRESETS[currentLogoColorKey]) currentLogoColorKey = "auto";
 
-let transparentLogoPromise = null;
-
-function getTransparentLogoDataUrl() {
-  if (transparentLogoPromise) return transparentLogoPromise;
-  transparentLogoPromise = new Promise(resolve => {
-    if (!LOGO_FILE_URL || !LOGO_FILE_URL.trim()) {
-      resolve("");
-      return;
-    }
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      try {
-        const w = img.naturalWidth || img.width || 256;
-        const h = img.naturalHeight || img.height || 256;
-        const c = document.createElement("canvas");
-        c.width = w;
-        c.height = h;
-        const ctx = c.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
-
-        const imgData = ctx.getImageData(0, 0, w, h);
-        const d = imgData.data;
-
-        const corners = [
-          [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
-          [Math.floor(w / 2), 0], [Math.floor(w / 2), h - 1],
-          [0, Math.floor(h / 2)], [w - 1, Math.floor(h / 2)]
-        ];
-        let bgR = 0, bgG = 0, bgB = 0, count = 0;
-        for (const [x, y] of corners) {
-          const idx = (y * w + x) * 4;
-          bgR += d[idx]; bgG += d[idx + 1]; bgB += d[idx + 2];
-          count++;
-        }
-        bgR /= count; bgG /= count; bgB /= count;
-
-        for (let i = 0; i < d.length; i += 4) {
-          const r = d[i], g = d[i + 1], b = d[i + 2];
-          const distBg = Math.hypot(r - bgR, g - bgG, b - bgB);
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          const chroma = Math.max(r, g, b) - Math.min(r, g, b);
-
-          if (distBg < 36 || (chroma < 14 && lum < 42)) {
-            d[i + 3] = 0;
-          } else if (distBg < 68) {
-            const alphaFactor = (distBg - 36) / 32;
-            d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, alphaFactor)));
-          }
-        }
-
-        ctx.putImageData(imgData, 0, 0);
-        resolve(c.toDataURL("image/png"));
-      } catch (_) {
-        resolve(LOGO_FILE_URL.trim());
-      }
-    };
-    img.onerror = () => resolve("");
-    img.src = LOGO_FILE_URL.trim();
-  });
-  return transparentLogoPromise;
-}
-
 function isArabicLang() {
   return (currentVoiceLang || "ar-EG").startsWith("ar");
 }
@@ -2245,92 +2580,67 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-function drawBrandMarkCanvas(canvas) {
-  if (!canvas) return;
-  const dpr = Math.max(window.devicePixelRatio || 1, 2.5);
-  const logicalSize = 360;
-  canvas.width = Math.round(logicalSize * dpr);
-  canvas.height = Math.round(logicalSize * dpr);
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+/* شعار متجهي SVG عالي الجودة بدون حواف مشوشة */
+let logoSvgInstanceCounter = 0;
 
-  ctx.save();
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.scale(dpr * (logicalSize / 180), dpr * (logicalSize / 180));
-  ctx.clearRect(0, 0, 180, 180);
+function createBrandMarkSVG() {
+  const uidGrad = "khankyLogoGrad_" + (++logoSvgInstanceCounter);
+  const svgNS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 200 200");
+  svg.setAttribute("width", "100%");
+  svg.setAttribute("height", "100%");
+  svg.setAttribute("aria-label", "KHANKY AI");
 
-  const rootStyle = getComputedStyle(document.documentElement);
-  const hi = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-hi").trim() || "#f8fafc") : "#f8fafc";
-  const mid = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-mid").trim() || "#94a3b8") : "#94a3b8";
-  const lo = colorMotionEnabled ? (rootStyle.getPropertyValue("--logo-lo").trim() || "#1e293b") : "#1e293b";
+  const defs = document.createElementNS(svgNS, "defs");
+  const grad = document.createElementNS(svgNS, "linearGradient");
+  grad.setAttribute("id", uidGrad);
+  grad.setAttribute("x1", "15%");
+  grad.setAttribute("y1", "15%");
+  grad.setAttribute("x2", "85%");
+  grad.setAttribute("y2", "85%");
 
-  ctx.translate(90, 90);
+  const stop1 = document.createElementNS(svgNS, "stop");
+  stop1.setAttribute("offset", "0%");
+  stop1.setAttribute("stop-color", "var(--logo-hi)");
+
+  const stop2 = document.createElementNS(svgNS, "stop");
+  stop2.setAttribute("offset", "52%");
+  stop2.setAttribute("stop-color", "var(--logo-mid)");
+
+  const stop3 = document.createElementNS(svgNS, "stop");
+  stop3.setAttribute("offset", "100%");
+  stop3.setAttribute("stop-color", "var(--logo-lo)");
+
+  grad.append(stop1, stop2, stop3);
+  defs.append(grad);
+  svg.append(defs);
+
+  const rootG = document.createElementNS(svgNS, "g");
+  rootG.setAttribute("transform", "translate(100, 100)");
 
   for (let i = 0; i < 4; i++) {
-    ctx.save();
-    ctx.rotate((i * Math.PI) / 2);
-
-    const wingGrad = ctx.createLinearGradient(0, -68, 68, 0);
-    wingGrad.addColorStop(0, lo);
-    wingGrad.addColorStop(0.45, mid);
-    wingGrad.addColorStop(1, hi);
-
-    ctx.fillStyle = wingGrad;
-    ctx.beginPath();
-    ctx.moveTo(0, -68);
-    ctx.bezierCurveTo(38, -68, 68, -38, 68, 0);
-    ctx.bezierCurveTo(68, 22, 46, 30, 34, 18);
-    ctx.bezierCurveTo(22, 6, 26, -16, 12, -28);
-    ctx.bezierCurveTo(-2, -40, -24, -26, -24, -44);
-    ctx.bezierCurveTo(-24, -58, -12, -68, 0, -68);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.restore();
+    const wing = document.createElementNS(svgNS, "path");
+    wing.setAttribute("d", "M 0 -76 C 42 -76, 76 -42, 76 0 C 76 24, 52 34, 38 20 C 24 6, 28 -18, 12 -32 C -2 -46, -26 -30, -26 -48 C -26 -64, -14 -76, 0 -76 Z");
+    wing.setAttribute("fill", `url(#${uidGrad})`);
+    if (i > 0) {
+      wing.setAttribute("transform", `rotate(${i * 90})`);
+    }
+    rootG.append(wing);
   }
 
-  ctx.restore();
-}
-
-function createLogoElement() {
-  const wrap = document.createElement("div");
-  wrap.style.cssText = "width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:transparent;";
-
-  const renderFallbackCanvas = () => {
-    wrap.innerHTML = "";
-    const c = document.createElement("canvas");
-    c.setAttribute("aria-label", "KHANKY AI");
-    drawBrandMarkCanvas(c);
-    wrap.appendChild(c);
-  };
-
-  if (LOGO_FILE_URL && LOGO_FILE_URL.trim()) {
-    const img = document.createElement("img");
-    img.alt = "KHANKY AI";
-    img.onerror = renderFallbackCanvas;
-    img.src = LOGO_FILE_URL.trim();
-    wrap.appendChild(img);
-
-    getTransparentLogoDataUrl().then(cleanSrc => {
-      if (cleanSrc && img.isConnected) {
-        img.src = cleanSrc;
-      }
-    });
-  } else {
-    renderFallbackCanvas();
-  }
-  return wrap;
+  svg.append(rootG);
+  return svg;
 }
 
 function hydrateLogoSlots() {
   document.querySelectorAll("[data-logo-slot]").forEach(slot => {
     slot.innerHTML = "";
-    slot.appendChild(createLogoElement());
+    slot.appendChild(createBrandMarkSVG());
   });
   document.querySelectorAll(".msg.assistant .avatar").forEach(av => {
     av.innerHTML = "";
-    av.appendChild(createLogoElement());
+    av.appendChild(createBrandMarkSVG());
   });
 }
 
@@ -2341,6 +2651,19 @@ const ASSISTANT_MODES = {
   analysis: { label: "تحليل عميق", prompt: "Analyze details carefully and present clear findings." },
   code: { label: "برمجة وأكواد", prompt: "Focus on clean code and concise technical explanations." }
 };
+
+let greetingIndex = 0;
+let heroAutoHideTimer = null;
+let heroFadeTimer = null;
+
+function pickGreetingPhrase(advance = false) {
+  const t = getUiBundle(currentVoiceLang);
+  const phrases = t.greetings || UI_TRANSLATIONS.ar.greetings;
+  if (advance) greetingIndex = (greetingIndex + 1) % phrases.length;
+  else greetingIndex = greetingIndex % phrases.length;
+  const el = document.querySelector("#heroGreeting");
+  if (el) el.textContent = phrases[greetingIndex];
+}
 
 function translateInterfaceToLanguage(langObj) {
   const t = getUiBundle(langObj.code);
@@ -2353,8 +2676,13 @@ function translateInterfaceToLanguage(langObj) {
   setTxt("#lblNavScheduled", t.navScheduled);
   setTxt("#lblNavStudents", t.navStudents);
   setTxt("#lblNavCustomize", t.navCustomize);
+  setTxt("#lblNbSection", t.nbSection);
+  setTxt("#lblSideNewNb", t.sideNewNb);
+  if (statusFilter === "all") setTxt("#allChatsToggleLabel", t.allLabel);
   setTxt("#lblHistorySection", t.historySection);
   setTxt("#lblNewChatBtn", t.newChatBtn);
+
+  pickGreetingPhrase(false);
 
   setTxt("#modeTitleAdaptive", t.modeAdaptive);
   setTxt("#modeSubAdaptive", t.modeAdaptiveSub);
@@ -2410,9 +2738,13 @@ function translateInterfaceToLanguage(langObj) {
   const sMotionBtn = document.querySelector("#settingsMotionSwitchBtn");
   if (sMotionBtn) sMotionBtn.textContent = colorMotionEnabled ? t.motionOn : t.motionOff;
 
+  document.querySelectorAll(".msg.user .avatar").forEach(av => { av.textContent = t.userLabel; });
   document.querySelectorAll(".msg-copy-btn").forEach(b => b.textContent = t.copyBtn);
   document.querySelectorAll(".msg-listen-btn").forEach(b => b.textContent = t.listenBtn);
   document.querySelectorAll(".msg-edit-img-btn").forEach(b => b.textContent = t.editImgBtn);
+  document.querySelectorAll(".msg-simplify-btn").forEach(b => b.textContent = t.simplifyBtn);
+  document.querySelectorAll(".msg-summarize-btn").forEach(b => b.textContent = t.summarizeBtn);
+  document.querySelectorAll(".msg-rephrase-btn").forEach(b => b.textContent = t.rephraseBtn);
 }
 
 function applyWorldLanguage(langCode, showMsg = false) {
@@ -2453,16 +2785,18 @@ function scheduleTempMessageCleanup() {
   if (tempExpiryTimer) { clearTimeout(tempExpiryTimer); tempExpiryTimer = null; }
   if (!tempMessagesEnabled) return;
   tempExpiryTimer = setTimeout(() => {
+    const t = getUiBundle(currentVoiceLang);
     const msgs = document.querySelector("#messages");
     if (msgs) msgs.innerHTML = "";
     const c = current();
     if (c) c.messages = [];
     syncWelcomeHero(true);
-    toast("تم حذف الرسائل المؤقتة تلقائيًا");
+    toast(t.tempDeletedToast);
   }, 60000);
 }
 
 function setTempMessagesMode(enabled, showMsg = false) {
+  const t = getUiBundle(currentVoiceLang);
   tempMessagesEnabled = Boolean(enabled);
   const btn = document.querySelector("#tempChatBtn");
   const banner = document.querySelector("#tempBanner");
@@ -2470,27 +2804,11 @@ function setTempMessagesMode(enabled, showMsg = false) {
   if (banner) banner.classList.toggle("show", tempMessagesEnabled);
   if (tempMessagesEnabled) {
     scheduleTempMessageCleanup();
-    if (showMsg) toast("تم تفعيل الرسائل المؤقتة (تُحذف بعد 60 ثانية)");
+    if (showMsg) toast(t.tempEnabledToast);
   } else {
     if (tempExpiryTimer) { clearTimeout(tempExpiryTimer); tempExpiryTimer = null; }
-    if (showMsg) toast("تم إيقاف وضع الرسائل المؤقتة");
+    if (showMsg) toast(t.tempDisabledToast);
   }
-}
-
-const GREETING_PHRASES = [
-  "مرحبًا بك في مستقبل الذكاء الاصطناعي.",
-  "كيف يمكنني مساعدتك اليوم؟",
-  "أطلق العنان لأفكارك.",
-  "كل سؤال هو بداية لاكتشاف جديد."
-];
-let greetingIndex = Math.floor(Math.random() * GREETING_PHRASES.length);
-let heroAutoHideTimer = null;
-let heroFadeTimer = null;
-
-function pickGreetingPhrase(advance = false) {
-  if (advance) greetingIndex = (greetingIndex + 1) % GREETING_PHRASES.length;
-  const el = document.querySelector("#heroGreeting");
-  if (el) el.textContent = GREETING_PHRASES[greetingIndex];
 }
 
 function clearHeroTimers() {
@@ -2695,8 +3013,9 @@ $("#khankyNbInsertBtn").onclick = () => {
 };
 
 function formatSmartTitle(raw) {
+  const t = getUiBundle(currentVoiceLang);
   const s = (raw || "").trim();
-  if (!s || s === "محادثة جديدة") return "محادثة جديدة";
+  if (!s || s === "محادثة جديدة" || s === "New Chat") return t.defaultChatTitle;
   if (/^(hi|hello|hey|أهلا|اهلا|سلام|مرحبا)$/i.test(s)) return "التحية الأولى";
   if (/تعديل صورة|عدل الصورة|قص الصورة/.test(s)) return "طلب تعديل صورة";
   if (/دفتر|منهج|دراسي/.test(s)) return "إعداد دفتر دراسي";
@@ -3169,7 +3488,7 @@ function downloadChatAsPdfOrPrint(chatObj) {
     toast("يرجى السماح بالنوافذ المنبثقة لحفظ PDF");
     return;
   }
-  win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${escapeHTML(chatObj.title || "محادثة")}</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#111827;line-height:1.7}h1{font-size:20px;border-bottom:1px solid #e5e7eb;padding-bottom:10px}pre{white-space:pre-wrap;background:#f3f4f6;padding:10px;border-radius:6px}</style></head><body><h1>${escapeHTML(chatObj.title || "محادثة")}</h1>${htmlRows || "<p>لا توجد رسائل بعد.</p>"}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+  win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${escapeHTML(chatObj.title || "محادثة")}</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#111827;line-height:1.7}h1{font-size:20px;border-bottom:1px solid #e5e7eb;padding-bottom:10px}pre{white-pre-wrap;background:#f3f4f6;padding:10px;border-radius:6px}</style></head><body><h1>${escapeHTML(chatObj.title || "محادثة")}</h1>${htmlRows || "<p>لا توجد رسائل بعد.</p>"}<script>window.onload=function(){window.print();};<\/script></body></html>`);
   win.document.close();
 }
 
@@ -3661,8 +3980,9 @@ function loadFromStorage() {
 }
 
 function createChat() {
+  const t = getUiBundle(currentVoiceLang);
   closeFeaturePanel(); closeContextMenu(); closeStatusFilterMenu(); closeModeDropdown(); setPlusMenuOpen(false); pickGreetingPhrase(true);
-  const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now(), pinned: false, unread: false };
+  const chat = { id: uid(), title: t.defaultChatTitle, messages: [], updated: Date.now(), pinned: false, unread: false };
   chats.unshift(chat); activeId = chat.id;
   saveToStorage(); renderChat(true); renderHistory(); setDrawerOpen(false);
 }
@@ -3748,9 +4068,9 @@ function addMessage(role, text, imgs = [], isThinking = false) {
   const row = document.createElement("div"); row.className = "msg " + role;
   const av = document.createElement("div"); av.className = "avatar";
   if (role === "user") {
-    av.textContent = "أنت";
+    av.textContent = t.userLabel;
   } else {
-    av.appendChild(createLogoElement());
+    av.appendChild(createBrandMarkSVG());
   }
   const content = document.createElement("div"); content.className = "message-content";
   const bubble = document.createElement("div"); bubble.className = "bubble";
@@ -3786,13 +4106,14 @@ function addMessage(role, text, imgs = [], isThinking = false) {
     const rawSnippet = (text || "").trim().slice(0, 600);
     if (rawSnippet) {
       const extraActions = [
-        ["بسّط", `بسّط الشرح السابق واجعله واضحاً ومباشراً بأسلوب احترافي:\n${rawSnippet}`],
-        ["لخّص", `لخّص الرد السابق في نقاط منظمة ومختصرة:\n${rawSnippet}`],
-        ["أعد الصياغة", `أعد صياغة الرد السابق بأسلوب احترافي منظم:\n${rawSnippet}`]
+        ["msg-simplify-btn", t.simplifyBtn, `بسّط الشرح السابق واجعله واضحاً ومباشراً بأسلوب احترافي:\n${rawSnippet}`],
+        ["msg-summarize-btn", t.summarizeBtn, `لخّص الرد السابق في نقاط منظمة ومختصرة:\n${rawSnippet}`],
+        ["msg-rephrase-btn", t.rephraseBtn, `أعد صياغة الرد السابق بأسلوب احترافي منظم:\n${rawSnippet}`]
       ];
-      extraActions.forEach(([label, q]) => {
+      extraActions.forEach(([cls, label, q]) => {
         const b = document.createElement("button");
         b.type = "button";
+        b.className = cls;
         b.textContent = label;
         b.onclick = () => triggerFollowup(q);
         a.append(b);
@@ -3955,10 +4276,10 @@ $("#chatForm").addEventListener("submit", async e => {
 });
 
 renderNotebooksList();
-pickGreetingPhrase(false);
 applyAppearance(currentModeKey, currentThemeKey, false);
 populateWorldLanguageSelect();
 applyWorldLanguage(currentVoiceLang, false);
+pickGreetingPhrase(false);
 syncMotionUI();
 hydrateLogoSlots();
 syncStudyBar();
