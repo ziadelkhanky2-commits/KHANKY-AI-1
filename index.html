@@ -3873,7 +3873,7 @@ html.light-mode .khanky-logo-img{filter:invert(1)}
 (function(){
   function makeLogo(){
     var img=document.createElement("img");
-    img.src="Meta_AI_logo_20261220_010314.png?v=1";
+    img.src="Meta_AI_logo-hd_20261220_011233.png?v=2";
     img.alt="KHANKY AI";
     img.className="khanky-logo-img";
     return img;
@@ -3899,6 +3899,28 @@ html.light-mode .khanky-logo-img{filter:invert(1)}
       }
     });
   }).observe(document.getElementById("messages"),{childList:true});
+})();
+</script>
+  <style>
+#khanky-topbar{position:relative!important;z-index:60!important;background:transparent!important;border:0!important;box-shadow:none!important;isolation:isolate}
+#khanky-topbar::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 64px);z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(4,6,14,1) 0%,rgba(4,6,14,.96) 42%,rgba(4,6,14,.72) 68%,rgba(4,6,14,0) 100%)}
+html.light-mode #khanky-topbar::after{background:linear-gradient(to bottom,rgba(247,248,252,1) 0%,rgba(247,248,252,.96) 42%,rgba(247,248,252,.72) 68%,rgba(247,248,252,0) 100%)}
+</style>
+<script>
+(function(){
+  function findTopbar(){
+    var els=[].slice.call(document.querySelectorAll("header,.topbar,.header,.app-header,.navbar,div"));
+    var best=null;
+    els.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<4 && r.width>innerWidth*0.9 && r.height>36 && r.height<130 && el.textContent.indexOf("KHANKY AI")>-1){
+        if(!best || r.height<best.getBoundingClientRect().height) best=el;
+      }
+    });
+    if(best) best.id="khanky-topbar";
+  }
+  findTopbar();
+  setTimeout(findTopbar,600);
 })();
 </script>
 </body>
