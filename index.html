@@ -190,29 +190,99 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
   text-overflow:ellipsis;
 }
 
-.khanky-filter-bar{
+/* شريط "الكل ▾" وزر التصفية فوق المحادثات */
+.chats-toolbar{
+  position:relative;
   display:flex;
-  flex-wrap:wrap;
-  gap:4px;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:4px 4px 2px;
 }
-.khanky-filter-btn{
-  border:1px solid var(--line);
+.all-chats-toggle{
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  padding:5px 8px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.all-chats-toggle:hover{
+  background:var(--soft);
+  color:var(--brand);
+}
+.all-chats-caret{
+  display:inline-block;
+  transition:transform .2s ease;
+  font-size:12px;
+}
+.all-chats-toggle.collapsed .all-chats-caret{
+  transform:rotate(-90deg);
+}
+html[dir="ltr"] .all-chats-toggle.collapsed .all-chats-caret{
+  transform:rotate(90deg);
+}
+.status-filter-btn{
+  width:30px;
+  height:30px;
+  border:0;
   background:transparent;
   color:var(--muted);
-  border-radius:999px;
-  padding:3px 9px;
-  font-size:11px;
-  font-weight:700;
+  border-radius:9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
 }
-.khanky-filter-btn.active,
-.khanky-filter-btn:hover{
+.status-filter-btn:hover,.status-filter-btn.open,.status-filter-btn.has-filter{
   background:var(--soft);
-  border-color:var(--brand);
+  color:var(--brand);
+}
+.status-filter-menu{
+  display:none;
+  position:fixed;
+  min-width:195px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:6px;
+  box-shadow:0 18px 44px rgba(0,0,0,.52);
+  z-index:85;
+  flex-direction:column;
+  gap:2px;
+}
+.status-filter-menu.open{display:flex}
+.status-filter-opt{
+  border:0;
+  background:transparent;
   color:var(--ink);
+  border-radius:11px;
+  padding:9px 11px;
+  font-size:13px;
+  font-weight:750;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  text-align:start;
+  width:100%;
+}
+.status-filter-opt:hover,.status-filter-opt.active{
+  background:var(--soft);
+  color:var(--brand);
+}
+.status-opt-left{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
 }
 
-.section-label{font-size:12px;font-weight:750;color:var(--muted);padding:4px 6px 0;display:flex;align-items:center;justify-content:space-between}
+.section-label{font-size:12px;font-weight:750;color:var(--muted);padding:2px 6px 0;display:flex;align-items:center;justify-content:space-between}
 .history{display:grid;gap:5px;overflow:auto;max-height:26vh;padding-inline-end:2px}
+.history.collapsed{display:none}
 .history-item{
   position:relative;
   display:flex;
@@ -287,7 +357,7 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
   border-radius:16px;
   padding:6px;
   box-shadow:0 18px 44px rgba(0,0,0,.48);
-  z-index:70;
+  z-index:85;
   flex-direction:column;
   gap:2px;
 }
@@ -651,7 +721,7 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي بتدرج لوني منساب مع خلفية الصفحة في جميع الأوضاع والألوان */
+/* الشريط العلوي بدون قصّ القوائم المنسدلة */
 .topbar{
   min-height:72px;
   border-bottom:0 !important;
@@ -661,16 +731,14 @@ button.settings-row:hover{background:#ffffff07}
   justify-content:space-between;
   gap:8px;
   padding:10px 16px 14px;
-  background-color:transparent !important;
+  background-color:color-mix(in srgb, var(--bg) 88%, var(--panel)) !important;
   background-image:var(--top-grad) !important;
   backdrop-filter:blur(16px) saturate(135%);
   -webkit-backdrop-filter:blur(16px) saturate(135%);
-  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,0) 100%);
-  mask-image:linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,0) 100%);
   position:sticky;
   top:0;
-  z-index:20;
-  isolation:isolate;
+  z-index:45;
+  overflow:visible;
   transition:background-image .4s ease, color .25s ease;
 }
 .topbar-start{
@@ -680,12 +748,15 @@ button.settings-row:hover{background:#ffffff07}
   gap:8px;
   min-width:0;
   position:relative;
+  z-index:50;
 }
 .topbar-end{
   display:flex;
   align-items:center;
   gap:6px;
   flex-shrink:0;
+  position:relative;
+  z-index:50;
 }
 .mode-picker-btn{
   border:1px solid var(--bar-border);
@@ -701,19 +772,17 @@ button.settings-row:hover{background:#ffffff07}
   white-space:nowrap;
   backdrop-filter:blur(10px);
 }
-.mode-picker-btn:hover{border-color:var(--brand)}
+.mode-picker-btn:hover,.mode-picker-btn[aria-expanded="true"]{border-color:var(--brand);background:var(--soft)}
 .mode-dropdown{
   display:none;
-  position:absolute;
-  top:calc(100% + 6px);
-  inset-inline-start:0;
-  width:255px;
+  position:fixed;
+  width:265px;
   background:var(--panel);
   border:1px solid var(--line);
   border-radius:16px;
   padding:6px;
-  box-shadow:0 16px 40px rgba(0,0,0,.45);
-  z-index:40;
+  box-shadow:0 18px 46px rgba(0,0,0,.62);
+  z-index:90;
   flex-direction:column;
   gap:2px;
 }
@@ -729,6 +798,7 @@ button.settings-row:hover{background:#ffffff07}
   align-items:center;
   justify-content:space-between;
   gap:8px;
+  width:100%;
 }
 .mode-option-item:hover,.mode-option-item.active{background:var(--soft)}
 .mode-option-title{font-size:13px;font-weight:800;display:block}
@@ -753,7 +823,6 @@ button.settings-row:hover{background:#ffffff07}
   box-shadow:0 0 14px rgba(133,134,255,.35);
 }
 
-/* زر ثلاث نقاط رأسية في الشريط العلوي بدلاً من صورة الحساب */
 .topbar-more-btn{
   width:36px;
   height:36px;
@@ -1086,7 +1155,7 @@ button.settings-row:hover{background:#ffffff07}
 .composer-files{width:min(760px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:240px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:80;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:95;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 
 @media(max-width:760px){
@@ -1167,6 +1236,38 @@ button.settings-row:hover{background:#ffffff07}
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <div class="plus-backdrop" id="plusBackdrop"></div>
 <div class="context-menu-popover" id="chatContextMenu" role="menu"></div>
+<div class="status-filter-menu" id="statusFilterMenu" role="menu"></div>
+
+<div class="mode-dropdown" id="modeDropdown" role="menu">
+  <button class="mode-option-item active" data-assistant-mode="adaptive" type="button">
+    <span>
+      <span class="mode-option-title" id="modeTitleAdaptive">المتكيّف</span>
+      <span class="mode-option-sub" id="modeSubAdaptive">يتكيّف مع سؤالك والصور والمنهج</span>
+    </span>
+    <span>✓</span>
+  </button>
+  <button class="mode-option-item" data-assistant-mode="study" type="button">
+    <span>
+      <span class="mode-option-title" id="modeTitleStudy">شرح ومذاكرة</span>
+      <span class="mode-option-sub" id="modeSubStudy">شرح مبسّط خطوة بخطوة وأسئلة</span>
+    </span>
+    <span></span>
+  </button>
+  <button class="mode-option-item" data-assistant-mode="analysis" type="button">
+    <span>
+      <span class="mode-option-title" id="modeTitleAnalysis">تحليل عميق</span>
+      <span class="mode-option-sub" id="modeSubAnalysis">فحص دقيق للصور والتفاصيل والمقارنات</span>
+    </span>
+    <span></span>
+  </button>
+  <button class="mode-option-item" data-assistant-mode="code" type="button">
+    <span>
+      <span class="mode-option-title" id="modeTitleCode">برمجة وأكواد</span>
+      <span class="mode-option-sub" id="modeSubCode">كتابة أكواد منظمة وشرح حلول تقنية</span>
+    </span>
+    <span></span>
+  </button>
+</div>
 
 <div class="app">
 <aside class="sidebar" id="sidebar">
@@ -1260,12 +1361,16 @@ button.settings-row:hover{background:#ffffff07}
     <div class="side-nb-items" id="sideNbList"></div>
   </div>
 
-  <div class="khanky-filter-bar" id="khankyAddonFilterBar">
-    <button class="khanky-filter-btn active" data-cat="all" type="button">الكل</button>
-    <button class="khanky-filter-btn" data-cat="ui" type="button">واجهة</button>
-    <button class="khanky-filter-btn" data-cat="study" type="button">دراسي</button>
-    <button class="khanky-filter-btn" data-cat="image" type="button">صور</button>
-    <button class="khanky-filter-btn" data-cat="code" type="button">أكواد</button>
+  <div class="chats-toolbar">
+    <button class="all-chats-toggle" id="toggleAllChatsBtn" type="button" aria-expanded="true" title="فتح أو إغلاق كل المحادثات">
+      <span id="allChatsToggleLabel">الكل</span>
+      <span class="all-chats-caret" id="allChatsCaret">▾</span>
+    </button>
+    <button class="status-filter-btn" id="statusFilterBtn" type="button" title="تصفية المحادثات" aria-label="تصفية المحادثات" aria-haspopup="menu" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="3 4 21 4 14 13 14 19 10 21 10 13 3 4"></polygon>
+      </svg>
+    </button>
   </div>
 
   <div class="section-label">
@@ -1301,40 +1406,10 @@ button.settings-row:hover{background:#ffffff07}
         <div class="mark" data-logo-slot></div>
         <span>KHANKY AI</span>
       </div>
-      <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false">
+      <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false" aria-haspopup="menu">
         <span id="currentModeLabel">المتكيّف</span>
         <span>▾</span>
       </button>
-      <div class="mode-dropdown" id="modeDropdown" role="menu">
-        <button class="mode-option-item active" data-assistant-mode="adaptive" type="button">
-          <span>
-            <span class="mode-option-title" id="modeTitleAdaptive">المتكيّف</span>
-            <span class="mode-option-sub" id="modeSubAdaptive">يتكيّف مع سؤالك والصور والمنهج</span>
-          </span>
-          <span>✓</span>
-        </button>
-        <button class="mode-option-item" data-assistant-mode="study" type="button">
-          <span>
-            <span class="mode-option-title" id="modeTitleStudy">شرح ومذاكرة</span>
-            <span class="mode-option-sub" id="modeSubStudy">شرح مبسّط خطوة بخطوة وأسئلة</span>
-          </span>
-          <span></span>
-        </button>
-        <button class="mode-option-item" data-assistant-mode="analysis" type="button">
-          <span>
-            <span class="mode-option-title" id="modeTitleAnalysis">تحليل عميق</span>
-            <span class="mode-option-sub" id="modeSubAnalysis">فحص دقيق للصور والتفاصيل والمقارنات</span>
-          </span>
-          <span></span>
-        </button>
-        <button class="mode-option-item" data-assistant-mode="code" type="button">
-          <span>
-            <span class="mode-option-title" id="modeTitleCode">برمجة وأكواد</span>
-            <span class="mode-option-sub" id="modeSubCode">كتابة أكواد منظمة وشرح حلول تقنية</span>
-          </span>
-          <span></span>
-        </button>
-      </div>
     </div>
 
     <div class="topbar-end" id="topbarEnd">
@@ -1992,8 +2067,8 @@ function saveJson(key, val) {
 }
 
 let notebooks = loadJson(ADDON_NB_KEY, []);
-let chatCategories = loadJson(ADDON_CAT_KEY, {});
-let activeFilter = "all";
+let chatsCollapsed = false;
+let statusFilter = "all";
 let editingNotebookId = null;
 
 let currentVoiceLang = localStorage.getItem(STORAGE_LANG_KEY) || "ar-EG";
@@ -2526,15 +2601,6 @@ $("#khankyNbInsertBtn").onclick = () => {
   usePromptTemplate(`اعتمد على دفتر الملاحظات «${title}»:\n${body}\n\nاشرح ونظّم النقاط بأسلوب احترافي واضح.`);
 };
 
-function detectSmartCategory(title) {
-  const s = (title || "").toLowerCase();
-  if (/كود|html|css|js|javascript|python|برمج|دالة|api/.test(s)) return "code";
-  if (/صورة|تعديل|تصميم|رسم|خلفية/.test(s)) return "image";
-  if (/واجهة|موقع|شريط|زر|صفحة|ui/.test(s)) return "ui";
-  if (/درس|مذاكرة|اختبار|منهج|فيزياء|رياضيات|امتحان|تخييم|دفتر/.test(s)) return "study";
-  return "general";
-}
-
 function formatSmartTitle(raw) {
   const s = (raw || "").trim();
   if (!s || s === "محادثة جديدة") return "محادثة جديدة";
@@ -2546,25 +2612,100 @@ function formatSmartTitle(raw) {
   return s.length > 34 ? s.slice(0, 34) : s;
 }
 
-function applyFiltersAndTitles() {
-  $$("#history .history-item").forEach((item, idx) => {
-    const mainBtn = item.querySelector("button.chat-title-btn");
-    if (!mainBtn) return;
-    const key = item.dataset.chatId || `idx_${idx}`;
-    const cat = chatCategories[key] || detectSmartCategory(mainBtn.dataset.rawTitle || mainBtn.textContent);
-    chatCategories[key] = cat;
-    item.style.display = activeFilter === "all" || cat === activeFilter ? "" : "none";
-  });
-  saveJson(ADDON_CAT_KEY, chatCategories);
+/* فتح أو إغلاق قائمة كل المحادثات بسهم "الكل ▾" */
+function setChatsCollapsed(collapsed) {
+  chatsCollapsed = Boolean(collapsed);
+  const histEl = $("#history");
+  const toggleBtn = $("#toggleAllChatsBtn");
+  if (histEl) histEl.classList.toggle("collapsed", chatsCollapsed);
+  if (toggleBtn) {
+    toggleBtn.classList.toggle("collapsed", chatsCollapsed);
+    toggleBtn.setAttribute("aria-expanded", String(!chatsCollapsed));
+  }
 }
 
-$$("#khankyAddonFilterBar .khanky-filter-btn").forEach(btn => {
-  btn.onclick = () => {
-    activeFilter = btn.dataset.cat || "all";
-    $$("#khankyAddonFilterBar .khanky-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
-    applyFiltersAndTitles();
-  };
-});
+$("#toggleAllChatsBtn").onclick = () => {
+  setChatsCollapsed(!chatsCollapsed);
+};
+
+/* قائمة التصفية (الكل، جاهزة، تستدعي الانتباه، قيد التقدم) */
+const statusFilterMenuEl = $("#statusFilterMenu");
+const STATUS_FILTER_OPTIONS = [
+  { key: "all", label: "الكل", dot: "#94a3b8" },
+  { key: "ready", label: "جاهزة", dot: "#2563eb" },
+  { key: "attention", label: "تستدعي الانتباه", flag: true },
+  { key: "progress", label: "قيد التقدم", progress: true }
+];
+
+function closeStatusFilterMenu() {
+  statusFilterMenuEl.classList.remove("open");
+  statusFilterMenuEl.innerHTML = "";
+  const btn = $("#statusFilterBtn");
+  if (btn) {
+    btn.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+  }
+}
+
+function getFilterIconHtml(opt) {
+  if (opt.flag) {
+    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c26d1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>`;
+  }
+  if (opt.progress) {
+    return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>`;
+  }
+  return `<span style="width:9px;height:9px;border-radius:999px;background:${opt.dot};display:inline-block;flex-shrink:0"></span>`;
+}
+
+function openStatusFilterMenu(anchorBtn) {
+  if (!anchorBtn) return;
+  if (statusFilterMenuEl.classList.contains("open")) {
+    closeStatusFilterMenu();
+    return;
+  }
+  closeContextMenu();
+  closeModeDropdown();
+
+  anchorBtn.classList.add("open");
+  anchorBtn.setAttribute("aria-expanded", "true");
+  statusFilterMenuEl.innerHTML = "";
+
+  STATUS_FILTER_OPTIONS.forEach(opt => {
+    const item = document.createElement("button");
+    item.type = "button";
+    const isActive = statusFilter === opt.key;
+    item.className = "status-filter-opt" + (isActive ? " active" : "");
+    item.innerHTML = `<span class="status-opt-left">${getFilterIconHtml(opt)}<span>${escapeHTML(opt.label)}</span></span><span>${isActive ? "✓" : ""}</span>`;
+    item.onclick = e => {
+      e.stopPropagation();
+      statusFilter = opt.key;
+      const lbl = $("#allChatsToggleLabel");
+      if (lbl) lbl.textContent = opt.label;
+      anchorBtn.classList.toggle("has-filter", statusFilter !== "all");
+      if (chatsCollapsed) setChatsCollapsed(false);
+      renderHistory();
+      closeStatusFilterMenu();
+    };
+    statusFilterMenuEl.append(item);
+  });
+
+  statusFilterMenuEl.classList.add("open");
+  const rect = anchorBtn.getBoundingClientRect();
+  const mw = Math.max(195, statusFilterMenuEl.offsetWidth || 195);
+  const mh = statusFilterMenuEl.offsetHeight || 175;
+  let left = rect.left;
+  if (left + mw > window.innerWidth - 12) left = window.innerWidth - mw - 12;
+  if (left < 12) left = 12;
+  let top = rect.bottom + 6;
+  if (top + mh > window.innerHeight - 12) top = Math.max(12, rect.top - mh - 6);
+  statusFilterMenuEl.style.left = `${left}px`;
+  statusFilterMenuEl.style.top = `${top}px`;
+}
+
+$("#statusFilterBtn").onclick = e => {
+  e.stopPropagation();
+  openStatusFilterMenu(e.currentTarget);
+};
 
 function triggerFollowup(text) {
   const prompt = $("#prompt");
@@ -2840,16 +2981,48 @@ async function compressImage(dataUrl) {
 let chats = [], activeId = null, busy = false, selectedFiles = [], selectedData = [];
 function current() { return chats.find(c => c.id === activeId); }
 
+function closeModeDropdown() {
+  const dd = $("#modeDropdown");
+  const btn = $("#modePickerBtn");
+  if (dd) dd.classList.remove("open");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
+function positionModeDropdown() {
+  const dd = $("#modeDropdown");
+  const btn = $("#modePickerBtn");
+  if (!dd || !btn) return;
+  const rect = btn.getBoundingClientRect();
+  const mw = Math.max(265, dd.offsetWidth || 265);
+  const mh = dd.offsetHeight || 240;
+  let left = rect.left;
+  if (left + mw > window.innerWidth - 12) left = window.innerWidth - mw - 12;
+  if (left < 12) left = 12;
+  let top = rect.bottom + 8;
+  if (top + mh > window.innerHeight - 12) top = Math.max(12, rect.top - mh - 8);
+  dd.style.left = `${left}px`;
+  dd.style.top = `${top}px`;
+}
+
 $("#modePickerBtn").onclick = e => {
+  e.preventDefault();
   e.stopPropagation();
   closeContextMenu();
+  closeStatusFilterMenu();
   const dd = $("#modeDropdown");
-  const isOpen = dd.classList.toggle("open");
-  $("#modePickerBtn").setAttribute("aria-expanded", String(isOpen));
+  if (!dd) return;
+  if (dd.classList.contains("open")) {
+    closeModeDropdown();
+    return;
+  }
+  dd.classList.add("open");
+  $("#modePickerBtn").setAttribute("aria-expanded", "true");
+  positionModeDropdown();
 };
 
 document.querySelectorAll(".mode-option-item").forEach(btn => {
-  btn.onclick = () => {
+  btn.onclick = e => {
+    e.stopPropagation();
     const modeKey = btn.getAttribute("data-assistant-mode") || "adaptive";
     if (!ASSISTANT_MODES[modeKey]) return;
     currentAssistantMode = modeKey;
@@ -2862,8 +3035,7 @@ document.querySelectorAll(".mode-option-item").forEach(btn => {
       const checkSpan = item.querySelector("span:last-child");
       if (checkSpan) checkSpan.textContent = active ? "✓" : "";
     });
-    $("#modeDropdown").classList.remove("open");
-    $("#modePickerBtn").setAttribute("aria-expanded", "false");
+    closeModeDropdown();
   };
 });
 
@@ -2992,6 +3164,9 @@ function openChatContextMenu(anchorBtn, chatId, menuKind = "sidebar") {
   }
 
   closeContextMenu();
+  closeStatusFilterMenu();
+  closeModeDropdown();
+
   activeMenuAnchor = anchorBtn;
   anchorBtn.classList.add("open");
   anchorBtn.setAttribute("aria-expanded", "true");
@@ -3072,8 +3247,8 @@ function openChatContextMenu(anchorBtn, chatId, menuKind = "sidebar") {
 
 $("#topbarMoreBtn").onclick = e => {
   e.stopPropagation();
-  $("#modeDropdown").classList.remove("open");
-  $("#modePickerBtn")?.setAttribute("aria-expanded", "false");
+  closeModeDropdown();
+  closeStatusFilterMenu();
   const c = current() || chats[0];
   if (c) openChatContextMenu(e.currentTarget, c.id, "topbar");
 };
@@ -3082,8 +3257,14 @@ document.addEventListener("click", e => {
   const dd = $("#modeDropdown");
   const btn = $("#modePickerBtn");
   if (dd && dd.classList.contains("open") && !dd.contains(e.target) && !btn?.contains(e.target)) {
-    dd.classList.remove("open");
-    btn?.setAttribute("aria-expanded", "false");
+    closeModeDropdown();
+  }
+  if (
+    statusFilterMenuEl.classList.contains("open") &&
+    !statusFilterMenuEl.contains(e.target) &&
+    !e.target.closest("#statusFilterBtn")
+  ) {
+    closeStatusFilterMenu();
   }
   if (
     contextMenuEl.classList.contains("open") &&
@@ -3093,6 +3274,10 @@ document.addEventListener("click", e => {
   ) {
     closeContextMenu();
   }
+});
+
+window.addEventListener("resize", () => {
+  if ($("#modeDropdown")?.classList.contains("open")) positionModeDropdown();
 });
 
 $("#tempChatBtn").onclick = () => setTempMessagesMode(!tempMessagesEnabled, true);
@@ -3198,7 +3383,7 @@ function setPlusMenuOpen(open) {
   $("#plusMenu").classList.toggle("open", open);
   $("#plusBackdrop").classList.toggle("open", open);
 }
-$("#plusMenuBtn").onclick = e => { e.preventDefault(); closeContextMenu(); setPlusMenuOpen(!$("#plusMenu").classList.contains("open")); };
+$("#plusMenuBtn").onclick = e => { e.preventDefault(); closeContextMenu(); closeModeDropdown(); setPlusMenuOpen(!$("#plusMenu").classList.contains("open")); };
 $("#plusBackdrop").onclick = () => setPlusMenuOpen(false);
 $("#plusPhotosBtn").onclick = () => { setPlusMenuOpen(false); $("#fileInput").click(); };
 $("#plusCameraBtn").onclick = () => { setPlusMenuOpen(false); $("#cameraInput").click(); };
@@ -3247,7 +3432,7 @@ function usePromptTemplate(text) {
 }
 
 function openFeaturePanel(type) {
-  closeSettingsView(); closeContextMenu(); setDrawerOpen(false); setPlusMenuOpen(false);
+  closeSettingsView(); closeContextMenu(); closeStatusFilterMenu(); closeModeDropdown(); setDrawerOpen(false); setPlusMenuOpen(false);
   const panel = $("#featurePanel"), title = $("#featureTitle"), body = $("#featureBody");
   panel.classList.add("open");
 
@@ -3337,18 +3522,18 @@ $("#editCurrFromBar").onclick = () => openFeaturePanel("students");
 $("#hideCurrBarBtn").onclick = () => { studyBarHidden = true; syncStudyBar(); };
 
 function openSettingsView() {
-  closeContextMenu(); setDrawerOpen(false); setPlusMenuOpen(false); closeFeaturePanel();
+  closeContextMenu(); closeStatusFilterMenu(); closeModeDropdown(); setDrawerOpen(false); setPlusMenuOpen(false); closeFeaturePanel();
   populateWorldLanguageSelect(); applyWorldLanguage(currentVoiceLang, false); syncMotionUI();
   $("#chatMain").style.display = "none"; $("#settingsView").classList.add("open");
 }
 function closeSettingsView() { $("#settingsView").classList.remove("open"); $("#chatMain").style.display = ""; }
 function setDrawerOpen(open) {
-  if (!open) closeContextMenu();
+  if (!open) { closeContextMenu(); closeStatusFilterMenu(); }
   $("#sidebar").classList.toggle("open", open);
   $("#drawerBackdrop").classList.toggle("open", open);
 }
 
-$("#twoLineBtn").onclick = () => { closeSettingsView(); closeContextMenu(); setPlusMenuOpen(false); setDrawerOpen(!$("#sidebar").classList.contains("open")); };
+$("#twoLineBtn").onclick = () => { closeSettingsView(); closeContextMenu(); closeStatusFilterMenu(); closeModeDropdown(); setPlusMenuOpen(false); setDrawerOpen(!$("#sidebar").classList.contains("open")); };
 $("#closeSideBtn").onclick = () => setDrawerOpen(false);
 $("#drawerBackdrop").onclick = () => setDrawerOpen(false);
 $("#settingsBtn").onclick = () => openSettingsView();
@@ -3384,10 +3569,19 @@ function loadFromStorage() {
 }
 
 function createChat() {
-  closeFeaturePanel(); closeContextMenu(); setPlusMenuOpen(false); pickGreetingPhrase(true);
+  closeFeaturePanel(); closeContextMenu(); closeStatusFilterMenu(); closeModeDropdown(); setPlusMenuOpen(false); pickGreetingPhrase(true);
   const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now(), pinned: false, unread: false };
   chats.unshift(chat); activeId = chat.id;
   saveToStorage(); renderChat(true); renderHistory(); setDrawerOpen(false);
+}
+
+function matchesStatusFilter(chatObj) {
+  const msgCount = (chatObj.messages || []).length;
+  const hasAssistantReply = (chatObj.messages || []).some(m => m.role === "assistant");
+  if (statusFilter === "ready") return hasAssistantReply && !chatObj.unread;
+  if (statusFilter === "attention") return Boolean(chatObj.unread || chatObj.pinned);
+  if (statusFilter === "progress") return msgCount > 0 && !hasAssistantReply;
+  return true;
 }
 
 function renderHistory() {
@@ -3397,7 +3591,10 @@ function renderHistory() {
     if (pinDiff !== 0) return pinDiff;
     return (b.updated || 0) - (a.updated || 0);
   });
-  const filtered = q ? sortedChats.filter(c => (c.title || "").toLowerCase().includes(q)) : sortedChats;
+  const filtered = sortedChats.filter(c => {
+    const matchSearch = !q || (c.title || "").toLowerCase().includes(q);
+    return matchSearch && matchesStatusFilter(c);
+  });
   $("#chatCountBadge").textContent = String(filtered.length);
   root.innerHTML = "";
   filtered.forEach(c => {
@@ -3417,6 +3614,7 @@ function renderHistory() {
     `;
     o.onclick = () => {
       closeContextMenu();
+      closeStatusFilterMenu();
       c.unread = false;
       activeId = c.id;
       saveToStorage();
@@ -3443,7 +3641,6 @@ function renderHistory() {
     w.append(o, moreBtn);
     root.append(w);
   });
-  applyFiltersAndTitles();
 }
 
 function createThinkingDotsElement() {
@@ -3591,7 +3788,7 @@ $("#chatForm").addEventListener("submit", async e => {
   e.preventDefault(); if (busy) return;
   const text = $("#prompt").value.trim();
   if (!text && !selectedFiles.length && !latestCompressedImage) return;
-  closeFeaturePanel(); closeContextMenu(); setPlusMenuOpen(false);
+  closeFeaturePanel(); closeContextMenu(); closeStatusFilterMenu(); closeModeDropdown(); setPlusMenuOpen(false);
   let c = current(); if (!c) { createChat(); c = current(); }
   $("#prompt").value = "";
 
