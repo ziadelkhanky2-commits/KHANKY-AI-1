@@ -17,6 +17,8 @@
   --soft:#292b4b;
   --bubble-bg:#232323;
   --bubble-ink:#ffffff;
+  --bar-glass:rgba(16, 20, 34, 0.58);
+  --bar-border:rgba(255, 255, 255, 0.10);
   --logo-hi:#f8fafc;
   --logo-mid:#94a3b8;
   --logo-lo:#1e293b;
@@ -29,6 +31,8 @@ html.light-mode{
   --soft:#e8ecf5;
   --bubble-bg:#ffffff;
   --bubble-ink:#141824;
+  --bar-glass:rgba(255, 255, 255, 0.68);
+  --bar-border:rgba(20, 24, 36, 0.10);
 }
 *{box-sizing:border-box}
 body{
@@ -75,7 +79,7 @@ button{cursor:pointer;color:inherit}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
 
-/* الشعار شفاف وعالي الدقة */
+/* الشعار شفاف نقي بدون أي صندوق أو دمج مشوّه */
 .mark{
   width:34px;
   height:34px;
@@ -86,10 +90,8 @@ button{cursor:pointer;color:inherit}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  overflow:hidden;
+  overflow:visible;
   flex-shrink:0;
-  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 68%, transparent 98%);
-  mask-image:radial-gradient(circle at 50% 50%, #000 68%, transparent 98%);
   transition:filter .35s ease, transform .25s ease;
 }
 .mark img,.mark canvas{
@@ -97,24 +99,11 @@ button{cursor:pointer;color:inherit}
   height:32px;
   object-fit:contain;
   display:block;
-}
-.mark img,.mark canvas,
-.hero-logo-ring img,.hero-logo-ring canvas,
-.avatar img,.avatar canvas{
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
-  mix-blend-mode:lighten;
   image-rendering:-webkit-optimize-contrast;
   image-rendering:high-quality;
-}
-html.light-mode .mark img,
-html.light-mode .mark canvas,
-html.light-mode .hero-logo-ring img,
-html.light-mode .hero-logo-ring canvas,
-html.light-mode .avatar img,
-html.light-mode .avatar canvas{
-  mix-blend-mode:multiply;
 }
 
 .close-side-btn{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;align-items:center;justify-content:center}
@@ -377,7 +366,7 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
   padding:0 5px;
 }
 
-.active-curr-bar{display:none;align-items:center;justify-content:space-between;gap:8px;width:min(880px,100%);margin:0 auto 7px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb, var(--panel) 92%, transparent);border:1px solid var(--line);font-size:12px;color:var(--ink)}
+.active-curr-bar{display:none;align-items:center;justify-content:space-between;gap:8px;width:min(760px,100%);margin:0 auto 7px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb, var(--panel) 92%, transparent);border:1px solid var(--line);font-size:12px;color:var(--ink)}
 .active-curr-bar.show{display:flex}
 .active-curr-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .active-curr-btns{display:flex;gap:5px;flex-shrink:0;align-items:center}
@@ -586,17 +575,18 @@ button.settings-row:hover{background:#ffffff07}
   flex-shrink:0;
 }
 .mode-picker-btn{
-  border:1px solid var(--line);
-  background:color-mix(in srgb, var(--panel) 55%, transparent);
+  border:1px solid var(--bar-border);
+  background:var(--bar-glass);
   color:var(--ink);
-  border-radius:12px;
-  padding:6px 10px;
+  border-radius:999px;
+  padding:6px 12px;
   font-size:12px;
   font-weight:750;
   display:inline-flex;
   align-items:center;
-  gap:4px;
+  gap:5px;
   white-space:nowrap;
+  backdrop-filter:blur(10px);
 }
 .mode-picker-btn:hover{border-color:var(--brand)}
 .mode-dropdown{
@@ -634,13 +624,14 @@ button.settings-row:hover{background:#ffffff07}
 .temp-chat-btn{
   width:36px;
   height:36px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:color-mix(in srgb, var(--soft) 55%, transparent);
+  border-radius:999px;
+  border:1px solid var(--bar-border);
+  background:var(--bar-glass);
   color:var(--ink);
   display:grid;
   place-items:center;
   transition:all .18s ease;
+  backdrop-filter:blur(10px);
 }
 .temp-chat-btn.active{
   border-color:var(--brand);
@@ -653,8 +644,8 @@ button.settings-row:hover{background:#ffffff07}
   width:36px;
   height:36px;
   border-radius:50%;
-  border:1.5px solid var(--line);
-  background:var(--soft);
+  border:1.5px solid var(--bar-border);
+  background:var(--bar-glass);
   color:var(--ink);
   padding:0;
   overflow:hidden;
@@ -676,7 +667,7 @@ button.settings-row:hover{background:#ffffff07}
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  width:min(880px,100%);
+  width:min(760px,100%);
   margin:0 auto 12px;
   padding:8px 14px;
   border-radius:14px;
@@ -688,20 +679,21 @@ button.settings-row:hover{background:#ffffff07}
 .temp-banner.show{display:flex}
 
 .two-line-btn{
-  width:32px;
-  height:32px;
-  border:1px solid var(--line);
-  background:color-mix(in srgb, var(--soft) 55%, transparent);
+  width:34px;
+  height:34px;
+  border:1px solid var(--bar-border);
+  background:var(--bar-glass);
   color:var(--ink);
-  border-radius:10px;
+  border-radius:999px;
   padding:0;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   flex-shrink:0;
   transition:all .18s ease;
+  backdrop-filter:blur(10px);
 }
-.two-line-btn:hover{background:#333761}
+.two-line-btn:hover{border-color:var(--brand)}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:15px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
@@ -739,16 +731,17 @@ button.settings-row:hover{background:#ffffff07}
   box-shadow:none !important;
   display:grid;
   place-items:center;
-  overflow:hidden;
-  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 66%, rgba(0,0,0,0.72) 82%, transparent 98%);
-  mask-image:radial-gradient(circle at 50% 50%, #000 66%, rgba(0,0,0,0.72) 82%, transparent 98%);
+  overflow:visible;
   animation:heroFloat 5.5s ease-in-out infinite;
 }
 .hero-logo-ring img,.hero-logo-ring canvas{
-  width:184px;
-  height:184px;
+  width:176px;
+  height:176px;
   object-fit:contain;
   display:block;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
 }
 
 @keyframes heroFloat{
@@ -776,7 +769,7 @@ button.settings-row:hover{background:#ffffff07}
   display:grid;
   place-items:center;
   font-weight:850;
-  overflow:hidden;
+  overflow:visible;
 }
 .msg.user .avatar{
   width:34px;
@@ -799,6 +792,9 @@ button.settings-row:hover{background:#ffffff07}
   height:32px;
   object-fit:contain;
   display:block;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
 }
 
 .message-content{max-width:min(760px,calc(100% - 45px))}
@@ -843,15 +839,15 @@ button.settings-row:hover{background:#ffffff07}
   display:none;
   position:fixed;
   left:50%;
-  bottom:84px;
+  bottom:88px;
   transform:translateX(-50%);
   width:min(520px,calc(100% - 24px));
   background:var(--panel);
   border:1px solid var(--line);
-  border-radius:22px;
+  border-radius:24px;
   padding:14px;
   z-index:36;
-  box-shadow:0 18px 44px rgba(0,0,0,.45);
+  box-shadow:0 18px 44px rgba(0,0,0,.38);
   flex-direction:column;
   gap:12px;
 }
@@ -897,11 +893,11 @@ button.settings-row:hover{background:#ffffff07}
 .plus-action-title{font-size:13.5px;font-weight:800;color:var(--ink)}
 .plus-action-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
 
-/* الشريط السفلي بدون أي شريط أسود محيط به */
+/* شريط إدخال عائم شفاف بأسلوب Gemini */
 .composer-area{
   position:sticky;
   bottom:0;
-  padding:10px 14px 16px;
+  padding:10px 14px 18px;
   background:transparent !important;
   background-image:none !important;
   border:0 !important;
@@ -909,30 +905,83 @@ button.settings-row:hover{background:#ffffff07}
   z-index:20;
 }
 .composer{
-  width:min(880px,100%);
+  width:min(760px,100%);
   margin:0 auto;
-  background-color:var(--panel) !important;
+  background-color:var(--bar-glass) !important;
   background-image:none !important;
-  border:0 !important;
-  border-radius:22px;
-  padding:8px 10px;
+  border:1px solid var(--bar-border) !important;
+  border-radius:28px;
+  padding:7px 10px;
   display:flex;
   align-items:center;
   gap:8px;
-  box-shadow:none !important;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 8px 28px rgba(0,0,0,.14) !important;
 }
-.plus-attach{width:42px;height:42px;border-radius:13px;border:0;background:transparent;color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center;flex-shrink:0}
-.plus-attach:hover{background:var(--soft)}
-.composer textarea{flex:1;min-width:0;border:0;outline:0;padding:11px 8px;background:transparent;color:var(--ink);resize:none;height:44px;min-height:44px;max-height:140px;line-height:22px;font-size:15px;overflow-y:auto;white-space:nowrap;text-overflow:ellipsis}
+.plus-attach{
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font-size:23px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  transition:background .16s ease, transform .16s ease;
+}
+.plus-attach:hover{background:rgba(133,134,255,.14);transform:rotate(90deg)}
+.composer textarea{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:10px 8px;
+  background:transparent;
+  color:var(--ink);
+  resize:none;
+  height:42px;
+  min-height:42px;
+  max-height:140px;
+  line-height:22px;
+  font-size:15px;
+  overflow-y:auto;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
 .composer textarea::placeholder{color:var(--muted);opacity:1}
 .action-group{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.voice-btn-modern{width:45px;height:45px;border-radius:14px;border:1px solid #7778ed44;background:var(--soft);color:var(--brand);display:grid;place-items:center;transition:all .2s ease}
-.voice-btn-modern:hover{background:#343761;transform:translateY(-1px)}
-.voice-btn-modern.listening{background:#461e2b;border-color:#ff7b8a;color:#ff9aa6;animation:pulseMic 1.2s infinite}
+.voice-btn-modern{
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  transition:all .18s ease;
+}
+.voice-btn-modern:hover{background:rgba(133,134,255,.14);color:var(--brand)}
+.voice-btn-modern.listening{background:#461e2b;color:#ff9aa6;animation:pulseMic 1.2s infinite}
 @keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(255,123,138,.45)}50%{box-shadow:0 0 0 8px rgba(255,123,138,0)}}
-.send{width:45px;height:45px;border:0;border-radius:14px;background:var(--brand);color:#fff;flex-shrink:0;display:grid;place-items:center;transition:transform .15s ease, filter .15s ease}
-.send:hover{filter:brightness(1.07);transform:translateY(-1px)}
-.composer-files{width:min(880px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.send{
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:999px;
+  background:var(--brand);
+  color:#fff;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  transition:transform .15s ease, filter .15s ease;
+}
+.send:hover{filter:brightness(1.07);transform:scale(1.04)}
+.composer-files{width:min(760px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:240px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
 .toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:50;transition:opacity .2s}
@@ -954,12 +1003,12 @@ button.settings-row:hover{background:#ffffff07}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
   .hero-logo-ring{width:168px;height:168px}
-  .hero-logo-ring img,.hero-logo-ring canvas{width:160px;height:160px}
+  .hero-logo-ring img,.hero-logo-ring canvas{width:156px;height:156px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
-  .composer-area{padding:8px 10px 14px}
-  .composer{padding:8px 10px;gap:6px}
-  .composer textarea{font-size:14px;padding:11px 6px}
-  .plus-attach,.voice-btn-modern,.send{width:40px;height:40px;border-radius:12px}
+  .composer-area{padding:8px 10px 16px}
+  .composer{padding:6px 8px;gap:5px;border-radius:26px}
+  .composer textarea{font-size:14px;padding:10px 6px}
+  .plus-attach,.voice-btn-modern,.send{width:38px;height:38px}
 }
 </style>
 <script>
@@ -1850,6 +1899,69 @@ let shadeCycleIdx = 0;
 let currentLogoColorKey = localStorage.getItem(STORAGE_LOGO_COLOR_KEY) || "auto";
 if (!LOGO_COLOR_PRESETS[currentLogoColorKey]) currentLogoColorKey = "auto";
 
+let transparentLogoPromise = null;
+
+function getTransparentLogoDataUrl() {
+  if (transparentLogoPromise) return transparentLogoPromise;
+  transparentLogoPromise = new Promise(resolve => {
+    if (!LOGO_FILE_URL || !LOGO_FILE_URL.trim()) {
+      resolve("");
+      return;
+    }
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width || 256;
+        const h = img.naturalHeight || img.height || 256;
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+
+        const corners = [
+          [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
+          [Math.floor(w / 2), 0], [Math.floor(w / 2), h - 1],
+          [0, Math.floor(h / 2)], [w - 1, Math.floor(h / 2)]
+        ];
+        let bgR = 0, bgG = 0, bgB = 0, count = 0;
+        for (const [x, y] of corners) {
+          const idx = (y * w + x) * 4;
+          bgR += d[idx]; bgG += d[idx + 1]; bgB += d[idx + 2];
+          count++;
+        }
+        bgR /= count; bgG /= count; bgB /= count;
+
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const distBg = Math.hypot(r - bgR, g - bgG, b - bgB);
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+
+          if (distBg < 36 || (chroma < 14 && lum < 42)) {
+            d[i + 3] = 0;
+          } else if (distBg < 68) {
+            const alphaFactor = (distBg - 36) / 32;
+            d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, alphaFactor)));
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        resolve(c.toDataURL("image/png"));
+      } catch (_) {
+        resolve(LOGO_FILE_URL.trim());
+      }
+    };
+    img.onerror = () => resolve("");
+    img.src = LOGO_FILE_URL.trim();
+  });
+  return transparentLogoPromise;
+}
+
 function isArabicLang() {
   return (currentVoiceLang || "ar-EG").startsWith("ar");
 }
@@ -1931,10 +2043,16 @@ function createLogoElement() {
 
   if (LOGO_FILE_URL && LOGO_FILE_URL.trim()) {
     const img = document.createElement("img");
-    img.src = LOGO_FILE_URL.trim();
     img.alt = "KHANKY AI";
     img.onerror = renderFallbackCanvas;
+    img.src = LOGO_FILE_URL.trim();
     wrap.appendChild(img);
+
+    getTransparentLogoDataUrl().then(cleanSrc => {
+      if (cleanSrc && img.isConnected) {
+        img.src = cleanSrc;
+      }
+    });
   } else {
     renderFallbackCanvas();
   }
@@ -2615,7 +2733,8 @@ async function compressImage(dataUrl) {
       w = Math.round(w * r); h = Math.round(h * r);
     }
     const c = document.createElement("canvas");
-    c.width = w; c.height = h;
+    c.width = w;
+    c.height = h;
     const ctx = c.getContext("2d");
     ctx.drawImage(img, 0, 0, w, h);
     return c.toDataURL("image/jpeg", 0.85);
@@ -2635,7 +2754,8 @@ async function makeThumbnail(dataUrl) {
       w = Math.round(w * r); h = Math.round(h * r);
     }
     const c = document.createElement("canvas");
-    c.width = w; c.height = h;
+    c.width = w;
+    c.height = h;
     const ctx = c.getContext("2d");
     ctx.drawImage(img, 0, 0, w, h);
     return c.toDataURL("image/jpeg", 0.8);
