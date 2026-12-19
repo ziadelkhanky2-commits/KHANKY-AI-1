@@ -77,20 +77,21 @@ button{cursor:pointer;color:inherit}
 .mark{
   width:32px;
   height:32px;
-  border-radius:0;
+  border-radius:8px;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  overflow:visible;
+  overflow:hidden;
   flex-shrink:0;
   transition:filter .35s ease, transform .25s ease;
 }
-.mark canvas{
+.mark img,.mark canvas{
   width:30px;
   height:30px;
+  object-fit:contain;
   display:block;
   background:transparent !important;
   border:0 !important;
@@ -710,18 +711,19 @@ button.settings-row:hover{background:#ffffff07}
 .hero-logo-ring{
   width:184px;
   height:184px;
-  border-radius:0;
+  border-radius:28px;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
   display:grid;
   place-items:center;
-  overflow:visible;
+  overflow:hidden;
   animation:heroFloat 5.5s ease-in-out infinite;
 }
-.hero-logo-ring canvas{
+.hero-logo-ring img,.hero-logo-ring canvas{
   width:172px;
   height:172px;
+  object-fit:contain;
   display:block;
   background:transparent !important;
   border:0 !important;
@@ -745,7 +747,7 @@ button.settings-row:hover{background:#ffffff07}
   width:34px;
   height:34px;
   flex:0 0 34px;
-  border-radius:0;
+  border-radius:8px;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
@@ -753,7 +755,7 @@ button.settings-row:hover{background:#ffffff07}
   display:grid;
   place-items:center;
   font-weight:850;
-  overflow:visible;
+  overflow:hidden;
 }
 .msg.user .avatar{
   width:34px;
@@ -771,9 +773,10 @@ button.settings-row:hover{background:#ffffff07}
   object-fit:cover;
   border-radius:50% !important;
 }
-.avatar canvas{
+.avatar img,.avatar canvas{
   width:32px;
   height:32px;
+  object-fit:contain;
   display:block;
   background:transparent !important;
   border:0 !important;
@@ -928,12 +931,12 @@ button.settings-row:hover{background:#ffffff07}
   .topbar{padding:8px 8px;gap:5px}
   .brand{font-size:15px;gap:5px}
   .mark{width:28px;height:28px}
-  .mark canvas{width:26px;height:26px}
+  .mark img,.mark canvas{width:26px;height:26px}
   .mode-picker-btn{padding:6px 8px;font-size:11.5px}
   .two-line-btn{width:30px;height:30px}
   .temp-chat-btn,.profile-avatar-btn{width:34px;height:34px}
   .hero-logo-ring{width:158px;height:158px}
-  .hero-logo-ring canvas{width:148px;height:148px}
+  .hero-logo-ring img,.hero-logo-ring canvas{width:148px;height:148px}
   .quick-cards,.curr-grid,.img-editor-sliders,.khanky-study-cards{grid-template-columns:1fr}
   .composer-area{padding:8px 10px 14px}
   .composer{padding:8px 10px;gap:6px}
@@ -1108,7 +1111,7 @@ button.settings-row:hover{background:#ffffff07}
     <button class="settings-btn" id="settingsBtn" type="button" title="الإعدادات" aria-label="الإعدادات">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"></circle>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
       </svg>
     </button>
   </div>
@@ -1515,6 +1518,8 @@ button.settings-row:hover{background:#ffffff07}
 
 <div class="toast" id="toast"></div>
 <script>
+// ضع هنا اسم ملف الشعار الكامل في المستودع مع الامتداد، مثلاً: "./0055420dfc7a184045282417c9xxxx.png"
+const LOGO_FILE_URL = "";
 const API_ENDPOINT = "https://khanky-ai-1-vercel.vercel.app/api/chat";
 const STORAGE_CHATS_KEY = "khanky_ai_chats_v1";
 const STORAGE_ACTIVE_KEY = "khanky_ai_active_v1";
@@ -1847,7 +1852,7 @@ function getLogoLabel(key) {
   return isArabicLang() ? l.label : l.labelEn;
 }
 
-/* رسم شعار KHANKY AI (الدوامة الرباعية المتداخلة) مباشرة على Canvas */
+/* رسم احتياطي إذا لم يُحدَّد LOGO_FILE_URL أو فشل تحميل الملف */
 function drawBrandMarkCanvas(canvas) {
   if (!canvas) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1897,10 +1902,24 @@ function drawBrandMarkCanvas(canvas) {
 function createLogoElement() {
   const wrap = document.createElement("div");
   wrap.style.cssText = "width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:transparent;";
-  const c = document.createElement("canvas");
-  c.setAttribute("aria-label", "KHANKY AI");
-  drawBrandMarkCanvas(c);
-  wrap.appendChild(c);
+
+  const renderFallbackCanvas = () => {
+    wrap.innerHTML = "";
+    const c = document.createElement("canvas");
+    c.setAttribute("aria-label", "KHANKY AI");
+    drawBrandMarkCanvas(c);
+    wrap.appendChild(c);
+  };
+
+  if (LOGO_FILE_URL && LOGO_FILE_URL.trim()) {
+    const img = document.createElement("img");
+    img.src = LOGO_FILE_URL.trim();
+    img.alt = "KHANKY AI";
+    img.onerror = renderFallbackCanvas;
+    wrap.appendChild(img);
+  } else {
+    renderFallbackCanvas();
+  }
   return wrap;
 }
 
