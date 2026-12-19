@@ -119,76 +119,24 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .search-box input:focus{border-color:var(--brand)}
 .search-ico{position:absolute;inset-inline-end:11px;color:var(--muted);font-size:14px;pointer-events:none}
 
-.nav-group{display:grid;gap:3px}
-.nav-item{border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:11px;font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:space-between;text-align:start;width:100%;transition:background .15s ease}
+.nav-group{display:grid;gap:4px}
+.nav-item{border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:11px;font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:space-between;text-align:start;width:100%;transition:background .15s ease, color .15s ease}
 .nav-item:hover,.nav-item.active-nav{background:var(--soft);color:var(--brand)}
-.nav-item-main{display:flex;align-items:center;gap:10px}
-.nav-ico{width:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
-.nav-item:hover .nav-ico,.nav-item.active-nav .nav-ico{color:var(--brand)}
+.nav-item-main{display:flex;align-items:center;gap:11px;min-width:0}
+.nav-ico{
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  transition:color .15s ease, transform .2s ease;
+}
+.nav-ico svg{width:18px;height:18px;display:block}
+.nav-item:hover .nav-ico,.nav-item.active-nav .nav-ico{color:var(--brand);transform:scale(1.06)}
 
-/* دفاتر الملاحظات وفلاتر المحادثات المدمجة */
-.khanky-addon-section{display:grid;gap:8px}
-.khanky-addon-label{
-  font-size:12px;
-  font-weight:750;
-  color:var(--muted);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:2px 4px;
-}
-.khanky-nb-add-btn{
-  border:1px dashed var(--line);
-  background:transparent;
-  color:var(--ink);
-  border-radius:11px;
-  padding:8px 11px;
-  font-size:13px;
-  font-weight:700;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  width:100%;
-  text-align:start;
-}
-.khanky-nb-add-btn:hover{
-  border-color:var(--brand);
-  background:var(--soft);
-}
-.khanky-nb-list{
-  display:grid;
-  gap:5px;
-  max-height:120px;
-  overflow:auto;
-}
-.khanky-nb-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.03);
-  border-radius:10px;
-  padding:6px 9px;
-}
-.khanky-nb-row button:first-child{
-  flex:1;
-  border:0;
-  background:transparent;
-  color:var(--ink);
-  font-size:12.5px;
-  text-align:start;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.khanky-nb-del{
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  font-size:15px;
-  padding:0 5px;
-}
+/* فلاتر المحادثات المدمجة */
 .khanky-filter-bar{
   display:flex;
   flex-wrap:wrap;
@@ -248,6 +196,118 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .curr-field select:focus,.curr-field input:focus{border-color:var(--brand)}
 .curr-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .curr-save-btn{border:0;background:var(--brand);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:750}
+
+/* بطاقات ودفاتر التفوق الدراسي داخل قسم الطلاب فقط */
+.khanky-study-showcase{
+  width:100%;
+  display:grid;
+  gap:14px;
+  margin-top:4px;
+  text-align:start;
+}
+.khanky-study-showcase-title{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  color:var(--ink);
+}
+.khanky-study-cards{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:12px;
+}
+.khanky-study-card{
+  border:1px solid var(--line);
+  background:rgba(20, 25, 40, 0.85);
+  border-radius:20px;
+  overflow:hidden;
+  padding:0;
+  text-align:start;
+  display:flex;
+  flex-direction:column;
+}
+html.light-mode .khanky-study-card{background:rgba(255, 255, 255, 0.92)}
+.khanky-study-card canvas{
+  width:100%;
+  height:145px;
+  display:block;
+}
+.khanky-study-card-cap{
+  padding:11px 13px;
+  font-size:13px;
+  font-weight:750;
+  color:var(--ink);
+}
+.khanky-study-nb-box{
+  border:1px solid var(--line);
+  background:rgba(20, 25, 40, 0.82);
+  border-radius:18px;
+  padding:14px 16px;
+  display:grid;
+  gap:10px;
+}
+html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
+.khanky-study-nb-box h3{
+  margin:0;
+  font-size:15px;
+  font-weight:800;
+  color:var(--ink);
+}
+.khanky-study-nb-box p{
+  margin:0;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.khanky-study-nb-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.khanky-study-nb-btn{
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:12.5px;
+  font-weight:750;
+}
+.khanky-nb-list{
+  display:grid;
+  gap:6px;
+  max-height:140px;
+  overflow:auto;
+}
+.khanky-nb-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  border-radius:10px;
+  padding:6px 10px;
+}
+.khanky-nb-row button:first-child{
+  flex:1;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font-size:12.5px;
+  text-align:start;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.khanky-nb-del{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:15px;
+  padding:0 5px;
+}
 
 .active-curr-bar{display:none;align-items:center;justify-content:space-between;gap:8px;width:min(880px,100%);margin:0 auto 7px;padding:6px 12px;border-radius:12px;background:color-mix(in srgb, var(--panel) 92%, transparent);border:1px solid var(--line);font-size:12px;color:var(--ink)}
 .active-curr-bar.show{display:flex}
@@ -640,77 +700,6 @@ html.light-mode body.color-motion-active .hero-logo-ring svg{
   color:var(--ink);
 }
 
-/* بطاقات التفوق الدراسي المدمجة */
-.khanky-study-showcase{
-  width:100%;
-  max-width:780px;
-  display:grid;
-  gap:14px;
-  margin-top:6px;
-  text-align:start;
-}
-.khanky-study-showcase-title{
-  margin:0;
-  font-size:18px;
-  font-weight:800;
-  text-align:center;
-  color:var(--ink);
-}
-.khanky-study-cards{
-  display:grid;
-  grid-template-columns:repeat(2, minmax(0, 1fr));
-  gap:12px;
-}
-.khanky-study-card{
-  border:1px solid var(--line);
-  background:rgba(20, 25, 40, 0.85);
-  border-radius:20px;
-  overflow:hidden;
-  padding:0;
-  text-align:start;
-  display:flex;
-  flex-direction:column;
-}
-.khanky-study-card canvas{
-  width:100%;
-  height:145px;
-  display:block;
-}
-.khanky-study-card-cap{
-  padding:11px 13px;
-  font-size:13px;
-  font-weight:750;
-  color:var(--ink);
-}
-.khanky-study-nb-box{
-  border:1px solid var(--line);
-  background:rgba(20, 25, 40, 0.82);
-  border-radius:18px;
-  padding:14px 16px;
-  display:grid;
-  gap:10px;
-}
-.khanky-study-nb-box h3{
-  margin:0;
-  font-size:15px;
-  font-weight:800;
-}
-.khanky-study-nb-box p{
-  margin:0;
-  font-size:12.5px;
-  color:var(--muted);
-}
-.khanky-study-nb-btn{
-  justify-self:start;
-  border:1px solid var(--line);
-  background:var(--soft);
-  color:var(--ink);
-  border-radius:999px;
-  padding:8px 16px;
-  font-size:13px;
-  font-weight:750;
-}
-
 .messages{display:grid;gap:19px}.msg{display:flex;gap:11px}.msg.user{flex-direction:row-reverse}
 .avatar{
   width:36px;
@@ -970,33 +959,71 @@ html.light-mode body.color-motion-active .avatar svg{
 
   <div class="nav-group">
     <button class="nav-item" id="navLibrary" type="button">
-      <span class="nav-item-main"><span class="nav-ico">❖</span><span id="lblNavLibrary">المكتبة</span></span>
+      <span class="nav-item-main">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <circle cx="17.5" cy="17.5" r="3.5"></circle>
+          </svg>
+        </span>
+        <span id="lblNavLibrary">المكتبة</span>
+      </span>
     </button>
     <button class="nav-item" id="navPhotos" type="button">
-      <span class="nav-item-main"><span class="nav-ico">🖼</span><span id="lblNavPhotos">الصور</span></span>
+      <span class="nav-item-main">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <circle cx="9" cy="10" r="1.6"></circle>
+            <path d="M21 16l-5.2-5.2L8 19"></path>
+          </svg>
+        </span>
+        <span id="lblNavPhotos">الصور</span>
+      </span>
     </button>
     <button class="nav-item" id="navScheduled" type="button">
-      <span class="nav-item-main"><span class="nav-ico">🕒</span><span id="lblNavScheduled">الطلبات المُجدوَلة</span></span>
+      <span class="nav-item-main">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M12 7.5v5l3.2 2"></path>
+          </svg>
+        </span>
+        <span id="lblNavScheduled">الطلبات المُجدوَلة</span>
+      </span>
     </button>
     <button class="nav-item" id="navStudents" type="button">
-      <span class="nav-item-main"><span class="nav-ico">🎓</span><span id="lblNavStudents">الطلاب</span></span>
+      <span class="nav-item-main">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 9.5L12 5l9.5 4.5L12 14l-9.5-4.5Z"></path>
+            <path d="M6.5 11.5v5c0 1.8 2.5 3.5 5.5 3.5s5.5-1.7 5.5-3.5v-5"></path>
+          </svg>
+        </span>
+        <span id="lblNavStudents">الطلاب</span>
+      </span>
     </button>
     <button class="nav-item" id="navCustomize" type="button">
-      <span class="nav-item-main"><span class="nav-ico">◎</span><span id="lblNavCustomize">تخصيص</span></span>
+      <span class="nav-item-main">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 3v2.5M12 18.5V21M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M3 12h2.5M18.5 12H21M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+          </svg>
+        </span>
+        <span id="lblNavCustomize">تخصيص</span>
+      </span>
     </button>
   </div>
 
-  <div class="khanky-addon-section" id="khankyAddonSidebarExt">
-    <div class="khanky-addon-label"><span>دفاتر الملاحظات</span><span id="khankyAddonNbCount">0</span></div>
-    <button class="khanky-nb-add-btn" id="khankyAddonAddNbBtn" type="button">＋ <span>دفتر ملاحظات جديد</span></button>
-    <div class="khanky-nb-list" id="khankyAddonNbList"></div>
-    <div class="khanky-filter-bar" id="khankyAddonFilterBar">
-      <button class="khanky-filter-btn active" data-cat="all" type="button">الكل</button>
-      <button class="khanky-filter-btn" data-cat="ui" type="button">واجهة</button>
-      <button class="khanky-filter-btn" data-cat="study" type="button">دراسي</button>
-      <button class="khanky-filter-btn" data-cat="image" type="button">صور</button>
-      <button class="khanky-filter-btn" data-cat="code" type="button">أكواد</button>
-    </div>
+  <div class="khanky-filter-bar" id="khankyAddonFilterBar">
+    <button class="khanky-filter-btn active" data-cat="all" type="button">الكل</button>
+    <button class="khanky-filter-btn" data-cat="ui" type="button">واجهة</button>
+    <button class="khanky-filter-btn" data-cat="study" type="button">دراسي</button>
+    <button class="khanky-filter-btn" data-cat="image" type="button">صور</button>
+    <button class="khanky-filter-btn" data-cat="code" type="button">أكواد</button>
   </div>
 
   <div class="section-label">
@@ -1076,9 +1103,7 @@ html.light-mode body.color-motion-active .avatar svg{
           <path d="M10 20a2 2 0 0 0 4 0"></path>
         </svg>
       </button>
-      <button class="profile-avatar-btn" id="profileAvatarBtn" type="button" title="صورة الحساب" aria-label="صورة الحساب">
-        <span id="profileFallbackText">أنت</span>
-      </button>
+      <button class="profile-avatar-btn" id="profileAvatarBtn" type="button" title="صورة الحساب" aria-label="صورة الحساب"></button>
     </div>
   </header>
   <input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none">
@@ -1100,24 +1125,6 @@ html.light-mode body.color-motion-active .avatar svg{
     <section class="welcome-hero" id="welcomeHero">
       <div class="hero-logo-ring" data-logo-slot></div>
       <h1 class="hero-greeting" id="heroGreeting">مرحبًا بك في مستقبل الذكاء الاصطناعي.</h1>
-      <div class="khanky-study-showcase" id="khankyAddonStudyShowcase">
-        <h2 class="khanky-study-showcase-title">🎓 ميزات تساعدك على التفوق الدراسي</h2>
-        <div class="khanky-study-cards">
-          <button class="khanky-study-card" id="khankyAddonExploreCard" type="button">
-            <canvas id="khankyAddonGalaxyCanvas" width="520" height="240"></canvas>
-            <div class="khanky-study-card-cap">تجربة «الاستكشافات الغامرة»</div>
-          </button>
-          <button class="khanky-study-card" id="khankyAddonSmartCard" type="button">
-            <canvas id="khankyAddonBooksCanvas" width="520" height="240"></canvas>
-            <div class="khanky-study-card-cap">يمكنك إضافة مواد للدراسة بذكاء أكبر في هذا العام الدراسي</div>
-          </button>
-        </div>
-        <div class="khanky-study-nb-box">
-          <h3>منهج تعلّم مخصّص لك</h3>
-          <p>يمكنك إعداد دفتر ملاحظات دراسي للحصول على دروس مخصّصة وتتبع تقدّمك.</p>
-          <button class="khanky-study-nb-btn" id="khankyAddonHeroNbBtn" type="button">＋ دفتر ملاحظات جديد</button>
-        </div>
-      </div>
     </section>
 
     <section class="messages" id="messages"></section>
@@ -1503,7 +1510,6 @@ const UI_TRANSLATIONS = {
     groupChatsManage: "إدارة المحادثات",
     clearAllChats: "مسح كل المحادثات",
     clearAllChatsSub: "حذف جميع المحادثات المحفوظة من المتصفح",
-    profileText: "أنت",
     copyBtn: "نسخ",
     listenBtn: "استمع",
     langAppliedToast: "تم تحويل لغة الموقع إلى",
@@ -1562,7 +1568,6 @@ const UI_TRANSLATIONS = {
     groupChatsManage: "Chat Management",
     clearAllChats: "Clear All Chats",
     clearAllChatsSub: "Delete all saved chats from your browser",
-    profileText: "You",
     copyBtn: "Copy",
     listenBtn: "Listen",
     langAppliedToast: "Site language switched to",
@@ -1861,7 +1866,7 @@ function syncWelcomeHero(resetTimer = false) {
   }
 }
 
-/* رسم المجرة والكتب المتطايرة في بطاقات التفوق الدراسي */
+/* رسم المجرة والكتب المتطايرة داخل قسم الطلاب فقط */
 function drawAddonGalaxy() {
   const c = $("#khankyAddonGalaxyCanvas");
   if (!c) return;
@@ -1942,9 +1947,7 @@ function openNotebookModal(nb = null) {
 
 function renderNotebooksList() {
   const list = $("#khankyAddonNbList");
-  const badge = $("#khankyAddonNbCount");
   if (!list) return;
-  if (badge) badge.textContent = String(notebooks.length);
   list.innerHTML = "";
   notebooks.forEach(nb => {
     const row = document.createElement("div");
@@ -1987,23 +1990,8 @@ $("#khankyNbInsertBtn").onclick = () => {
   const title = $("#khankyNbTitle").value.trim() || "دفتر ملاحظات";
   const body = $("#khankyNbBody").value.trim();
   $("#khankyAddonNbModal").classList.remove("open");
-  const prompt = $("#prompt");
-  if (prompt) {
-    prompt.value = `اعتمد على دفتر الملاحظات «${title}»:\n${body}\n\nاشرح ونظّم النقاط بأسلوب احترافي واضح.`;
-    prompt.focus();
-  }
+  usePromptTemplate(`اعتمد على دفتر الملاحظات «${title}»:\n${body}\n\nاشرح ونظّم النقاط بأسلوب احترافي واضح.`);
 };
-
-$("#khankyAddonAddNbBtn").onclick = () => openNotebookModal();
-$("#khankyAddonHeroNbBtn").onclick = () => openNotebookModal();
-$("#khankyAddonExploreCard").onclick = () => {
-  const prompt = $("#prompt");
-  if (prompt) {
-    prompt.value = "ابدأ معي تجربة استكشاف غامرة ومنظمة حول موضوع علمي شيّق خطوة بخطوة بأسلوب احترافي.";
-    prompt.focus();
-  }
-};
-$("#khankyAddonSmartCard").onclick = () => $("#navStudents")?.click();
 
 /* تسمية وتصنيف وفلترة المحادثات */
 function detectSmartCategory(title) {
@@ -2304,9 +2292,6 @@ document.querySelector("#toggleColorsAccordion")?.addEventListener("click", () =
 hydrateLogoSlots();
 hydrateProfileAvatar();
 pickGreetingPhrase(false);
-drawAddonGalaxy();
-drawAddonBooks();
-renderNotebooksList();
 applyAppearance(currentModeKey, currentThemeKey, false);
 populateWorldLanguageSelect();
 applyWorldLanguage(currentVoiceLang, false);
@@ -2620,7 +2605,34 @@ function openFeaturePanel(type) {
         <div class="curr-field"><label for="subjInput">المادة</label><input id="subjInput" type="text" value="${escapeHTML(studyPrefs.subject)}"></div>
         <div class="curr-field"><label for="gradeInput">الصف</label><input id="gradeInput" type="text" value="${escapeHTML(studyPrefs.grade)}"></div>
       </div>
-      <div class="curr-actions"><button class="curr-save-btn" id="saveStudyBtn" type="button">حفظ</button></div>`;
+      <div class="curr-actions"><button class="curr-save-btn" id="saveStudyBtn" type="button">حفظ</button></div>
+      <div class="khanky-study-showcase" id="khankyAddonStudyShowcase">
+        <h2 class="khanky-study-showcase-title">ميزات تساعدك على التفوق الدراسي</h2>
+        <div class="khanky-study-cards">
+          <button class="khanky-study-card" id="khankyAddonExploreCard" type="button">
+            <canvas id="khankyAddonGalaxyCanvas" width="520" height="240"></canvas>
+            <div class="khanky-study-card-cap">تجربة «الاستكشافات الغامرة»</div>
+          </button>
+          <button class="khanky-study-card" id="khankyAddonSmartCard" type="button">
+            <canvas id="khankyAddonBooksCanvas" width="520" height="240"></canvas>
+            <div class="khanky-study-card-cap">يمكنك إضافة مواد للدراسة بذكاء أكبر في هذا العام الدراسي</div>
+          </button>
+        </div>
+        <div class="khanky-study-nb-box">
+          <div class="khanky-study-nb-top">
+            <div>
+              <h3>منهج تعلّم مخصّص لك</h3>
+              <p>يمكنك إعداد دفتر ملاحظات دراسي للحصول على دروس مخصّصة وتتبع تقدّمك.</p>
+            </div>
+            <button class="khanky-study-nb-btn" id="khankyAddonHeroNbBtn" type="button">＋ دفتر ملاحظات جديد</button>
+          </div>
+          <div class="khanky-nb-list" id="khankyAddonNbList"></div>
+        </div>
+      </div>`;
+    drawAddonGalaxy();
+    drawAddonBooks();
+    renderNotebooksList();
+
     $("#saveStudyBtn").onclick = () => {
       studyPrefs = {
         curriculum: $("#currSelect")?.value || "",
@@ -2631,6 +2643,13 @@ function openFeaturePanel(type) {
       };
       saveStudyPrefs(true);
     };
+    $("#khankyAddonExploreCard").onclick = () => {
+      usePromptTemplate("ابدأ معي تجربة استكشاف غامرة ومنظمة حول موضوع علمي شيّق خطوة بخطوة بأسلوب احترافي.");
+    };
+    $("#khankyAddonSmartCard").onclick = () => {
+      usePromptTemplate(buildStudyPrompt("guided"));
+    };
+    $("#khankyAddonHeroNbBtn").onclick = () => openNotebookModal();
   } else if (type === "customize") {
     setActiveNav("#navCustomize"); title.textContent = "◎ تخصيص";
     body.innerHTML = `<div class="custom-row"><label for="prefPersona">أسلوب الرد</label><input id="prefPersona" type="text" value="${escapeHTML(customPrefs.persona)}"></div><div class="custom-row"><label for="prefExtra">تعليمات إضافية</label><textarea id="prefExtra" rows="2">${escapeHTML(customPrefs.extraPrompt)}</textarea></div><button class="save-pref-btn" id="saveCustomBtn" type="button">حفظ</button>`;
@@ -2693,8 +2712,6 @@ function loadFromStorage() {
 
 function createChat() {
   closeFeaturePanel(); setPlusMenuOpen(false); pickGreetingPhrase(true);
-  drawAddonGalaxy();
-  drawAddonBooks();
   const chat = { id: uid(), title: "محادثة جديدة", messages: [], updated: Date.now() };
   chats.unshift(chat); activeId = chat.id;
   saveToStorage(); renderChat(true); renderHistory(); setDrawerOpen(false);
