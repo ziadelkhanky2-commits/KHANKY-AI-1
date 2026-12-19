@@ -9,6 +9,7 @@
   --bg:#06070c;
   --glow-rgb:26, 58, 168;
   --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, rgba(6, 7, 12, 0) 78%);
+  --top-grad:linear-gradient(180deg, color-mix(in srgb, var(--bg) 92%, rgba(var(--glow-rgb), 0.22)) 0%, color-mix(in srgb, var(--bg) 72%, rgba(var(--glow-rgb), 0.10)) 68%, transparent 100%);
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -540,25 +541,27 @@ button.settings-row:hover{background:#ffffff07}
 
 .main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-/* الشريط العلوي الشفاف */
+/* الشريط العلوي بتدرج لوني منساب مع خلفية الصفحة في جميع الأوضاع والألوان */
 .topbar{
-  min-height:68px;
+  min-height:72px;
   border-bottom:0 !important;
   box-shadow:none !important;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:8px 14px;
-  background:transparent !important;
+  padding:10px 16px 14px;
   background-color:transparent !important;
-  background-image:none !important;
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
+  background-image:var(--top-grad) !important;
+  backdrop-filter:blur(16px) saturate(135%);
+  -webkit-backdrop-filter:blur(16px) saturate(135%);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg, #000 0%, #000 84%, rgba(0,0,0,0) 100%);
   position:sticky;
   top:0;
   z-index:20;
   isolation:isolate;
+  transition:background-image .4s ease, color .25s ease;
 }
 .topbar-start{
   display:flex;
@@ -995,7 +998,7 @@ button.settings-row:hover{background:#ffffff07}
   html[dir="ltr"] .sidebar.open{transform:translateX(0)}
   .close-side-btn{display:inline-flex}
   .chat-wrap{padding:16px 12px}
-  .topbar{padding:8px 8px;gap:5px}
+  .topbar{padding:10px 10px 14px;gap:5px}
   .brand{font-size:15px;gap:5px}
   .mark{width:30px;height:30px}
   .mark img,.mark canvas{width:28px;height:28px}
@@ -1038,18 +1041,21 @@ button.settings-row:hover{background:#ffffff07}
     if (mode === "purple") {
       root.style.setProperty("--bg", "#090712");
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(16, 12, 34, 0.94) 0%, rgba(" + th.rgb + ", 0.16) 58%, transparent 100%)");
       root.style.setProperty("--panel", "#19142b");
       root.style.setProperty("--soft", "#31254d");
       root.style.setProperty("--brand", th.brand);
     } else if (mode === "day") {
       root.style.setProperty("--bg", th.lightBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.22) 0%, rgba(" + th.rgb + ", 0.08) 50%, " + th.lightBg + "00 80%)");
+      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(" + th.rgb + ", 0.09) 62%, transparent 100%)");
       root.style.setProperty("--panel", th.lightPanel);
       root.style.setProperty("--soft", "#e7ecf6");
       root.style.setProperty("--brand", th.brand);
     } else {
       root.style.setProperty("--bg", th.darkBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.44) 0%, rgba(" + th.rgb + ", 0.16) 45%, " + th.darkBg + "00 78%)");
+      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(10, 12, 22, 0.94) 0%, rgba(" + th.rgb + ", 0.14) 60%, transparent 100%)");
       root.style.setProperty("--panel", th.darkPanel);
       root.style.setProperty("--soft", th.darkSoft);
       root.style.setProperty("--brand", th.brand);
@@ -2599,18 +2605,21 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
     style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
+    style.setProperty("--top-grad", "linear-gradient(180deg, rgba(16, 12, 34, 0.94) 0%, rgba(" + th.rgb + ", 0.16) 58%, transparent 100%)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", th.brand);
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
     style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 50%, ${th.lightBg}00 80%)`);
+    style.setProperty("--top-grad", `linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(var(--glow-rgb), 0.09) 62%, transparent 100%)`);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
   } else {
     style.setProperty("--bg", th.darkBg);
     style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, ${th.darkBg}00 78%)`);
+    style.setProperty("--top-grad", `linear-gradient(180deg, color-mix(in srgb, ${th.darkBg} 88%, rgba(var(--glow-rgb), 0.25)) 0%, rgba(var(--glow-rgb), 0.14) 60%, transparent 100%)`);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
