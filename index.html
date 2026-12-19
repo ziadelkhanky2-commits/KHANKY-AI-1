@@ -9,7 +9,7 @@
   --bg:#06070c;
   --glow-rgb:26, 58, 168;
   --bg-grad:radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, rgba(6, 7, 12, 0) 78%);
-  --top-grad:linear-gradient(180deg, color-mix(in srgb, var(--bg) 92%, rgba(var(--glow-rgb), 0.22)) 0%, color-mix(in srgb, var(--bg) 72%, rgba(var(--glow-rgb), 0.10)) 68%, transparent 100%);
+  --top-grad:linear-gradient(180deg, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 58%, transparent 100%);
   --panel:#141928;
   --ink:#edf0fa;
   --muted:#a1abc0;
@@ -76,7 +76,17 @@ button{cursor:pointer;color:inherit}
 .app{min-height:100vh;display:grid;grid-template-columns:300px 1fr}
 
 /* القائمة الجانبية */
-.sidebar{background:var(--panel);border-inline-end:1px solid var(--line);padding:18px 16px;display:flex;flex-direction:column;gap:12px;z-index:30;overflow-y:auto}
+.sidebar{
+  background:color-mix(in srgb, var(--panel) 96%, transparent);
+  backdrop-filter:blur(16px);
+  border-inline-end:1px solid var(--line);
+  padding:18px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  z-index:65;
+  overflow-y:auto;
+}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;white-space:nowrap}
 
@@ -132,6 +142,29 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .nav-ico svg{width:19px;height:19px;display:block}
 .nav-item:hover .nav-ico,.nav-item.active-nav .nav-ico{color:var(--brand);transform:scale(1.06)}
 
+/* سهم أنيق */
+.sleek-chevron{
+  width:14px;
+  height:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  transition:transform .2s ease;
+}
+.sleek-chevron svg{
+  width:14px;
+  height:14px;
+  display:block;
+}
+.sleek-chevron.collapsed{
+  transform:rotate(-90deg);
+}
+html[dir="ltr"] .sleek-chevron.collapsed{
+  transform:rotate(90deg);
+}
+
+/* قسم دفاتر الملاحظات مع سهم فتح وقفل القسم بالكامل */
 .side-nb-section{
   display:grid;
   gap:6px;
@@ -142,10 +175,31 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:6px;
+  padding:2px 4px;
+}
+.side-nb-toggle{
+  border:0;
+  background:transparent;
+  color:var(--muted);
   font-size:12px;
   font-weight:750;
-  color:var(--muted);
-  padding:2px 4px;
+  padding:3px 6px;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.side-nb-toggle:hover{
+  background:var(--soft);
+  color:var(--ink);
+}
+.side-nb-content{
+  display:grid;
+  gap:6px;
+}
+.side-nb-content.collapsed{
+  display:none;
 }
 .side-nb-add{
   border:0;
@@ -190,7 +244,7 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
   text-overflow:ellipsis;
 }
 
-/* شريط "الكل ▾" وزر التصفية فوق المحادثات */
+/* شريط "الكل" مع سهم أنيق وزر التصفية فوق المحادثات */
 .chats-toolbar{
   position:relative;
   display:flex;
@@ -214,17 +268,6 @@ html[dir="ltr"] .search-box input{padding:9px 12px 9px 36px}
 .all-chats-toggle:hover{
   background:var(--soft);
   color:var(--brand);
-}
-.all-chats-caret{
-  display:inline-block;
-  transition:transform .2s ease;
-  font-size:12px;
-}
-.all-chats-toggle.collapsed .all-chats-caret{
-  transform:rotate(-90deg);
-}
-html[dir="ltr"] .all-chats-toggle.collapsed .all-chats-caret{
-  transform:rotate(90deg);
 }
 .status-filter-btn{
   width:30px;
@@ -250,7 +293,7 @@ html[dir="ltr"] .all-chats-toggle.collapsed .all-chats-caret{
   border-radius:16px;
   padding:6px;
   box-shadow:0 18px 44px rgba(0,0,0,.52);
-  z-index:85;
+  z-index:95;
   flex-direction:column;
   gap:2px;
 }
@@ -347,7 +390,7 @@ html[dir="ltr"] .all-chats-toggle.collapsed .all-chats-caret{
   color:var(--ink);
 }
 
-/* قائمة ثلاث نقاط منبثقة (للمحادثات وللشريط العلوي) */
+/* قائمة ثلاث نقاط منبثقة */
 .context-menu-popover{
   display:none;
   position:fixed;
@@ -357,7 +400,7 @@ html[dir="ltr"] .all-chats-toggle.collapsed .all-chats-caret{
   border-radius:16px;
   padding:6px;
   box-shadow:0 18px 44px rgba(0,0,0,.48);
-  z-index:85;
+  z-index:95;
   flex-direction:column;
   gap:2px;
 }
@@ -586,12 +629,12 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
   inset:0;
   background:rgba(4,6,12,.72);
   backdrop-filter:blur(8px);
-  z-index:45;
+  z-index:80;
   align-items:center;
   justify-content:center;
   padding:16px;
 }
-.khanky-nb-modal{z-index:60}
+.khanky-nb-modal{z-index:85}
 .img-editor-modal.open,.khanky-nb-modal.open{display:flex}
 .img-editor-card,.khanky-nb-card{
   width:min(560px,100%);
@@ -698,15 +741,13 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
 .settings-view.open{display:flex}
 .settings-topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--panel)}
 .settings-title{font-size:18px;font-weight:800}
-.back-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;display:grid;place-items:center}
+.back-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center}
 .back-btn:hover{background:#343761}
 .settings-body{width:min(760px,100%);margin:0 auto;padding:24px 18px 40px;display:grid;gap:22px}
 .settings-group-title{font-size:13px;font-weight:750;color:var(--muted);margin-bottom:8px;padding:0 4px}
 .settings-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .settings-color-box{padding:16px 18px;display:none;gap:12px;border-top:1px solid var(--line)}
 .settings-color-box.open{display:grid}
-.settings-accordion-arrow{display:inline-block;transition:transform .2s ease}
-.settings-accordion-arrow.open{transform:rotate(180deg)}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:start;transition:background .15s ease}
 .settings-row:last-child{border-bottom:0}
 button.settings-row:hover{background:#ffffff07}
@@ -715,13 +756,13 @@ button.settings-row:hover{background:#ffffff07}
 .settings-row-ico svg{width:19px;height:19px}
 .settings-row-label{font-size:14.5px;font-weight:700;color:var(--ink)}
 .settings-row-sub{font-size:12px;color:var(--muted);margin-top:2px}
-.settings-row-action{color:var(--muted);font-size:14px;font-weight:700}
+.settings-row-action{color:var(--muted);font-size:14px;font-weight:700;display:inline-flex;align-items:center}
 .settings-select{max-width:260px;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:13px;outline:0}
 .danger-text{color:#ff9aa6}
 
-.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.main{min-width:0;display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:10}
 
-/* الشريط العلوي بدون قصّ القوائم المنسدلة */
+/* الشريط العلوي متدرج مع الألوان وشفاف لعدم حجب القائمة الجانبية */
 .topbar{
   min-height:72px;
   border-bottom:0 !important;
@@ -731,13 +772,13 @@ button.settings-row:hover{background:#ffffff07}
   justify-content:space-between;
   gap:8px;
   padding:10px 16px 14px;
-  background-color:color-mix(in srgb, var(--bg) 88%, var(--panel)) !important;
+  background-color:transparent !important;
   background-image:var(--top-grad) !important;
-  backdrop-filter:blur(16px) saturate(135%);
-  -webkit-backdrop-filter:blur(16px) saturate(135%);
+  backdrop-filter:blur(12px) saturate(130%);
+  -webkit-backdrop-filter:blur(12px) saturate(130%);
   position:sticky;
   top:0;
-  z-index:45;
+  z-index:30;
   overflow:visible;
   transition:background-image .4s ease, color .25s ease;
 }
@@ -748,7 +789,7 @@ button.settings-row:hover{background:#ffffff07}
   gap:8px;
   min-width:0;
   position:relative;
-  z-index:50;
+  z-index:35;
 }
 .topbar-end{
   display:flex;
@@ -756,7 +797,7 @@ button.settings-row:hover{background:#ffffff07}
   gap:6px;
   flex-shrink:0;
   position:relative;
-  z-index:50;
+  z-index:35;
 }
 .mode-picker-btn{
   border:1px solid var(--bar-border);
@@ -768,7 +809,7 @@ button.settings-row:hover{background:#ffffff07}
   font-weight:750;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:6px;
   white-space:nowrap;
   backdrop-filter:blur(10px);
 }
@@ -782,7 +823,7 @@ button.settings-row:hover{background:#ffffff07}
   border-radius:16px;
   padding:6px;
   box-shadow:0 18px 46px rgba(0,0,0,.62);
-  z-index:90;
+  z-index:95;
   flex-direction:column;
   gap:2px;
 }
@@ -878,7 +919,7 @@ button.settings-row:hover{background:#ffffff07}
 .two-bars{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:15px;height:15px}
 .two-bars span{display:block;width:100%;height:2px;border-radius:2px;background:var(--ink)}
 
-.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:25}.drawer-backdrop.open{display:block}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:#070a12a8;z-index:55}.drawer-backdrop.open{display:block}
 .chat-wrap{width:min(930px,100%);margin:0 auto;padding:18px 22px 18px;flex:1;display:flex;flex-direction:column}
 
 .welcome-hero{
@@ -1005,7 +1046,7 @@ button.settings-row:hover{background:#ffffff07}
   40%{transform:translateY(-6px) scale(1.1);opacity:1}
 }
 
-.plus-backdrop{display:none;position:fixed;inset:0;background:rgba(4,6,12,.52);z-index:34}
+.plus-backdrop{display:none;position:fixed;inset:0;background:rgba(4,6,12,.52);z-index:70}
 .plus-backdrop.open{display:block}
 .plus-menu{
   display:none;
@@ -1018,7 +1059,7 @@ button.settings-row:hover{background:#ffffff07}
   border:1px solid var(--line);
   border-radius:24px;
   padding:14px;
-  z-index:36;
+  z-index:75;
   box-shadow:0 18px 44px rgba(0,0,0,.38);
   flex-direction:column;
   gap:12px;
@@ -1155,7 +1196,7 @@ button.settings-row:hover{background:#ffffff07}
 .composer-files{width:min(760px,100%);margin:0 auto 7px;display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .file-chip{max-width:240px;background:var(--bubble-bg) !important;color:var(--bubble-ink) !important;border:1px solid var(--line);padding:5px 8px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .file-chip img{width:48px !important;height:48px !important;object-fit:cover;margin:0 !important}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:95;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#20263a;color:white;padding:10px 15px;border-radius:10px;opacity:0;z-index:100;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 
 @media(max-width:760px){
@@ -1209,21 +1250,21 @@ button.settings-row:hover{background:#ffffff07}
     if (mode === "purple") {
       root.style.setProperty("--bg", "#090712");
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
-      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(16, 12, 34, 0.94) 0%, rgba(" + th.rgb + ", 0.16) 58%, transparent 100%)");
+      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.28) 0%, rgba(" + th.rgb + ", 0.11) 56%, transparent 100%)");
       root.style.setProperty("--panel", "#19142b");
       root.style.setProperty("--soft", "#31254d");
       root.style.setProperty("--brand", th.brand);
     } else if (mode === "day") {
       root.style.setProperty("--bg", th.lightBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.22) 0%, rgba(" + th.rgb + ", 0.08) 50%, " + th.lightBg + "00 80%)");
-      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(" + th.rgb + ", 0.09) 62%, transparent 100%)");
+      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.16) 0%, rgba(" + th.rgb + ", 0.05) 60%, transparent 100%)");
       root.style.setProperty("--panel", th.lightPanel);
       root.style.setProperty("--soft", "#e7ecf6");
       root.style.setProperty("--brand", th.brand);
     } else {
       root.style.setProperty("--bg", th.darkBg);
       root.style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.44) 0%, rgba(" + th.rgb + ", 0.16) 45%, " + th.darkBg + "00 78%)");
-      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(10, 12, 22, 0.94) 0%, rgba(" + th.rgb + ", 0.14) 60%, transparent 100%)");
+      root.style.setProperty("--top-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.24) 0%, rgba(" + th.rgb + ", 0.09) 58%, transparent 100%)");
       root.style.setProperty("--panel", th.darkPanel);
       root.style.setProperty("--soft", th.darkSoft);
       root.style.setProperty("--brand", th.brand);
@@ -1347,24 +1388,39 @@ button.settings-row:hover{background:#ffffff07}
     </button>
   </div>
 
+  <!-- دفاتر الملاحظات مع سهم يفتح ويقفل القسم بالكامل -->
   <div class="side-nb-section">
     <div class="side-nb-head">
-      <span>دفاتر الملاحظات</span>
+      <button class="side-nb-toggle" id="toggleNbSectionBtn" type="button" aria-expanded="true" title="فتح أو إغلاق دفاتر الملاحظات">
+        <span>دفاتر الملاحظات</span>
+        <span class="sleek-chevron" id="nbSectionChevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
       <span id="sideNbCount">0</span>
     </div>
-    <button class="side-nb-add" id="sideNewNbBtn" type="button">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 5v14M5 12h14"></path>
-      </svg>
-      <span>دفتر ملاحظات جديد</span>
-    </button>
-    <div class="side-nb-items" id="sideNbList"></div>
+    <div class="side-nb-content" id="sideNbContent">
+      <button class="side-nb-add" id="sideNewNbBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        <span>دفتر ملاحظات جديد</span>
+      </button>
+      <div class="side-nb-items" id="sideNbList"></div>
+    </div>
   </div>
 
+  <!-- شريط "الكل" مع سهم أنيق وزر التصفية -->
   <div class="chats-toolbar">
     <button class="all-chats-toggle" id="toggleAllChatsBtn" type="button" aria-expanded="true" title="فتح أو إغلاق كل المحادثات">
       <span id="allChatsToggleLabel">الكل</span>
-      <span class="all-chats-caret" id="allChatsCaret">▾</span>
+      <span class="sleek-chevron" id="allChatsChevron" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </span>
     </button>
     <button class="status-filter-btn" id="statusFilterBtn" type="button" title="تصفية المحادثات" aria-label="تصفية المحادثات" aria-haspopup="menu" aria-expanded="false">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1408,7 +1464,11 @@ button.settings-row:hover{background:#ffffff07}
       </div>
       <button class="mode-picker-btn" id="modePickerBtn" type="button" aria-expanded="false" aria-haspopup="menu">
         <span id="currentModeLabel">المتكيّف</span>
-        <span>▾</span>
+        <span class="sleek-chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
       </button>
     </div>
 
@@ -1586,7 +1646,11 @@ button.settings-row:hover{background:#ffffff07}
 <section class="settings-view" id="settingsView">
   <header class="settings-topbar">
     <div class="settings-title" id="lblSettingsTitle">الإعدادات</div>
-    <button class="back-btn" id="backFromSettings" type="button" title="رجوع">→</button>
+    <button class="back-btn" id="backFromSettings" type="button" title="رجوع" aria-label="رجوع">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 6 15 12 9 18"></polyline>
+      </svg>
+    </button>
   </header>
   <div class="settings-body">
     <div>
@@ -1620,7 +1684,13 @@ button.settings-row:hover{background:#ffffff07}
               <div class="settings-row-sub" id="currentThemeSub">الوضع الليلي • النيلي الليلي</div>
             </div>
           </div>
-          <span class="settings-row-action"><span class="settings-accordion-arrow" id="colorsAccordionArrow">▾</span></span>
+          <span class="settings-row-action">
+            <span class="sleek-chevron collapsed" id="colorsAccordionArrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </span>
         </button>
 
         <div class="settings-color-box" id="settingsColorControls">
@@ -1677,7 +1747,11 @@ button.settings-row:hover{background:#ffffff07}
               <div class="settings-row-sub" id="lblSettingsNewChatSub">بدء جلسة محادثة جديدة الآن</div>
             </div>
           </div>
-          <span class="settings-row-action">‹</span>
+          <span class="settings-row-action">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </span>
         </button>
       </div>
     </div>
@@ -1697,7 +1771,11 @@ button.settings-row:hover{background:#ffffff07}
               <div class="settings-row-sub" id="lblClearAllChatsSub">حذف جميع المحادثات المحفوظة من المتصفح</div>
             </div>
           </div>
-          <span class="settings-row-action danger-text">‹</span>
+          <span class="settings-row-action danger-text">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </span>
         </button>
       </div>
     </div>
@@ -1785,7 +1863,6 @@ const STORAGE_STUDY_KEY = "khanky_ai_study_v1";
 const STORAGE_STUDY_BAR_HIDDEN_KEY = "khanky_ai_study_bar_hidden_v1";
 const STORAGE_LANG_KEY = "khanky_ai_lang_v1";
 const ADDON_NB_KEY = "khanky_addon_notebooks_v1";
-const ADDON_CAT_KEY = "khanky_addon_categories_v1";
 
 const WORLD_LANGUAGES = [
   { code: "ar-EG", name: "العربية (مصر)", rtl: true },
@@ -2067,6 +2144,7 @@ function saveJson(key, val) {
 }
 
 let notebooks = loadJson(ADDON_NB_KEY, []);
+let nbSectionCollapsed = false;
 let chatsCollapsed = false;
 let statusFilter = "all";
 let editingNotebookId = null;
@@ -2578,6 +2656,21 @@ function renderNotebooksList() {
   }
 }
 
+/* فتح أو إغلاق قسم دفاتر الملاحظات بالكامل بالسهم */
+function setNbSectionCollapsed(collapsed) {
+  nbSectionCollapsed = Boolean(collapsed);
+  const contentEl = $("#sideNbContent");
+  const chevronEl = $("#nbSectionChevron");
+  const toggleBtn = $("#toggleNbSectionBtn");
+  if (contentEl) contentEl.classList.toggle("collapsed", nbSectionCollapsed);
+  if (chevronEl) chevronEl.classList.toggle("collapsed", nbSectionCollapsed);
+  if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(!nbSectionCollapsed));
+}
+
+$("#toggleNbSectionBtn").onclick = () => {
+  setNbSectionCollapsed(!nbSectionCollapsed);
+};
+
 $("#sideNewNbBtn").onclick = () => { setDrawerOpen(false); openNotebookModal(); };
 $("#khankyNbCloseBtn").onclick = () => $("#khankyAddonNbModal").classList.remove("open");
 $("#khankyNbSaveBtn").onclick = () => {
@@ -2612,16 +2705,15 @@ function formatSmartTitle(raw) {
   return s.length > 34 ? s.slice(0, 34) : s;
 }
 
-/* فتح أو إغلاق قائمة كل المحادثات بسهم "الكل ▾" */
+/* فتح أو إغلاق قائمة كل المحادثات بسهم "الكل" */
 function setChatsCollapsed(collapsed) {
   chatsCollapsed = Boolean(collapsed);
   const histEl = $("#history");
   const toggleBtn = $("#toggleAllChatsBtn");
+  const chevronEl = $("#allChatsChevron");
   if (histEl) histEl.classList.toggle("collapsed", chatsCollapsed);
-  if (toggleBtn) {
-    toggleBtn.classList.toggle("collapsed", chatsCollapsed);
-    toggleBtn.setAttribute("aria-expanded", String(!chatsCollapsed));
-  }
+  if (chevronEl) chevronEl.classList.toggle("collapsed", chatsCollapsed);
+  if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(!chatsCollapsed));
 }
 
 $("#toggleAllChatsBtn").onclick = () => {
@@ -2833,21 +2925,21 @@ function applyAppearance(modeKey, themeKey, showMsg = false, fromCycle = false) 
   if (currentModeKey === "purple") {
     style.setProperty("--bg", "#090712");
     style.setProperty("--bg-grad", "radial-gradient(ellipse 115% 65% at 50% 108%, rgba(" + th.rgb + ", 0.48) 0%, rgba(" + th.rgb + ", 0.2) 48%, rgba(9, 7, 18, 0) 78%)");
-    style.setProperty("--top-grad", "linear-gradient(180deg, rgba(16, 12, 34, 0.94) 0%, rgba(" + th.rgb + ", 0.16) 58%, transparent 100%)");
+    style.setProperty("--top-grad", "linear-gradient(180deg, rgba(" + th.rgb + ", 0.28) 0%, rgba(" + th.rgb + ", 0.11) 56%, transparent 100%)");
     style.setProperty("--panel", "#19142b");
     style.setProperty("--soft", "#31254d");
     style.setProperty("--brand", th.brand);
   } else if (mode.light) {
     style.setProperty("--bg", th.lightBg);
     style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.22) 0%, rgba(var(--glow-rgb), 0.08) 50%, ${th.lightBg}00 80%)`);
-    style.setProperty("--top-grad", `linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(var(--glow-rgb), 0.09) 62%, transparent 100%)`);
+    style.setProperty("--top-grad", `linear-gradient(180deg, rgba(var(--glow-rgb), 0.16) 0%, rgba(var(--glow-rgb), 0.05) 60%, transparent 100%)`);
     style.setProperty("--panel", th.lightPanel);
     style.setProperty("--soft", "#e7ecf6");
     style.setProperty("--brand", th.brand);
   } else {
     style.setProperty("--bg", th.darkBg);
     style.setProperty("--bg-grad", `radial-gradient(ellipse 115% 65% at 50% 108%, rgba(var(--glow-rgb), 0.44) 0%, rgba(var(--glow-rgb), 0.16) 45%, ${th.darkBg}00 78%)`);
-    style.setProperty("--top-grad", `linear-gradient(180deg, color-mix(in srgb, ${th.darkBg} 88%, rgba(var(--glow-rgb), 0.25)) 0%, rgba(var(--glow-rgb), 0.14) 60%, transparent 100%)`);
+    style.setProperty("--top-grad", `linear-gradient(180deg, rgba(var(--glow-rgb), 0.24) 0%, rgba(var(--glow-rgb), 0.09) 58%, transparent 100%)`);
     style.setProperty("--panel", th.darkPanel);
     style.setProperty("--soft", th.darkSoft);
     style.setProperty("--brand", th.brand);
@@ -2882,7 +2974,7 @@ document.querySelector("#toggleColorsAccordion")?.addEventListener("click", () =
   const btn = document.querySelector("#toggleColorsAccordion");
   if (!box) return;
   const isOpen = box.classList.toggle("open");
-  arrow?.classList.toggle("open", isOpen);
+  arrow?.classList.toggle("collapsed", !isOpen);
   btn?.setAttribute("aria-expanded", String(isOpen));
 });
 
