@@ -3839,8 +3839,29 @@ $("#chatForm").addEventListener("submit", async e => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    const data = await res.json();
-    const answer = (data?.reply || data?.text || data?.message || data?.choices?.[0]?.message?.content || "No response").replace(/ChatGPT|OpenAI/g, "KHANKY AI");
+
+    const rawText = await res.text();
+    let data = null;
+    try {
+      data = JSON.parse(rawText);
+    } catch (_) {
+      data = null;
+    }
+
+    if (!res.ok) {
+      const errMsg = data?.reply || data?.error?.message || rawText.slice(0, 200) || `HTTP ${res.status}`;
+      throw new Error(`(${res.status}) ${errMsg}`);
+    }
+
+    const answer = (
+      data?.reply ||
+      data?.text ||
+      data?.message ||
+      data?.choices?.[0]?.message?.content ||
+      rawText ||
+      "No response"
+    ).replace(/ChatGPT|OpenAI/g, "KHANKY AI");
+
     pendingRow.remove();
     addMessage("assistant", answer, [], false);
     c.messages.push({ role: "assistant", content: answer, imgs: [] });
@@ -3848,7 +3869,7 @@ $("#chatForm").addEventListener("submit", async e => {
     saveToStorage();
   } catch (err) {
     pendingRow.remove();
-    addMessage("assistant", "Error connecting to server.", [], false);
+    addMessage("assistant", "Error connecting to server: " + (err?.message || err), [], false);
   } finally {
     busy = false; $("#sendBtn").disabled = false;
   }
