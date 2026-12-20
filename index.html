@@ -212,7 +212,7 @@ html.light-mode .khanky-study-nb-box{background:rgba(255, 255, 255, 0.92)}
 .khanky-study-nb-box p{margin:0;font-size:12.5px;color:var(--muted)}
 .khanky-study-nb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .khanky-study-nb-btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:750;display:inline-flex;align-items:center;gap:6px}
-.khanky-nb-list{display:grid;gap:6px;max-height:140px;overflow:auto}
+.khanky-study-nb-list{display:grid;gap:6px;max-height:140px;overflow:auto}
 .khanky-nb-row{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:6px 10px}
 .khanky-nb-row button:first-child{flex:1;border:0;background:transparent;color:var(--ink);font-size:12.5px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
 .khanky-nb-del{border:0;background:transparent;color:var(--muted);font-size:15px;padding:0 5px}
@@ -3064,7 +3064,11 @@ $("#chatForm").addEventListener("submit", async e => {
     const visualRule = isImageRequest
       ? "Never output ASCII art or text-symbol drawings; instead provide a clear visual description or clean SVG/Canvas code if requested."
       : "";
-    const sys = `You are KHANKY AI created by Ziad El-Khanky. CRITICAL RULE: Respond ONLY in ${activeLangObj.name} (${langCode}). ${isNonArabic ? "Do NOT output Arabic words or greetings." : ""} ${visualRule} Never mention ChatGPT, OpenAI, Gemini, or Google.`;
+    const modeHint = ASSISTANT_MODES[currentAssistantMode]?.prompt || "";
+    const studySummary = getStudySummaryText();
+    const studyHint = studySummary ? `Active study context: ${studySummary}.` : "";
+    const customHint = [customPrefs.persona, customPrefs.extraPrompt].filter(Boolean).join(" | ");
+    const sys = `You are KHANKY AI created by Ziad El-Khanky. CRITICAL RULE: Respond ONLY in ${activeLangObj.name} (${langCode}). ${isNonArabic ? "Do NOT output Arabic words or greetings." : ""} ${modeHint} ${studyHint} ${customHint} ${visualRule} Never mention ChatGPT, OpenAI, Gemini, or Google.`.trim();
     const promptToSend = text || "Hello";
     const wrappedPrompt = `[LANGUAGE: ${activeLangObj.name} (${langCode}) — RESPOND ONLY IN THIS LANGUAGE]\n${promptToSend}`;
 
