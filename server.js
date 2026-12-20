@@ -131,8 +131,7 @@ app.post('/api/chat', async (req, res) => {
       .join('')
       .trim();
 
-    const debugPrefix = `[صور وصلت للسيرفر: ${totalImagesFound}]\n`;
-    const reply = debugPrefix + (modelReply || 'وصل رد فارغ من Gemini.');
+    const reply = modelReply || 'وصل رد فارغ من Gemini.';
 
     return res.status(200).json({ reply, text: reply });
   } catch (error) {
@@ -182,6 +181,11 @@ function parseImage(value, fallbackMime) {
 }
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`السيرفر يعمل على المنفذ ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`السيرفر يعمل على المنفذ ${PORT}`);
+  });
+}
+
+module.exports = app;
+
